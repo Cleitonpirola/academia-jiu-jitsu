@@ -9,10 +9,10 @@ Inventário atualizado em 28/11/2026. Este arquivo contém somente nomes, destin
 - Vercel: Google conectado ao e-mail de contato, uma passkey, TOTP ativo e códigos de recuperação guardados segundo confirmação do proprietário. A localização privada da passkey e do autenticador também foi confirmada pelo proprietário.
 - Conta Supabase: senha atual conhecida e mantida; proprietário confirmou que está guardada no gerenciador. Nenhuma troca dessa senha foi executada.
 - Conta Resend: Authentication confirmou Google conectado ao e-mail de desenvolvimento informado pelo proprietário. GitHub não conectado como método de entrada e nenhum app OAuth autorizado. A tela oferece Enable MFA; nenhuma configuração de segundo fator foi alterada. Guardar a referência à conta Google usada, sem inventar uma senha separada do Resend.
-- Conta GitHub: conector identificou Cleitonpirola, proprietário do repositório. A página de segurança no navegador pediu login; métodos de entrada, segundo fator e recuperação ainda não foram conferidos nessa conta.
+- Conta GitHub: após entrada manual, Security confirmou Cleitonpirola com senha configurada, Google conectado e segundo fator Enabled, preferindo Authenticator app/Configured. Emails confirmou o e-mail de contato como Primary/Verified/Private/Connected to Google. Recovery codes consta Viewed e o proprietário confirmou separadamente que os códigos estão guardados. Nenhum código visualizado pelo Codex, senha/método alterado ou recuperação consumida.
 - Tokens pessoais: lista Vercel completa mostrou somente sessões e apps, sem token pessoal manual identificado; Supabase mostrou No access tokens found. Nenhum token novo precisa ser criado para preencher o inventário.
 
-O proprietário confirmou os itens de guarda e autorizou verificar Resend/GitHub e commitar o diagnóstico de e-mail com a documentação. A verificação privada da segurança GitHub depende de sua entrada na aba preparada. Não presumir recuperação/segundo fator verificados pelo simples funcionamento do conector.
+O proprietário confirmou os itens de guarda e autorizou verificar Resend/GitHub e commitar o diagnóstico de e-mail com a documentação. Commit 81029cbc6cb52576033167eefe93f808db6bf005 enviado à branch codex/evolucao-tatame. A verificação de métodos/segundo fator GitHub foi concluída pela interface após login; o proprietário confirmou a guarda dos códigos e aprovou especificamente o commit/envio dos três documentos dessa conferência. A organização solicitada está concluída, com os limites de validação descritos abaixo.
 
 ## Nomes sugeridos no gerenciador
 
@@ -29,7 +29,9 @@ O proprietário confirmou os itens de guarda e autorizou verificar Resend/GitHub
 | Tatame — Supabase — token pessoal | Token e permissões, se houver uso real | Nenhum token pessoal criado |
 | Tatame — Resend — conta | Referência à conta Google de desenvolvimento usada para entrar | Google conectado confirmado na interface |
 | Tatame — Resend — chave de envio | Valor completo da chave guardado pelo proprietário | Tatame - envio - 2026-11-28, Sending access; entrega validada e antiga excluída |
-| Tatame — GitHub — conta | Usuário, método de entrada e recuperação | Cleitonpirola identificado; segurança/recuperação aguardam login no navegador |
+| Tatame — GitHub — conta | Usuário, senha/método de entrada e referência à conta Google | Cleitonpirola, senha configurada, Google conectado ao e-mail de contato verificado; métodos conferidos sem alterar valores |
+| Tatame — GitHub — autenticador | Referência ao app/dispositivo de segundo fator | Ativo e preferido na interface; segredo não lido |
+| Tatame — GitHub — recuperação | Códigos de uso único | Guarda confirmada pelo proprietário; valores não lidos nem consumidos pelo Codex |
 | Tatame — demonstração — professor | Login e senha do professor/admin do aplicativo | Separar das contas proprietárias dos serviços |
 | Tatame — demonstração — aluno | Login e senha do aluno fictício | Separar da conta de professor |
 
@@ -45,16 +47,18 @@ Não confundir a senha da conta Supabase, a senha do banco e a senha de uma cont
 
 ## Limites e pendências
 
-1. Entrar na conta GitHub na aba preparada para conferir métodos e recuperação; não pedir senha/códigos no chat.
+1. Guarda dos códigos GitHub confirmada pelo proprietário; nenhum foi lido ou consumido para teste. A confirmação privada e o estado Viewed têm fontes distintas.
 2. Não revogar sessões, apps, tokens ou métodos de entrada sem identificar uso e obter a autorização aplicável.
 3. Códigos de recuperação Vercel foram guardados segundo relato do proprietário; nenhum foi consumido para teste.
 4. O Resend com remetente resend.dev limita envio ao endereço da conta Resend. Domínio próprio verificado para enviar aos alunos ficou adiado e não bloqueia a organização do cofre.
 5. Drive e demais integrações planejadas não exigem criar chaves por antecipação.
-6. A fonte de diagnóstico publicada é a base fd05301 com alterações em recuperacao.ts e routes.ts, conferida por 180 hashes em dpl_GsfKnZ24GtT7V7kscMMki9f1uvhR. A publicação não constitui commit/push; estes seguem o fluxo de aprovação do projeto.
+6. A fonte de diagnóstico publicada é a base fd05301 com alterações em recuperacao.ts e routes.ts, conferida por 180 hashes em dpl_GsfKnZ24GtT7V7kscMMki9f1uvhR. Diagnóstico e documentação versionados/enviados em 81029cb; nenhuma nova publicação foi executada na conferência das contas.
 
 ## Verificações
 
 Na rodada de consolidação aprovada foram reexecutados 317 testes TypeScript e a verificação de tipos, com sucesso. As verificações anteriores de HTTP dos dois perfis e de entrega do Resend ocorreram nas etapas da rotação e não foram repetidas nessa rodada. Nenhum novo e-mail foi disparado ao conferir os métodos de conta.
+
+A conferência GitHub posterior ao commit foi somente de leitura. Não foram repetidos os testes de aplicação nessa etapa documental e nenhum fluxo de recuperação foi testado consumindo códigos reais.
 
 Artefatos privados de validação estão em .test-output/rotacao-20261128, .test-output/diagnostico-email-20261128 e nas pastas intermediárias da rotação. Esses arquivos e auxiliares locais continuam excluídos do Git.
 

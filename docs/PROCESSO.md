@@ -1,5 +1,11 @@
 # Processo
 
+## Conferência GitHub após login manual — 28/11/2026
+
+Após o envio aprovado do commit 81029cb, proprietário concluiu a entrada no navegador e informou pronto. Conferidas Security/Emails da conta Cleitonpirola: senha configurada, Google conectado ao e-mail principal verificado e privado, 2FA Enabled, Authenticator app preferido e configurado. Recovery codes consta Viewed. Valores não abertos/copiados, nenhuma senha/método alterado e nenhum código consumido. Solicitada confirmação privada de guarda, pois o estado Viewed não a comprova. Atualização somente documental do inventário/retomada; nenhum novo teste de aplicação ou envio de e-mail. A validação de 317 testes/typecheck pertence à rodada anterior do commit.
+
+A primeira tentativa de commit desses três documentos foi rejeitada pela revisão automática, que exigiu validação específica do novo conjunto conforme AGENTS.md; nenhum commit foi criado nessa tentativa. Apresentadas as mudanças e solicitadas as duas confirmações: guarda dos códigos GitHub e commit/envio de ORGANIZACAO_ACESSOS.md, PROCESSO.md e RETOMADA.md. Proprietário respondeu sim, confirmando ambas. Inventário atualizado com a guarda como relato do proprietário, sem receber valores; conclusão documental seleciona somente esses três arquivos. Nenhuma nova alteração de código ou credencial.
+
 ## Consolidação autorizada e conferência das contas — 28/11/2026
 
 Proprietário respondeu 1 sim, 2 verificar, 3 sim, 4 fazer à lista de pendências: confirmou guarda da senha Supabase e localização da passkey/autenticador Vercel, autorizou conferir Resend/GitHub e commitar o diagnóstico/documentação. Revisados Git, branch codex/evolucao-tatame, remoto Cleitonpirola/academia-jiu-jitsu e diff. Preservados portfólio alheio, auxiliares privados e tag v1.0.0. Reexecutada suíte completa TypeScript: 317/317 aprovados; typecheck aprovado. Resultados HTTP/Resend anteriores não foram apresentados como nova execução.

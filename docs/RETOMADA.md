@@ -1,5 +1,11 @@
 # Ponto de retomada do Tatame
 
+## Organização concluída; conferência GitHub aprovada — 28/11/2026
+
+Proprietário concluiu login manual e informou pronto. GitHub Cleitonpirola: senha configurada, Google conectado ao e-mail de contato Primary/Verified/Private e segundo fator Enabled com Authenticator app preferido/Configured. Recovery codes mostra Viewed; valores não foram abertos pelo Codex. Em seguida, proprietário respondeu sim às confirmações de guarda dos códigos e aprovação específica do commit/envio dos três documentos da conferência. Métodos e credenciais preservados, sem nova configuração ou consumo de códigos. Organização de acessos concluída, sem novas trocas necessárias nessa etapa.
+
+Diagnóstico e documentação anteriores commitados/enviados em 81029cbc6cb52576033167eefe93f808db6bf005 na branch codex/evolucao-tatame. A rodada desse commit passou 317 testes e typecheck; não repetidos agora porque a etapa é leitura/documentação. Inventário atualizado com fatos GitHub e confirmação privada de guarda; aprovados somente ORGANIZACAO_ACESSOS.md, PROCESSO.md e RETOMADA.md para a conclusão documental. Domínio Resend para outros destinatários permanece adiado. Portfólio alheio preservado. As instruções abaixo de GitHub ainda sem login são históricas.
+
 ## Consolidação aprovada; segurança GitHub aguarda login — 28/11/2026
 
 Proprietário confirmou guarda da senha Supabase e localização privada da passkey/autenticador Vercel; autorizou verificar Resend/GitHub e fazer o commit do diagnóstico/documentação. Resend Authentication confirmou Google conectado ao e-mail de desenvolvimento; nenhum método/segredo alterado. Conector GitHub identificou Cleitonpirola. A página de segurança pediu login; não afirmar segundo fator/recuperação GitHub conferidos. Aba de entrada preparada para o proprietário, sem solicitar senha no chat.
