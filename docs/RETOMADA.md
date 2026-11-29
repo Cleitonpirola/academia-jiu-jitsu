@@ -1,5 +1,87 @@
 # Ponto de retomada do Tatame
 
+## Consolidação aprovada; segurança GitHub aguarda login — 28/11/2026
+
+Proprietário confirmou guarda da senha Supabase e localização privada da passkey/autenticador Vercel; autorizou verificar Resend/GitHub e fazer o commit do diagnóstico/documentação. Resend Authentication confirmou Google conectado ao e-mail de desenvolvimento; nenhum método/segredo alterado. Conector GitHub identificou Cleitonpirola. A página de segurança pediu login; não afirmar segundo fator/recuperação GitHub conferidos. Aba de entrada preparada para o proprietário, sem solicitar senha no chat.
+
+Reexecutados agora 317 testes TypeScript e typecheck, ambos aprovados. Diagnóstico de e-mail e inventário revisados para o commit autorizado; portfólio alheio e artefatos privados excluídos. O inventário ORGANIZACAO_ACESSOS.md foi consolidado em estado atual, registros de cofre e pendências; processo histórico permanece abaixo. Não repetir rotação do banco/Resend nem troca de senha Supabase conhecida. Sem nova implantação ou envio de e-mail nesta consolidação. Conferência GitHub privada continua pendente e é independente do commit.
+
+## Retomada atual: manter senha Supabase conhecida — 28/11/2026
+
+Proprietário disse mas eu lembro a minha senha. Manter a senha atual da conta Supabase; troca preparada dispensada. Falta confirmar somente sua guarda no gerenciador. Não retomar a tela de nova senha como tarefa pendente. Senha do banco/conexão já atualizadas/testadas; chave Resend nova entregue e antiga excluída; métodos/tokens Vercel conferidos e códigos de recuperação guardados segundo proprietário. Nenhum token pessoal manual Vercel identificado; Supabase sem tokens pessoais.
+
+Pendências: conferir métodos/recuperação das contas proprietárias Resend e GitHub, confirmar localização privada da passkey/autenticador Vercel e guarda da senha Supabase atual. Diagnóstico seguro de e-mail e documentação seguem sem commit/push até validação. Domínio Resend permanece adiado; não é requisito para concluir inventário. Nenhuma nova verificação de serviço ou teste de código nessa retomada de status; Git mantém mudanças locais e portfólio alheio preservado. As instruções de trocar a senha conhecida abaixo são históricas.
+
+## Vercel guardada; trocar conta Supabase privadamente — 28/11/2026
+
+Proprietário informou salvei após guardar os códigos de recuperação Vercel. Conteúdo não lido; segundo fator Active conferido. Não regenerar novamente sem motivo. Supabase Account/Security confirmou senha própria configurada no e-mail de contato, e Account/Access Tokens não tem tokens pessoais. Tela Change your password aberta na aba Supabase: exige Current password e nova Password. Preparar transferência de controle ao proprietário antes de qualquer entrada. Ele deve guardar a nova senha como Tatame — Supabase — conta proprietária; se desconhecer a atual, conduzir recuperação por e-mail, sem testar senha Banco. Nenhuma troca da conta foi executada ainda; senha do banco/DATABASE_URL não são a senha dessa tela. Continuar depois por conta Resend/GitHub e organização privada restante. Sem novos testes de código, commit ou push.
+
+## Vercel conferida; guardar recuperação privadamente — 28/11/2026
+
+Rotação de banco/Resend concluída. Conferida lista Vercel Tokens até o fim: somente App/Sign-in session, sem token pessoal manual identificado; nenhum acesso revogado/criado. Authentication: e-mail de contato, Google conectado, uma passkey e TOTP ativo. GitHub não conectado como método de login Vercel; não confundir com integração de repositório. Anotação Vercel Account antiga permanece sem tipo confirmado.
+
+Recovery Codes/Regenerate foi localizado e não acionado. Próximo passo manual: proprietário gerar e guardar novos códigos no cofre; antigos serão invalidados. Codex deve transferir controle antes da geração/guarda, sem ler códigos nem desabilitar segundo fator. Manter os métodos atuais. Depois conferir contas proprietárias Supabase/Resend/GitHub e localização privada da passkey/autenticador, sem trocar senha Google por inferência. Docs/código continuam sem commit/push.
+
+## Rotação Resend concluída; conferir acessos Vercel — 28/11/2026
+
+Proprietário aprovou excluir somente a chave antiga Tatame de Full access. Exclusão executada e lista final conferida com apenas Tatame - envio - 2026-11-28, Sending access, já validada por entrega ao e-mail da conta Resend. Nenhum segredo lido, nenhum novo envio ou modificação da chave nova/variável/aplicação. Não recriar chave antiga nem pedir nova troca. Restrição de remetente de testes persiste. Continuar pela identificação de tokens/métodos de entrada/recuperação Vercel, sem revogar acessos desconhecidos. Conjunto de código/documentação ainda sem commit/push. As menções de chave antiga ativa abaixo são históricas.
+
+## Resend entregue no endereço permitido — 28/11/2026
+
+Proprietário forneceu e-mail da conta Resend. Acesso já existia no Tatame e tinha senha; nenhuma alteração de endereço/cadastro necessária. Uma recuperação foi solicitada e Resend confirmou Delivered, mensagem 01a224c9-d4e5-70fb-ab6e-0412873df3ba. Chave nova validada em envio permitido. Proprietário informou ter atualizado a senha e perguntou qual e-mail mudou; esclarecido que nenhum endereço mudou, e o link redefine somente a senha do Tatame da conta destinatária. Não solicitar nova senha no chat nem tentar usar a senha antiga dessa conta. Não houve teste com a senha nova; confirmação da redefinição é relato do proprietário.
+
+Próximo passo da organização: confirmar retirada específica da chave antiga Tatame (ainda ativa) e depois identificar tokens/login/recuperação Vercel. Remetente resend.dev continua limitado ao e-mail da conta Resend; uso com alunos exige domínio verificado, etapa anteriormente adiada. Não gerar outro e-mail sem necessidade/autorização. Aplicação atual continua dpl_GsfKnZ24GtT7V7kscMMki9f1uvhR, diagnóstico sem commit e documentação/testes aguardando validação para commit/push. Registros de entrega não validada abaixo são históricos.
+
+## Causa do e-mail encontrada: remetente de testes — 28/11/2026
+
+Resend reconheceu a nova chave Tatame - envio - 2026-11-28 e rejeitou o envio por Testing domain restriction (403), confirmado na interface do registro cc4d299d-0738-4590-a377-0dcf6ded8030. Remetente resend.dev só pode enviar ao e-mail da conta Resend; para outros endereços é necessário domínio verificado. Não pedir outra troca de senha/chave. Próximo passo é combinar teste no e-mail da conta Resend ou configurar domínio, conforme escolha do proprietário; nenhum novo envio autorizado depois da tentativa de diagnóstico. Chave antiga ainda preservada, entrega não validada.
+
+Diagnóstico seguro implementado e publicado, sem commit, em dpl_GsfKnZ24GtT7V7kscMMki9f1uvhR READY/Production/gru1. Fonte base fd05301 com somente recuperacao.ts/routes.ts alterados na execução; 180 hashes conferidos. Nove testes focados, typecheck e nova verificação HTTP dos dois perfis passaram. Artefatos em .test-output/diagnostico-email-20261128. Documentação/code/testes locais aguardam validação para commit/push conforme AGENTS.md; preservar portfólio alheio e tag v1.0.0. As pendências de chave desconhecida ou nova colagem abaixo são históricas.
+
+## Resend republicado; conferir envio antes de revogar — 28/11/2026
+
+**Retomada atual:** proprietário colou novamente a chave, e o salvamento foi confirmado apenas por metadados. Nova publicação dpl_zG3HJf7hUoYjGdvr1xsSiJMLgRJ4 READY/Production/gru1, 180 fontes conferidas, mesmo alias diário. Novos testes dos dois perfis passaram (.test-output/rotacao-resend-recolada-20261128/verificacao-api.json). Solicitada autorização para mais um único e-mail de recuperação ao mesmo endereço; ainda sem resposta e sem reenvio. Próximo passo é receber essa escolha e validar o envio, sem nova redefinição de senha/chave. Chave antiga preservada. Reinserção pendente mencionada abaixo refere-se à primeira tentativa.
+
+Banco permanece validado. Proprietário gerou e guardou manualmente nova chave Resend com Sending access e confirmou salvamento na Vercel; valor não consultado pelo Codex. Metadados atualizados em Secret/Production/Preview. Publicação dpl_DjuKphhU8J37gZZ8GHJP1h2KSV5r READY/gru1, fonte fd05301, 180 hashes conferidos e mesmo endereço diário. Novos testes HTTP dos dois perfis passaram, incluindo Supabase, analytics, isolamento e saída. Evidência em .test-output/rotacao-resend-20261128/verificacao-api.json.
+
+Uma solicitação real de recuperação foi autorizada e executada. Retorno 202 e pedido no banco confirmados, porém erro genérico no servidor e ausência de chamada/envio no Resend; entrega não validada, causa indeterminada. Próxima etapa manual: conferir/reinserir a nova chave guardada em RESEND_API_KEY, salvar, republicar e combinar novo teste. Não enviar outra mensagem sem autorização nem revogar a chave antiga Tatame. Não alterar a senha dos acessos de demonstração. Depois concluir identificação de tokens/métodos de entrada Vercel. Documentação sem segredos e sem commit/push; registros anteriores abaixo são históricos. [Inventário](ORGANIZACAO_ACESSOS.md).
+
+## Banco concluído; continuar pelo Resend — 28/11/2026
+
+Proprietário redefiniu a senha do banco brasileiro, usou auxiliar local para símbolos e confirmou conexão salva na Vercel. Metadados confirmados Secret em Production/Preview, sem ler valores. Redeploy dpl_H6CoG2gwhc9EtxAgLKHzMoM6xUKc READY/Production/gru1, mesma fonte fd05301 e 180 fontes conferidas. Nova execução HTTP passou nos dois perfis, Supabase, analytics e bloqueios 401/403/origem/cookie/logout. Link diário permanece. Notas de conexão pendente abaixo são históricas.
+
+Continuar pelas chaves Resend e acessos Vercel. Aba interna Resend no login; exige autenticação do proprietário. Não revogar chave antiga antes de configurar/testar a nova. Sem troca de senhas professor/aluno, código novo, mensagens ou cadastros de teste. Não copiar valores do cofre/clipboard para chat, Git ou logs. Documentação ainda sem commit/push. [Inventário](ORGANIZACAO_ACESSOS.md).
+
+## Urgente na retomada: concluir conexão após senha alterada — 28/11/2026
+
+Auxiliar adaptado após falha de colagem no prompt: o mesmo PrepararConexaoTatame.cmd agora abre uma janela gráfica com campos ocultos e botões Colar. Próxima ação manual: executar novamente o atalho em um novo terminal, colar a senha nos dois campos, copiar a conexão pronta, atualizar Value da variável Vercel e salvar. Não tentar inserir a senha no prompt antigo nem pedir o valor pelo chat.
+
+Proprietário confirmou ter redefinido a senha do banco brasileiro, com símbolos. Não recebeu/compartilhou o valor no chat. Vercel DATABASE_URL ainda precisa receber a conexão com percent-encoding da senha e nova publicação precisa consumir o segredo. Não considerar autenticação do Tatame validada até concluir. Formulário de DATABASE_URL já aberto na aba interna Vercel, Secret e Preview/Production. Auxiliar privado .test-output/segredos-20261128/PrepararConexaoTatame.cmd solicita a senha ocultamente e copia a conexão, sem arquivo de credenciais ou rede; três testes com valores fictícios passaram. Próximo passo: proprietário executa, cola no Value e salva; então Codex redeploy da fonte já publicada e testes de acesso. Depois continuar Resend e Vercel.
+
+## Substituição das credenciais autorizada; autenticação pendente — 28/11/2026
+
+Após informar que usa Chrome/Google e anotações, o proprietário decidiu redefinir/substituir as credenciais (vamos renomear tudo / acho melhor), confirmou estar no Supabase e pediu segue. Começar pelo banco, depois Resend e acessos Vercel, identificando cada tipo antes de qualquer revogação. Valores novos e confirmação de senha devem ser inseridos pelo proprietário na interface, sem chat ou Git.
+
+Supabase brasileiro retomado por MCP e confirmado ACTIVE_HEALTHY. Vercel mantém DATABASE_URL e RESEND_API_KEY como Secret em Preview/Production; valores não consultados. Proprietário autenticado no Chrome, mas aba interna ainda no login. Automação Windows interrompida por incerteza da URL; não contornar. Para conduzir a interface, pedir autenticação na aba interna ou orientar manualmente a partir da observação solicitada. Nenhuma senha/chave/token trocado, nenhum cadastro alterado, nenhum novo deployment ou commit/push. [Estado detalhado](ORGANIZACAO_ACESSOS.md).
+
+## Organização de acessos iniciada — 28/11/2026
+
+Proprietário retomou a prioridade e pediu organizar senhas/acessos sigilosos e substituir o que não lembrar, usando a expressão renomear. Esclarecido que renomear uma anotação não muda a credencial; primeiro identificar o que está guardado e o que exige redefinição. [Inventário sem segredos](ORGANIZACAO_ACESSOS.md) preparado com nomes sugeridos para o cofre e sequência de conferência.
+
+Consulta nova de metadados confirmou DATABASE_URL e RESEND_API_KEY como Secret em Preview/Production; nenhum valor foi lido. Supabase brasileiro correto retornou INACTIVE; nenhuma retomada, teste de senha ou mudança de banco executada. Existência de token Vercel pessoal, cópia pessoal da chave Resend e senha Banco ainda não validadas. Solicitada ao proprietário a escolha do gerenciador que já utiliza. Próximo passo depende dessa escolha e da identificação privada do que ele tem guardado; não pedir valores no chat nem criar/revogar credenciais indiscriminadamente. Alterações documentais anteriores em PROMPTS/RETOMADA e o portfólio foram preservados; novo conjunto sem commit/push.
+
+## Primeira prioridade ao voltar: organizar acessos e segredos — 24/11/2026
+
+O usuário determinou: **quando eu voltar, preciso organizar tudo isso [...] antes de qualquer coisa**. Na próxima retomada, começar pela organização de Vercel, Supabase, banco do Tatame e Resend antes de novas funcionalidades ou publicações. Não é pedido de lembrete agendado nem autorização para trocar senhas, gerar/revogar chaves ou alterar serviços agora.
+
+- Identificar as contas proprietárias, métodos de entrada, passkeys e códigos de recuperação existentes.
+- Conferir privadamente a anotação chamada **Banco**; ainda não foi confirmado que ela corresponde ao projeto brasileiro atual. DATABASE_URL do Tatame é a conexão com o Supabase, não outra conta independente.
+- Organizar em um gerenciador de senhas a senha do banco, conexão completa, chave Resend e eventuais tokens Vercel, distinguindo-os de URLs e configurações públicas. Não copiar valores para esta documentação, chat, Git ou capturas.
+- Conferir os tokens Vercel existentes e a chave Resend por metadados, sem criar substitutos por falta de memória. Segredos já configurados no servidor continuam funcionando mesmo sem uma cópia pessoal localizada.
+- Procurar cópias seguras antes de planejar qualquer troca coordenada. A cópia local em .env.homologacao contém DATABASE_URL, mas não foi identificada como referência do projeto brasileiro atual; não a assumir como conexão vigente.
+
+Registro somente documental, sem alteração de credenciais, banco ou aplicação. Commit/envio deste novo registro ainda depende da aprovação correspondente.
+
 ## Entrega concluída: acesso direto e cidade — 24/11/2026
 
 [Tatame diário](https://tatame-test-diario.vercel.app/) abre diretamente no login próprio. Mesmos acessos privados de professor/admin e aluno, sem troca de senha. Cidade opcional aprovada, commitada e enviada em `fd05301`, com migração brasileira aplicada. Publicação final `dpl_5KPypuvKgvJNwdxuifmLkaGrys9P`, READY/Production/gru1, 180 fontes conferidas; prévias continuam protegidas. Nenhuma cidade atribuída aos horários reais. As pendências de commit/migração/publicação abaixo são históricas e estão resolvidas.

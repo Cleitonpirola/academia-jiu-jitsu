@@ -6,11 +6,27 @@ import { createApp } from './app.js';
 import { SqliteRepository } from './repository.js';
 import { tokenHash } from './modules/auth/password.js';
 import { ADMIN_INICIAL_ID } from './modules/auth/routes.js';
+import { ErroEnvioRecuperacao } from './modules/auth/recuperacao.js';
 
 const email = 'admin-recuperacao@teste.invalid';
 const senhaAntiga = 'estanteazul';
 const senhaNova = 'nuvem rio';
 const header = 'X-Tatame-Request';
+
+it('falha de envio mantém resposta pública uniforme e registra somente diagnóstico seguro', async t => {
+  const repo = new SqliteRepository(':memory:');
+  const registros: unknown[][] = [];
+  t.mock.method(console, 'error', (...args: unknown[]) => { registros.push(args); });
+  const app = createApp(repo, { emailRecuperacao: { origem: 'https://tatame.example', async enviar() { throw new ErroEnvioRecuperacao('resposta_provedor', 403); } } });
+  const post = (path: string, body: object) => supertest(app).post(`/api/auth/${path}`).set(header, '1').send(body);
+  try {
+    await post('configurar', { nome: 'Admin Fictício', email, senha: senhaAntiga }).expect(201);
+    const existente = await post('recuperar-senha', { email }).expect(202);
+    const desconhecido = await post('recuperar-senha', { email: 'desconhecido@teste.invalid' }).expect(202);
+    assert.equal(existente.text, desconhecido.text);
+    assert.deepEqual(registros, [['Falha ao processar solicitação de recuperação de senha.', { etapa: 'envio', codigo: 'resposta_provedor', status: 403 }]]);
+  } finally { await repo.close(); }
+});
 
 it('recupera por e-mail de uso único, preserva o convite até a troca e encerra a sessão antiga', async () => {
   const repo = new SqliteRepository(':memory:');

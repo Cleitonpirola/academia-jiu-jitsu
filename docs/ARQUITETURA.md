@@ -1,5 +1,9 @@
 # Arquitetura — Academia de Jiu-Jitsu
 
+## Diagnóstico seguro da recuperação — 28/11/2026
+
+O adaptador Resend converte falhas em ErroEnvioRecuperacao, com código fechado para configuração, resposta do provedor, tempo esgotado ou conexão. Rejeições HTTP preservam somente o status, sem ler o corpo. A rota registra etapa e código/status; erros de outras etapas recebem apenas processamento. Mensagem/stack originais, chave, destinatário e URL de recuperação não entram no diagnóstico. Espaços nas pontas da chave ou quebras de linha na configuração são recusados no envio, sem modificar o segredo. O prazo de 1,2 segundo, a reserva por usuário e a resposta pública 202 permanecem; 202 não comprova envio ou entrega. Não há reenvio automático nem mudança de schema/autorização. Cobertura local inclui respostas HTTP, falhas de rede/tempo, configuração malformada, omissão de segredos e resposta uniforme para conta existente/desconhecida.
+
 ## Hospedagem de demonstração com entrada direta — 24/11/2026
 
 O domínio diário aponta para um deployment Production/gru1, com as variáveis servidoras existentes também nesse alvo. PASSWORD_RESET_ORIGIN tem valor HTTPS diário próprio em Production e sentinela preview nas prévias. Standard Protection mantém Vercel Authentication em prévias e URLs geradas; domínios de produção chegam à aplicação, que continua exigindo sessão e papel para os dados. Não há bypass de automação ou link temporário. A autenticação do Tatame não foi alterada nesta liberação.

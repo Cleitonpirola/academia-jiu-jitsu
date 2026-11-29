@@ -9,7 +9,7 @@ import { HttpError } from '../../http-error.js';
 import { hashPassword, newToken, senhaComum, tokenHash, verifyPassword } from './password.js';
 import { allowsLocalAdmin } from './local-admin.js';
 import { usuarioHabilitado, emailProprio } from './familia.js';
-import { configurarEmailRecuperacao, type EmailRecuperacao } from './recuperacao.js';
+import { configurarEmailRecuperacao, diagnosticoRecuperacao, type EmailRecuperacao } from './recuperacao.js';
 
 export const ADMIN_INICIAL_ID = '00000000-0000-4000-8000-000000000001';
 export const COOKIE = 'tatame_sessao';
@@ -119,8 +119,8 @@ export function authModule(repo: Repository, options: { localAdmin?: boolean; em
           link.hash = new URLSearchParams({ redefinir: token }).toString();
           await emailRecuperacao.enviar(email, link.href);
         }
-      } catch {
-        console.error('Falha ao processar solicitação de recuperação de senha.');
+      } catch (erro) {
+        console.error('Falha ao processar solicitação de recuperação de senha.', diagnosticoRecuperacao(erro));
       }
       // Uniformiza a resposta para contas existentes, desconhecidas e reenvios.
       await esperar(Math.max(0, 1800 - (performance.now() - inicio)));

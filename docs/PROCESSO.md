@@ -1,5 +1,61 @@
 # Processo
 
+## Consolidação autorizada e conferência das contas — 28/11/2026
+
+Proprietário respondeu 1 sim, 2 verificar, 3 sim, 4 fazer à lista de pendências: confirmou guarda da senha Supabase e localização da passkey/autenticador Vercel, autorizou conferir Resend/GitHub e commitar o diagnóstico/documentação. Revisados Git, branch codex/evolucao-tatame, remoto Cleitonpirola/academia-jiu-jitsu e diff. Preservados portfólio alheio, auxiliares privados e tag v1.0.0. Reexecutada suíte completa TypeScript: 317/317 aprovados; typecheck aprovado. Resultados HTTP/Resend anteriores não foram apresentados como nova execução.
+
+Conferência nova Resend Authentication: Google conectado ao e-mail de desenvolvimento, GitHub não conectado como login, sem apps OAuth autorizados e opção Enable MFA disponível. Nenhum método alterado nem e-mail disparado. Conector GitHub confirmou usuário Cleitonpirola; navegador pediu login para segurança, portanto MFA/recuperação dessa conta continuam pendentes. Entrada preparada para o proprietário. Inventário consolidado sem segredos e sem repetir cronologia obsoleta; esta permanece nos registros de processo. Preparado commit somente do conjunto aprovado, sem nova publicação, merge ou alteração de versão.
+
+## Senha conhecida preservada e retomada do inventário — 28/11/2026
+
+Após a preparação da tela Supabase, proprietário esclareceu que lembra a senha atual. Orientado manter a credencial e somente guardá-la no gerenciador; nenhuma troca ou recuperação executada. Na retomada vamos retomar, o que falta?, consultados Git e inventário, corrigidas as instruções de troca pendente e separadas pendências reais de organização do cofre das etapas concluídas e do domínio de e-mail adiado. Sem nova consulta a serviço, teste de autenticação/código, commit ou push nesta rodada documental.
+
+## Recuperação Vercel e conta Supabase — 28/11/2026
+
+Proprietário relatou guarda dos novos códigos Vercel. Conferido apenas que segundo fator permanece Active; não lidos códigos ou segredo do autenticador. Inspecionados Account/Security e Account/Access Tokens do Supabase: senha própria configurada e nenhum token pessoal criado. Aberto formulário Change your password, sem digitar valores; exige senha atual e nova. Etapa manual de substituição/guarda ainda pendente, com recuperação por e-mail como alternativa se proprietário não lembrar a atual. Nenhuma alteração da senha do banco, conexão, schema, MFA ou dados do Tatame, nem teste de código ou commit/push nesta etapa.
+
+## Inventário de métodos Vercel — 28/11/2026
+
+Após a retirada autorizada da chave antiga Resend, conferidas todas as páginas de Tokens da Vercel por nomes/tipos/estado, sem valores. Observados somente App e Sign-in session, incluindo sessões Google/código por e-mail e integrações antigas expiradas/revogadas; nenhum token pessoal manual identificado. Authentication mostrou Google no e-mail de contato, uma passkey e TOTP ativo. Localizada opção de regenerar Recovery Codes; geração ainda não executada e exige controle manual/guarda privada. Nenhuma revogação Vercel, criação de token, reset de senha, modificação de autenticação ou teste de código nessa etapa. Não interpretar GitHub desconectado como login Vercel como diagnóstico da integração Git do projeto. Inventário atualizado sem segredos e sem commit/push.
+
+## Retirada autorizada da chave Resend antiga — 28/11/2026
+
+Após demonstrar entrega com a chave nova, Codex identificou a antiga Tatame/Full access e pediu confirmação específica para a exclusão definitiva. Proprietário respondeu sim. Conferida linha 6bc3c822-153d-4e02-a1b7-443e79f96c61, digitado nome de confirmação e executada exclusão. Lista final contém somente a chave nova c414d0de-0a7e-4780-b4e7-9df1ed2f8d5d/Sending access. Não houve leitura de valores, novo envio, modificação de variável ou deployment. Não repetidos testes de código por ser etapa de revogação de credencial já substituída e validada. Sem commit/push.
+
+## Entrega confirmada no destinatário permitido — 28/11/2026
+
+Após identificar a restrição, proprietário forneceu o endereço da conta Resend. Uma consulta agregada encontrou acesso com senha no Tatame; nenhuma leitura de hash, mudança de e-mail ou criação de conta. Uma solicitação de recuperação executada, com evidência separada em .test-output/diagnostico-email-20261128/solicitacao-email-permitido.json. Resend confirmou Delivered para mensagem 01a224c9-d4e5-70fb-ab6e-0412873df3ba; conteúdo e link não abertos pelo Codex. Proprietário relatou atualizar a senha, sem informar seu valor. Não foi realizado login com a nova senha, e a confirmação da redefinição é do proprietário. Chave nova validada para envio permitido; restrição de testes permanece. Nenhuma revogação da antiga, alteração de senha Gmail, commit ou push executados. Sem novos testes de código nesta etapa de envio/conferência externa.
+
+## Investigação da causa de falha de e-mail — 28/11/2026
+
+**Resultado confirmado:** diagnóstico publicado READY/Production/gru1 e conferido por 180 hashes; nova execução HTTP dos dois perfis passou. Executada somente a tentativa adicional autorizada, com evidência em .test-output/diagnostico-email-20261128/solicitacao-email.json. Runtime indicou resposta_provedor/status 403. Registro Resend cc4d299d-0738-4590-a377-0dcf6ded8030 identificou a chave nova e mostrou Testing domain restriction: remetente resend.dev só envia ao e-mail da conta; domínio próprio verificado é exigido para outros destinatários. A causa está identificada; não atribuir a senha ou chave incorreta, não renovar segredos novamente. Entrega não validada e chave antiga mantida. Sem novo envio, mudança de conta, commit ou push. As menções de resultado pendente nos parágrafos abaixo registram a preparação.
+
+Usuário informou aguardar o e-mail e foi executada uma segunda tentativa, com evidência separada em .test-output/rotacao-resend-recolada-20261128/solicitacao-email.json. Novamente 202, erro genérico no servidor e ausência de chamada no Resend. Após perguntar se seria pela senha, usuário pediu descobrir a causa. Preparado diagnóstico limitado a código/etapa/status, sem mensagens/stack originais, corpo do provedor, destinatário, segredo ou token. Nove testes focados passaram; typecheck passou após corrigir a tipagem de parâmetros do mock. Prazo, resposta pública e políticas de autenticação preservados.
+
+Publicação de diagnóstico iniciada em dpl_GsfKnZ24GtT7V7kscMMki9f1uvhR, ainda sem commit: base fd05301 mais somente recuperacao.ts/routes.ts revisados, 180 fontes conferidas por hash. Proprietário autorizou uma tentativa adicional de diagnóstico para o mesmo destinatário. A causa real e o resultado dessa tentativa ainda estão pendentes. Portfólio, documentos em andamento e testes não foram enviados no pacote de execução. Sem commit/push ou revogação de credenciais.
+
+## Nova chave Resend e validação pendente — 28/11/2026
+
+Após o proprietário informar colei de novo, metadados confirmaram uma segunda gravação da variável Secret. Republicação dpl_zG3HJf7hUoYjGdvr1xsSiJMLgRJ4 concluída READY/Production/gru1, mesma fonte fd05301 e 180 hashes conferidos. Reexecutado o roteiro HTTP de professor/aluno, com sucesso; artefatos separados em .test-output/rotacao-resend-recolada-20261128 para preservar evidências anteriores. Pedido de autorização para um segundo e-mail ainda pendente; não houve reenvio ou revogação. Sem novo código, commit ou push.
+
+Preparado nome e Sending access na interface Resend e edição de RESEND_API_KEY como Secret/Production/Preview na Vercel. Geração, guarda e inserção do segredo realizadas pelo proprietário sob controle manual; Codex não leu a chave. Após pronto, metadados confirmaram salvamento e redeploy dpl_DjuKphhU8J37gZZ8GHJP1h2KSV5r ficou READY/Production/gru1. Fonte fd05301 e 180 hashes conferidos; mesmo alias diário. Nova execução HTTP dos perfis professor e aluno passou, sem mutações de domínio; não foi repetida a suíte completa de código.
+
+Proprietário autorizou um único e-mail de recuperação para seu endereço. A API respondeu 202; consulta de metadados confirmou conta recuperável e pedido registrado, mas log genérico indicou falha no processamento e Resend não apresentou envio/chamada recente. Não tratar 202 como sucesso de entrega nem atribuir causa sem evidência. Nenhuma senha alterada, reenvio automático ou revogação da chave antiga executados. Conferência privada da nova chave é o próximo passo. Roteiros/evidências em .test-output/rotacao-resend-20261128, excluídos do Git. Sem alteração de código da aplicação, commit ou push.
+
+## Rotação do banco concluída — 28/11/2026
+
+Proprietário confirmou nova senha no Supabase antes de tratar símbolos na URL. Preparados auxiliares locais ignorados pelo Git, console oculto e janela Tkinter com botões de colagem; três testes fictícios e compilação da interface passaram. Codex não recebeu ou testou o valor real diretamente. Proprietário informou conexão guardada/salva. Metadados Vercel confirmaram atualização e preservação de Secret/Production/Preview, sem leitura do valor.
+
+Redeploy da mesma fonte aprovada fd05301, sem código novo, concluído em dpl_H6CoG2gwhc9EtxAgLKHzMoM6xUKc, READY/Production/gru1. Conferidos 180 hashes e alias diário. Nova execução HTTP passou nos dois papéis, consultas ao banco, analytics, cookie seguro, origem recusada e logout, sem mutações de domínio ou mensagens. Evidência privada em .test-output/rotacao-20261128/verificacao-api.json. Não foram repetidos os testes completos de aplicação nesta etapa. Próxima ação: proprietário entrar no Resend para substituir a chave. Sem commit/push do conjunto documental.
+
+## Preparação das trocas coordenadas — 28/11/2026
+
+Proprietário escolheu substituir credenciais e informou usar Google/Chrome e anotações. Retomada do projeto brasileiro pausado executada por MCP; consultas de estado passaram de COMING_UP para ACTIVE_HEALTHY, sem reset ou restauração de backup. Metadados Vercel reconfirmados para os dois ambientes; segredos ocultos. Chrome do proprietário mostra projeto autenticado, enquanto aba interna continua no login. Uma submissão normal de login com campos já preenchidos não estabeleceu sessão; não repetida. Controle Windows do Chrome foi encerrado por incerteza da URL e o agente parou conforme instrução da ferramenta. Preparação prossegue por metadados e documentação, com etapa manual de autenticação/credenciais necessária. Sem reset, revogação, nova publicação ou testes de código. Nenhum valor secreto foi incluído nos documentos.
+
+## Inventário de acessos sigilosos — 28/11/2026
+
+Estado inicial: PROMPTS.md e RETOMADA.md já modificados pelo registro anterior de prioridade; portfólio não rastreado de outra tarefa preservado. Pedido atual inicia a organização e identificação das credenciais perdidas. Consultados instruções do projeto, guias Vercel/Supabase e documentação atual dos serviços. Vercel confirmou por metadados DATABASE_URL e RESEND_API_KEY como segredos em Preview/Production; valores não impressos, lidos ou copiados. Supabase brasileiro retornou INACTIVE, sem execução de consultas de dados ou retomada. Preparado inventário público sem credenciais em ORGANIZACAO_ACESSOS.md e solicitada escolha do cofre ao proprietário. Sem alteração de aplicação, banco, senhas ou chaves; sem testes de autenticação ou nova execução de testes de código, pois a etapa foi documental e de leitura. Commit/envio deste conjunto continuam dependendo de validação conforme AGENTS.md.
+
 ## Cidade incluída na publicação diária — 24/11/2026
 
 Após a aprovação explícita, o diff de 44 arquivos foi revisado, verificado sem segredos, commitado em `fd05301` e enviado normalmente para `codex/evolucao-tatame`. Portfólio e artefatos privados preservados fora da seleção; tag v1.0.0 inalterada. Migração aditiva aplicada no projeto brasileiro correto com checksum Prisma. Hashes anteriores de todos os horários/aulas iguais e mesmas contagens de participação, novos campos null e RLS mantida.

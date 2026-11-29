@@ -1,5 +1,25 @@
 # Registro de prompts
 
+## Confirmar organização e consolidar o diagnóstico — 28/11/2026
+
+Usuário respondeu 1 sim, 2 verificar, 3 sim, 4 fazer aos itens de guarda da senha Supabase, verificação Resend/GitHub, localização passkey/autenticador Vercel e validação/commit do diagnóstico/documentação. Interpretado como aprovação para revisar, selecionar, commitar e enviar o conjunto correspondente na branch de trabalho, conforme AGENTS.md. Não inclui portfólio alheio, segredos, novas funcionalidades, merge ou nova implantação. Conferência de segurança GitHub depende de login manual; não inferir conclusão a partir do conector. Guarda privada confirmada pelo usuário, sem ler valores.
+
+## Descobrir a causa do erro de envio — 28/11/2026
+
+Usuário informou aguardando o email e depois perguntou esse erro é pela senha? descubra o que é. Segunda solicitação executada uma vez e falhou; sem evidência para atribuir à chave. Implementado diagnóstico seguro e testes locais para permitir identificar a etapa real, sem trocar credenciais ou expor segredos. Proprietário autorizou expressamente outra tentativa para diagnóstico. A publicação inclui apenas as duas fontes de execução revisadas, mantendo documentos/testes locais para posterior validação de commit, conforme AGENTS.md. Não inferir autorização de commit ou push do pedido de investigar.
+
+## Continuação da troca da chave Resend — 28/11/2026
+
+Após entrar no Resend e concluir a etapa manual, usuário informou pronto. Confirmados metadados da variável Secret e republicada a fonte aprovada no mesmo endereço. Usuário autorizou expressamente um único e-mail de recuperação para seu endereço próprio. Solicitação executada uma vez, sem redefinir senha; retorno 202 não foi aceito como prova de entrega. Falha genérica e ausência de envio no provedor registradas como pendência, preservando a chave antiga. Nova conferência de segredo exige entrada privada pelo proprietário, sem chat ou Git; nenhuma autorização de commit/push inferida.
+
+## Retomada para organizar credenciais — 28/11/2026
+
+Usuário: **voltei, precisamos organizar as senhas e acessos sigilosos, o que eu não lembrar precisamos renomear**. Tratar como organização do cofre e eventual redefinição/substituição do que for identificado como perdido, esclarecendo a diferença entre mudar o nome de uma anotação e trocar uma credencial. Consultar inicialmente apenas metadados; manter segredos fora do chat e do Git. Perguntar qual gerenciador já utiliza, preparar inventário sem valores e preservar a aplicação durante futuras trocas coordenadas. Nesta etapa nenhum segredo, conta ou serviço foi alterado.
+
+## Organizar os acessos antes de qualquer outra tarefa — 24/11/2026
+
+Após esclarecer DATABASE_URL, senha do banco, token Vercel e chave Resend, o usuário disse ter uma senha anotada como Banco, sem confirmação de que seja a atual, e pediu: **quando eu voltar, preciso organizar tudo isso [...] antes de qualquer coisa**. Registrar como primeira prioridade da próxima retomada. Não iniciar agora rotações, criação de tokens, revogações, cópia de segredos para o repositório ou lembrete agendado. Somente documentação alterada, sem commit/envio autorizado para este novo registro.
+
 ## Mestre administrador e aluno em dois celulares — 24/11/2026
 
 Usuário pediu entrada direta no Tatame para o professor usar como administrador no celular, enquanto ele demonstra a conta fictícia de aluno em outro aparelho. Publicada a fonte já aprovada em domínio de produção, mantendo prévias protegidas e login próprio. Depois pediu **pode incluir a opção de cidade tbm** e **continue**: aprovação explícita do incremento opcional já apresentado para commit/envio e publicação no mesmo endereço. Não autoriza atribuir cidades aos horários reais nem remover autenticação do Tatame.

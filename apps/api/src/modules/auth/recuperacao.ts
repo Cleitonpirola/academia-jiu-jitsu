@@ -15,6 +15,22 @@ export interface EmailRecuperacao {
   enviar(email: string, link: string): Promise<void>;
 }
 
+type FalhaEnvio = 'configuracao' | 'resposta_provedor' | 'tempo_esgotado' | 'conexao';
+
+export class ErroEnvioRecuperacao extends Error {
+  constructor(readonly codigo: FalhaEnvio, readonly status?: number) {
+    super('Serviço de e-mail indisponível.');
+    this.name = 'ErroEnvioRecuperacao';
+  }
+}
+
+export function diagnosticoRecuperacao(erro: unknown) {
+  if (erro instanceof ErroEnvioRecuperacao) {
+    return { etapa: 'envio', codigo: erro.codigo, ...(erro.status === undefined ? {} : { status: erro.status }) };
+  }
+  return { etapa: 'processamento' };
+}
+
 export function configurarEmailRecuperacao(env: NodeJS.ProcessEnv): EmailRecuperacao | null {
   const { RESEND_API_KEY: chave, RESEND_FROM: remetente, PASSWORD_RESET_ORIGIN: origem } = env;
   if (!chave || !remetente || !origem) return null;
@@ -25,18 +41,28 @@ export function configurarEmailRecuperacao(env: NodeJS.ProcessEnv): EmailRecuper
   return {
     origem,
     async enviar(email, link) {
-      const response = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${chave}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          from: remetente,
-          to: [email],
-          subject: 'Redefinição de senha do Tatame',
-          text: `Para escolher uma nova senha, abra este link em até 15 minutos:\n\n${link}\n\nSe você não pediu a alteração, ignore este e-mail.`,
-        }),
-        signal: AbortSignal.timeout(1200),
-      });
-      if (!response.ok) throw new Error('Serviço de e-mail indisponível.');
+      if (chave !== chave.trim() || /[\r\n]/.test(chave) || /[\r\n]/.test(remetente)) {
+        throw new ErroEnvioRecuperacao('configuracao');
+      }
+      let response: Response;
+      try {
+        response = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${chave}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            from: remetente,
+            to: [email],
+            subject: 'Redefinição de senha do Tatame',
+            text: `Para escolher uma nova senha, abra este link em até 15 minutos:\n\n${link}\n\nSe você não pediu a alteração, ignore este e-mail.`,
+          }),
+          signal: AbortSignal.timeout(1200),
+        });
+      } catch (erro) {
+        throw new ErroEnvioRecuperacao(
+          erro instanceof Error && (erro.name === 'TimeoutError' || erro.name === 'AbortError') ? 'tempo_esgotado' : 'conexao',
+        );
+      }
+      if (!response.ok) throw new ErroEnvioRecuperacao('resposta_provedor', response.status);
     },
   };
 }

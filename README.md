@@ -34,6 +34,8 @@ O login e a ativação têm um botão para mostrar ou ocultar a senha. Ao criar 
 
 **Recuperação de senha.** Na prévia de São Paulo, o usuário confirmou a entrega de e-mail pelo Resend e a recusa da troca após 15 minutos. A versão mais recente verifica o link antes de mostrar o formulário e permite solicitar outro se ele venceu ou já foi usado. [Configuração e fluxo](docs/ACESSO_ALUNO.md#recuperação-de-senha-e-senhas-comuns--05112026).
 
+Na troca de credenciais de 28/11/2026, o Resend reconheceu a nova chave, mas bloqueou as primeiras tentativas por restrição do remetente de testes resend.dev (403): ele permite somente o e-mail da conta Resend. O teste nesse endereço foi confirmado como Delivered pelo provedor, e o proprietário informou redefinir sua senha do Tatame. Envio a outros destinatários depende de domínio verificado. O servidor agora distingue configuração, rejeição HTTP, tempo esgotado e conexão, sem registrar chave, destinatário ou link; a resposta pública continua genérica. [Estado atual](docs/ORGANIZACAO_ACESSOS.md).
+
 Os registros datados abaixo descrevem o estado de cada entrega no momento em que foi testada.
 
 **Comunicados — destaque local em 20/11/2026.** Alunos e responsáveis veem um aviso destacado acima da agenda e das demais abas enquanto houver comunicados aguardando confirmação. O menu mostra a quantidade pendente, e **Ler comunicados** abre as mensagens, com as pendentes primeiro. O destaque só desaparece depois de **Estou ciente** ser salvo. Os formulários individuais e para a equipe pedem título e mensagem, e a gestão pode excluir os envios. [Guia e conferência](docs/COMUNICADOS.md).
