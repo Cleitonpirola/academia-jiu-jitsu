@@ -1,5 +1,15 @@
 # Acesso e área do aluno
 
+## Quem vai treinar — 30/11/2026
+
+Os nomes aparecem sempre em uma única coluna, um abaixo do outro, tanto no celular quanto no computador. A lista começa recolhida em **Confirmados · quantidade**; clicar abre os nomes e clicar novamente recolhe. Listas longas têm rolagem interna. A prévia local foi ajustada para também começar fechada, sem abertura automática.
+
+No cartão de um treino de hoje ou futuro, abra **Confirmados** para consultar o número e os nomes de quem fez check-in ou já teve presença registrada. O painel começa recolhido. Quem está apenas previsto pela turma não é contado, uma pessoa aparece uma vez mesmo com check-in/presença e quem tem ausência registrada é excluído. Treinos cancelados e aulas passadas não compartilham essa lista pelo portal.
+
+Cancelar o check-in remove a pessoa da lista na próxima consulta, desde que não exista uma presença confirmada. Fazer/cancelar atualiza a própria tela; outras sessões acompanham a consulta automática existente, a cada 30 segundos, ao voltar à janela ou no botão Atualizar. Não é transmissão em tempo real. Responsáveis autorizados veem a mesma projeção para o treino do dependente. E-mails, telefones, identificadores e marcações detalhadas de outros alunos não são enviados nessa lista. As restrições de acesso e bloqueio financeiro permanecem.
+
+Implementação local, sem publicação online. Caso uma versão anterior da API não envie participantes, a interface informa indisponibilidade em vez de apresentar zero confirmado.
+
 ## Check-in antecipado
 
 Na agenda do aluno e em **Presenças**, a faixa vai de segunda a domingo. Ao escolher outro dia dessa semana, o destaque muda para o botão escolhido. Use as setas para mudar de semana mantendo o mesmo dia, por exemplo, de uma quinta-feira para a quinta seguinte.

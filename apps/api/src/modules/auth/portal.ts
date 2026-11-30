@@ -1,3 +1,4 @@
+import { confirmadosAula, type CheckinAula, type PresencaAula } from '@tatame/shared';
 import {rotasFoto} from '../equipe/fotos.js';
 import {tecnicasPortalRouter} from '../tecnicas/routes.js';
 import { Router } from 'express';
@@ -81,6 +82,10 @@ export function portalRouter(repo: Repository, responsavel=false) {
     if (bloqueio) { res.json(bloqueio); return; }
     const [aulas, checkins, chamada, antigas, planos, liberacoes, todosDebitos, config] = await Promise.all([repo.list('Aula'), repo.list('CheckinAula'), repo.list('PresencaAula'), repo.list('Presenca'), repo.list('PlanoAluno'), repo.list('LiberacaoAula'),repo.list('DebitoAula'),repo.get('ConfiguracaoAcademia','principal')]);
     const debitos=todosDebitos.filter(item=>item.alunoId===id), condicoes=config ?? condicoesPadrao;
+    const participacao=new Map<string,{checkins:CheckinAula[];chamada:PresencaAula[]}>();
+    const registros=(aulaId:string)=>{let row=participacao.get(aulaId);if(!row){row={checkins:[],chamada:[]};participacao.set(aulaId,row);}return row;};
+    for(const item of checkins)registros(item.aulaId).checkins.push(item);
+    for(const item of chamada)registros(item.aulaId).chamada.push(item);
     const meusCheckins = new Map(checkins.filter(item => item.alunoId === id).map(item => [item.aulaId, item]));
     const minhasPresencas = new Map(chamada.filter(item => item.alunoId === id).map(item => [item.aulaId, item]));
     const hoje = today();
@@ -102,7 +107,9 @@ export function portalRouter(repo: Repository, responsavel=false) {
         limiteSemanalAtingido = uso.limiteAtingido;
         liberacaoSemanal = uso.aulasLiberadas.includes(aula.id);
       }
-      return { ...aula, checkin: meusCheckins.get(aula.id) ?? null, presenca: minhasPresencas.get(aula.id) ?? null, limiteMensalAtingido, limiteSemanalAtingido, liberacaoSemanal };
+      const participantes=aula.situacao==='agendada'&&aula.dataAula>=hoje
+        ? confirmadosAula(participacao.get(aula.id)??{checkins:[],chamada:[]}).map(({nome})=>({nome})) : [];
+      return { ...aula, participantes, checkin: meusCheckins.get(aula.id) ?? null, presenca: minhasPresencas.get(aula.id) ?? null, limiteMensalAtingido, limiteSemanalAtingido, liberacaoSemanal };
     }).sort((a, b) => (a.dataAula + a.horaInicio).localeCompare(b.dataAula + b.horaInicio));
     res.json({ bloqueado: false, aluno, aulas: agenda,
       mensalidades: mensalidades.filter(item => item.alunoId === id && !mensalidadePausada(item, aluno)).map(item => ({ ...item, status: statusOf(item) })).sort((a, b) => b.dataVencimento.localeCompare(a.dataVencimento)),

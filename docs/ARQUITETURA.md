@@ -1,5 +1,11 @@
 # Arquitetura — Academia de Jiu-Jitsu
 
+## Projeção dos participantes no portal — 30/11/2026
+
+AulaAlunoView ganha participantes opcional, lista de objetos contendo somente nome. A API nova sempre preenche o campo; a opcionalidade permite mostrar indisponibilidade quando a interface conversa com uma API anterior. Não são expostos alunoId, check-in de terceiros, telefone, e-mail ou estados individuais da chamada. Checkin/presenca próprios e demais regras do portal permanecem iguais. A lista só é projetada para encontros atuais/futuros agendados; passado/cancelados recebem lista vazia e a interface não oferece esse painel.
+
+confirmadosAula foi movido para packages/shared, com reexportação pelo módulo web anterior. A função deduplica por alunoId internamente, exclui ausência e previsão sem participação e inclui presença manual. O portal agrupa check-ins/chamada por aula uma vez por consulta e mapeia o resultado a nome. A gestão usa o mesmo seletor com seus dados autorizados já existentes. ParticipantesTreino é um disclosure nativo compartilhado, sem nova consulta/estado/temporizador; a atualização reutiliza o fluxo existente. Não há mudança de schema, política RLS ou endpoint de escrita.
+
 ## Diagnóstico seguro da recuperação — 28/11/2026
 
 O adaptador Resend converte falhas em ErroEnvioRecuperacao, com código fechado para configuração, resposta do provedor, tempo esgotado ou conexão. Rejeições HTTP preservam somente o status, sem ler o corpo. A rota registra etapa e código/status; erros de outras etapas recebem apenas processamento. Mensagem/stack originais, chave, destinatário e URL de recuperação não entram no diagnóstico. Espaços nas pontas da chave ou quebras de linha na configuração são recusados no envio, sem modificar o segredo. O prazo de 1,2 segundo, a reserva por usuário e a resposta pública 202 permanecem; 202 não comprova envio ou entrega. Não há reenvio automático nem mudança de schema/autorização. Cobertura local inclui respostas HTTP, falhas de rede/tempo, configuração malformada, omissão de segredos e resposta uniforme para conta existente/desconhecida.

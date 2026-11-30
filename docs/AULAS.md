@@ -1,5 +1,9 @@
 # Aulas datadas — entrega 1B
 
+## Nomes dos confirmados no cartão — 30/11/2026
+
+A agenda do professor passa a oferecer **Confirmados** recolhido em cada treino ativo, permitindo consultar os nomes sem abrir Detalhes. A consulta detalhada e a chamada anteriores permanecem disponíveis. A mesma regra de seleção é compartilhada com o portal: check-in sem ausência registrada e presença manual, sem duplicar o aluno ou contar apenas os previstos da turma. O portal compartilha somente nomes em treinos de hoje/futuros não cancelados; a gestão mantém sua consulta histórica existente. Implementação local, ainda sem publicação online.
+
 **Publicada em 24/11/2026:** a cidade opcional já está no endereço diário, inclusive em Adicionar horário extra. Migração brasileira e fonte `fd05301` publicadas após aprovação. Aulas e participações anteriores preservadas; sem atribuição retroativa de cidade. [Verificações e limites](ACESSO_DEMONSTRACAO.md#cidade-publicada-e-conferida). Referências abaixo a implementação somente local são históricas.
 
 ## Cidade da aula — 24/11/2026

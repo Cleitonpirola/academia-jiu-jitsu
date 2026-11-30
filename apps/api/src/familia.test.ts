@@ -30,6 +30,15 @@ describe('Acesso familiar e transferência de responsabilidade',()=>{
   };
   beforeEach(()=>{repo=new SqliteRepository(':memory:');app=fixtureApp(repo);});
   afterEach(()=>repo.close());
+  it('responsável autorizado consulta os nomes confirmados sem acesso a outros cadastros',async()=>{
+    const dependente=await cadastrar(),outro=await cadastrar('OutroAluno',true);
+    const token=await pai(dependente),treino=await aula();
+    await repo.saveCheckin(treino.id,outro.id,new Date().toISOString());
+    const portal=(await call(token,'get',`/api/responsavel/${dependente.id}/portal`).expect(200)).body;
+    assert.deepEqual(portal.aulas.find((a:Aula)=>a.id===treino.id).participantes,[{nome:outro.nome}]);
+    assert(!JSON.stringify(portal).includes(outro.id));assert(!JSON.stringify(portal).includes(outro.email));
+    await call(token,'get',`/api/responsavel/${outro.id}/portal`).expect(403);
+  });
   it('cadastra menor sem telefone/e-mail próprios e vincula conta sem poderes administrativos',async()=>{
     const aluno=await cadastrar();assert.equal(aluno.acessoPrincipal,'responsavel');assert.equal(aluno.possuiCelular,false);assert.match(aluno.email,/@cadastro.invalid$/);
     const usuarios=await repo.list('Usuario');assert.equal(usuarios.filter(u=>u.perfil==='admin').length,1);assert.equal(usuarios.find(u=>u.email===responsavel.email)!.perfil,'responsavel');

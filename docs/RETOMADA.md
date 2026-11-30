@@ -1,5 +1,11 @@
 # Ponto de retomada do Tatame
 
+## Confirmados aprovados para GitHub — 30/11/2026
+
+Usuário aprovou **gostei, pode commitar** a lista vertical recolhível. Selecionados somente projeção de nomes no portal, regra compartilhada, painel nos cartões, estilos, testes e documentação correspondente, na branch codex/evolucao-tatame. A versão selecionada passou 322 testes e build completo (typecheck API/web e Vite). Commit/push autorizados; publicação, migrações e merge não fazem parte dessa autorização.
+
+Permanecem locais e fora desse conjunto: menu compacto, reunião de Turmas/Aulas, agenda automática/migrações, guia/PDF, dados de demonstração e automação de vídeos pausada. Preservar também o portfólio alheio. Não tratar a aprovação deste recurso como autorização de incluir todas as pendências ou publicar a aplicação.
+
 ## Organização concluída; conferência GitHub aprovada — 28/11/2026
 
 Proprietário concluiu login manual e informou pronto. GitHub Cleitonpirola: senha configurada, Google conectado ao e-mail de contato Primary/Verified/Private e segundo fator Enabled com Authenticator app preferido/Configured. Recovery codes mostra Viewed; valores não foram abertos pelo Codex. Em seguida, proprietário respondeu sim às confirmações de guarda dos códigos e aprovação específica do commit/envio dos três documentos da conferência. Métodos e credenciais preservados, sem nova configuração ou consumo de códigos. Organização de acessos concluída, sem novas trocas necessárias nessa etapa.

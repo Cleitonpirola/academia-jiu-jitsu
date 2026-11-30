@@ -1,5 +1,11 @@
 # Processo
 
+## Commit aprovado da lista vertical de confirmados — 30/11/2026
+
+Após receber a lista em coluna única, recolhida e expansível, usuário respondeu **gostei, pode commitar**. A aprovação cobre esse resultado e a implementação de Confirmados necessária para funcionar: projeção mínima de nomes no portal, seletor compartilhado, componente nos cartões de aluno/professor, estilos e cinco testes HTTP. Revisados diff, branch codex/evolucao-tatame e remoto Cleitonpirola/academia-jiu-jitsu. A seleção foi montada sobre 502649d, mantendo fora grade automática/migrações, menus, guia/PDF, dados fictícios, portfólio e automação de vídeos pausada.
+
+Verificação nova da seleção isolada: 322/322 testes passaram e npm run build aprovou typecheck de API/web e build Vite. Dependências instaladas foram reutilizadas; o pacote compartilhado corresponde ao selecionado. Esta execução não substitui nem repete como novos os resultados de 332 testes da árvore completa com outros trabalhos. Sem validação externa PostgreSQL, nova conferência interativa, implantação, merge ou alteração de versão/tag. Preparados commit descritivo e push normal somente do conjunto aprovado. Outras mudanças locais preservadas.
+
 ## Conferência GitHub após login manual — 28/11/2026
 
 Após o envio aprovado do commit 81029cb, proprietário concluiu a entrada no navegador e informou pronto. Conferidas Security/Emails da conta Cleitonpirola: senha configurada, Google conectado ao e-mail principal verificado e privado, 2FA Enabled, Authenticator app preferido e configurado. Recovery codes consta Viewed. Valores não abertos/copiados, nenhuma senha/método alterado e nenhum código consumido. Solicitada confirmação privada de guarda, pois o estado Viewed não a comprova. Atualização somente documental do inventário/retomada; nenhum novo teste de aplicação ou envio de e-mail. A validação de 317 testes/typecheck pertence à rodada anterior do commit.

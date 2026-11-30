@@ -1,5 +1,11 @@
 # Revisão de IA
 
+## Revisão da seleção aprovada de confirmados — 30/11/2026
+
+Conjunto isolado mantém a navegação e a publicação de aulas da base 502649d, acrescentando somente Confirmados. Portal expõe nome em treinos atuais/futuros não cancelados; contatos, IDs e marcações individuais de terceiros ficam fora da projeção. Regra compartilhada inclui check-in/presença sem duplicação, exclui ausências e previsão isolada. Painel nativo inicia recolhido, expande/recolhe por acionador e lista nomes em coluna única com limite de altura/rolagem. Nenhuma nova migração, permissão administrativa ou consulta periódica adicionada.
+
+Nova validação da seleção: 322 testes aprovados, typecheck API/web e build Vite aprovados. Código/estilos da agenda automática e menu compacto, além da interface Prisma incompleta de vídeos, foram excluídos sem alterar a árvore local do proprietário. Não houve nova validação interativa nem PostgreSQL externo. A aprovação visual é a manifestação do usuário, não uma conferência de navegador feita pelo Codex nesta seleção.
+
 ## Conferência final da cidade publicada — 24/11/2026
 
 Commit aprovado `fd05301` enviado; DDL aditivo aplicado com checksum conferido, históricos preservados por hash, RLS mantida e novos campos null. Pacote final contém exatamente 180 fontes aprovadas, sem segredos/fixtures/portfólio. Publicação Production/gru1 READY e alias diário correto. Ambos os acessos e bloqueios HTTP passaram na nova versão. Navegador confirmou required=false, limite 80 e campos vazios em grade/extra, fechando sem salvar. O teste de escrita sintética externa foi rejeitado pela revisão automática, não executado; cobertura de escrita permanece local. Advisor somente informativo para RLS sem políticas, conforme arquitetura privada. Nenhuma política permissiva adicionada. [Evidências](ACESSO_DEMONSTRACAO.md#cidade-publicada-e-conferida).

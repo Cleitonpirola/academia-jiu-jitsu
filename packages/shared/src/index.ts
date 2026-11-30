@@ -1,3 +1,4 @@
+export { confirmadosAula } from './participantes-aula.js';
 export const FAIXAS = ['Branca', 'Cinza', 'Amarela', 'Laranja', 'Verde', 'Azul', 'Roxa', 'Marrom', 'Preta'] as const;
 export const SENHA_MINIMA = 8;
 export type {ConfiguracaoTecnicas,VideoTecnica,AcessoTecnicas,BibliotecaTecnicas,GestaoTecnicas} from './tecnicas.js';
@@ -89,6 +90,7 @@ export interface AulaView extends Aula { professores: string[]; alunosPrevistos:
 export interface UsuarioView { id: string; nome: string; email: string; perfil: 'admin' | 'aluno' | 'responsavel'; alunoId: string | null }
 export interface AuthState { configuracaoInicial: boolean; usuario: UsuarioView | null; recuperacaoDisponivel?: boolean }
 export interface AulaAlunoView extends Aula {
+  participantes?: { nome: string }[];
   checkin: CheckinAula | null;
   presenca: PresencaAula | null;
   limiteMensalAtingido: boolean;

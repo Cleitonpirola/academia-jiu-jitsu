@@ -44,6 +44,41 @@ describe('Login, autorização e portal do aluno', () => {
   });
   afterEach(async () => { await repo.close(); });
 
+  it('mostra os nomes dos confirmados ao aluno sem expor registros ou dados de outras contas', async () => {
+    await repo.saveCheckin(aulas[0].id,outro.id,new Date().toISOString());
+    const portal=(await authenticated(alunoToken).get('/api/portal').expect(200)).body;
+    const treino=portal.aulas.find((a:Aula)=>a.id===aulas[0].id);
+    assert.deepEqual(treino.participantes,[{nome:outro.nome}]);
+    assert.equal(treino.checkin,null);assert.equal(treino.presenca,null);
+    assert(!JSON.stringify(portal).includes(outro.id));assert(!JSON.stringify(portal).includes(outro.email));
+    await request(app).get('/api/portal').expect(401);
+  });
+  it('fazer e cancelar check-in atualiza os confirmados sem retirar os demais participantes', async () => {
+    await repo.saveCheckin(aulas[0].id,outro.id,new Date().toISOString());
+    const checkin=(await authenticated(alunoToken).put(`/api/portal/aulas/${aulas[0].id}/checkin`).send({}).expect(200)).body;
+    const lista=async()=>((await authenticated(alunoToken).get('/api/portal').expect(200)).body.aulas.find((a:Aula)=>a.id===aulas[0].id).participantes);
+    assert.deepEqual(await lista(),[{nome:aluno.nome},{nome:outro.nome}]);
+    await authenticated(alunoToken).delete(`/api/portal/aulas/${aulas[0].id}/checkin/${checkin.id}`).expect(204);
+    assert.deepEqual(await lista(),[{nome:outro.nome}]);
+  });
+  it('separa horários e não inclui só previstos, ausências ou check-in duplicado da mesma pessoa',async()=>{
+    await repo.insert('AulaAlunoPrevisto',{id:randomUUID(),aulaId:aulas[1].id,alunoId:outro.id,nome:outro.nome});
+    await repo.saveCheckin(aulas[0].id,outro.id,new Date().toISOString());
+    await repo.saveCheckin(aulas[0].id,aluno.id,new Date().toISOString());
+    await repo.savePresencaAula(aulas[0].id,aluno.id,true,new Date().toISOString());
+    await repo.savePresencaAula(aulas[0].id,outro.id,false,new Date().toISOString());
+    const portal=(await authenticated(alunoToken).get('/api/portal').expect(200)).body;
+    assert.deepEqual(portal.aulas.find((a:Aula)=>a.id===aulas[0].id).participantes,[{nome:aluno.nome}]);
+    assert.deepEqual(portal.aulas.find((a:Aula)=>a.id===aulas[1].id).participantes,[]);
+  });
+  it('não compartilha lista de participantes de aulas passadas ou canceladas pelo portal',async()=>{
+    for(const a of aulas)await repo.saveCheckin(a.id,outro.id,new Date().toISOString());
+    await repo.update('Aula',aulas[0].id,{dataAula:'2021-01-01'});
+    await repo.cancelAula(aulas[1].id,'Treino cancelado',new Date().toISOString());
+    const portal=(await authenticated(alunoToken).get('/api/portal').expect(200)).body;
+    assert(portal.aulas.every((a:{participantes:unknown[]})=>a.participantes.length===0));
+  });
+
   it('pausa mensalidades em aberto do bolsista e conserva os pagamentos e o direito de fazer check-in', async () => {
     const mes = monthAt(-1);
     const aberta = { alunoId: aluno.id, competencia: mes, valorCentavos: 9000, dataVencimento: dateAt(-1, 10), dataPagamento: null };

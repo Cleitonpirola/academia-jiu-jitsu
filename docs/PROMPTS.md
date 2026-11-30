@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## Aprovação de commit dos confirmados — 30/11/2026
+
+Usuário: **gostei, pode commitar**, após o ajuste para nomes em coluna única, recolhidos e expansíveis ao clicar. Interpretado como validação do resultado de Confirmados e autorização de commit/push de sua implementação e documentação necessárias, conforme AGENTS.md. Não abrange agenda automática, menus, guia/PDF, dados de demonstração, portfólio, vídeos pausados ou implantação. Codex deve revisar/selecionar o conjunto, validar a versão selecionada e enviar à branch de trabalho, sem solicitar novamente a mesma autorização.
+
 ## Confirmar organização e consolidar o diagnóstico — 28/11/2026
 
 Usuário respondeu 1 sim, 2 verificar, 3 sim, 4 fazer aos itens de guarda da senha Supabase, verificação Resend/GitHub, localização passkey/autenticador Vercel e validação/commit do diagnóstico/documentação. Interpretado como aprovação para revisar, selecionar, commitar e enviar o conjunto correspondente na branch de trabalho, conforme AGENTS.md. Não inclui portfólio alheio, segredos, novas funcionalidades, merge ou nova implantação. Conferência de segurança GitHub depende de login manual; não inferir conclusão a partir do conector. Guarda privada confirmada pelo usuário, sem ler valores.
