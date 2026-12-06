@@ -1,5 +1,11 @@
 # Ponto de retomada do Tatame
 
+## Graduação personalizável aprovada para commit — 06/12/2026
+
+Implementados CRUD de categorias/idades/faixas, regras diferentes por intervalo dentro de uma faixa, renomeação segura e exclusão protegida. Ver docs/GRADUACOES.md e seção atual da arquitetura. Migração local 25 e PostgreSQL 20261206032134_graduacao_personalizavel preparadas; nenhuma aplicada ao Supabase ou banco pessoal. Não rodar seed nem migração online por inferência.
+
+Verificação desta etapa: 357 testes e build web passaram; prisma validate passou; API mantém os dois erros anteriores de vídeos pausados. UI em Chrome 1440/390 com API real de teste e SQLite em memória validou persistência/erros/seletores/exclusão, sem usar dados reais. Prévia visual regenerada com categorias por ID; nela nenhuma alteração é gravada. Usuário validou o menu e autorizou “pode commitar”. Preparar commit/push somente da graduação. Depois o usuário pediu explicitamente retirar Ordem de exibição e commitar as fotos. Campo retirado e posição final calculada atomicamente no servidor; fotos têm aprovação para commit separado. Preservar portfólio alheio. Publicação requer resolver/combinar a pendência anterior da API e aplicar migrações de forma autorizada.
+
 ## Checkpoint autorizado antes da decisão de hospedagem — 05/12/2026
 
 Proprietário solicitou publicar o código para manter notebook e GitHub iguais. Preparado checkpoint do estado local do Tatame na branch codex/evolucao-tatame, com menu compacto, área Treinos, agenda automática, controle de matrículas, testes/migrações e documentação/guia. Incluído rascunho de comunicados de vídeos exatamente como trabalho incompleto e pausado. Seleção exclui portfólio alheio, segredos, banco local e auxiliares ignorados. Resultado de commit/push deve ser confirmado na entrega desta rodada; instruções anteriores de aguardar aprovação para esses conjuntos passam a ser histórico da etapa anterior.

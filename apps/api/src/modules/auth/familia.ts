@@ -1,5 +1,5 @@
 import { graduacaoValida } from '../graduacoes/rules.js';
-import type { FaixaGraduacao,GrauFaixa } from '@tatame/shared';
+import type { FaixaGraduacao,GrauFaixa,CategoriaGraduacao } from '@tatame/shared';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import type { Aluno, ResponsavelAluno, UsuarioView } from '@tatame/shared';
@@ -31,7 +31,7 @@ export type AcaoFamiliar = {
 } & ({ tipo: 'vincular'; input: z.infer<typeof vinculoSchema> }
   | { tipo: 'transferir'; input: z.infer<typeof transferenciaSchema>; conviteHash: string; expiraEm: string }
   | { tipo: 'convidar'; conviteHash: string; expiraEm: string });
-export interface EstadoFamilia { aluno: Aluno | null; usuarios: Usuario[]; vinculos: ResponsavelAluno[]; alunos: Aluno[]; faixas:FaixaGraduacao[];graus:GrauFaixa[] }
+export interface EstadoFamilia { categorias?:CategoriaGraduacao[]; aluno: Aluno | null; usuarios: Usuario[]; vinculos: ResponsavelAluno[]; alunos: Aluno[]; faixas:FaixaGraduacao[];graus:GrauFaixa[] }
 export type MutacaoFamilia = { [K in Table]: { table: K; row: Tables[K]; update: boolean } }[Table];
 export interface PlanoFamilia { mutacoes: MutacaoFamilia[]; revogarSessoes: string[]; aluno: Aluno; usuarioId: string }
 
@@ -39,7 +39,7 @@ export interface PlanoFamilia { mutacoes: MutacaoFamilia[]; revogarSessoes: stri
 export function planejarFamilia(estado: EstadoFamilia, acao: AcaoFamiliar): PlanoFamilia {
   const original = acao.novoAluno ?? estado.aluno;
   if (!original) throw new HttpError(404, 'Aluno não encontrado.');
-  const aluno = { ...original, ...(acao.novoAluno?graduacaoValida(original,estado.faixas,estado.graus):{}) };
+  const aluno = { ...original, ...(acao.novoAluno?graduacaoValida(original,estado.faixas,estado.graus,null,estado.categorias):{}) };
   const plano: PlanoFamilia = { mutacoes: [], revogarSessoes: [], aluno, usuarioId: '' };
   const gravar = <K extends Table>(table: K, row: Tables[K], update: boolean) => plano.mutacoes.push({table,row,update} as MutacaoFamilia);
   const evento = (tipo: string, detalhes: object) => gravar('EventoAcessoAluno', { id:randomUUID(), alunoId:aluno.id, usuarioId:acao.autorId, tipo, detalhes:JSON.stringify(detalhes), criadoEm:acao.timestamp },false);

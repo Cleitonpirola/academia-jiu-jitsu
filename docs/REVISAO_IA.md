@@ -1,5 +1,13 @@
 # Revisão de IA
 
+## Revisão do catálogo personalizável — 06/12/2026
+
+Revisão feita pelo Codex, sem revisão humana externa nem subagentes. Conferidos autorização administrativa/CSRF, regras por idade sem ambiguidade, data de aniversário, mudanças de assinatura, proteção contra exclusão de faixa histórica, atualização transacional do nome e manutenção de snapshots. Metadados de grau independentes do nome evitam alterar limites da preta por renomeação; migração conserva limites maiores legados. Sem meta de aulas não libera promoção; nenhuma alteração rebaixa ou promove automaticamente.
+
+Revisão React: hooks no nível superior, efeitos com descarte de resposta após unmount, busca de categorias/faixas em paralelo, keys por IDs estáveis, formulários com labels/disabled/busy, erros visíveis e retry para leitura de regras. Dialogs usam o componente acessível existente; confirmações para exclusão e layout flex com quebra em celular. Testes HTTP/migração e navegador com persistência fictícia passaram; a checagem global da API continua reprovada exclusivamente pelos dois erros antigos de vídeos, explicitados na entrega.
+
+Limitações: PostgreSQL tem migração/constraints/FKs/índices/RLS preparados e schema validado; não executado nem auditado em um banco externo. Nomes completos de faixas continuam únicos globalmente por compatibilidade do modelo Aluno.faixa e consultas existentes. Intervalos de categorias podem se sobrepor (professor escolhe a faixa); intervalos de regras da mesma faixa não. Categorias existentes não recebem limites presumidos. Posteriormente o usuário autorizou retirar Ordem de exibição e commitar fotos. Revisão adicional: o campo saiu dos dois formulários; o servidor acrescenta novos itens ao final sem reordenar antigos, inclusive em criações concorrentes. Fotos recebem commit próprio; portfólio permanece fora.
+
 ## Revisão do checkpoint autorizado — 05/12/2026
 
 Revisão pelo Codex do conjunto local solicitado para sincronização: menus, Treinos, agenda automática transacional, matrículas, testes, migrações e documentação. Nenhuma nova funcionalidade implementada nessa etapa. Seleção explícita dos arquivos do Tatame, índice inicialmente vazio, remoto sem divergência e varredura de padrões de credenciais sem ocorrências. Materiais de portfólio e arquivos locais privados excluídos. Preservada a ordem das migrações SQLite 22/23/24.

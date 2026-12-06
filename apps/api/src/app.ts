@@ -85,7 +85,7 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
     const {responsavel,...dados}=req.body??{};
     const padrao=(await repo.list('FaixaGraduacao')).filter(f=>f.situacao==='ativo').sort((a,b)=>Number(b.nome==='Branca')-Number(a.nome==='Branca')||ordemFaixa(a.nome)-ordemFaixa(b.nome))[0];
     const parsed=alunoSchema.parse({faixa:padrao?.nome,...dados}),id=randomUUID();
-    const input={...parsed,...graduacaoValida(parsed,await repo.list('FaixaGraduacao'),await repo.list('GrauFaixa'))};
+    const input={...parsed,...graduacaoValida(parsed,await repo.list('FaixaGraduacao'),await repo.list('GrauFaixa'),null,await repo.list('CategoriaGraduacao'))};
     const aluno={...input,email:input.email||'sem-email-'+id+'@cadastro.invalid',id,criadoEm:new Date().toISOString()};
     if(responsavel!==undefined||input.possuiCelular===false){
       const familia=vinculoSchema.parse({possuiCelular:input.possuiCelular!==false,responsavel});
@@ -97,7 +97,7 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
     const aluno=await repo.get('Aluno',z.string().uuid().parse(req.params.id));if(!aluno)throw new HttpError(404,'Aluno não encontrado.');
     const parsed=alunoSchema.parse({faixa:aluno.faixa,faixaId:aluno.faixaId,grauId:aluno.grauId,...req.body,possuiCelular:req.body.possuiCelular??aluno.possuiCelular??true});
     if(parsed.faixa!==aluno.faixa||(parsed.faixaId??aluno.faixaId)!==aluno.faixaId||(parsed.grauId??null)!==(aluno.grauId??null))throw new HttpError(409,'Altere a graduação pela seção Evolução da graduação na ficha do aluno.');
-    const input={...parsed,...graduacaoValida(parsed,await repo.list('FaixaGraduacao'),await repo.list('GrauFaixa'),aluno)};
+    const input={...parsed,...graduacaoValida(parsed,await repo.list('FaixaGraduacao'),await repo.list('GrauFaixa'),aluno,await repo.list('CategoriaGraduacao'))};
     if(input.possuiCelular!==(aluno.possuiCelular??true))throw new HttpError(409,'Altere o acesso pela seção Responsável e acesso.');
     // Mudanças de identidade de uma conta existente passam pela transferência auditada.
     if(input.email!==aluno.email&&(await repo.list('Usuario')).some(u=>u.alunoId===aluno.id))throw new HttpError(409,'Para trocar o e-mail de acesso, use Ativar acesso próprio na ficha.');

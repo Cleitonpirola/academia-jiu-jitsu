@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useRef, useState, type FormEvent } from 'react';
-import type { Aluno, MetaGraduacao, ProgressoGraduacao } from '@tatame/shared';
+import { intervaloIdades, type Aluno, type MetaGraduacao, type ProgressoGraduacao } from '@tatame/shared';
 import { Award, Bell, RefreshCw } from 'lucide-react';
 import { Belt, Button, Field, FormError, Modal } from '../components';
 import { api, dateLabel, today } from '../lib';
@@ -33,7 +33,8 @@ export function GraduacaoAluno({alunoId,apiBase='/portal',onUpdated}:{alunoId?:s
   return <section className="card portal-panel graduacao-aluno"><div className="portal-section-heading"><div><h2><Award size={18}/> {admin?'Evolução da graduação':'Minha trajetória'}</h2><p className="helper">Contagem por presenças confirmadas pelo professor, sem promoção automática.</p></div><Button variant="ghost" disabled={busy||loading} onClick={()=>void load()}><RefreshCw size={14}/>Atualizar</Button></div><FormError message={error}/>{notice&&<p className="portal-notice" role="status">{notice}</p>}
     {!data?<p className="helper">{loading?'Carregando evolução…':'Não foi possível carregar a evolução.'}</p>:<><div className="graduacao-resumo"><Belt value={data.faixa}/><strong>{data.grauAtual===null?'Grau ainda não informado':`${data.grauAtual} grau(s)`}</strong><span>{data.estado?`Nesta faixa desde ${dateLabel(data.estado.dataInicioFaixa)}`:'Data de início na faixa ainda não informada'}</span></div>
     {!data.estado&&<p className="portal-notice">{admin?'Defina o ponto de partida com a data real de início na faixa. Cadastros antigos não foram preenchidos automaticamente.':'O professor precisa informar o ponto de partida da sua graduação para liberar o acompanhamento.'}</p>}
-    {!data.regra&&<p className="helper aula-form-note">As regras desta faixa ainda não foram configuradas pela academia.</p>}
+    {!data.regra&&<p className="helper aula-form-note">Não há regra de evolução aplicável à faixa e à idade atual do aluno. A academia pode conferir a configuração.</p>}
+    {data.regra?.idadeMinima!=null&&<p className="helper">Regra aplicada: {intervaloIdades(data.regra.idadeMinima,data.regra.idadeMaxima)}.</p>}
     {data.estado&&data.grauAtual===null&&<p className="helper aula-form-note">O grau atual precisa ser informado pelo mestre. Use Sem graus quando for o ponto de partida.</p>}
     {data.estado&&<><div className="graduacao-contagem"><strong>{data.aulasTotal} aulas nesta faixa</strong><span>{data.aulasConfirmadas} confirmadas no sistema + {data.aulasAnteriores} anteriores reconhecidas pelo mestre.</span></div><div className="graduacao-metas">{data.metaGrau&&<Meta title={`Próximo objetivo: ${data.proximoGrau}º grau`} meta={data.metaGrau}/>}{data.metaFaixa&&<Meta title={`Próxima faixa: ${data.proximaFaixa}`} meta={data.metaFaixa}/>}</div></>}
     {data.solicitacaoPendente&&<p className="portal-notice" role="status">{admin?'O aluno sinalizou que atingiu os critérios e pediu revisão da graduação.':'Seu aviso ao professor está registrado. Aguarde a revisão da graduação.'}</p>}

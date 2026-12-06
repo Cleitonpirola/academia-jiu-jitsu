@@ -1,5 +1,15 @@
 # Evolução configurável da graduação
 
+## Categorias, idades e faixas editáveis — 06/12/2026
+
+O fluxo atual permite CRUD administrativo de categorias/faixas e regras diferentes por intervalo de idade dentro de uma faixa. Consulte o [passo a passo atualizado](GRADUACOES.md#catálogo-personalizável--implementação-local-em-06122026). Os limites de graus são metadados editáveis, independentes do nome. As seções antigas sobre catálogo fixo descrevem o estado histórico anterior a esta mudança.
+
+Uma regra específica aplicável à idade atual tem prioridade sobre a regra geral; intervalos específicos de uma mesma faixa não podem se sobrepor. A idade usa anos completos, sem conversão de fuso, na data da avaliação. Categoria inativa ou idade fora dos limites configurados suspende critérios, preservando o estado do aluno. Sem meta de aulas, a promoção por critérios fica indisponível. Ajuste manual permanece administrativo.
+
+A assinatura inclui o ID, o intervalo etário e os critérios efetivos. Se a regra mudar ou um aniversário selecionar outro intervalo entre consulta e confirmação, a assinatura anterior é rejeitada. A verificação acontece novamente na transação. Snapshots são mantidos após edição/exclusão da regra; eventos novos também guardam os IDs das faixas anterior/nova para protegê-las mesmo depois de renomeadas. Nenhuma promoção automática ou reclassificação por idade.
+
+Implementação local testada, sem alteração dos dados online ou publicação.
+
 ## Histórico de aulas por faixa
 
 Na ficha do aluno e em **Minha trajetória**, abra **Histórico de aulas por faixa**. A listagem mostra a contagem registrada antes de uma promoção ou ajuste. Novos registros preservam a data de início, o grau e as contagens de aulas confirmadas e reconhecidas manualmente. A contagem atual pode ser corrigida sem sobrescrever esses registros.

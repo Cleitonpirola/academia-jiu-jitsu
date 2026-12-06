@@ -1,20 +1,23 @@
 export type { EventoMatricula, MovimentoMensal, ResumoMatriculas } from './matriculas.js';
+export { limiteGrausFaixa, intervaloIdades, dentroIdades, gruposGraduacao } from './graduacao-config.js';
 export { confirmadosAula } from './participantes-aula.js';
 export const FAIXAS = ['Branca', 'Cinza', 'Amarela', 'Laranja', 'Verde', 'Azul', 'Roxa', 'Marrom', 'Preta'] as const;
 export const SENHA_MINIMA = 8;
 export type {ConfiguracaoTecnicas,VideoTecnica,AcessoTecnicas,BibliotecaTecnicas,GestaoTecnicas} from './tecnicas.js';
 export { FAIXAS_PADRAO, FAIXAS_CATEGORIA, CATEGORIAS_FAIXA, faixaCategoria, faixaPadrao, ordemFaixa, fundoFaixa, limiteGrausPadrao, limiteGrausRegistro } from './faixas.js';
 export type Faixa = string;
-export interface FaixaGraduacao { id: string; nome: string; chave: string; cor: string; ordem: number; situacao: Situacao; criadoEm: string; atualizadoEm: string }
-export type FaixaGraduacaoInput = Pick<FaixaGraduacao,'nome'|'cor'|'ordem'|'situacao'>;
+export interface CategoriaGraduacao { id:string; nome:string; chave:string; idadeMinima:number|null; idadeMaxima:number|null; ordem:number; situacao:Situacao; criadoEm:string; atualizadoEm:string }
+export type CategoriaGraduacaoInput = Pick<CategoriaGraduacao,'nome'|'idadeMinima'|'idadeMaxima'|'situacao'> & {ordem?:number};
+export interface FaixaGraduacao { id: string; nome: string; chave: string; cor: string; ordem: number; situacao: Situacao; criadoEm: string; atualizadoEm: string; categoriaId?:string|null; limiteGraus?:number|null; referenciaVisual?:string|null }
+export type FaixaGraduacaoInput = Pick<FaixaGraduacao,'nome'|'cor'|'situacao'|'categoriaId'|'limiteGraus'> & {ordem?:number};
 export interface GrauFaixa { id: string; faixaId: string; numero: number; situacao: Situacao; criadoEm: string; atualizadoEm: string }
 export type GrauFaixaInput = Pick<GrauFaixa,'numero'|'situacao'>;
 export interface FaixaGraduacaoView extends FaixaGraduacao { graus: GrauFaixa[] }
 // Campos de meses permanecem para leitura de dados e snapshots antigos; não são requisitos atuais.
-export interface RegraGraduacao { id:string; faixaId:string; aulasPorGrau:number|null; mesesPorGrau:number|null; grausParaFaixa:number; mesesMinimosFaixa:number; proximaFaixaId:string|null; atualizadoEm:string }
-export type RegraGraduacaoInput = Pick<RegraGraduacao,'aulasPorGrau'> & {grausParaFaixa?:number;proximaFaixaId?:string|null;mesesPorGrau?:null;mesesMinimosFaixa?:0};
+export interface RegraGraduacao { id:string; faixaId:string; aulasPorGrau:number|null; mesesPorGrau:number|null; grausParaFaixa:number; mesesMinimosFaixa:number; proximaFaixaId:string|null; atualizadoEm:string; idadeMinima?:number|null; idadeMaxima?:number|null }
+export type RegraGraduacaoInput = Pick<RegraGraduacao,'aulasPorGrau'|'idadeMinima'|'idadeMaxima'> & {grausParaFaixa?:number;proximaFaixaId?:string|null;mesesPorGrau?:null;mesesMinimosFaixa?:0};
 export interface EstadoGraduacao { id:string; alunoId:string; faixaId:string; dataInicioFaixa:string; aulasAnteriores:number; marcoAulas:string; versao:number; atualizadoEm:string }
-export interface EventoGraduacao { id:string; alunoId:string; tipo:'ajuste'|'grau'|'faixa'|'solicitacao'; faixaAnterior:string; faixaNova:string; grauAnterior:number|null; grauNovo:number|null; aulasConsideradas:number; motivo:string; autorId:string; versaoEstado:number; regraSnapshot:string|null; criadoEm:string }
+export interface EventoGraduacao { id:string; alunoId:string; tipo:'ajuste'|'grau'|'faixa'|'solicitacao'; faixaAnterior:string; faixaNova:string; faixaAnteriorId?:string|null; faixaNovaId?:string|null; grauAnterior:number|null; grauNovo:number|null; aulasConsideradas:number; motivo:string; autorId:string; versaoEstado:number; regraSnapshot:string|null; criadoEm:string }
 export interface RegistroHistoricoFaixa { eventoId:string; tipo:'ajuste'|'faixa'; faixa:string; grau:number|null; registradoEm:string; aulasTotal:number; dataInicio:string|null; aulasConfirmadas:number|null; aulasAnteriores:number|null }
 export interface MetaGraduacao { aulasNecessarias:number|null; aulasRestantes:number; dataMinima:string; apto:boolean }
 export interface ProgressoGraduacao { alunoId:string; nome:string; faixa:string; grauAtual:number|null; estado:EstadoGraduacao|null; regra:RegraGraduacao|null; regraAssinatura:string|null; aulasConfirmadas:number; aulasAnteriores:number; aulasTotal:number; proximoGrau:number|null; metaGrau:MetaGraduacao|null; proximaFaixa:string|null; metaFaixa:MetaGraduacao|null; solicitacaoPendente:boolean; historico:EventoGraduacao[]; historicoFaixas:RegistroHistoricoFaixa[] }

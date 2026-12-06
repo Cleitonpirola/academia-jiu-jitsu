@@ -38,7 +38,7 @@ export const faixaPadrao=(nome:string)=>faixaCategoria(nome)??FAIXAS_PADRAO.find
 export const ordemFaixa=(nome:string)=>{const nova=faixaCategoria(nome);if(nova)return FAIXAS_CATEGORIA.indexOf(nova)+1;const antiga=FAIXAS_PADRAO.find(f=>chave(f.nome)===chave(nome));return antiga?10000+FAIXAS_PADRAO.indexOf(antiga):20000;};
 export function fundoFaixa(nome:string,corLegada?:string){
   const faixa=faixaPadrao(nome);if(!faixa)return corLegada;
-  const cor=faixa.cor;
+  const cor=corLegada??faixa.cor;
   if(faixa.padrao==='listra-branca'||faixa.padrao==='listra-preta'){
     const listra=faixa.padrao==='listra-branca'?'#F3F4F6':'#252B31';
     return `linear-gradient(to bottom, ${cor} 0 35%, ${listra} 35% 65%, ${cor} 65% 100%)`;

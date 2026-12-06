@@ -178,3 +178,15 @@
   .matriculas-totais > div { flex-direction: row; align-items: center; justify-content: space-between; }
   .matriculas-totais strong { font-size: 24px; }
 }
+.graduacao-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.graduacao-category-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; }
+.graduacao-category-heading h2 { margin-bottom:4px; }
+.graduacao-category-heading p { margin:0; }
+.faixa-catalogo > .card { min-width:0; }
+.faixa-catalogo .belt { overflow-wrap:anywhere; }
+.graduacao-rule-list { margin-top:24px; }
+.graduacao-rule-row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding:14px 0; border-bottom:1px solid var(--border,#dfe6e9); }
+.graduacao-rule-row p { margin:4px 0 0; }
+.graduacao-rule-delete { margin-top:16px; padding:16px; border:1px solid #e9b6b0; border-radius:10px; }
+.graduacao-anteriores > summary { cursor:pointer; font-weight:700; margin-bottom:16px; }
+@media (max-width:600px) { .page-heading:has(.graduacao-actions) { flex-direction:column; align-items:stretch; } }

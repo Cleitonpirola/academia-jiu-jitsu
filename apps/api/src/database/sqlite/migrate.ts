@@ -31,6 +31,7 @@ export const sqliteMigrations: readonly SqliteMigration[] = [
   { version: 22, name: '022_notificacoes_tecnicas', sql: readFileSync(new URL('./migrations/022_notificacoes_tecnicas.sql', import.meta.url), 'utf8') },
   { version: 23, name: '023_agenda_automatica', sql: readFileSync(new URL('./migrations/023_agenda_automatica.sql', import.meta.url), 'utf8') },
   { version: 24, name: '024_movimentacao_matriculas', sql: readFileSync(new URL('./migrations/024_movimentacao_matriculas.sql', import.meta.url), 'utf8') },
+  { version: 25, name: '025_graduacao_personalizavel', sql: readFileSync(new URL('./migrations/025_graduacao_personalizavel.sql', import.meta.url), 'utf8') },
 ];
 
 const checksum = (sql: string) => createHash('sha256').update(sql.replace(/\r\n/g, '\n').trim()).digest('hex');

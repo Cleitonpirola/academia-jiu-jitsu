@@ -1,4 +1,4 @@
-import { CATEGORIAS_FAIXA, faixaCategoria, limiteGrausRegistro } from '@tatame/shared';
+import { gruposGraduacao, limiteGrausFaixa } from '@tatame/shared';
 import { Field, FormError } from '../components';
 import { nomeGrau, useGraduacoes } from '../graduacoes';
 
@@ -12,7 +12,7 @@ type Props = {
 export function SeletorGraduacao({ faixa, grauId, grauNumero, onChange }: Props) {
   const catalogo = useGraduacoes();
   const atual = catalogo?.faixas.find(f => f.nome === faixa);
-  const limite = limiteGrausRegistro(faixa);
+  const limite = atual ? limiteGrausFaixa(atual) : null;
   const graus = atual?.graus ?? [];
   const opcoes = graus.filter(g => g.id === grauId || (
     g.situacao === 'ativo' && (limite === null || g.numero <= limite)
@@ -35,13 +35,10 @@ export function SeletorGraduacao({ faixa, grauId, grauNumero, onChange }: Props)
       <select required disabled={!catalogo || Boolean(catalogo.error) || (catalogo.loading && !catalogo.faixas.length)} value={faixa} onChange={e => onChange(e.target.value, null)}>
         <option value="">Selecione uma faixa</option>
         {!atual && faixa && <option value={faixa}>{faixa} · cadastro anterior</option>}
-        {CATEGORIAS_FAIXA.map(categoria => <optgroup key={categoria} label={categoria}>
-          {catalogo?.faixas.filter(f => faixaCategoria(f.nome)?.categoria === categoria && (f.situacao === 'ativo' || f.nome === faixa))
-            .map(f => <option key={f.id} value={f.nome}>{f.nome}</option>)}
+        {gruposGraduacao(catalogo?.faixas??[],catalogo?.categorias??[]).map(grupo => <optgroup key={grupo.id} label={grupo.nome}>
+          {grupo.faixas.filter(f => f.nome===faixa||f.situacao==='ativo'&&catalogo?.categorias.find(c=>c.id===f.categoriaId)?.situacao!=='inativo')
+            .map(f => <option key={f.id} value={f.nome}>{f.nome}{f.situacao==='inativo'?' · Inativa':''}</option>)}
         </optgroup>)}
-        {atual && !faixaCategoria(atual.nome) && <optgroup label="Cadastro anterior">
-          <option value={atual.nome}>{atual.nome} · categoria não definida</option>
-        </optgroup>}
       </select>
     </Field>
     <Field label="Grau na faixa">

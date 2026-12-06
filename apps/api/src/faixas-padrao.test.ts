@@ -30,13 +30,13 @@ it('migração 13 inclui kids e corais sem alterar alunos, graus, regras ou hist
  }finally{db.close();}
 });
 
-it('catálogo não permite criar, reordenar, recolorir, inativar ou excluir faixas; regras kids continuam editáveis',async()=>{
+it('catálogo permite gerir faixas e mantém regras kids editáveis',async()=>{
  const repo=new SqliteRepository(':memory:');try{
-  const app=createApp(repo),faixas=(await request(app).get('/api/graduacoes').expect(200)).body,kids=faixas.find((f:{nome:string})=>f.nome==='Cinza e Branca');
-  const before=await repo.list('FaixaGraduacao');
-  await request(app).post('/api/graduacoes/faixas').send({nome:'Outra',cor:'#000000',ordem:0,situacao:'ativo'}).expect(409);
-  for(const change of [{nome:'Outro nome'},{cor:'#FF0000'},{ordem:0},{situacao:'inativo'}])await request(app).put('/api/graduacoes/faixas/'+kids.id).send(change).expect(409);
-  await request(app).delete('/api/graduacoes/faixas/'+kids.id).expect(409);assert.deepEqual(await repo.list('FaixaGraduacao'),before);
+  const app=createApp(repo),kids=(await repo.list('FaixaGraduacao')).find(f=>f.nome==='Cinza e Branca')!;
+  const nova=(await request(app).post('/api/graduacoes/faixas').send({nome:'Outra',cor:'#000000',ordem:0,situacao:'ativo'}).expect(201)).body;
+  await request(app).put('/api/graduacoes/faixas/'+nova.id).send({nome:'Outro nome',cor:'#FF0000',ordem:2,situacao:'inativo'}).expect(200);
+  assert.equal((await repo.get('FaixaGraduacao',nova.id))!.situacao,'inativo');
+  await request(app).delete('/api/graduacoes/faixas/'+nova.id).expect(204);
   const rule={aulasPorGrau:17,mesesPorGrau:null,grausParaFaixa:4,mesesMinimosFaixa:0,proximaFaixaId:null};
   await request(app).put(`/api/graduacoes/faixas/${kids.id}/regra`).send(rule).expect(200);
   assert.equal((await repo.list('RegraGraduacao'))[0].aulasPorGrau,17);assert.equal((await repo.list('GrauFaixa')).filter(g=>g.faixaId===kids.id).length,5);
@@ -68,6 +68,7 @@ it('configuração só de aulas mantém destino anterior e garante quatro graus 
 it('quatro graus não substituem graduação avançada ou dados legados',async()=>{
  const repo=new SqliteRepository(':memory:');try{
   const preta=(await repo.list('FaixaGraduacao')).find(f=>f.nome==='Preta')!;
+  await repo.update('FaixaGraduacao',preta.id,{limiteGraus:9});
   await repo.saveRegraGraduacao(preta.id,{aulasPorGrau:50,grausParaFaixa:9},new Date().toISOString());
   await repo.saveRegraGraduacao(preta.id,{aulasPorGrau:60},new Date().toISOString());
   assert.equal((await repo.list('RegraGraduacao'))[0].grausParaFaixa,9);

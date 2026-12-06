@@ -1,5 +1,23 @@
 # Faixas padrão e graus da academia
 
+## Catálogo personalizável — implementação local em 06/12/2026
+
+Esta seção substitui o fluxo fixo descrito nos registros históricos abaixo. A mudança foi implementada e testada localmente, sem migração no Supabase, implantação, commit ou push.
+
+1. Em **Regras de graduação → Nova categoria**, escolha nome, idades mínima/máxima opcionais e situação. Novas categorias entram no final automaticamente; o campo Ordem de exibição foi retirado. É possível editar e excluir categorias vazias. Categorias diferentes podem atender as mesmas idades; o professor escolhe a faixa do aluno.
+2. Use **Nova faixa** ou **Faixa**, dentro da categoria, para adicionar uma faixa. Informe um nome completo único (ex.: Mirim Faixa Branca), categoria, cor, situação e limite de graus. A faixa nova entra no final da categoria automaticamente; edição mantém sua posição, e mudar de categoria coloca a faixa no final do grupo de destino. Nome e cor são editáveis; nomes iguais após normalização são recusados. O limite é independente do nome: renomear uma preta não a transforma em faixa de quatro graus.
+3. Em **Configurar aulas**, salve a regra geral e/ou escolha **Adicionar intervalo de idade**. Exemplo configurável: 6–9 anos com 20 aulas por grau; 10–15 anos com 30. Os intervalos da mesma faixa não podem se sobrepor e devem caber na categoria. A idade é calculada em anos completos pela data de nascimento, no dia da consulta/confirmacão. A regra específica tem prioridade; a geral atende as lacunas dentro das idades permitidas. Sem meta de aulas ou fora da categoria, não há promoção por critérios.
+4. Edite/exclua regras na mesma janela. Excluir um intervalo pode fazer a regra geral voltar a valer para aquelas idades. Promoções/ajustes anteriores conservam seus snapshots e contagens. O professor continua confirmando os graus na ficha; nenhuma regra promove ou rebaixa alunos automaticamente.
+5. Editar uma faixa atualiza seu nome nos cadastros vinculados, mantendo IDs, grau, estado e histórico. Faixas com alunos, estados, eventos ou usadas como destino não podem ser excluídas: use **Inativo**. Uma faixa sem uso pode ser excluída junto de seus graus e regras próprias, após confirmação. Categoria com faixas vinculadas não pode ser excluída; pode ser inativada. Cadastros anteriores ficam em uma seção recolhida, para permitir manutenção sem duplicar visualmente a grade principal.
+
+Categorias existentes recebem intervalos livres inicialmente; não foram impostas idades da federação. A migração preserva faixas, regras, alunos e snapshots; limites maiores já registrados são conservados. As faixas coloridas padrão começam com 4 graus, a preta com 6, e o professor pode configurar outros limites de 0 a 99. Um limite menor que os graus/metas cadastrados é recusado. As definições de graus não são apagadas por renomeação.
+
+Validação desta entrega: suíte com 357 testes, build web, schema Prisma e navegador com API real de teste/SQLite em memória em 1440/390px. PostgreSQL tem migração preparada e schema validado, sem execução externa. O typecheck da API ainda apresenta somente os dois erros anteriores dos métodos de vídeos pausados. A prévia sem senha usa dados fictícios e não grava alterações.
+
+### Histórico anterior ao catálogo personalizável
+
+As afirmações abaixo sobre catálogo fixo, cores não editáveis e ausência de intervalos de idade descrevem entregas anteriores, superadas pela seção de 06/12/2026.
+
 No registro manual da ficha, as opções padrão aparecem mesmo sem metas configuradas. O limite é de quatro graus até a marrom e seis na preta. [Registro manual e referência da IBJJF](EVOLUCAO_GRADUACAO.md#registro-manual-de-graus--05112026).
 
 **Simplificação final:** a tela mostra somente Infantil, Juvenil e Adulto. O bloco Cadastros anteriores foi removido; não houve exclusão dos registros preservados. As referências antigas a essa seção recolhida estão superadas. Validação atual conjunta: 256 testes TypeScript, build/typecheck e UI fictícia aprovados.

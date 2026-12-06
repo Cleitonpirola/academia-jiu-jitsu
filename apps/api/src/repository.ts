@@ -8,8 +8,8 @@ import {planejarEnvioEquipe,type EnvioEquipe} from './modules/comunicados/equipe
 import type {LoteComunicado,EntregaComunicado} from '@tatame/shared';
 import { contextoEvolucao, planejarRegra, planejarEvolucao, type ContextoEvolucao, type EntradaEvolucao } from './modules/graduacoes/evolucao.js';
 import type { PreferenciasAcademia, RegraGraduacao, EstadoGraduacao, EventoGraduacao } from '@tatame/shared';
-import { graduacaoValida, validarCatalogo, type AcaoGraduacao } from './modules/graduacoes/rules.js';
-import type { FaixaGraduacao,GrauFaixa,AulaProfessor } from '@tatame/shared';
+import { graduacaoValida, validarCatalogo, ordenarCadastro, type AcaoGraduacao } from './modules/graduacoes/rules.js';
+import type { CategoriaGraduacao, FaixaGraduacao,GrauFaixa,AulaProfessor } from '@tatame/shared';
 import { planejarPerfilAluno } from './modules/auth/perfil.js';
 import type { PerfilBasicoAluno } from '@tatame/shared';
 import type { ResponsavelAluno, EventoAcessoAluno, ComunicadoAluno, UsuarioView } from '@tatame/shared';
@@ -35,7 +35,7 @@ import { assertSaldoMensal, camposSaldo, limparSaldoNulo, saldoMensal } from './
 import type { AceiteAulaAdicional, CondicoesAulaAdicional, ConfiguracaoAcademia, DebitoAula } from '@tatame/shared';
 import { adicionalAtivo, assertDebitosEmDia, condicoesPadrao, novoDebito, validarDataBaixa } from './modules/planos/debitos.js';
 
-export type Tables = { EventoMatricula: EventoMatricula; ConfiguracaoTecnicas:ConfiguracaoTecnicas; VideoTecnica:VideoTecnica; AcessoTecnicas:AcessoTecnicas; FotoPerfil:FotoPerfil; LoteComunicado:LoteComunicado; EntregaComunicado:EntregaComunicado; PreferenciasAcademia:PreferenciasAcademia; RegraGraduacao:RegraGraduacao; EstadoGraduacao:EstadoGraduacao; EventoGraduacao:EventoGraduacao; AulaProfessor:AulaProfessor; FaixaGraduacao:FaixaGraduacao; GrauFaixa:GrauFaixa; ResponsavelAluno: ResponsavelAluno; EventoAcessoAluno: EventoAcessoAluno; ComunicadoAluno: ComunicadoAluno; ConfiguracaoAcademia: ConfiguracaoAcademia; DebitoAula: DebitoAula; Aluno: Aluno; Mensalidade: Mensalidade; Presenca: Presenca; Analise: Analise; Turma: Turma; HorarioTurma: HorarioTurma; AlunoTurma: AlunoTurma; Aula: Aula; AulaAlunoPrevisto: AulaAlunoPrevisto; PresencaAula: PresencaAula; Usuario: Usuario; Sessao: Sessao; CheckinAula: CheckinAula; PlanoAluno: PlanoAluno; LiberacaoAula: LiberacaoAula };
+export type Tables = { CategoriaGraduacao:CategoriaGraduacao; EventoMatricula: EventoMatricula; ConfiguracaoTecnicas:ConfiguracaoTecnicas; VideoTecnica:VideoTecnica; AcessoTecnicas:AcessoTecnicas; FotoPerfil:FotoPerfil; LoteComunicado:LoteComunicado; EntregaComunicado:EntregaComunicado; PreferenciasAcademia:PreferenciasAcademia; RegraGraduacao:RegraGraduacao; EstadoGraduacao:EstadoGraduacao; EventoGraduacao:EventoGraduacao; AulaProfessor:AulaProfessor; FaixaGraduacao:FaixaGraduacao; GrauFaixa:GrauFaixa; ResponsavelAluno: ResponsavelAluno; EventoAcessoAluno: EventoAcessoAluno; ComunicadoAluno: ComunicadoAluno; ConfiguracaoAcademia: ConfiguracaoAcademia; DebitoAula: DebitoAula; Aluno: Aluno; Mensalidade: Mensalidade; Presenca: Presenca; Analise: Analise; Turma: Turma; HorarioTurma: HorarioTurma; AlunoTurma: AlunoTurma; Aula: Aula; AulaAlunoPrevisto: AulaAlunoPrevisto; PresencaAula: PresencaAula; Usuario: Usuario; Sessao: Sessao; CheckinAula: CheckinAula; PlanoAluno: PlanoAluno; LiberacaoAula: LiberacaoAula };
 export type Table = keyof Tables;
 type AlteracaoMensalidade = { tipo: 'criar'; registro: Mensalidade }
   | { tipo: 'editar'; id: string; dados: MensalidadeInput }
@@ -92,6 +92,7 @@ export interface Repository {
   close(): Promise<void>;
 }
 const columns: Record<Table, string[]> = {
+  CategoriaGraduacao:['id','nome','chave','idadeMinima','idadeMaxima','ordem','situacao','criadoEm','atualizadoEm'],
   EventoMatricula: ['id','alunoId','referenciaAluno','tipo','dataEvento','criadoEm'],
   ConfiguracaoTecnicas:['id','ativa','valorMensalCentavos','instrucoes','atualizadoEm'],
   VideoTecnica:['id','titulo','descricao','semana','tipoTreino','url','publicado','criadoEm','atualizadoEm'],
@@ -100,11 +101,11 @@ const columns: Record<Table, string[]> = {
   LoteComunicado:['id','tipo','titulo','mensagem','autorId','criadoEm','pendencias'],
   EntregaComunicado:['id','loteId','comunicadoId','nome'],
   PreferenciasAcademia:['id','exibirControlePlanos','atualizadoEm','atualizadoPorId'],
-  RegraGraduacao:['id','faixaId','aulasPorGrau','mesesPorGrau','grausParaFaixa','mesesMinimosFaixa','proximaFaixaId','atualizadoEm'],
+  RegraGraduacao:['id','faixaId','idadeMinima','idadeMaxima','aulasPorGrau','mesesPorGrau','grausParaFaixa','mesesMinimosFaixa','proximaFaixaId','atualizadoEm'],
   EstadoGraduacao:['id','alunoId','faixaId','dataInicioFaixa','aulasAnteriores','marcoAulas','versao','atualizadoEm'],
-  EventoGraduacao:['id','alunoId','tipo','faixaAnterior','faixaNova','grauAnterior','grauNovo','aulasConsideradas','motivo','autorId','versaoEstado','regraSnapshot','criadoEm'],
+  EventoGraduacao:['id','alunoId','tipo','faixaAnterior','faixaNova','faixaAnteriorId','faixaNovaId','grauAnterior','grauNovo','aulasConsideradas','motivo','autorId','versaoEstado','regraSnapshot','criadoEm'],
   AulaProfessor:['id','aulaId','nome','ordem'],
-  FaixaGraduacao:['id','nome','chave','cor','ordem','situacao','criadoEm','atualizadoEm'],
+  FaixaGraduacao:['id','nome','chave','cor','ordem','situacao','categoriaId','limiteGraus','referenciaVisual','criadoEm','atualizadoEm'],
   GrauFaixa:['id','faixaId','numero','situacao','criadoEm','atualizadoEm'],
   ResponsavelAluno: ['id','alunoId','usuarioId','telefone','parentesco','tipoVinculo','criadoEm','atualizadoEm'],
   EventoAcessoAluno: ['id','alunoId','usuarioId','tipo','detalhes','criadoEm'],
@@ -655,7 +656,7 @@ export class SqliteRepository implements Repository {
     this.db.exec('BEGIN IMMEDIATE');
     try {
       const aluno = this.db.prepare('SELECT * FROM Aluno WHERE id=?').get(acao.alunoId) as unknown as Aluno | undefined;
-      const plano = planejarFamilia({aluno:aluno??null, usuarios:this.db.prepare('SELECT * FROM Usuario').all() as unknown as Usuario[], vinculos:this.db.prepare('SELECT * FROM ResponsavelAluno').all() as unknown as ResponsavelAluno[], alunos:this.db.prepare('SELECT * FROM Aluno').all() as unknown as Aluno[],faixas:this.db.prepare('SELECT * FROM FaixaGraduacao').all() as unknown as FaixaGraduacao[],graus:this.db.prepare('SELECT * FROM GrauFaixa').all() as unknown as GrauFaixa[]},acao);
+      const plano = planejarFamilia({aluno:aluno??null, usuarios:this.db.prepare('SELECT * FROM Usuario').all() as unknown as Usuario[], vinculos:this.db.prepare('SELECT * FROM ResponsavelAluno').all() as unknown as ResponsavelAluno[], alunos:this.db.prepare('SELECT * FROM Aluno').all() as unknown as Aluno[],faixas:this.db.prepare('SELECT * FROM FaixaGraduacao').all() as unknown as FaixaGraduacao[],graus:this.db.prepare('SELECT * FROM GrauFaixa').all() as unknown as GrauFaixa[],categorias:this.db.prepare('SELECT * FROM CategoriaGraduacao').all() as unknown as CategoriaGraduacao[]},acao);
       for(const item of plano.mutacoes){
         if(!item.update)this.insertRow(item.table,item.row);
         else { const keys=columns[item.table].filter(key=>key!=='id'&&key in item.row);const data=item.row as unknown as Record<string,unknown>;this.db.prepare('UPDATE "'+item.table+'" SET '+keys.map(key=>'"'+key+'"=?').join(',')+' WHERE id=?').run(...keys.map(key=>typeof data[key]==='boolean'?Number(data[key]):data[key]) as (string|number|null)[],item.row.id); }
@@ -697,7 +698,7 @@ export class SqliteRepository implements Repository {
   }
   private contextoEvolucaoSync():ContextoEvolucao {
     const rows=<K extends Table>(table:K)=>this.db.prepare(`SELECT * FROM "${table}"`).all().map(row=>this.decode(table,row));
-    return {alunos:rows('Aluno'),faixas:rows('FaixaGraduacao'),graus:rows('GrauFaixa'),regras:rows('RegraGraduacao'),estados:rows('EstadoGraduacao'),eventos:rows('EventoGraduacao'),aulas:rows('Aula'),chamada:rows('PresencaAula'),usuarios:rows('Usuario'),vinculos:rows('ResponsavelAluno')};
+    return {categorias:rows('CategoriaGraduacao'),alunos:rows('Aluno'),faixas:rows('FaixaGraduacao'),graus:rows('GrauFaixa'),regras:rows('RegraGraduacao'),estados:rows('EstadoGraduacao'),eventos:rows('EventoGraduacao'),aulas:rows('Aula'),chamada:rows('PresencaAula'),usuarios:rows('Usuario'),vinculos:rows('ResponsavelAluno')};
   }
   async saveRegraGraduacao(faixaId:string,body:unknown,timestamp:string){
     this.db.exec('BEGIN IMMEDIATE');try{
@@ -723,14 +724,17 @@ export class SqliteRepository implements Repository {
   async saveCatalogoGraduacao(acao: AcaoGraduacao) {
     this.db.exec('BEGIN IMMEDIATE');
     try {
-      const faixas=this.db.prepare('SELECT * FROM FaixaGraduacao').all() as unknown as FaixaGraduacao[],graus=this.db.prepare('SELECT * FROM GrauFaixa').all() as unknown as GrauFaixa[],alunos=this.db.prepare('SELECT * FROM Aluno').all() as unknown as Aluno[];
-      const old=validarCatalogo(acao,faixas,graus,alunos);
-      if(acao.tipo==='excluir')this.db.prepare('DELETE FROM "'+acao.tabela+'" WHERE id=?').run(acao.id);
-      else {
-        const tabela=acao.tipo==='faixa'?'FaixaGraduacao':'GrauFaixa';
-        if(acao.create)this.insertRow(tabela,acao.row);
-        else {const row=acao.row as unknown as Record<string,string|number>;const keys=columns[tabela].filter(k=>k!=='id');this.db.prepare('UPDATE "'+tabela+'" SET '+keys.map(k=>'"'+k+'"=?').join(',')+' WHERE id=?').run(...keys.map(k=>row[k]),acao.row.id);}
+      const ctx=this.contextoEvolucaoSync();
+      acao=ordenarCadastro(acao,ctx.faixas,ctx.categorias??[]);
+      const old=validarCatalogo(acao,ctx.faixas,ctx.graus,ctx.alunos,ctx.categorias,ctx.regras,ctx.estados,ctx.eventos);
+      if(acao.tipo==='excluir'){
+        if(acao.tabela==='FaixaGraduacao')this.db.prepare('DELETE FROM GrauFaixa WHERE faixaId=?').run(acao.id);
+        this.db.prepare('DELETE FROM "'+acao.tabela+'" WHERE id=?').run(acao.id);
+      } else {
+        const tabela=acao.tipo==='categoria'?'CategoriaGraduacao':acao.tipo==='faixa'?'FaixaGraduacao':'GrauFaixa';
+        if(acao.create)this.insertRow(tabela,acao.row);else this.updateRow(tabela,acao.row.id,acao.row);
         if(acao.tipo==='faixa'&&old&&old.nome!==acao.row.nome)this.db.prepare('UPDATE Aluno SET faixa=?,faixaId=? WHERE faixaId=? OR (faixaId IS NULL AND faixa=?)').run(acao.row.nome,acao.row.id,acao.row.id,old.nome);
+        if(acao.tipo==='faixa'&&acao.create)for(let numero=0;numero<=(acao.row.limiteGraus??0);numero++)this.insertRow('GrauFaixa',{id:randomUUID(),faixaId:acao.row.id,numero,situacao:'ativo',criadoEm:acao.row.criadoEm,atualizadoEm:acao.row.atualizadoEm});
       }
       this.db.exec('COMMIT');
     }catch(error){this.db.exec('ROLLBACK');throw error;}
@@ -741,7 +745,7 @@ export class SqliteRepository implements Repository {
       const old=this.db.prepare('SELECT * FROM Aluno WHERE id=?').get(aluno.id) as unknown as Aluno | undefined;
       if(!create&&!old)throw new HttpError(404,'Aluno não encontrado.');
       const dados=create?aluno:{...aluno,bolsista:aluno.bolsista??Boolean(old!.bolsista),faixa:old!.faixa,faixaId:old!.faixaId,grauId:old!.grauId};
-      const row={...dados,...graduacaoValida(dados,this.db.prepare('SELECT * FROM FaixaGraduacao').all() as unknown as FaixaGraduacao[],this.db.prepare('SELECT * FROM GrauFaixa').all() as unknown as GrauFaixa[],old)};
+      const row={...dados,...graduacaoValida(dados,this.db.prepare('SELECT * FROM FaixaGraduacao').all() as unknown as FaixaGraduacao[],this.db.prepare('SELECT * FROM GrauFaixa').all() as unknown as GrauFaixa[],old,this.db.prepare('SELECT * FROM CategoriaGraduacao').all() as unknown as CategoriaGraduacao[])};
       if(create)this.insertRow('Aluno',row);
       else {const keys=columns.Aluno.filter(k=>k!=='id'&&k in row),data=row as unknown as Record<string,unknown>;this.db.prepare('UPDATE Aluno SET '+keys.map(k=>'"'+k+'"=?').join(',')+' WHERE id=?').run(...keys.map(k=>typeof data[k]==='boolean'?Number(data[k]):data[k]) as (string|number|null)[],row.id);}
       const evento = planejarEventoMatricula(old, row, new Date().toISOString());
@@ -1136,7 +1140,7 @@ export class PrismaRepository implements Repository {
       await client.$executeRaw`SELECT pg_advisory_xact_lock(74192501)`;
       const [aluno]=await client.$queryRaw<Aluno[]>`SELECT * FROM "Aluno" WHERE id=${acao.alunoId}::uuid FOR UPDATE`;
       const [usuarios,vinculos,alunos]=await Promise.all([client.usuario.findMany(),client.responsavelAluno.findMany(),client.aluno.findMany()]);
-      const plano=planejarFamilia({aluno:aluno??null,usuarios:usuarios as Usuario[],vinculos:vinculos as ResponsavelAluno[],alunos:alunos as Aluno[],faixas:await client.faixaGraduacao.findMany() as FaixaGraduacao[],graus:await client.grauFaixa.findMany() as GrauFaixa[]},acao);
+      const plano=planejarFamilia({aluno:aluno??null,usuarios:usuarios as Usuario[],vinculos:vinculos as ResponsavelAluno[],alunos:alunos as Aluno[],faixas:await client.faixaGraduacao.findMany() as FaixaGraduacao[],graus:await client.grauFaixa.findMany() as GrauFaixa[],categorias:await client.categoriaGraduacao.findMany() as CategoriaGraduacao[]},acao);
       for(const item of plano.mutacoes){const delegate=(client as unknown as Record<string,Delegate>)[item.table[0].toLowerCase()+item.table.slice(1)];if(item.update)await delegate.update({where:{id:item.row.id},data:item.row});else await delegate.create({data:item.row});}
       if(plano.revogarSessoes.length)await client.sessao.deleteMany({where:{usuarioId:{in:plano.revogarSessoes}}});
       const evento = planejarEventoMatricula(aluno, plano.aluno, acao.timestamp);
@@ -1178,7 +1182,7 @@ export class PrismaRepository implements Repository {
       const ctx=await contextoEvolucao({list:async<K extends Table>(table:K)=>(await (client as unknown as Record<string,Delegate>)[table[0].toLowerCase()+table.slice(1)].findMany()) as Tables[K][]});
       const plano=planejarRegra(ctx,faixaId,body,timestamp);
       if(plano.graus.length)await client.grauFaixa.createMany({data:plano.graus});
-      return await client.regraGraduacao.upsert({where:{faixaId},create:plano.row,update:plano.row}) as RegraGraduacao;
+      return await client.regraGraduacao.upsert({where:{id:plano.row.id},create:plano.row,update:plano.row}) as RegraGraduacao;
     });
   }
   async saveEvolucaoGraduacao(alunoId:string,autorId:string,input:EntradaEvolucao,timestamp:string){
@@ -1196,11 +1200,18 @@ export class PrismaRepository implements Repository {
   async saveCatalogoGraduacao(acao: AcaoGraduacao) {
     await this.client.$transaction(async client=>{
       await client.$executeRaw`SELECT pg_advisory_xact_lock(74192502)`;
-      const [faixas,graus,alunos]=await Promise.all([client.faixaGraduacao.findMany(),client.grauFaixa.findMany(),client.aluno.findMany()]);
-      const old=validarCatalogo(acao,faixas as FaixaGraduacao[],graus as GrauFaixa[],alunos as Aluno[]);
-      if(acao.tipo==='excluir'){const d=(client as unknown as Record<string,Delegate>)[acao.tabela==='FaixaGraduacao'?'faixaGraduacao':'grauFaixa'];await d.delete({where:{id:acao.id}});}
-      else {const d=(client as unknown as Record<string,Delegate>)[acao.tipo==='faixa'?'faixaGraduacao':'grauFaixa'];if(acao.create)await d.create({data:acao.row});else await d.update({where:{id:acao.row.id},data:acao.row});
+      const ctx=await contextoEvolucao({list:async<K extends Table>(table:K)=>(await (client as unknown as Record<string,Delegate>)[table[0].toLowerCase()+table.slice(1)].findMany()) as Tables[K][]});
+      acao=ordenarCadastro(acao,ctx.faixas,ctx.categorias??[]);
+      const old=validarCatalogo(acao,ctx.faixas,ctx.graus,ctx.alunos,ctx.categorias,ctx.regras,ctx.estados,ctx.eventos);
+      const tabela=acao.tipo==='excluir'?acao.tabela:acao.tipo==='categoria'?'CategoriaGraduacao':acao.tipo==='faixa'?'FaixaGraduacao':'GrauFaixa';
+      const d=(client as unknown as Record<string,Delegate>)[tabela[0].toLowerCase()+tabela.slice(1)];
+      if(acao.tipo==='excluir'){
+        if(acao.tabela==='FaixaGraduacao')await client.grauFaixa.deleteMany({where:{faixaId:acao.id}});
+        await d.delete({where:{id:acao.id}});
+      } else {
+        if(acao.create)await d.create({data:acao.row});else await d.update({where:{id:acao.row.id},data:acao.row});
         if(acao.tipo==='faixa'&&old&&old.nome!==acao.row.nome)await client.aluno.updateMany({where:{OR:[{faixaId:acao.row.id},{faixaId:null,faixa:old.nome}]},data:{faixa:acao.row.nome,faixaId:acao.row.id}});
+        if(acao.tipo==='faixa'&&acao.create){const row=acao.row;await client.grauFaixa.createMany({data:Array.from({length:(row.limiteGraus??0)+1},(_,numero)=>({id:randomUUID(),faixaId:row.id,numero,situacao:'ativo',criadoEm:row.criadoEm,atualizadoEm:row.atualizadoEm}))});}
       }
     });
   }
@@ -1209,7 +1220,7 @@ export class PrismaRepository implements Repository {
       const [old]=await client.$queryRaw<Aluno[]>`SELECT * FROM "Aluno" WHERE id=${aluno.id}::uuid FOR UPDATE`;
       if(!create&&!old)throw new HttpError(404,'Aluno não encontrado.');
       const [faixas,graus]=await Promise.all([client.faixaGraduacao.findMany(),client.grauFaixa.findMany()]);
-      const dados=create?aluno:{...aluno,bolsista:aluno.bolsista??old!.bolsista,faixa:old!.faixa,faixaId:old!.faixaId,grauId:old!.grauId};const row={...dados,...graduacaoValida(dados,faixas as FaixaGraduacao[],graus as GrauFaixa[],old)};
+      const dados=create?aluno:{...aluno,bolsista:aluno.bolsista??old!.bolsista,faixa:old!.faixa,faixaId:old!.faixaId,grauId:old!.grauId};const row={...dados,...graduacaoValida(dados,faixas as FaixaGraduacao[],graus as GrauFaixa[],old,await client.categoriaGraduacao.findMany() as CategoriaGraduacao[])};
       const salvo = limparSaldoNulo(await (create?client.aluno.create({data:row}):client.aluno.update({where:{id:row.id},data:row})) as Aluno);
       const evento = planejarEventoMatricula(old, salvo, new Date().toISOString());
       if (evento) await client.eventoMatricula.create({ data: evento });

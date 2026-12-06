@@ -138,10 +138,10 @@ it('migração preserva os inativos antigos sem inventar eventos ou datas', () =
     const id = randomUUID();
     db.prepare('INSERT INTO Aluno (id,nome,telefone,email,dataNascimento,faixa,dataMatricula,situacao,criadoEm) VALUES (?,?,?,?,?,?,?,?,?)').run(id, 'Legado', '19999999999', 'legado@example.invalid', '2000-01-01', 'Branca', '2020-01-01', 'inativo', '2020-01-01T12:00:00Z');
     const antes = db.prepare('SELECT * FROM Aluno').all();
-    assert.deepEqual(migrateSqlite(db).applied, [24]);
+    assert.deepEqual(migrateSqlite(db,undefined,sqliteMigrations.slice(0,24)).applied, [24]);
     assert.deepEqual(db.prepare('SELECT * FROM Aluno').all(), antes);
     assert.equal(db.prepare('SELECT COUNT(*) AS total FROM EventoMatricula').get()?.total, 0);
-    assert.deepEqual(migrateSqlite(db).applied, []);
+    assert.deepEqual(migrateSqlite(db,undefined,sqliteMigrations.slice(0,24)).applied, []);
     assert.equal(db.prepare('PRAGMA index_list(EventoMatricula)').all().length, 3);
   } finally { db.close(); }
 });

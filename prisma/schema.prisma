@@ -44,6 +44,18 @@ model Aluno {
   liberacoes     LiberacaoAula[]
   debitos        DebitoAula[]
 }
+model CategoriaGraduacao {
+  id String @id @default(uuid()) @db.Uuid
+  nome String @unique
+  chave String @unique
+  idadeMinima Int?
+  idadeMaxima Int?
+  ordem Int
+  situacao String
+  criadoEm String
+  atualizadoEm String
+  faixas FaixaGraduacao[]
+}
 model FaixaGraduacao {
   id String @id @default(uuid()) @db.Uuid
   nome String @unique
@@ -53,8 +65,15 @@ model FaixaGraduacao {
   situacao String
   criadoEm String
   atualizadoEm String
+  categoriaId String? @db.Uuid
+  categoria CategoriaGraduacao? @relation(fields:[categoriaId],references:[id],onDelete:Restrict)
+  limiteGraus Int?
+  referenciaVisual String?
+  eventosAnteriores EventoGraduacao[] @relation("faixaAnteriorEvento")
+  eventosNovos EventoGraduacao[] @relation("faixaNovaEvento")
+  @@index([categoriaId])
   graus GrauFaixa[]
-  regra RegraGraduacao? @relation("faixaRegra")
+  regra RegraGraduacao[] @relation("faixaRegra")
   regrasDestino RegraGraduacao[] @relation("faixaDestino")
   estadosGraduacao EstadoGraduacao[]
   alunos Aluno[]
@@ -347,8 +366,11 @@ model DebitoAula {
 }
 model RegraGraduacao {
   id String @id @default(uuid()) @db.Uuid
-  faixaId String @unique @db.Uuid
+  faixaId String @db.Uuid
   faixa FaixaGraduacao @relation("faixaRegra",fields:[faixaId],references:[id],onDelete:Cascade)
+  idadeMinima Int?
+  idadeMaxima Int?
+  @@index([proximaFaixaId])
   aulasPorGrau Int?
   mesesPorGrau Int?
   grausParaFaixa Int
@@ -376,6 +398,12 @@ model EventoGraduacao {
   tipo String
   faixaAnterior String
   faixaNova String
+  faixaAnteriorId String? @db.Uuid
+  faixaNovaId String? @db.Uuid
+  faixaAnteriorRegistro FaixaGraduacao? @relation("faixaAnteriorEvento",fields:[faixaAnteriorId],references:[id],onDelete:Restrict)
+  faixaNovaRegistro FaixaGraduacao? @relation("faixaNovaEvento",fields:[faixaNovaId],references:[id],onDelete:Restrict)
+  @@index([faixaAnteriorId])
+  @@index([faixaNovaId])
   grauAnterior Int?
   grauNovo Int?
   aulasConsideradas Int

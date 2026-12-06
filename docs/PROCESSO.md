@@ -1,5 +1,23 @@
 # Processo
 
+## Catálogo de graduação personalizável — 06/12/2026
+
+Usuário pediu criar categorias/intervalos, separar critérios por idade e adicionar/renomear/excluir faixas. Conferidos Git/AGENTS/processo; preservadas fotos pendentes e portfólio alheio, sem acessar seu conteúdo. Consultadas skills Supabase/PostgreSQL/React e documentação oficial atual. CLI gerou identificador de migração local; não aplicada em Supabase nem no banco do proprietário.
+
+Implementados categoria por ID, metadados de faixa, regras gerais/específicas, cálculo por aniversário, assinatura dos critérios, manutenção administrativa, seletores/filtros dinâmicos e preservação de histórico por IDs/snapshots. As categorias originais mantêm idades livres inicialmente. Seção de registros anteriores recolhida, sem ocultar possibilidade de manutenção. Atualizados guias/contratos locais, com descrições antigas marcadas como históricas.
+
+Verificações novas: 357/357 testes passaram; build web e prisma validate passaram; cliente Prisma regenerado. Typecheck API apresenta apenas os dois erros anteriores saveVideoTecnica/processarComunicadosTecnicas ausentes no PrismaRepository. Novos testes cobrem CRUD, limites, sobreposição, aniversário, regras de fallback, inativação, autorização, rollback, concorrência, preservação da migração e histórico após renomeação/saída da faixa. Ajustados testes que esperavam catálogo fixo e testes históricos de migração que inadvertidamente aplicavam também versões futuras. Primeira execução focada encontrou expectativas antigas e um número errado de placeholders na fixture de migração; corrigidos. Não tratados como falhas do banco real.
+
+Chrome isolado com API real de teste, autenticação/CSRF ativos e SQLite em memória conferiu 1440/390px: criar categoria/faixa, salvar geral e intervalos, rejeitar sobreposição, refletir renomeação no seletor e excluir faixa sem uso. Auxiliar inicial precisou corrigir serialização de DOM, seletor com aspas e origem local para CSRF; proteção do produto não foi afrouxada. Capturas inspecionadas, sem overflow. Incluída conferência de falha de consulta de regras e retry. Prévias fictícias sem senha regeneradas; continuam sem persistência.
+
+Sem PostgreSQL externo/advisors locais (não há banco PostgreSQL local de teste), seed real, acesso a credenciais, commit, push ou implantação. A mudança aguarda validação do usuário conforme AGENTS; não apresentar testes locais como validação online.
+
+### Aprovação e simplificação antes do commit
+
+O usuário disse “pode commitar” e, durante a seleção, corrigiu explicitamente: “pode remover a ordem de exibição, pedi para retirar, e commitar as fotos nas presenças”. A interpretação anterior de deixar o campo pendente foi corrigida. Removido dos formulários de categoria e faixa, com posição final automática calculada no servidor na mesma transação; edição mantém posição e movimentação de categoria acrescenta ao final do destino. Campo opcional no contrato por compatibilidade; valor manual não reordena cadastros.
+
+Validação adicional nova: teste HTTP de posições automáticas, concorrência e preservação dos itens anteriores passou; suíte completa com fotos passou 358/358 e build web passou. Chrome com API real/SQLite em memória verificou ausência do campo nos dois formulários em 1440/390px, salvamento, regras, edição e exclusão. Typecheck API continua somente com os dois erros anteriores de vídeos. Uma cópia isolada dos arquivos selecionados para o primeiro commit passou 357/357 testes, sem depender das alterações de fotos. Separação em dois commits coesos: graduação com organização automática e fotos dos confirmados. Sem nova alteração de schema além da migração já preparada, sem publicação ou escrita online. Portfólio alheio permanece fora.
+
 ## Sincronização do notebook com o GitHub solicitada — 05/12/2026
 
 Depois da explicação de arquitetura, o proprietário pediu: “antes de qualquer coisa, publique o código para manter as versões do git e do note iguais”. A solicitação autoriza o checkpoint do estado atual do Tatame, incluindo os trabalhos locais e suas limitações já explicadas. Não é autorização de implantação manual, alteração de hospedagem, migração online, merge ou retomada funcional da automação de vídeos pausada.
