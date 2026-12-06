@@ -1,10 +1,70 @@
 # Processo
 
+## Sincronização do notebook com o GitHub solicitada — 05/12/2026
+
+Depois da explicação de arquitetura, o proprietário pediu: “antes de qualquer coisa, publique o código para manter as versões do git e do note iguais”. A solicitação autoriza o checkpoint do estado atual do Tatame, incluindo os trabalhos locais e suas limitações já explicadas. Não é autorização de implantação manual, alteração de hospedagem, migração online, merge ou retomada funcional da automação de vídeos pausada.
+
+Conferidos AGENTS, branch codex/evolucao-tatame e origin Cleitonpirola/academia-jiu-jitsu. Fetch confirmou HEAD e remoto em 57eb2fb, sem divergência. Revisados alterações e arquivos novos do Tatame; seleção explícita com 58 arquivos inclui código, testes, migrações locais 22/23/24, duas migrações PostgreSQL preparadas, documentação e guia PDF existente. Portfólio alheio, bancos/dados, segredos, ambientes, dependências e auxiliares ignorados ficam fora. Índice estava vazio. Busca de padrões de chaves/token/URL de conexão nos textos selecionados não encontrou ocorrência; nenhum segredo lido ou solicitado.
+
+Verificações novas desta rodada: npm test passou 343/343; npm run build:web passou; npx prisma validate passou; npm run build:api regenerou o cliente e falhou exclusivamente pelos dois erros já conhecidos de saveVideoTecnica/processarComunicadosTecnicas ausentes no PrismaRepository. Rascunho preservado e limitação explicitada no checkpoint, sem corrigir ou concluir recurso pausado. Guia PDF existente mantido na edição de 30/11, sem nova geração ou revisão visual nesta rodada. Sem teste PostgreSQL externo, envio de e-mail, seed ou escrita de dados reais.
+
+Preparado checkpoint descritivo com as limitações no corpo do commit e envio normal à mesma branch. Conferir o resultado do envio e a igualdade de hashes local/remoto na entrega. Tag v1.0.0 permanece em d228c245e3c66610ecc869dc458b5c88beb6de87. As menções anteriores a ausência de commit registram o estado histórico de cada etapa, não uma autorização para omitir trabalhos deste checkpoint.
+
+## Controle anual de matrículas e trancamentos — 05/12/2026
+
+Usuário pediu entradas por mês/ano e matrículas trancadas. Após pergunta de escopo, escolheu considerar todo Inativo como trancado, registrando a data da mudança. Consultados Git, AGENTS e processo; preservados trabalhos anteriores, inclusive agenda, menus, vídeos pausados e portfólio alheio. Supabase/PostgreSQL e React consultados; documentação oficial atual conferida. Supabase CLI gerou o identificador local da migração, integrado ao catálogo Prisma do projeto, sem executar DDL online.
+
+Implementados histórico transacional nas duas persistências, projeção administrativa agregada, gráfico anual/seletor e tabela recolhível na Visão geral. Campos financeiros e estados de turma preservados. Inativos legados sem data aparecem como lacuna; retorno é contado separado de entrada. API não divulga nomes ou eventos individuais. Reenvios não duplicam mudanças e falhas revertem cadastro/evento juntos.
+
+Resultados novos: 343/343 testes passaram (11 novos); build web, schema Prisma e regeneração do cliente aprovados. O teste inicial de permissão usava token com comprimento incorreto e responsável sem dependente habilitado; fixtures corrigidas, sem afrouxar autenticação. Typecheck API continua com apenas os dois erros anteriores de métodos Prisma de vídeos pausados. Não apresentar build global como aprovado. A primeira execução Chrome isolada não iniciou por Crashpad; nova execução autorizada pela revisão automática usou perfil temporário. Captura estreita inicial tinha viewport mínimo de 504; Emulation posterior conferiu exatamente 390, sem overflow. Chrome conferiu renderização desktop/mobile, tabela recolhida/expandida, ano e recuperação de falha, com respostas fictícias. Capturas inspecionadas. Não houve teste PostgreSQL externo, alteração dos cadastros reais, publicação, commit ou push. Entrega aguarda validação conforme AGENTS.
+
 ## Commit aprovado da lista vertical de confirmados — 30/11/2026
 
 Após receber a lista em coluna única, recolhida e expansível, usuário respondeu **gostei, pode commitar**. A aprovação cobre esse resultado e a implementação de Confirmados necessária para funcionar: projeção mínima de nomes no portal, seletor compartilhado, componente nos cartões de aluno/professor, estilos e cinco testes HTTP. Revisados diff, branch codex/evolucao-tatame e remoto Cleitonpirola/academia-jiu-jitsu. A seleção foi montada sobre 502649d, mantendo fora grade automática/migrações, menus, guia/PDF, dados fictícios, portfólio e automação de vídeos pausada.
 
 Verificação nova da seleção isolada: 322/322 testes passaram e npm run build aprovou typecheck de API/web e build Vite. Dependências instaladas foram reutilizadas; o pacote compartilhado corresponde ao selecionado. Esta execução não substitui nem repete como novos os resultados de 332 testes da árvore completa com outros trabalhos. Sem validação externa PostgreSQL, nova conferência interativa, implantação, merge ou alteração de versão/tag. Preparados commit descritivo e push normal somente do conjunto aprovado. Outras mudanças locais preservadas.
+
+## Confirmados em coluna única recolhível — 30/11/2026
+
+Compilação web (TypeScript e Vite), regeneração da prévia e conferência estática de início recolhido/resumo/nomes aprovadas nesta rodada; git diff --check passou. Sem nova conferência interativa de navegador.
+
+Usuário rejeitou nomes lado a lado e pediu lista vertical que expande ao clicar. Alterado somente o grid de participantes para uma coluna em todas as larguras; disclosure compartilhado continua recolhido por padrão e com rolagem para listas longas. Removida a abertura automática que existia apenas no auxiliar de prévia, para a demonstração refletir o comportamento real. Sem alteração de API, dados ou permissões; sem commit/publicação. Verificação desta rodada limitada à interface e à prévia; não apresentar os 332 testes anteriores como nova execução.
+
+## Check-ins fictícios no almoço para consulta — 30/11/2026
+
+Usuário pediu alguns alunos confirmados no treino de almoço já cadastrado para conferir a lista pelo perfil de aluno. Confirmados servidor local SQLite e encontro almoco de 30/11, 12h–13h. Criados Ana Teste, Bruno Teste, Carla Teste e Diego Teste com endereços fictícios em example.invalid e quatro check-ins no encontro existente, em transação com backup SQLite consistente anterior. Nenhuma presença, mensalidade ou conta de login criada; cadastros anteriores não substituídos. Quantidades e integridade referencial conferidas. Auxiliar idempotente, backup e manifesto ficam ignorados em .test-output/confirmados-almoco-20261130; nenhum dado de teste versionado.
+
+O banco local ainda estava na migração 22 e o servidor anterior não foi encerrado pelo Codex. Para carregar a projeção nova da lista, proprietário deve reiniciar npm run dev e atualizar o Chrome; a migração 23 será tratada pelo fluxo normal de inicialização já implementado. Não houve migração manual, alteração do banco online, novo teste geral, commit ou push nesta preparação.
+
+## Participantes para alunos e professores — 30/11/2026
+
+Resultados desta rodada: 332/332 testes passaram; build web (TypeScript da interface e Vite), conferência de renderização estática do disclosure e git diff --check passaram. O typecheck da API continua com somente as duas pendências anteriores da implementação Prisma de vídeos pausada. Não apresentar esse comando como aprovado. Sem commit/push/publicação; validação visual no navegador ainda pendente.
+
+Após confirmação explícita do público, extraído seletor de confirmados para pacote compartilhado e acrescentada projeção de nomes ao portal. Cartões de aluno e professor usam disclosure nativo Confirmados, com contador e estados de lista vazia/indisponível. Ausências e previsões não são apresentadas como participação; a deduplicação usa ID apenas internamente. Dados de terceiros limitados a nome. Atualização reaproveita leitura existente; não houve migração ou escrita externa. Foram acrescentadas cinco verificações HTTP para minimização de dados, alterações de check-in, horários/ausências, passado/cancelamento e responsável. A primeira fixture do responsável tinha espaço no e-mail gerado a partir do nome, corrigido sem mudar produto. Resultados finais registrados na entrega; não confundir renderização estática com teste de navegador.
+
+## Grade automática sem publicação manual — 30/11/2026
+
+Implementados planejador compartilhado e reconciliação transacional em SQLite/Prisma, com janela móvel de 60 dias. Gravação de turma e materialização são atômicas; consultas autenticadas da agenda e dos portais renovam a janela. Marcador interno Aula.automatica preserva encontros antigos e diferencia os geridos pela grade. Removidos botão/formulário manuais, mantidos grade e extra. Documentação/guia/PDF atualizados, indicando que a entrega permanece local; PDF continua com oito páginas, texto extraído e páginas alteradas renderizadas/conferidas.
+
+Execuções novas: 327 testes passaram, incluindo dez novos de geração, idempotência/concorrência, ativação, cancelamento, preservação, rollback, check-in do aluno e virada de período. A primeira suíte encontrou expectativas antigas do catálogo até versão 21 e snapshot que pressupunha coluna id em toda tabela; foram adaptados ao catálogo atual e ordenação pela primeira coluna, mantendo comparação de dados. Compilação web e validação Prisma passaram; cliente Prisma regenerado. Renderização estática confirmou a retirada do botão, preservação da agenda e acesso à grade. git diff --check passou. Sem validação visual/interativa nova do navegador e sem teste PostgreSQL externo.
+
+Typecheck global permanece bloqueado somente pelas duas pendências anteriores em PrismaRepository: saveVideoTecnica/processarComunicadosTecnicas da automação de vídeos pausada. Essas funções não foram implementadas/ocultadas; não apresentar o build completo como aprovado. Migração SQLite 23 e PostgreSQL preparadas, sem alteração do banco online. CLI Supabase gerou o nome local da migração em diretório temporário; DDL inserido no catálogo Prisma existente. Nenhum envio de mensagens ou alteração de credencial. Mudanças anteriores e portfólio preservados; sem commit, push ou publicação até validação explícita.
+
+## Clareza do botão de publicação e nova dúvida — 30/11/2026
+
+Após aprovação do novo nome, ajustados somente textos de GradeForm/AulasPage: Publicar treino da grade no acionador e título, explicação por data, Publicar treino/Publicando e estados já publicados. TypeScript da interface passou nesta rodada; não repetir os 27 testes anteriores como execução nova. Durante a documentação, proprietário questionou por que cadastrar a grade não disponibiliza os treinos automaticamente. Esclarecido o comportamento manual atual e proposta a eliminação dessa etapa; automação ainda não implementada. Nenhum dado, API, banco, commit, push ou publicação alterado. Preservadas mudanças anteriores.
+
+## Área administrativa única de treinos — 30/11/2026
+
+Usuário aprovou reunir Turmas/Aulas em Treinos. Alterados App, AulasPage e TurmasPage: uma entrada em cada navegação, agenda inicial, Gerenciar grade e Voltar aos treinos, com destaque ativo derivado da página interna. Mantidos recursos necessários separados por tela e operações de publicação/chamada. Documentação funcional, arquitetura, README e registros atualizados. Build web (TypeScript e Vite) passou, assim como os 27 testes existentes de apps/web. Conferência de renderização com React DOM Server passou para ambas as navegações, agenda e grade; a primeira execução do auxiliar não usou o tsconfig JSX da interface e foi corrigida para executar com essa configuração. Não houve teste visual/interativo de navegador nesta rodada, teste externo, migração ou alteração de dados. Código parcial de vídeos, guia anterior, menu do aluno e portfólio preservados. Sem commit, push ou publicação antes da validação explícita do resultado.
+
+## Menu compacto na área do aluno — 30/11/2026
+
+StudentPortal e estilos receberam menu recolhido no cabeçalho, agenda inicial com novo título e saudação compacta. Mantidos os destinos e filtros anteriores, contador de comunicados, acesso familiar e regras das operações. Usado details/summary nativo, com fechamento por seleção, clique/foco fora e Escape; ouvintes removidos no desmontar. README, acesso do aluno, prompts, revisão e retomada atualizados. Compilação web final (TypeScript da interface e Vite) e git diff --check passaram após os ajustes de CSS. A conferência do navegador não executou os cenários: navegador interno não alcançou localhost e controle do Chrome foi interrompido por não identificar a URL com segurança. Harness com respostas fictícias ficou apenas em .test-output; não apresentar os cenários como aprovados. Nenhum dado externo alterado. Preservados guia anterior, portfólio alheio e automação de vídeos parcial/pausada. Sem commit/push/publicação até validação explícita.
+
+## Guia de funcionalidades para consulta — 29/11/2026
+
+Criados guia Markdown e PDF para revisão do proprietário, com papéis de Vercel/Supabase/Resend/GitHub, perfis, agenda, chamada, financeiro, graduação, comunicados e biblioteca. README ganhou links. Conteúdo distingue configuração real do Drive, domínio de e-mail e recursos planejados; comunicados automáticos de vídeos permanecem incompletos, locais e pausados. PDF de oito páginas gerado a partir do Markdown com ReportLab, texto extraído com pypdf, páginas renderizadas com Poppler e inspecionadas visualmente. Corrigida a largura do cabeçalho Ordem na tabela final. Referências locais e links clicáveis conferidos, busca de padrões de credenciais sem ocorrência e git diff --check aprovado. Revisão documental não equivale a novos testes funcionais ou validação externa; testes da aplicação não foram repetidos. Sem alteração de código, credencial, serviço ou dados; sem commit/push até aprovação do conjunto.
 
 ## Conferência GitHub após login manual — 28/11/2026
 

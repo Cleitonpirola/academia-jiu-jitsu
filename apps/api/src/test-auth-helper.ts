@@ -23,5 +23,6 @@ export function createApp(repo: SqliteRepository, options: Parameters<typeof rea
     .run(ADMIN_INICIAL_ID, 'Administrador de teste', 'admin@teste.invalid', 'admin', null, 'fixture-sem-login-por-senha', null, null, '2026-01-01T00:00:00.000Z');
   repo.db.prepare('INSERT OR IGNORE INTO Sessao (id,usuarioId,tokenHash,credencialHash,expiraEm,criadoEm) VALUES (?,?,?,?,?,?)')
     .run('00000000-0000-4000-8000-000000000002', ADMIN_INICIAL_ID, tokenHash(token), tokenHash('fixture-sem-login-por-senha'), '2099-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z');
-  return realCreateApp(repo, options);
+  // Cenários históricos desta fixture publicam encontros explicitamente. A suíte da agenda usa true.
+  return realCreateApp(repo, {agendaAutomatica:false,...options});
 }

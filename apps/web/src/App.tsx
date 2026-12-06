@@ -5,7 +5,7 @@ import { ConfiguracoesPage } from './pages/ConfiguracoesPage';
 import { ComunicadosPage } from './pages/ComunicadosPage';
 import { GraduacoesPage } from './pages/GraduacoesPage';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Video, LayoutDashboard, Settings, Award, Megaphone, Users, CreditCard, DollarSign, CalendarCheck, CalendarDays, Clock3, Sparkles, ArrowUpRight, X, RotateCw, CheckCircle2, Activity, ChevronRight } from 'lucide-react';
+import { Video, LayoutDashboard, Settings, Award, Megaphone, Users, CreditCard, DollarSign, CalendarCheck, CalendarDays, Sparkles, ArrowUpRight, X, RotateCw, CheckCircle2, Activity, ChevronRight } from 'lucide-react';
 import { MonthPicker, Button } from './components';
 import { api, today } from './lib';
 import { StoreContext } from './store';
@@ -20,13 +20,14 @@ import { TurmasPage } from './pages/TurmasPage';
 import { AulasPage } from './pages/AulasPage';
 import { DebitosPage } from './pages/DebitosPage';
 import type { UsuarioView } from '@tatame/shared';
-const navigation=[{id:'dashboard',label:'Visão geral',icon:LayoutDashboard},{id:'alunos',label:'Alunos',icon:Users},{id:'graduacoes',label:'Regras de graduação',icon:Award},{id:'turmas',label:'Turmas',icon:CalendarDays},{id:'aulas',label:'Aulas',icon:Clock3},{id:'tecnicas',label:'Técnicas da semana',icon:Video},{id:'mensalidades',label:'Mensalidades',icon:DollarSign},{id:'debitos',label:'Débitos',icon:CreditCard},{id:'comunicados',label:'Comunicados',icon:Megaphone},{id:'ranking',label:'Ranking',icon:Award},{id:'presencas',label:'Presenças',icon:CalendarCheck},{id:'inteligencia',label:'Inteligência',icon:Sparkles},{id:'configuracoes',label:'Configurações',icon:Settings}];
+const navigation=[{id:'dashboard',label:'Visão geral',icon:LayoutDashboard},{id:'alunos',label:'Alunos',icon:Users},{id:'graduacoes',label:'Regras de graduação',icon:Award},{id:'aulas',label:'Treinos',icon:CalendarDays},{id:'tecnicas',label:'Técnicas da semana',icon:Video},{id:'mensalidades',label:'Mensalidades',icon:DollarSign},{id:'debitos',label:'Débitos',icon:CreditCard},{id:'comunicados',label:'Comunicados',icon:Megaphone},{id:'ranking',label:'Ranking',icon:Award},{id:'presencas',label:'Presenças',icon:CalendarCheck},{id:'inteligencia',label:'Inteligência',icon:Sparkles},{id:'configuracoes',label:'Configurações',icon:Settings}];
 const requiredResources: Record<string, Resource[]> = {
   dashboard: ['dashboard', 'alunos', 'mensalidades'], alunos: ['alunos'],
   tecnicas: [], ranking: [], graduacoes: [], configuracoes: [], comunicados: ['alunos'], debitos: [], mensalidades: ['mensalidades', 'alunos'], presencas: ['alunos','aulas'], inteligencia: [], turmas: ['turmas', 'alunos'], aulas: ['aulas', 'turmas'],
 };
 export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLogout: () => void }) {
   const [page,setPage]=useState('dashboard');const [month,setMonth]=useState(today().slice(0,7));
+  const navigationPage=page==='turmas'?'aulas':page;
   const [data,setData]=useState(initialData);const [resourceStatus,setResourceStatus]=useState(initialResourceStatus);
   const [toast,setToast]=useState('');const [revision,setRevision]=useState(0);const [studentForm,setStudentForm]=useState(false);const [paymentStudent,setPaymentStudent]=useState('');
   const loadId=useRef(0);
@@ -77,9 +78,9 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
         </a>
         <div className="sidebar-label">ESPAÇO DA ACADEMIA</div>
         <nav aria-label="Navegação principal">
-          {navigation.map(({id,label,icon:Icon})=><button key={id} className={page===id?'nav-item active':'nav-item'} onClick={()=>goto(id)} aria-current={page===id?'page':undefined}>
+          {navigation.map(({id,label,icon:Icon})=><button key={id} className={navigationPage===id?'nav-item active':'nav-item'} onClick={()=>goto(id)} aria-current={navigationPage===id?'page':undefined}>
             <Icon size={20}/><span>{label}</span>
-            {id==='inteligencia'?<span className="new-tag">IA</span>:page===id?<ChevronRight size={16}/>:null}
+            {id==='inteligencia'?<span className="new-tag">IA</span>:navigationPage===id?<ChevronRight size={16}/>:null}
           </button>)}
         </nav>
         <div className="sidebar-bottom">
@@ -93,7 +94,7 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
       </aside>
       <div className="workspace">
         <header className="topbar">
-          <div className="breadcrumb">Academia <ChevronRight size={14}/><strong>{navigation.find(item=>item.id===page)?.label}</strong></div>
+          <div className="breadcrumb">Academia <ChevronRight size={14}/><strong>{navigation.find(item=>item.id===navigationPage)?.label}</strong>{page==='turmas'&&<><ChevronRight size={14}/><span>Gerenciar grade</span></>}</div>
           <div className="topbar-actions">
             <Button variant="ghost" onClick={onLogout} aria-label={`Sair da conta de ${usuario.nome}`}>Sair</Button>
             <span className={`env-badge ${data.health?'':'is-offline'}`}><i/>{data.health?(data.health.database==='supabase'?'Supabase conectado':'Banco local'):(resourceStatus.health.loading?'Conferindo conexão…':'Conexão indisponível')}</span>
@@ -109,8 +110,8 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
             {page==='graduacoes'&&<GraduacoesPage/>}
             {page==='comunicados'&&<ComunicadosPage/>}
             {page==='configuracoes'&&<ConfiguracoesPage/>}
-            {page==='turmas'&&<TurmasPage/>}
-            {page==='aulas'&&<AulasPage/>}
+            {page==='turmas'&&<TurmasPage onAgenda={()=>goto('aulas')}/>}
+            {page==='aulas'&&<AulasPage onGerenciarGrade={()=>goto('turmas')}/>}
             {page==='mensalidades'&&<PaymentsPage initialStudent={paymentStudent}/>}
             {page==='debitos'&&<DebitosPage/>}
             {page==='ranking'&&<RankingPage/>}{page==='tecnicas'&&<TecnicasPage/>}
@@ -124,7 +125,7 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
         </main>
       </div>
       <nav className="mobile-nav" aria-label="Navegação móvel">
-        {navigation.map(({id,label,icon:Icon})=><button key={id} aria-label={label} className={page===id?'active':''} onClick={()=>goto(id)}><Icon size={21}/><span>{label}</span></button>)}
+        {navigation.map(({id,label,icon:Icon})=><button key={id} aria-label={label} aria-current={navigationPage===id?'page':undefined} className={navigationPage===id?'active':''} onClick={()=>goto(id)}><Icon size={21}/><span>{label}</span></button>)}
       </nav>
       {toast&&<div className="toast" role="status"><CheckCircle2 size={20}/><span>{toast}</span><button aria-label="Fechar aviso" onClick={()=>setToast('')}><X size={17}/></button></div>}
       {studentForm&&<StudentForm onClose={()=>setStudentForm(false)}/>}

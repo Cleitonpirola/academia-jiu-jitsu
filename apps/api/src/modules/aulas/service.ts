@@ -9,7 +9,7 @@ function conflitoUnicidade(error: unknown) {
   return (error as { code?: string })?.code === 'P2002' || /UNIQUE constraint failed/.test(String(error));
 }
 
-export function createAulasService(repo: Repository) {
+export function createAulasService(repo: Repository, sincronizarAgenda: () => Promise<void> = async()=>{}) {
   const find = async (id: string) => {
     if (!z.string().uuid().safeParse(id).success) throw new HttpError(404, 'Aula não encontrada.');
     const aula = await repo.get('Aula', id);
@@ -61,6 +61,7 @@ export function createAulasService(repo: Repository) {
     },
     async list(query: unknown = {}) {
       const filter = filtroAulasSchema.parse(query);
+      await sincronizarAgenda();
       const [aulas, alunos, chamada, checkins, professores] = await Promise.all([repo.list('Aula'), repo.list('AulaAlunoPrevisto'), repo.list('PresencaAula'), repo.list('CheckinAula'), repo.list('AulaProfessor')]);
       return aulas.filter(aula => (!filter.dataInicio || aula.dataAula >= filter.dataInicio) && (!filter.dataFim || aula.dataAula <= filter.dataFim) &&
         (!filter.turmaId || aula.turmaId === filter.turmaId) && (!filter.situacao || aula.situacao === filter.situacao))

@@ -1,8 +1,46 @@
 # Registro de prompts
 
+## Publicar código para igualar notebook e GitHub — 05/12/2026
+
+Pedido explícito: “antes de qualquer coisa, publique o código para manter as versões do git e do note iguais”. Tratado como autorização de checkpoint e push normal do estado atual do projeto, preservando rascunhos como incompletos e excluindo portfólio alheio, dados e segredos. Não interpretado como pedido de implantação, mudança de banco ou implementação adicional. Resultado e verificações desta execução em PROCESSO.md; pendências em RETOMADA.md.
+
+## Matrículas mensais, anuais e trancamentos — 05/12/2026
+
+Pedidos: “Quero um controle de quantos alunos mensais entraram por mes, e que eu possa ter uma visão geral ano” e “e também de quantos pararam de treinar (matrículas trancadas)”. Resposta à definição de trancamento: “Considerar todo aluno ‘Inativo’ como matrícula trancada, registrando a data da mudança”.
+
+Decisão aplicada: manter contrato ativo/inativo, apresentar Inativo como matrícula trancada no contexto de aluno e registrar transições reais; não inferir datas antigas. Painel administrativo por ano/mês com entradas pela matrícula, trancamentos/retornos distintos e contagem atual separada. Sem alteração de mensalidades. Implementação e validação locais descritas em MATRICULAS.md; sem aprovação de commit ou publicação.
+
 ## Aprovação de commit dos confirmados — 30/11/2026
 
 Usuário: **gostei, pode commitar**, após o ajuste para nomes em coluna única, recolhidos e expansíveis ao clicar. Interpretado como validação do resultado de Confirmados e autorização de commit/push de sua implementação e documentação necessárias, conforme AGENTS.md. Não abrange agenda automática, menus, guia/PDF, dados de demonstração, portfólio, vídeos pausados ou implantação. Codex deve revisar/selecionar o conjunto, validar a versão selecionada e enviar à branch de trabalho, sem solicitar novamente a mesma autorização.
+
+## Confirmados verticais e recolhidos — 30/11/2026
+
+Usuário: **não gostei, quero vertical que encolhe, se eu clicar vai expandir**. Manter resumo clicável e mostrar nomes em coluna única, sem distribuição horizontal. Aplicar também à prévia estática, que antes abria automaticamente para demonstrar os nomes. Não inferir aprovação de commit/publicação ou de outros escopos pendentes.
+
+## Confirmados visíveis na aula — 30/11/2026
+
+Usuário pediu implementar pessoas confirmadas visíveis para saber quem estará na aula. Perguntado o público, respondeu **Alunos e professores — para todos saberem quem vai treinar**. Implementar nomes no cartão e contagem recolhida, compartilhando somente a projeção necessária e mantendo a diferença entre check-in e presença. Não altera o pedido anterior ainda em discussão de treino extra independente da turma, nem aprova commit/push/publicação. Preservar grade automática, menu compacto, guia e código pausado de vídeos.
+
+## Disponibilizar grade automaticamente — 30/11/2026
+
+Usuário respondeu **pode implementar** à proposta de retirar a publicação manual e disponibilizar os encontros ao salvar horários fixos. Implementar janela móvel de 60 dias, atualizada no acesso da agenda e portais, preservando histórico e registros de participação. Remover botão/janela manual e manter extras como criação direta por data. Autorização não abrange commit/push, migração/publicação online ou continuação da automação de vídeos pausada. Regras e janela comunicadas durante a implementação; nenhuma credencial solicitada.
+
+## Nome da publicação e pergunta sobre automação — 30/11/2026
+
+Usuário aprovou com **pode ser** renomear o botão para Publicar treino da grade. Textos locais ajustados. Na sequência perguntou se criar o treino já não deveria colocá-lo na grade, em vez de exigir publicação. Tratar como revisão do fluxo e explicar a distinção atual entre horário fixo e encontro publicado; não afirmar que a automação já existe nem inferir autorização de commit/publicação.
+
+## Reunir turmas e aulas em Treinos — 30/11/2026
+
+Após comparar as duas abas, usuário aprovou com **pode ser** a proposta de uma única opção Treinos: agenda principal, check-ins/chamada, acesso interno à configuração da grade e horários extras. Implementar a reorganização, preservando operações e dados. Aprovação da proposta não é aprovação de commit/push: apresentar resultado e verificações conforme AGENTS.md. Não retomar automação de vídeos nem incluir escopos anteriores em commit.
+
+## Menu recolhido e check-in inicial — 30/11/2026
+
+Usuário enviou capturas de celular/computador e pediu trocar Encontre seu próximo treino por **faça o seu check in abaixo**, recolher os menus em um canto expansível e priorizar check-in no início. Implementar navegação compacta no cabeçalho e saudação menor, preservando comunicados e permissões. Pedido não aprova commit/push/publicação nem retoma a automação de vídeos pausada. Guia documental anterior e código parcial preservados.
+
+## Guia de funcionalidades para revisão — 29/11/2026
+
+Usuário pediu: **faça um documento explicativo das funcionalidades pra eu sempre revisar**, após solicitar explicação sobre Vercel, Resend e Supabase. Preparar guia em português para proprietário/professores, com versão editável e PDF, acesso diário, rotinas por área e distinção entre recursos disponíveis, configurações externas pendentes e planos. O pedido não retoma a implementação pausada dos comunicados de vídeos, nem autoriza commit, push ou publicação. Preservar o código parcial e o portfólio alheio; não incluir credenciais.
 
 ## Confirmar organização e consolidar o diagnóstico — 28/11/2026
 

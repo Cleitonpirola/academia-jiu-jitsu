@@ -10,6 +10,16 @@ Cancelar o check-in remove a pessoa da lista na próxima consulta, desde que nã
 
 Implementação local, sem publicação online. Caso uma versão anterior da API não envie participantes, a interface informa indisponibilidade em vez de apresentar zero confirmado.
 
+## Agenda automática da grade — 30/11/2026
+
+Os treinos dos horários fixos ativos aparecem automaticamente para os próximos 60 dias. A consulta pelo aluno ou responsável também renova esse período, mesmo sem o professor abrir antes a agenda. O botão de check-in continua padrão no dia e antecipado em dias futuros. Limites, bloqueios financeiros, permissão do responsável, cancelamento do check-in e confirmação de presença continuam iguais. Esta mudança está local e ainda não foi publicada no endereço diário.
+
+## Menu compacto e check-in no início — 30/11/2026
+
+A área inicia na agenda, com o título **Faça o seu check-in abaixo** e saudação reduzida. Os oito destinos anteriores ficam no botão **Menu**, no canto superior, recolhido por padrão no computador e no celular. Em telas muito estreitas, Menu e Sair aparecem como ícones com nomes acessíveis. Escolher uma seção recolhe o painel; clicar fora, sair dele pelo foco ou pressionar Escape também fecha. Escape e seleção devolvem o foco ao acionador.
+
+O contador de comunicados pendentes permanece no acionador mesmo fechado, além do destaque já existente na página. Restrições financeiras, acesso familiar, cotas e regras de check-in não foram alterados. O menu só oferece as seções permitidas ao estado atual, como anteriormente. Implementação local aguardando validação; sem publicação.
+
 ## Check-in antecipado
 
 Na agenda do aluno e em **Presenças**, a faixa vai de segunda a domingo. Ao escolher outro dia dessa semana, o destaque muda para o botão escolhido. Use as setas para mudar de semana mantendo o mesmo dia, por exemplo, de uma quinta-feira para a quinta seguinte.

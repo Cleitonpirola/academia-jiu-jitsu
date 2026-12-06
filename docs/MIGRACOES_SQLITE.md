@@ -1,5 +1,9 @@
 # Migrações do banco local
 
+**Matrículas — 05/12/2026:** versão 24 cria EventoMatricula com tipos trancamento/reativacao, data civil, timestamp e referência imutável. FK para Aluno é opcional, SET NULL ao excluir, com índices de vínculo e data/tipo. Não altera os cadastros e não cria datas/eventos para inativos antigos. Teste v23→v24 conferiu preservação integral dos alunos, histórico vazio, índices, integridade e reaplicação sem mudanças. Versões 22/23 locais preservadas, sem renumeração. PostgreSQL equivalente preparado, com RLS; nenhuma aplicação no banco online. [Detalhes](MATRICULAS.md).
+
+**Agenda automática — 30/11/2026:** migração 23 acrescenta somente Aula.automatica, booleano interno com padrão falso. A versão 22 já existe localmente no trabalho pausado de vídeos e foi preservada. Registros anteriores não passam a ser gerenciados automaticamente. Novos encontros da grade recebem o marcador no repositório, na mesma transação de seus professores/previstos. Migrações verificadas em bancos temporários; a migração PostgreSQL correspondente permanece preparada, sem execução externa. Não renumerar a versão 22 já aplicada no banco local do proprietário.
+
 **Planos — 22/10/2026:** schema atual 6. `006_planos.sql` acrescenta PlanoAluno e LiberacaoAula, sem modificar as treze tabelas anteriores nem atribuir limites aos alunos. Backup antes da evolução; teste v5→v6 compara as treze tabelas e reabre plano/liberação persistidos. As menções a schema 5 ou anteriores abaixo são históricas. PostgreSQL equivalente preparado, ainda sem aplicação externa. Guia: [PLANOS.md](PLANOS.md).
 
 Implementado em 19/10/2026. O SQLite continua sendo o banco local do MVP. Não há transferência automática para Supabase nesta alteração.

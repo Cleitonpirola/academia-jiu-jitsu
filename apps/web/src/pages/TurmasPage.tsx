@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { CalendarDays, Clock3, Plus, Search, Users, UserRound, Pencil, Power, Trash2, List, X } from 'lucide-react';
+import { ArrowLeft, CalendarDays, Clock3, Plus, Search, Users, UserRound, Pencil, Power, Trash2, List, X } from 'lucide-react';
 import { DIAS_SEMANA, type TurmaInput, type TurmaView } from '@tatame/shared';
 import { useAcademia } from '../store';
 import { Badge, Button, Empty, Field, FormError, Modal, Person } from '../components';
@@ -76,7 +76,7 @@ function TurmaForm({ turma, onClose }: { turma?: TurmaView; onClose: () => void 
   </Modal>;
 }
 
-export function TurmasPage() {
+export function TurmasPage({ onAgenda }: { onAgenda: () => void }) {
   const { turmas, alunos, mutate } = useAcademia();
   const [search, setSearch] = useState('');
   const [situation, setSituation] = useState('');
@@ -111,7 +111,7 @@ export function TurmasPage() {
     finally { setBusy(false); }
   };
   return <>
-    <div className="page-heading"><div><div className="eyebrow">A ROTINA NO TATAME</div><h1>Turmas<span className="heading-dot">.</span></h1><p>Uma grade organizada, mais tempo para ensinar.</p></div><Button onClick={() => setEdit('new')}><Plus size={18}/>Nova turma</Button></div>
+    <div className="page-heading"><div><div className="eyebrow">CONFIGURAÇÃO DOS TREINOS</div><h1>Gerenciar grade<span className="heading-dot">.</span></h1><p>Organize as turmas, os professores e os horários fixos da semana.</p></div><div className="aula-heading-actions"><Button variant="secondary" onClick={onAgenda}><ArrowLeft size={17}/>Voltar aos treinos</Button><Button onClick={() => setEdit('new')}><Plus size={18}/>Nova turma</Button></div></div>
     <div className="turma-summary">
       <div className="card"><CalendarDays size={21}/><div><strong>{active.length}</strong><span>turmas ativas</span></div></div>
       <div className="card"><Clock3 size={21}/><div><strong>{active.reduce((total, turma) => total + turma.horarios.length, 0)}</strong><span>horários na semana</span></div></div>

@@ -18,7 +18,7 @@ it('preferência começa oculta e alternar não altera planos, saldos, débitos 
   const aulas=[];for(let i=0;i<2;i++){const a={id:randomUUID(),titulo:'Aula fictícia '+i,dataAula:today(),horaInicio:i?'18:00':'12:00',horaFim:i?'19:00':'13:00',professor:'Professor',origem:'grade' as const,origemHorarioId:randomUUID(),turmaId:null,turmaNome:null,situacao:'agendada' as const,motivoCancelamento:null,canceladaEm:null,criadoEm:now};await repo.createAula(a,[]);aulas.push(a);}
   await repo.saveCheckin(aulas[0].id,aluno.id,now);
   const tables=repo.db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT IN ('_tatame_migrations','PreferenciasAcademia') ORDER BY name").all().map(r=>String(r.name));
-  const snapshot=()=>tables.map(t=>repo.db.prepare(`SELECT * FROM "${t}" ORDER BY id`).all()),antes=snapshot();
+  const snapshot=()=>tables.map(t=>repo.db.prepare(`SELECT * FROM "${t}" ORDER BY 1`).all()),antes=snapshot();
   for(const exibirControlePlanos of [true,false]){
    const r=await request(app).put('/api/configuracoes/academia').send({exibirControlePlanos}).expect(200);assert.equal(r.body.exibirControlePlanos,exibirControlePlanos);assert.deepEqual(snapshot(),antes);
   }
@@ -44,7 +44,7 @@ it('migração 15 preserva todas as tabelas anteriores e não suspende nem recon
  const db=new DatabaseSync(':memory:');try{
   db.exec('PRAGMA foreign_keys=ON');migrateSqlite(db,undefined,sqliteMigrations.slice(0,14));
   const tables=db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name!='_tatame_migrations' ORDER BY name").all().map(r=>String(r.name));
-  const snapshot=()=>tables.map(t=>db.prepare(`SELECT * FROM "${t}" ORDER BY id`).all()),antes=snapshot();
+  const snapshot=()=>tables.map(t=>db.prepare(`SELECT * FROM "${t}" ORDER BY 1`).all()),antes=snapshot();
   assert.deepEqual(migrateSqlite(db,undefined,sqliteMigrations.slice(0,15)).applied,[15]);assert.deepEqual(snapshot(),antes);assert.equal(db.prepare('SELECT COUNT(*) n FROM PreferenciasAcademia').get()!.n,0);
   assert.deepEqual(migrateSqlite(db,undefined,sqliteMigrations.slice(0,15)).applied,[]);assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
  }finally{db.close();}

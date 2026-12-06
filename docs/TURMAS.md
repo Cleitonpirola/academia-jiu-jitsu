@@ -1,5 +1,13 @@
 # Turmas e grade fixa — entrega 1A
 
+## Horários com agenda automática — 30/11/2026
+
+Em **Treinos → Gerenciar grade**, salvar uma turma ativa já disponibiliza os encontros dos próximos 60 dias. Não é necessário publicar por data. O período é renovado nas consultas da agenda e do portal. Horários extras continuam sendo criados separadamente na agenda. Encontros antigos, editados individualmente ou com participação/cobrança não são sobrescritos; veja as [regras completas](AULAS.md#grade-automática--30112026). Implementação local, ainda sem publicação online.
+
+## Acesso pela área de treinos — 30/11/2026
+
+A navegação administrativa local agora reúne Turmas e Aulas em **Treinos**. Para configurar os horários fixos, entre em **Treinos → Gerenciar grade**; **Voltar aos treinos** retorna à agenda, onde ficam check-ins, chamada e horários extras. As operações de cadastro/edição/exclusão descritas abaixo permanecem iguais. Alteração ainda sem publicação e aguardando validação visual.
+
 **Publicada em 24/11/2026:** cidade opcional aprovada pelo usuário e enviada em `fd05301`, disponível no endereço diário com login direto pelo Tatame. Migração brasileira aplicada e dados históricos preservados. Formulário online conferido sem salvar alterações. A nota de pendência abaixo registra o estado anterior à aprovação. [Entrega completa](ACESSO_DEMONSTRACAO.md#cidade-publicada-e-conferida).
 
 ## Cidade opcional — 24/11/2026

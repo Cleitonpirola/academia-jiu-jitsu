@@ -4,8 +4,11 @@ import type { Turma, TurmaView, HorarioTurma, AlunoTurma } from '@tatame/shared'
 import type { Repository } from '../../repository.js';
 import { HttpError } from '../../http-error.js';
 import { turmaSchema } from './schema.js';
+import { today } from '../../domain.js';
+import { fimAgenda } from '../aulas/agenda-automatica.js';
 
-export function createTurmasService(repo: Repository) {
+export function createTurmasService(repo: Repository, sincronizarAgenda?: () => Promise<void>) {
+  const periodoAgenda=()=>{const inicio=today();return sincronizarAgenda?{inicio,fim:fimAgenda(inicio),timestamp:new Date().toISOString()}:undefined;};
   const find = async (id: string): Promise<Turma> => {
     if (!z.string().uuid().safeParse(id).success) throw new HttpError(404, 'Turma não encontrada.');
     const turma = await repo.get('Turma', id);
@@ -52,17 +55,18 @@ export function createTurmasService(repo: Repository) {
         const old = existingLinks.find(link => link.alunoId === alunoId);
         return { id: old?.id ?? randomUUID(), turmaId: turma.id, alunoId, criadoEm: old?.criadoEm ?? timestamp };
       });
-      await repo.saveTurma(turma, horarios, alunos, !previous);
+      await repo.saveTurma(turma, horarios, alunos, !previous,periodoAgenda());
       return view(turma, horarios, alunos);
     },
     async setSituation(id: string, situacao: Turma['situacao']) {
-      await find(id);
-      await repo.update('Turma', id, { situacao, atualizadoEm: new Date().toISOString() });
+      const turma=await find(id);
+      const [horarios,vinculos]=await Promise.all([repo.list('HorarioTurma'),repo.list('AlunoTurma')]);
+      await repo.saveTurma({...turma,situacao,atualizadoEm:new Date().toISOString()},horarios.filter(h=>h.turmaId===id),vinculos.filter(v=>v.turmaId===id),false,periodoAgenda());
       return detail(id);
     },
     async remove(id: string) {
       await find(id);
-      await repo.removeTurma(id);
+      await repo.removeTurma(id,periodoAgenda());
     },
   };
 }

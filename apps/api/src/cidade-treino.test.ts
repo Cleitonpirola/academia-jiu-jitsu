@@ -68,9 +68,9 @@ it('migra a grade e a aula antigas com cidade vazia e conserva todos os dados an
     db.prepare('INSERT INTO Aula(id,titulo,dataAula,horaInicio,horaFim,professor,origem,origemHorarioId,turmaId,turmaNome,situacao,criadoEm) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)').run(randomUUID(), 'Aula antiga', '2026-10-19', '12:00', '13:00', 'Mestre', 'grade', horarioId, turmaId, 'Turma antiga', 'agendada', '2026-01-01');
     const anteriorHorario = db.prepare('SELECT * FROM HorarioTurma').get();
     const anteriorAula = db.prepare('SELECT * FROM Aula').get();
-    assert.deepEqual(migrateSqlite(db).applied, [21]);
+    assert.deepEqual(migrateSqlite(db).applied, sqliteMigrations.filter(m=>m.version>20).map(m=>m.version));
     assert.deepEqual({ ...db.prepare('SELECT * FROM HorarioTurma').get() }, { ...anteriorHorario, cidade: null });
-    assert.deepEqual({ ...db.prepare('SELECT * FROM Aula').get() }, { ...anteriorAula, cidade: null });
+    assert.deepEqual({ ...db.prepare('SELECT * FROM Aula').get() }, { ...anteriorAula, cidade: null, automatica: 0 });
     assert.deepEqual(migrateSqlite(db).applied, []);
     assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(), []);
   } finally { db.close(); }

@@ -1,3 +1,4 @@
+import { matriculasRouter } from './modules/matriculas/routes.js';
 import {equipeRouter,fotoPropriaRouter} from './modules/equipe/routes.js';
 import {tecnicasAdminRouter} from './modules/tecnicas/routes.js';
 import { configurarVideosDrive, type VideosDrive } from './modules/tecnicas/drive.js';
@@ -24,14 +25,16 @@ import {arquivosRouter} from './modules/arquivos/routes.js';
 import { calculateAnalytics } from './modules/analytics/service.js';
 import { turmasRouter } from './modules/turmas/routes.js';
 import { aulasRouter } from './modules/aulas/routes.js';
+import { sincronizadorAgenda } from './modules/aulas/agenda-automatica.js';
 import { authModule, protectWrites } from './modules/auth/routes.js';
 import type { EmailRecuperacao } from './modules/auth/recuperacao.js';
 import { portalRouter } from './modules/auth/portal.js';
 import { planosRouter } from './modules/planos/routes.js';
 import { debitosRouter } from './modules/planos/debitos-routes.js';
 const fold = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-export function createApp(repo: Repository, options: { apiKey?: string; analyticsUrl?: string; localAdmin?: boolean; serveFrontend?:boolean;arquivos?:Arquivos; emailRecuperacao?:EmailRecuperacao; videosDrive?:VideosDrive } = {}) {
+export function createApp(repo: Repository, options: { apiKey?: string; analyticsUrl?: string; localAdmin?: boolean; serveFrontend?:boolean;arquivos?:Arquivos; emailRecuperacao?:EmailRecuperacao; videosDrive?:VideosDrive; agendaAutomatica?:boolean } = {}) {
   const app = express();
+  const sincronizarAgenda=options.agendaAutomatica===false?undefined:sincronizadorAgenda(repo);
   const arquivos=options.arquivos??configurarArquivos(process.env);
   app.locals.arquivos=arquivos;
   app.locals.videosDrive = options.videosDrive ?? configurarVideosDrive(process.env);
@@ -45,9 +48,10 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
   app.use('/api/equipe',equipeRouter(repo));
   app.use('/api/perfil',fotoPropriaRouter(repo));
   app.use('/api/graduacoes',graduacoesRouter(repo,auth.requireAdmin));
-  app.use('/api/portal', portalRouter(repo));
-  app.use('/api/responsavel', responsavelRouter(repo));
+  app.use('/api/portal', portalRouter(repo,false,sincronizarAgenda));
+  app.use('/api/responsavel', responsavelRouter(repo,sincronizarAgenda));
   app.use('/api', auth.requireAdmin);
+  app.use('/api/matriculas', matriculasRouter(repo));
   app.use('/api/armazenamento',arquivosRouter(arquivos));
   app.use('/api/tecnicas',tecnicasAdminRouter(repo));
   app.use('/api/comunicados',comunicadosEquipeRouter(repo));
@@ -152,8 +156,8 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
     const row=await repo.insert('Analise',{id:randomUUID(),pergunta,resposta:answer,modelo:model,usuario:'Administrador local',metricas:JSON.stringify(snapshot),criadoEm:new Date().toISOString()});
     res.status(201).json(row);
   });
-  app.use('/api/turmas',turmasRouter(repo));
-  app.use('/api/aulas',aulasRouter(repo));
+  app.use('/api/turmas',turmasRouter(repo,sincronizarAgenda));
+  app.use('/api/aulas',aulasRouter(repo,sincronizarAgenda));
   app.use('/api',(_req,_res,next)=>next(new HttpError(404,'Rota não encontrada.')));
   const dist=resolve('apps/web/dist');
   if(options.serveFrontend!==false && existsSync(dist)) { app.use(express.static(dist)); app.get('/{*path}',(_req,res)=>res.sendFile(resolve(dist,'index.html'))); }

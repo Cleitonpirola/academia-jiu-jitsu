@@ -29,6 +29,7 @@ model Aluno {
   responsabilidadeTransferidaEm String?
   responsaveis ResponsavelAluno[]
   eventosAcesso EventoAcessoAluno[]
+  eventosMatricula EventoMatricula[]
   estadoGraduacao EstadoGraduacao?
   eventosGraduacao EventoGraduacao[]
   comunicados ComunicadoAluno[]
@@ -132,6 +133,7 @@ model AlunoTurma {
   @@index([alunoId])
 }
 model Aula {
+  automatica         Boolean @default(false)
   id                 String @id @default(uuid()) @db.Uuid
   titulo             String
   dataAula           String
@@ -216,6 +218,7 @@ model Usuario {
   comunicadosRecebidos ComunicadoAluno[] @relation("destinatario")
   comunicadosEnviados ComunicadoAluno[] @relation("autor")
   lotesComunicados LoteComunicado[]
+  notificacoesTecnicas NotificacaoTecnica[]
   eventosGraduacao EventoGraduacao[]
 }
 model RecuperacaoSenha {
@@ -441,7 +444,16 @@ model VideoTecnica {
  publicado Boolean @default(false)
  criadoEm String
  atualizadoEm String
+ notificacao NotificacaoTecnica?
  @@index([semana])
+}
+model NotificacaoTecnica {
+ videoId String @id @db.Uuid
+ video VideoTecnica @relation(fields:[videoId],references:[id],onDelete:Cascade)
+ autorId String @db.Uuid
+ autor Usuario @relation(fields:[autorId],references:[id],onDelete:Restrict)
+ criadoEm String
+ processadoEm String?
 }
 model AcessoTecnicas {
  id String @id @db.Uuid
@@ -451,4 +463,16 @@ model AcessoTecnicas {
  liberadoPor Usuario @relation(fields:[liberadoPorId],references:[id],onDelete:Restrict)
  atualizadoEm String
  @@index([liberadoPorId])
+}
+
+model EventoMatricula {
+  id String @id @default(uuid()) @db.Uuid
+  alunoId String? @db.Uuid
+  aluno Aluno? @relation(fields: [alunoId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  referenciaAluno String @db.Uuid
+  tipo String
+  dataEvento String @db.VarChar(10)
+  criadoEm String
+  @@index([alunoId])
+  @@index([dataEvento,tipo])
 }

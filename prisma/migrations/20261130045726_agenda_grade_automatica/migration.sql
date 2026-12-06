@@ -1,0 +1,1 @@
+ALTER TABLE "Aula" ADD COLUMN "automatica" BOOLEAN NOT NULL DEFAULT false;

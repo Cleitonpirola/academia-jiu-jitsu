@@ -16,7 +16,7 @@ import { editarPerfilSchema } from './perfil.js';
 import { verifyPassword } from './password.js';
 import { contextoEvolucao, progressoGraduacao } from '../graduacoes/evolucao.js';
 
-export function portalRouter(repo: Repository, responsavel=false) {
+export function portalRouter(repo: Repository, responsavel=false, sincronizarAgenda:()=>Promise<void>=async()=>{}) {
   const router = Router({mergeParams:true});
   const tentativasEmail=new Map<string,{total:number;ate:number}>();
   const alunoId=(res: import('express').Response):string=>res.locals.portalAlunoId;
@@ -80,6 +80,7 @@ export function portalRouter(repo: Repository, responsavel=false) {
     const mensalidades = await repo.list('Mensalidade');
     const bloqueio = aluno.bolsista ? null : bloqueioFinanceiro(mensalidades, id);
     if (bloqueio) { res.json(bloqueio); return; }
+    await sincronizarAgenda();
     const [aulas, checkins, chamada, antigas, planos, liberacoes, todosDebitos, config] = await Promise.all([repo.list('Aula'), repo.list('CheckinAula'), repo.list('PresencaAula'), repo.list('Presenca'), repo.list('PlanoAluno'), repo.list('LiberacaoAula'),repo.list('DebitoAula'),repo.get('ConfiguracaoAcademia','principal')]);
     const debitos=todosDebitos.filter(item=>item.alunoId===id), condicoes=config ?? condicoesPadrao;
     const participacao=new Map<string,{checkins:CheckinAula[];chamada:PresencaAula[]}>();

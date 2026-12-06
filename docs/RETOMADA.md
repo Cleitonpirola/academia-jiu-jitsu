@@ -1,10 +1,62 @@
 # Ponto de retomada do Tatame
 
+## Checkpoint autorizado antes da decisão de hospedagem — 05/12/2026
+
+Proprietário solicitou publicar o código para manter notebook e GitHub iguais. Preparado checkpoint do estado local do Tatame na branch codex/evolucao-tatame, com menu compacto, área Treinos, agenda automática, controle de matrículas, testes/migrações e documentação/guia. Incluído rascunho de comunicados de vídeos exatamente como trabalho incompleto e pausado. Seleção exclui portfólio alheio, segredos, banco local e auxiliares ignorados. Resultado de commit/push deve ser confirmado na entrega desta rodada; instruções anteriores de aguardar aprovação para esses conjuntos passam a ser histórico da etapa anterior.
+
+Validação nova: 343 testes, build web e schema Prisma aprovados; cliente regenerado. Build da API falhou apenas pelas duas pendências conhecidas saveVideoTecnica/processarComunicadosTecnicas em PrismaRepository. Não alegar build completo aprovado nem concluir o rascunho sem novo escopo. Guia PDF preservado na edição de 30/11, sem nova revisão visual. Checkpoint Git não constitui implantação, migração PostgreSQL, merge ou transferência para Hostinger; endereço diário não foi atualizado manualmente.
+
+Próxima decisão do proprietário: deseja centralizar aplicativo e banco em um painel. Avaliada a possibilidade de VPS Hostinger com PostgreSQL e serviço Python, mantendo o tipo de banco e preparando migração verificada; nada contratado ou migrado nesta conversa. Definir destino de arquivos e e-mails automáticos e responsabilidade pela manutenção. As migrações PostgreSQL novas permanecem preparadas e não executadas externamente. Preservar tag v1.0.0 e trabalho alheio.
+
+## Validar controle de matrículas — 05/12/2026
+
+Entrega local nova: Visão geral → Matrículas ao longo do ano, com seletor independente do financeiro, entradas/trancamentos/retornos, gráfico de 12 meses e tabela recolhível. Aluno Inativo representa Matrícula trancada. Mudar a situação grava evento com data real de São Paulo, atomicamente; antigos inativos não receberam datas inventadas e aparecem como sem data registrada. [Uso e contrato](MATRICULAS.md).
+
+343 testes, build web, validação/regeneração Prisma passaram. Chrome com respostas fictícias confirmou painel em 1400/390, tabela, troca de ano e retentativa. Prévia local ignorada em .test-output/matriculas-20261205/index.html; capturas desktop.png/mobile.png. Sem teste PostgreSQL externo. Migração SQLite 24 e PostgreSQL preparadas, sem aplicação online ou alteração dos dados reais.
+
+Aguardar validação explícita antes de commit/push. Preservar pendências anteriores e portfólio. Versões 22/23 locais são anteriores à 24 e não podem ser omitidas ao publicar o catálogo. Typecheck global da API segue com as duas pendências anteriores saveVideoTecnica/processarComunicadosTecnicas; não implementar a automação pausada só para ocultar essa limitação. Nenhum commit, publicação ou teste real de Supabase nesta entrega.
+
 ## Confirmados aprovados para GitHub — 30/11/2026
 
 Usuário aprovou **gostei, pode commitar** a lista vertical recolhível. Selecionados somente projeção de nomes no portal, regra compartilhada, painel nos cartões, estilos, testes e documentação correspondente, na branch codex/evolucao-tatame. A versão selecionada passou 322 testes e build completo (typecheck API/web e Vite). Commit/push autorizados; publicação, migrações e merge não fazem parte dessa autorização.
 
 Permanecem locais e fora desse conjunto: menu compacto, reunião de Turmas/Aulas, agenda automática/migrações, guia/PDF, dados de demonstração e automação de vídeos pausada. Preservar também o portfólio alheio. Não tratar a aprovação deste recurso como autorização de incluir todas as pendências ou publicar a aplicação.
+
+## Validar lista vertical recolhida — 30/11/2026
+
+Confirmados agora mostra uma única coluna de nomes em qualquer largura, começando recolhido. Clique no resumo abre/recolhe. Prévia .test-output/visao-aluno-20261130/index.html regenerada no mesmo caminho, sem abertura automática; atualizar a página para conferir. Compilação web e conferência estática passaram; sem nova conferência interativa. Mudança somente visual e local, sem commit/publicação ou alteração de dados. Pendências anteriores preservadas.
+
+## Quatro confirmados fictícios no almoço — 30/11/2026
+
+Preparados no SQLite local os alunos Ana Teste, Bruno Teste, Carla Teste e Diego Teste, com quatro check-ins no encontro almoco de 30/11, 12h–13h. Nenhuma presença ou cobrança registrada. Backup e manifesto ignorados em .test-output/confirmados-almoco-20261130. Para conferir como aluno: reiniciar npm run dev, atualizar Chrome na porta 5173, selecionar 30/11 e expandir Confirmados no treino de almoço. O processo anterior ainda servia a API antiga; não foi encerrado automaticamente. Dados online não alterados, sem commit/push.
+
+## Validar lista Confirmados — 30/11/2026
+
+332 testes passaram, assim como build web e conferência estática do componente. Typecheck da API ainda bloqueado pelas duas implementações Prisma de vídeos já pendentes; não alteradas nesta entrega. Conferir no Chrome local: dois alunos com check-in, abrir Confirmados no aluno/professor e cancelar um check-in para verificar a atualização. Respeitar a consulta automática de até 30 segundos nas outras sessões.
+
+Implementado localmente após usuário escolher alunos e professores: expandir Confirmados nos cartões mostra os nomes, com contagem. Portal de aluno/responsável recebe somente nome em treinos atuais/futuros ativos; ausência/previstos não contam e cancelamento de check-in retira a participação. Gestão mantém também seu detalhamento anterior. Nenhuma migração nova. Reiniciar backend e atualizar Chrome local para conferir; não houve publicação, commit ou push. A independência de treino extra da turma segue apenas proposta, sem implementação. Pendência antiga de typecheck Prisma do módulo de vídeos continua separada.
+
+## Validar grade automática — 30/11/2026
+
+Entrega local implementada: salvar turma ativa cria treinos dos próximos 60 dias; agenda e portais renovam o período; botão manual removido. Extras continuam diretos por data. Históricos, encontros anteriores, edições individuais e atividade de alunos preservados. Migrações SQLite 23/PostgreSQL preparadas; banco online intocado. Para conferir localmente, reiniciar npm run dev (o backend atual não usa watch), atualizar Chrome na porta 5173 e abrir Treinos. A primeira abertura inclui os horários já cadastrados, sem recadastramento.
+
+327 testes passaram, incluindo dez novos de agenda; build web, validação Prisma e conferência estática aprovados. Layout no navegador ainda sem validação nova. Typecheck da API permanece bloqueado apenas por saveVideoTecnica/processarComunicadosTecnicas da tarefa anterior pausada; não retomar essa automação sem pedido. Guia/PDF atualizados. Sem commit/push/publicação até aprovação do resultado. Na futura seleção de commit, considerar explicitamente a dependência da migração SQLite 22 já aplicada localmente, preservando separados código de vídeos, guia anterior e portfólio alheio. As notas de fluxo manual abaixo são históricas.
+
+## Rever a etapa manual de publicação — 30/11/2026
+
+Botão/janela renomeados localmente para Publicar treino da grade; TypeScript web aprovado. Proprietário questiona a necessidade de publicação após cadastrar horários fixos. Explicada a etapa manual atual e sugerida disponibilização automática dos encontros. Automação não implementada; definir e implementar seu comportamento somente na continuação autorizada, preservando histórico, check-ins e alterações de grade. Nenhum novo commit ou publicação.
+
+## Validar área única Treinos — 30/11/2026
+
+Implementado localmente: somente Treinos nos menus administrativos lateral/móvel, agenda como entrada, Gerenciar grade para turmas/horários e Voltar aos treinos para retornar. Check-ins/chamada e extras preservados. Build web, 27 testes da interface e conferência de renderização passaram; falta conferência visual. Para validar, atualizar o Chrome local na porta 5173 e usar o perfil administrativo. Sem commit/push/publicação; aprovação da proposta não substitui validação do resultado. Preservar separados os escopos anteriores: menu compacto do aluno, guia/PDF e automação de vídeos incompleta/pausada.
+
+## Validar menu compacto do aluno — 30/11/2026
+
+Novo ajuste local: menu expansível no cabeçalho, saudação menor e título **Faça o seu check-in abaixo**, com agenda inicial e contador de comunicados preservado. Conferir visual no celular/computador, abertura/fechamento e navegação antes de aprovar commit/publicação. Build web final e git diff --check passaram; tentativa de navegador interrompida, sem validação visual. Alteração não retoma a implementação de vídeos. Guia/PDF anterior ainda sem aprovação de commit; preservar esse escopo separado e o portfólio alheio.
+
+## Guia preparado; implementação de vídeos pausada — 29/11/2026
+
+Pedido atual é documental: [guia de funcionalidades](GUIA_FUNCIONALIDADES_TATAME.md), com PDF em output/pdf/Guia-do-Tatame.pdf. Explica o funcionamento e as pendências para consulta recorrente. Não retoma o desenvolvimento. Permanecem modificados migrate.ts, repository.ts e schema.prisma, com arquivos novos da migração SQLite 022 e do módulo de comunicados de técnicas: implementação parcial, sem migração PostgreSQL correspondente, sem validação final e sem publicação. Não incluir esse código num eventual commit somente do guia. Portfólio alheio preservado. O conjunto documental novo aguarda validação explícita antes de commit/envio.
 
 ## Organização concluída; conferência GitHub aprovada — 28/11/2026
 

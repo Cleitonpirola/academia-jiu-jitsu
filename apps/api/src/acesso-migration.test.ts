@@ -30,7 +30,7 @@ it('migra v4 para acesso preservando as dez tabelas, backup, autenticação e ch
     old.prepare('INSERT INTO PresencaAula VALUES (?,?,?,?,?,?,?)').run(randomUUID(),aula,id,'Nome histórico',1,now,now);
     const original = tables.map(table => old.prepare(`SELECT ${table === 'Aluno' ? 'id,nome,telefone,email,dataNascimento,faixa,dataMatricula,situacao,criadoEm' : table === 'HorarioTurma' ? 'id,turmaId,diaSemana,horaInicio,horaFim' : table === 'Aula' ? 'id,titulo,dataAula,horaInicio,horaFim,professor,origem,origemHorarioId,turmaId,turmaNome,situacao,motivoCancelamento,canceladaEm,criadoEm' : '*'} FROM "${table}" ORDER BY id`).all()); old.close();
     repo = new SqliteRepository(file);
-    assert.deepEqual(repo.migration.applied,[5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]); assert.equal(repo.migration.version,21); assert.ok(repo.migration.backupPath);
+    assert.deepEqual(repo.migration.applied,sqliteMigrations.filter(m=>m.version>4).map(m=>m.version)); assert.equal(repo.migration.version,sqliteMigrations.length); assert.ok(repo.migration.backupPath);
     assert.deepEqual(tables.map(table => repo!.db.prepare(`SELECT ${table === 'Aluno' ? 'id,nome,telefone,email,dataNascimento,faixa,dataMatricula,situacao,criadoEm' : table === 'HorarioTurma' ? 'id,turmaId,diaSemana,horaInicio,horaFim' : table === 'Aula' ? 'id,titulo,dataAula,horaInicio,horaFim,professor,origem,origemHorarioId,turmaId,turmaNome,situacao,motivoCancelamento,canceladaEm,criadoEm' : '*'} FROM "${table}" ORDER BY id`).all()), original);
     for (const table of ['Usuario','Sessao','CheckinAula'] as const) assert.equal((await repo.list(table)).length,0);
     const backup = new DatabaseSync(repo.migration.backupPath, { readOnly:true });

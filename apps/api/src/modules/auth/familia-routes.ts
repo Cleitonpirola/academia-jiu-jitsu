@@ -53,13 +53,13 @@ export function familiaAdminRouter(repo: Repository) {
   });
   return router;
 }
-export function responsavelRouter(repo: Repository){
+export function responsavelRouter(repo: Repository,sincronizarAgenda?:()=>Promise<void>){
   const router=Router();
   router.use((_req,res,next)=>{if(usuarioAtual(res).perfil!=='responsavel')throw new HttpError(403,'Entre com uma conta de responsável.');next();});
   router.get('/dependentes',async(_req,res)=>{
     const vinculos=await repo.list('ResponsavelAluno'),id=usuarioAtual(res).id;
     res.json((await repo.list('Aluno')).filter(a=>responsavelPodeAcessar(a,vinculos,id)).map(a=>({id:a.id,nome:a.nome,faixa:a.faixa,podeCheckin:a.acessoPrincipal==='responsavel'})));
   });
-  router.use('/:alunoId/portal',portalRouter(repo,true));
+  router.use('/:alunoId/portal',portalRouter(repo,true,sincronizarAgenda));
   return router;
 }

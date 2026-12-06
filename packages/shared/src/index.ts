@@ -1,3 +1,4 @@
+export type { EventoMatricula, MovimentoMensal, ResumoMatriculas } from './matriculas.js';
 export { confirmadosAula } from './participantes-aula.js';
 export const FAIXAS = ['Branca', 'Cinza', 'Amarela', 'Laranja', 'Verde', 'Azul', 'Roxa', 'Marrom', 'Preta'] as const;
 export const SENHA_MINIMA = 8;

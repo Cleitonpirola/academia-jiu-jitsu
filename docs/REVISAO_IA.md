@@ -1,10 +1,42 @@
 # Revisão de IA
 
+## Revisão do checkpoint autorizado — 05/12/2026
+
+Revisão pelo Codex do conjunto local solicitado para sincronização: menus, Treinos, agenda automática transacional, matrículas, testes, migrações e documentação. Nenhuma nova funcionalidade implementada nessa etapa. Seleção explícita dos arquivos do Tatame, índice inicialmente vazio, remoto sem divergência e varredura de padrões de credenciais sem ocorrências. Materiais de portfólio e arquivos locais privados excluídos. Preservada a ordem das migrações SQLite 22/23/24.
+
+Executados agora 343 testes, build web e validação Prisma com sucesso. Build da API continua com somente duas pendências anteriores dos métodos Prisma de comunicados de vídeos. O commit é checkpoint de trabalho com limitação declarada, não atestado de prontidão para produção. Sem teste externo, revisão humana inventada, nova renderização do PDF ou alteração de dados/hospedagem. O pedido de sincronização autoriza preservar o rascunho pausado, não retomá-lo ou ocultar seus erros.
+
+## Revisão de matrículas — 05/12/2026
+
+Código e documentação produzidos pelo Codex a partir dos pedidos e da escolha explícita do proprietário. Revistos transação cadastro/evento, concorrência/reenvios, tipos restritos, data de São Paulo, preservação de históricos sem backfill, autorização administrativa e exposição somente de agregados. Estados de aluno mantidos no contrato; rótulos de turmas preservados. Referência imutável conserva deduplicação se a exclusão de um cadastro for permitida. Entradas continuam dependentes dos cadastros mantidos, limitação documentada.
+
+343 testes locais aprovados, incluindo 11 novos; interface compilada, Prisma validado/gerado. Chrome com dados fictícios conferiu largura desktop/390px, ausência de overflow da página, tabela, mudança de ano e falha/retentativa; capturas revisadas. Typecheck global da API mantém somente duas pendências anteriores da automação de vídeos pausada. Sem validação PostgreSQL externa, mudança de banco online ou autoria/revisão humana inventada. Código anterior preservado; aguardando validação do proprietário, sem commit/push/publicação.
+
 ## Revisão da seleção aprovada de confirmados — 30/11/2026
 
 Conjunto isolado mantém a navegação e a publicação de aulas da base 502649d, acrescentando somente Confirmados. Portal expõe nome em treinos atuais/futuros não cancelados; contatos, IDs e marcações individuais de terceiros ficam fora da projeção. Regra compartilhada inclui check-in/presença sem duplicação, exclui ausências e previsão isolada. Painel nativo inicia recolhido, expande/recolhe por acionador e lista nomes em coluna única com limite de altura/rolagem. Nenhuma nova migração, permissão administrativa ou consulta periódica adicionada.
 
 Nova validação da seleção: 322 testes aprovados, typecheck API/web e build Vite aprovados. Código/estilos da agenda automática e menu compacto, além da interface Prisma incompleta de vídeos, foram excluídos sem alterar a árvore local do proprietário. Não houve nova validação interativa nem PostgreSQL externo. A aprovação visual é a manifestação do usuário, não uma conferência de navegador feita pelo Codex nesta seleção.
+
+## Lista compartilhada de confirmados — 30/11/2026
+
+Validação executada: 332 testes, compilação web e conferência estática do disclosure passaram. Renderização verificou resumo/nomes, início recolhido, lista vazia e informação indisponível distinta de zero. O erro anterior da API referente a saveVideoTecnica/processarComunicadosTecnicas permanece; sem novos erros TypeScript observados além desses dois. Resultado não equivale a validação interativa ou externa.
+
+Revisados exposição mínima e escopo autorizado: usuário escolheu visibilidade para alunos/professores. Projeção do aluno contém só nome, preservando dados próprios e restrições existentes; sem histórico nominal de terceiros em aulas passadas/canceladas. Seleção é compartilhada, exclui ausências/previstos e não duplica check-in com presença. Componente usa details/summary, lista semântica, foco visível, nomes escapados pelo React e estado de indisponibilidade separado de vazio. Sem novo efeito, pedido, contador persistido ou polling. Checklist React aplicado; nenhuma alteração de autenticação ou função bancária. Conferência de navegador e PostgreSQL externo não executadas nesta rodada.
+
+## Recorrência automática da grade — 30/11/2026
+
+Revisados limite de 60 dias, datas civis em São Paulo, ausência de backfill passado, idempotência por horário/data e preservação de cancelamento manual. Planejamento compartilhado evita divergência entre adaptadores; gravação de turma e agenda reverte em conjunto. PostgreSQL serializa edições/criações/reconciliação pelo mesmo advisory lock e trava aulas futuras antes de consultar participação. Nenhuma política RLS, credencial, permissão ou schema público novo foi criado; apenas coluna com padrão falso. Encontros com atividade ou ajustes individuais são preservados; alteração da grade não move reservas.
+
+Checklist React: formulário de publicação removido junto de estado/ícone obsoletos, callbacks de agenda/grade preservados, sem novo efeito de navegação. 327 testes locais, build web, schema Prisma e renderização estática passaram. Typecheck da API acusa exclusivamente as duas implementações Prisma pendentes da tarefa de vídeos já pausada; não foram corrigidas por esta entrega. PostgreSQL, disponibilidade online e layout em navegador não foram validados externamente. Migração 22 existente foi preservada e precisa ser tratada explicitamente na seleção de um futuro commit, sem incorporar automaticamente a implementação de vídeos incompleta.
+
+## Treinos com agenda e configuração interna — 30/11/2026
+
+Aplicado checklist React: item ativo derivado, navegação em callbacks de evento, sem novo efeito/consulta/estado de sincronização; ícone importado estaticamente; botões nativos e aria-current nas duas navegações. Grade continua exigindo turmas/alunos; agenda exige aulas/turmas, sem acoplar nova falha de consulta à agenda. A chamada permanece no cartão, e a estrutura de turma/encontro é preservada. Compilação web, 27 testes existentes e conferência estática de renderização passaram. Essa conferência não executa cliques, layout responsivo ou permissões no navegador; validação visual ainda pendente. Nenhuma alteração de API/banco ou retomada de vídeos.
+
+## Menu compacto do aluno — 30/11/2026
+
+Revisão local de StudentPortal e CSS: navegação preserva as mesmas condições do bloqueio financeiro, destinos e contador; disclosure nativo começa fechado, tem associação ao painel e retorno de foco por Escape/seleção. Clique e foco fora recolhem o painel; ouvintes são removidos ao desmontar. Em telas estreitas, rótulos continuam acessíveis quando o texto visual é substituído pelo ícone. Alteração não afeta API, banco, autenticação ou regras de presença. Build web final (TypeScript da interface e Vite) e git diff --check aprovados; conferência visual/interativa não concluída por interrupção do controle de navegador. Não há resultados de teste de navegador aprovados para este incremento. Código de vídeos anterior permanece pausado e não foi corrigido ou validado por esta tarefa.
 
 ## Conferência final da cidade publicada — 24/11/2026
 

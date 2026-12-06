@@ -4,6 +4,36 @@
 
 A agenda do professor passa a oferecer **Confirmados** recolhido em cada treino ativo, permitindo consultar os nomes sem abrir Detalhes. A consulta detalhada e a chamada anteriores permanecem disponíveis. A mesma regra de seleção é compartilhada com o portal: check-in sem ausência registrada e presença manual, sem duplicar o aluno ou contar apenas os previstos da turma. O portal compartilha somente nomes em treinos de hoje/futuros não cancelados; a gestão mantém sua consulta histórica existente. Implementação local, ainda sem publicação online.
 
+## Grade automática — 30/11/2026
+
+Salvar uma turma ativa em **Treinos → Gerenciar grade** já cria seus encontros de hoje até os próximos 59 dias, sem etapa manual de publicação. Os horários existentes entram na mesma janela quando a agenda ou o portal de aluno/responsável são consultados. A janela avança a cada acesso; não depende de deixar o notebook ligado nem de um temporizador residente. A versão local precisa ser reiniciada após esta alteração de backend. A migração online ainda não foi aplicada.
+
+O botão de publicação e sua janela foram retirados. **Gerenciar grade** configura a recorrência; **Adicionar horário extra** cria diretamente um encontro na data informada, sem alterar a grade fixa. O check-in continua separado da confirmação de presença pelo professor.
+
+Regras de preservação:
+
+- Encontros existentes antes desta mudança, horários extras e encontros editados individualmente não são reescritos pela grade.
+- Encontros automáticos futuros sem check-in, chamada, liberação ou débito acompanham alterações de nome, professor, término e cidade da grade. Retirar um horário/desativar a turma cancela esses encontros, mantendo o registro. Reativar a turma restaura os cancelados pela própria grade que continuam livres.
+- Cancelamentos feitos pelo professor permanecem cancelados. Não se recria o mesmo horário/data, inclusive quando cancelado.
+- Encontros com registros de participação ou cobrança e aulas de datas anteriores são preservados. Se precisar mudar um treino com reserva, o professor deve tratar esse encontro na agenda; mudar a grade não move o check-in de ninguém.
+- Salvar a turma e gerar seus encontros é uma operação atômica: uma falha reverte ambas. Não são geradas presenças, mensalidades ou cobranças pela recorrência.
+
+Implementação e validação locais; publicação no endereço diário depende de aprovação e migração. Procedimentos antigos de Adicionar aula/Publicar treino da grade abaixo foram substituídos. A rota manual permanece compatível com clientes anteriores, mas não é usada pela nova tela.
+
+## Publicação da grade e simplificação em discussão — 30/11/2026
+
+O botão local passou a se chamar **Publicar treino da grade**, assim como a janela, com a ação **Publicar treino**. Os textos explicam que a publicação cria somente o encontro da data escolhida, sem confirmar presença; encontros existentes continuam usando **Ver na agenda**. Referências anteriores a Adicionar aula da turma/grade correspondem a essa mesma ação. Verificação TypeScript da interface passou nesta alteração de texto; não houve novo teste de navegador ou publicação.
+
+Em seguida, o proprietário questionou a necessidade de publicar depois de salvar os horários. O fluxo atual ainda exige essa etapa; disponibilizar automaticamente os encontros da grade e retirar o botão é a simplificação proposta, ainda não implementada. Preservar essa distinção até o próximo ajuste: a troca de nome não automatizou a agenda.
+
+## Área única de treinos — 30/11/2026
+
+O menu administrativo, tanto lateral quanto móvel, passa a ter somente **Treinos** no lugar de Turmas e Aulas. Ao entrar, a gestão vê a agenda por data, consulta check-ins e abre a **Chamada** de cada encontro. **Adicionar aula da turma** e **Adicionar horário extra** permanecem nessa tela.
+
+**Gerenciar grade** abre a configuração de turmas, professores e horários fixos. **Voltar aos treinos** retorna à agenda. O item Treinos continua destacado durante a configuração. As referências a Aulas nos procedimentos anteriores correspondem agora a Treinos; referências a Turmas correspondem a Treinos → Gerenciar grade. Alunos continuam fazendo check-in pela agenda própria; esta mudança reorganiza a navegação administrativa.
+
+Implementação local: compilação web (TypeScript e Vite), 27 testes existentes da interface e conferência de renderização passaram. A renderização conferiu as duas navegações e os componentes de agenda/grade com dados fictícios; não é teste interativo de navegador. Nenhuma alteração de banco, API ou dados. Aguarda validação antes de commit/publicação.
+
 **Publicada em 24/11/2026:** a cidade opcional já está no endereço diário, inclusive em Adicionar horário extra. Migração brasileira e fonte `fd05301` publicadas após aprovação. Aulas e participações anteriores preservadas; sem atribuição retroativa de cidade. [Verificações e limites](ACESSO_DEMONSTRACAO.md#cidade-publicada-e-conferida). Referências abaixo a implementação somente local são históricas.
 
 ## Cidade da aula — 24/11/2026

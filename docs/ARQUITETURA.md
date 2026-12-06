@@ -1,10 +1,32 @@
 # Arquitetura — Academia de Jiu-Jitsu
 
+## Movimentação de matrículas — 05/12/2026
+
+Módulo matriculas oferece GET /api/matriculas/relatorio após requireAdmin, com ano validado e retorno agregado ResumoMatriculas do pacote compartilhado. Entradas usam Aluno.dataMatricula; trancamentos e retornos usam EventoMatricula, com deduplicação mensal/anual por referência imutável do aluno. A situação Inativo existente representa matrícula trancada; nenhum terceiro estado foi introduzido. Estado atual e inativos sem data são contados separadamente, sem backfill.
+
+saveCadastroAluno e saveFamilia registram transições na mesma transação do cadastro, nos dois repositórios. Data civil usa America/Sao_Paulo e timestamp servidor. Reenvio/edição sem mudança não gera evento. Nova tabela com FK anulável (SET NULL na exclusão), referência imutável, tipo restrito e índices de vínculo/data. SQLite 24 e migração PostgreSQL 20261206015213_movimentacao_matriculas preparadas; PostgreSQL com RLS e sem grants para anon/authenticated. Relatório lê projeções mínimas no mesmo snapshot, com Repeatable Read no Prisma. Nenhum acesso direto ao banco no frontend.
+
+MovimentacaoMatriculas isola seleção de ano e consulta do filtro financeiro global; usa revision do store, AbortController, prazo de 15s e estados de falha/retentativa. NumerosMatriculas renderiza gráfico rolável e tabela nativa recolhível. Somente labels do contexto de alunos mudaram para Matrícula trancada; turmas continuam com Inativo. [Contrato, regras e limitações](MATRICULAS.md). PostgreSQL externo não validado; pendências Prisma da automação de vídeos permanecem fora deste escopo.
+
 ## Projeção dos participantes no portal — 30/11/2026
 
 AulaAlunoView ganha participantes opcional, lista de objetos contendo somente nome. A API nova sempre preenche o campo; a opcionalidade permite mostrar indisponibilidade quando a interface conversa com uma API anterior. Não são expostos alunoId, check-in de terceiros, telefone, e-mail ou estados individuais da chamada. Checkin/presenca próprios e demais regras do portal permanecem iguais. A lista só é projetada para encontros atuais/futuros agendados; passado/cancelados recebem lista vazia e a interface não oferece esse painel.
 
 confirmadosAula foi movido para packages/shared, com reexportação pelo módulo web anterior. A função deduplica por alunoId internamente, exclui ausência e previsão sem participação e inclui presença manual. O portal agrupa check-ins/chamada por aula uma vez por consulta e mapeia o resultado a nome. A gestão usa o mesmo seletor com seus dados autorizados já existentes. ParticipantesTreino é um disclosure nativo compartilhado, sem nova consulta/estado/temporizador; a atualização reutiliza o fluxo existente. Não há mudança de schema, política RLS ou endpoint de escrita.
+
+## Materialização automática da grade — 30/11/2026
+
+Aula.automatica é um marcador interno booleano, false por padrão para preservar todos os encontros anteriores. Não integra o contrato público de Aula; os repositórios removem o marcador das respostas. SQLite usa migração 23, após a migração 22 já existente localmente. PostgreSQL possui migração aditiva 20261130045726_agenda_grade_automatica, ainda não aplicada externamente. O arquivo foi iniciado pela CLI Supabase em diretório temporário e integrado ao catálogo Prisma do projeto; schema validado e cliente gerado, sem alterar o banco online.
+
+O planejador compartilhado recebe turmas/horários/vínculos/alunos, encontros e IDs com atividade. Gera hoje + 59 dias, respeitando o dia da semana e a unicidade horário/data. Repositórios executam o plano em transação. SQLite usa BEGIN IMMEDIATE; Prisma usa advisory transaction lock 74192504 e trava as aulas futuras em ordem de ID antes de consultar atividade. Escritas de turma, exclusão e criação manual usam o mesmo lock. Salvar/desativar/remover turma inclui reconciliação na transação; GET autenticado de agenda/portal renova a janela. Não há cron/processo residente nem backfill de dias anteriores.
+
+Somente automáticos futuros livres são atualizados/cancelados pela grade. Check-in, chamada, liberação e débito protegem o encontro; alterações individuais de nome/professores e cancelamento manual retiram seu gerenciamento automático. Aulas anteriores à mudança e extras ficam intactos. Cancelamentos da grade têm motivo próprio e podem ser restaurados quando o mesmo horário reativa. Publicação não gera presença ou cobrança. O modo agendaAutomatica=false existe para fixtures históricas que publicam explicitamente; a aplicação normal usa true por padrão. Testes novos exercitam o modo ativo.
+
+As duas pendências de implementação Prisma da automação de vídeos (saveVideoTecnica/processarComunicadosTecnicas) já existiam e continuam pausadas. O typecheck global permanece bloqueado por elas; não foram ocultadas ou implementadas por este incremento.
+
+## Navegação unificada de treinos — 30/11/2026
+
+App mantém os identificadores internos aulas/turmas e seus recursos obrigatórios separados, mas apresenta somente Treinos nos menus lateral e móvel. O estado visual ativo é derivado da página: turmas pertence ao item aulas/Treinos, sem outro estado ou efeito de sincronização. AulasPage recebe onGerenciarGrade e TurmasPage recebe onAgenda; os callbacks alteram a navegação interna. Assim, falha de alunos continua afetando a configuração da grade sem se tornar requisito adicional da agenda. Presenças mantém seu atalho para a agenda. Nenhum contrato de API, modelo de dados ou regra de participação foi alterado.
 
 ## Diagnóstico seguro da recuperação — 28/11/2026
 

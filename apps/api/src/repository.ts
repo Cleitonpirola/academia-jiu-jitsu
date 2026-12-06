@@ -1,5 +1,9 @@
+import { planejarEventoMatricula, resumirMatriculas } from './modules/matriculas/service.js';
+import type { EventoMatricula, ResumoMatriculas } from '@tatame/shared';
 import type {FotoPerfil} from '@tatame/shared';
+import { planejarAgenda, MOTIVO_GRADE, type AulaAutomatica } from './modules/aulas/agenda-automatica.js';
 import type {ConfiguracaoTecnicas,VideoTecnica,AcessoTecnicas} from './modules/tecnicas/models.js';
+import { planejarAvisoTecnica } from './modules/tecnicas/comunicados.js';
 import {planejarEnvioEquipe,type EnvioEquipe} from './modules/comunicados/equipe.js';
 import type {LoteComunicado,EntregaComunicado} from '@tatame/shared';
 import { contextoEvolucao, planejarRegra, planejarEvolucao, type ContextoEvolucao, type EntradaEvolucao } from './modules/graduacoes/evolucao.js';
@@ -19,7 +23,7 @@ import { randomUUID } from 'node:crypto';
 import { PrismaClient, Prisma } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import type { Aluno, Mensalidade, MensalidadeInput, Presenca, Analise, Turma, HorarioTurma, AlunoTurma, Aula, AulaAlunoPrevisto, PresencaAula, CheckinAula, PlanoAluno, LiberacaoAula } from '@tatame/shared';
-import { validarMensalidade } from './domain.js';
+import { today, validarMensalidade } from './domain.js';
 import type { Usuario, Sessao } from './modules/auth/models.js';
 import { validateCheckin } from './modules/auth/checkin-rules.js';
 import { assertFinanceiroRegular } from './modules/auth/financial-access.js';
@@ -31,16 +35,20 @@ import { assertSaldoMensal, camposSaldo, limparSaldoNulo, saldoMensal } from './
 import type { AceiteAulaAdicional, CondicoesAulaAdicional, ConfiguracaoAcademia, DebitoAula } from '@tatame/shared';
 import { adicionalAtivo, assertDebitosEmDia, condicoesPadrao, novoDebito, validarDataBaixa } from './modules/planos/debitos.js';
 
-export type Tables = { ConfiguracaoTecnicas:ConfiguracaoTecnicas; VideoTecnica:VideoTecnica; AcessoTecnicas:AcessoTecnicas; FotoPerfil:FotoPerfil; LoteComunicado:LoteComunicado; EntregaComunicado:EntregaComunicado; PreferenciasAcademia:PreferenciasAcademia; RegraGraduacao:RegraGraduacao; EstadoGraduacao:EstadoGraduacao; EventoGraduacao:EventoGraduacao; AulaProfessor:AulaProfessor; FaixaGraduacao:FaixaGraduacao; GrauFaixa:GrauFaixa; ResponsavelAluno: ResponsavelAluno; EventoAcessoAluno: EventoAcessoAluno; ComunicadoAluno: ComunicadoAluno; ConfiguracaoAcademia: ConfiguracaoAcademia; DebitoAula: DebitoAula; Aluno: Aluno; Mensalidade: Mensalidade; Presenca: Presenca; Analise: Analise; Turma: Turma; HorarioTurma: HorarioTurma; AlunoTurma: AlunoTurma; Aula: Aula; AulaAlunoPrevisto: AulaAlunoPrevisto; PresencaAula: PresencaAula; Usuario: Usuario; Sessao: Sessao; CheckinAula: CheckinAula; PlanoAluno: PlanoAluno; LiberacaoAula: LiberacaoAula };
+export type Tables = { EventoMatricula: EventoMatricula; ConfiguracaoTecnicas:ConfiguracaoTecnicas; VideoTecnica:VideoTecnica; AcessoTecnicas:AcessoTecnicas; FotoPerfil:FotoPerfil; LoteComunicado:LoteComunicado; EntregaComunicado:EntregaComunicado; PreferenciasAcademia:PreferenciasAcademia; RegraGraduacao:RegraGraduacao; EstadoGraduacao:EstadoGraduacao; EventoGraduacao:EventoGraduacao; AulaProfessor:AulaProfessor; FaixaGraduacao:FaixaGraduacao; GrauFaixa:GrauFaixa; ResponsavelAluno: ResponsavelAluno; EventoAcessoAluno: EventoAcessoAluno; ComunicadoAluno: ComunicadoAluno; ConfiguracaoAcademia: ConfiguracaoAcademia; DebitoAula: DebitoAula; Aluno: Aluno; Mensalidade: Mensalidade; Presenca: Presenca; Analise: Analise; Turma: Turma; HorarioTurma: HorarioTurma; AlunoTurma: AlunoTurma; Aula: Aula; AulaAlunoPrevisto: AulaAlunoPrevisto; PresencaAula: PresencaAula; Usuario: Usuario; Sessao: Sessao; CheckinAula: CheckinAula; PlanoAluno: PlanoAluno; LiberacaoAula: LiberacaoAula };
 export type Table = keyof Tables;
 type AlteracaoMensalidade = { tipo: 'criar'; registro: Mensalidade }
   | { tipo: 'editar'; id: string; dados: MensalidadeInput }
   | { tipo: 'pagar'; id: string; dados: { dataPagamento: string } };
 export interface Repository {
+  resumoMatriculas(ano: number, hoje: string): Promise<ResumoMatriculas>;
+  sincronizarAgendaGrade(inicio: string, fim: string, timestamp: string): Promise<void>;
   reservarRecuperacao(email: string, hash: string, agora: string): Promise<boolean>;
   validarRecuperacao(hash: string, agora: string): Promise<boolean>;
   redefinirSenha(hash: string, senhaHash: string, agora: string): Promise<boolean>;
   saveConfiguracaoTecnicas(row:ConfiguracaoTecnicas):Promise<ConfiguracaoTecnicas>;
+  saveVideoTecnica(row: VideoTecnica, autorId: string, criar: boolean): Promise<VideoTecnica>;
+  processarComunicadosTecnicas(hoje: string, timestamp: string): Promise<void>;
   saveAcessoTecnicas(row:AcessoTecnicas):Promise<AcessoTecnicas>;
   kind: 'sqlite' | 'supabase';
   saveFotoPerfil(foto:FotoPerfil):Promise<void>;
@@ -60,8 +68,8 @@ export interface Repository {
   insert<K extends Table>(table: K, row: Tables[K]): Promise<Tables[K]>;
   update<K extends Table>(table: K, id: string, row: Partial<Tables[K]>): Promise<Tables[K]>;
   remove(table: Table, id: string): Promise<void>;
-  saveTurma(turma: Turma, horarios: HorarioTurma[], alunos: AlunoTurma[], create: boolean): Promise<void>;
-  removeTurma(id: string): Promise<void>;
+  saveTurma(turma: Turma, horarios: HorarioTurma[], alunos: AlunoTurma[], create: boolean, agenda?: {inicio:string;fim:string;timestamp:string}): Promise<void>;
+  removeTurma(id: string, agenda?: {inicio:string;fim:string;timestamp:string}): Promise<void>;
   createAula(aula: Aula, alunos: AulaAlunoPrevisto[]): Promise<void>;
   deleteAulaPersonalizada(id: string): Promise<void>;
   saveProfessoresAula(aulaId: string, nomes: string[]): Promise<void>;
@@ -84,6 +92,7 @@ export interface Repository {
   close(): Promise<void>;
 }
 const columns: Record<Table, string[]> = {
+  EventoMatricula: ['id','alunoId','referenciaAluno','tipo','dataEvento','criadoEm'],
   ConfiguracaoTecnicas:['id','ativa','valorMensalCentavos','instrucoes','atualizadoEm'],
   VideoTecnica:['id','titulo','descricao','semana','tipoTreino','url','publicado','criadoEm','atualizadoEm'],
   AcessoTecnicas:['id','validoAte','liberadoPorId','atualizadoEm'],
@@ -124,6 +133,10 @@ function novoPedidoRecuperacao(usuario: Usuario, hash: string, agora: string): R
     id: usuario.id, email: usuario.email, tokenHash: hash, credencialHash: tokenHash(usuario.senhaHash!),
     solicitadoEm: agora, expiraEm: new Date(Date.parse(agora) + VALIDADE_RECUPERACAO_MS).toISOString(),
   };
+}
+function semMarcadorAgenda<T>(row:T):T {
+  if(row && typeof row==='object' && 'automatica' in row){const {automatica,...dados}=row;return dados as T;}
+  return row;
 }
 
 function pedidoRecente(pedido: RecuperacaoSenha | null | undefined, agora: string) {
@@ -196,13 +209,59 @@ export class SqliteRepository implements Repository {
     this.db.prepare('INSERT INTO FotoPerfil(id,alunoId,usuarioId,imagem,atualizadoEm) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET imagem=excluded.imagem,atualizadoEm=excluded.atualizadoEm').run(foto.id,foto.alunoId,foto.usuarioId,foto.imagem,foto.atualizadoEm);
   }
   async saveConfiguracaoTecnicas(row:ConfiguracaoTecnicas){
-    this.db.prepare('INSERT INTO ConfiguracaoTecnicas(id,ativa,valorMensalCentavos,instrucoes,atualizadoEm) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET ativa=excluded.ativa,valorMensalCentavos=excluded.valorMensalCentavos,instrucoes=excluded.instrucoes,atualizadoEm=excluded.atualizadoEm').run(row.id,Number(row.ativa),row.valorMensalCentavos,row.instrucoes,row.atualizadoEm);return row;
+    this.db.exec('BEGIN IMMEDIATE');
+    try {
+      this.db.prepare('INSERT INTO ConfiguracaoTecnicas(id,ativa,valorMensalCentavos,instrucoes,atualizadoEm) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET ativa=excluded.ativa,valorMensalCentavos=excluded.valorMensalCentavos,instrucoes=excluded.instrucoes,atualizadoEm=excluded.atualizadoEm').run(row.id,Number(row.ativa),row.valorMensalCentavos,row.instrucoes,row.atualizadoEm);
+      this.emitirAvisosTecnicas(today(), row.atualizadoEm);
+      this.db.exec('COMMIT');
+      return row;
+    } catch (error) { this.db.exec('ROLLBACK'); throw error; }
+  }
+  async saveVideoTecnica(row: VideoTecnica, autorId: string, criar: boolean) {
+    this.db.exec('BEGIN IMMEDIATE');
+    try {
+      const registro = this.db.prepare('SELECT * FROM VideoTecnica WHERE id=?').get(row.id);
+      const anterior = registro ? this.decode('VideoTecnica', registro) : null;
+      if (!criar && !anterior) throw new HttpError(404, 'Vídeo não encontrado.');
+      if (criar) this.insertRow('VideoTecnica', row);
+      else this.updateRow('VideoTecnica', row.id, row);
+      if (row.publicado && !anterior?.publicado) {
+        this.db.prepare('INSERT INTO NotificacaoTecnica(videoId,autorId,criadoEm) VALUES(?,?,?) ON CONFLICT(videoId) DO UPDATE SET autorId=excluded.autorId WHERE NotificacaoTecnica.processadoEm IS NULL').run(row.id, autorId, row.atualizadoEm);
+      }
+      this.emitirAvisosTecnicas(today(), row.atualizadoEm);
+      this.db.exec('COMMIT');
+      return row;
+    } catch (error) { this.db.exec('ROLLBACK'); throw error; }
+  }
+  private emitirAvisosTecnicas(hoje: string, timestamp: string) {
+    if (!this.db.prepare("SELECT 1 FROM ConfiguracaoTecnicas WHERE id='principal' AND ativa=1").get()) return;
+    const pendentes = this.db.prepare('SELECT v.*, n.autorId FROM NotificacaoTecnica n JOIN VideoTecnica v ON v.id=n.videoId WHERE n.processadoEm IS NULL AND v.publicado=1 AND v.semana<=? ORDER BY v.semana,v.id').all(hoje);
+    if (!pendentes.length) return;
+    const read = <K extends Table>(table: K) => this.db.prepare(`SELECT * FROM "${table}"`).all().map(r => this.decode(table, r));
+    const ctx = { alunos: read('Aluno'), usuarios: read('Usuario'), vinculos: read('ResponsavelAluno') };
+    for (const registro of pendentes) {
+      const video = this.decode('VideoTecnica', registro);
+      const plano = planejarAvisoTecnica(ctx, video, String(registro.autorId), timestamp);
+      if (plano) {
+        this.insertRow('LoteComunicado', plano.lote);
+        for (const comunicado of plano.comunicados) this.insertRow('ComunicadoAluno', comunicado);
+        for (const entrega of plano.entregas) this.insertRow('EntregaComunicado', entrega);
+      }
+      this.db.prepare('UPDATE NotificacaoTecnica SET processadoEm=? WHERE videoId=?').run(timestamp, video.id);
+    }
+  }
+  async processarComunicadosTecnicas(hoje: string, timestamp: string) {
+    if (!this.db.prepare("SELECT 1 FROM NotificacaoTecnica n JOIN VideoTecnica v ON v.id=n.videoId WHERE n.processadoEm IS NULL AND v.publicado=1 AND v.semana<=? AND EXISTS(SELECT 1 FROM ConfiguracaoTecnicas WHERE id='principal' AND ativa=1) LIMIT 1").get(hoje)) return;
+    this.db.exec('BEGIN IMMEDIATE');
+    try { this.emitirAvisosTecnicas(hoje, timestamp); this.db.exec('COMMIT'); }
+    catch (error) { this.db.exec('ROLLBACK'); throw error; }
   }
   async saveAcessoTecnicas(row:AcessoTecnicas){
     this.db.prepare('INSERT INTO AcessoTecnicas(id,validoAte,liberadoPorId,atualizadoEm) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET validoAte=excluded.validoAte,liberadoPorId=excluded.liberadoPorId,atualizadoEm=excluded.atualizadoEm').run(row.id,row.validoAte,row.liberadoPorId,row.atualizadoEm);return row;
   }
   private decode<K extends Table>(table: K, row: unknown): Tables[K] {
-    const record = row as Record<string, unknown>;
+    const record = { ...(row as Record<string, unknown>) };
+    if(table==='Aula')delete record.automatica;
     return limparSaldoNulo({ ...record, ...(table==='ConfiguracaoTecnicas'?{ativa:Boolean(record.ativa)}:{}), ...(table==='VideoTecnica'?{publicado:Boolean(record.publicado)}:{}), ...(table==='PreferenciasAcademia'?{exibirControlePlanos:Boolean(record.exibirControlePlanos)}:{}), ...(table === 'Aluno' ? {possuiCelular:Boolean(record.possuiCelular),bolsista:Boolean(record.bolsista)} : {}), ...(['Presenca', 'PresencaAula'].includes(table) ? { presente: Boolean(record.presente) } : {}) }) as unknown as Tables[K];
   }
   async list<K extends Table>(table: K) { return this.db.prepare(`SELECT * FROM "${table}"`).all().map(row => this.decode(table, row)); }
@@ -226,7 +285,11 @@ export class SqliteRepository implements Repository {
     }
   }
   async update<K extends Table>(table: K, id: string, row: Partial<Tables[K]>) {
-    this.updateRow(table, id, row);
+    if(table==='Aula' && ('titulo' in row || 'professor' in row)){
+      this.db.exec('BEGIN IMMEDIATE');
+      try{this.updateRow(table,id,row);this.db.prepare('UPDATE Aula SET automatica=0 WHERE id=?').run(id);this.db.exec('COMMIT');}
+      catch(error){this.db.exec('ROLLBACK');throw error;}
+    }else this.updateRow(table, id, row);
     const updated = await this.get(table, id);
     if (!updated) throw new Error('Registro inexistente.');
     return updated;
@@ -248,7 +311,7 @@ export class SqliteRepository implements Repository {
     } catch (error) { this.db.exec('ROLLBACK'); throw error; }
   }
   async remove(table: Table, id: string) { this.db.prepare(`DELETE FROM "${table}" WHERE id=?`).run(id); }
-  async saveTurma(turma: Turma, horarios: HorarioTurma[], alunos: AlunoTurma[], create: boolean) {
+  async saveTurma(turma: Turma, horarios: HorarioTurma[], alunos: AlunoTurma[], create: boolean, agenda?: {inicio:string;fim:string;timestamp:string}) {
     // Sem awaits dentro desta transação síncrona: outra requisição não pode intercalar gravações.
     this.db.exec('BEGIN IMMEDIATE');
     try {
@@ -259,15 +322,17 @@ export class SqliteRepository implements Repository {
       this.db.prepare('DELETE FROM AlunoTurma WHERE turmaId=?').run(turma.id);
       for (const horario of horarios) this.insertRow('HorarioTurma', horario);
       for (const aluno of alunos) this.insertRow('AlunoTurma', aluno);
+      if(agenda)this.sincronizarAgendaSqlite(agenda.inicio,agenda.fim,agenda.timestamp);
       this.db.exec('COMMIT');
     } catch (error) { this.db.exec('ROLLBACK'); throw error; }
   }
-  async removeTurma(id: string) {
+  async removeTurma(id: string, agenda?: {inicio:string;fim:string;timestamp:string}) {
     this.db.exec('BEGIN IMMEDIATE');
     try {
       this.db.prepare('DELETE FROM HorarioTurma WHERE turmaId=?').run(id);
       this.db.prepare('DELETE FROM AlunoTurma WHERE turmaId=?').run(id);
       this.db.prepare('DELETE FROM Turma WHERE id=?').run(id);
+      if(agenda)this.sincronizarAgendaSqlite(agenda.inicio,agenda.fim,agenda.timestamp);
       this.db.exec('COMMIT');
     } catch (error) { this.db.exec('ROLLBACK'); throw error; }
   }
@@ -279,6 +344,28 @@ export class SqliteRepository implements Repository {
       for (const aluno of alunos) this.insertRow('AulaAlunoPrevisto', aluno);
       this.db.exec('COMMIT');
     } catch (error) { this.db.exec('ROLLBACK'); throw error; }
+  }
+  private sincronizarAgendaSqlite(inicio:string,fim:string,timestamp:string){
+      const rows=<T>(table: string)=>this.db.prepare(`SELECT * FROM "${table}"`).all() as unknown as T[];
+      const protegidas=new Set(['CheckinAula','PresencaAula','LiberacaoAula','DebitoAula'].flatMap(table=>rows<{aulaId:string}>(table).map(r=>r.aulaId)));
+      const plano=planejarAgenda({turmas:rows<Turma>('Turma'),horarios:rows<HorarioTurma>('HorarioTurma'),vinculos:rows<AlunoTurma>('AlunoTurma'),alunos:rows<Aluno>('Aluno'),aulas:rows<AulaAutomatica>('Aula'),protegidas},inicio,fim,timestamp);
+      for(const item of plano.criar){
+        this.insertRow('Aula',item.aula);
+        this.db.prepare('UPDATE Aula SET automatica=1 WHERE id=?').run(item.aula.id);
+        this.insertRow('AulaProfessor',{id:randomUUID(),aulaId:item.aula.id,nome:item.aula.professor,ordem:0});
+        for(const aluno of item.alunos)this.insertRow('AulaAlunoPrevisto',aluno);
+      }
+      for(const item of plano.atualizar){
+        this.updateRow('Aula',item.id,item.dados);
+        this.db.prepare('DELETE FROM AulaProfessor WHERE aulaId=?').run(item.id);
+        this.insertRow('AulaProfessor',{id:randomUUID(),aulaId:item.id,nome:item.dados.professor,ordem:0});
+      }
+      for(const id of plano.cancelar)this.updateRow('Aula',id,{situacao:'cancelada',motivoCancelamento:MOTIVO_GRADE,canceladaEm:timestamp});
+  }
+  async sincronizarAgendaGrade(inicio:string,fim:string,timestamp:string){
+    this.db.exec('BEGIN IMMEDIATE');
+    try{this.sincronizarAgendaSqlite(inicio,fim,timestamp);this.db.exec('COMMIT');}
+    catch(error){this.db.exec('ROLLBACK');throw error;}
   }
   async deleteAulaPersonalizada(id: string) {
     this.db.exec('BEGIN IMMEDIATE');
@@ -302,6 +389,7 @@ export class SqliteRepository implements Repository {
       this.db.prepare('DELETE FROM AulaProfessor WHERE aulaId=?').run(aulaId);
       nomes.forEach((nome, ordem) => this.insertRow('AulaProfessor', { id: randomUUID(), aulaId, nome, ordem }));
       this.db.prepare('UPDATE Aula SET professor=? WHERE id=?').run(nomes.join(' · '), aulaId);
+      this.db.prepare('UPDATE Aula SET automatica=0 WHERE id=?').run(aulaId);
       this.db.exec('COMMIT');
     } catch (error) { this.db.exec('ROLLBACK'); throw error; }
   }
@@ -309,7 +397,7 @@ export class SqliteRepository implements Repository {
     this.db.exec('BEGIN IMMEDIATE');
     try {
       assertSemChamada(Boolean(this.db.prepare('SELECT id FROM PresencaAula WHERE aulaId=? LIMIT 1').get(id)));
-      this.db.prepare("UPDATE Aula SET situacao='cancelada', motivoCancelamento=?, canceladaEm=? WHERE id=? AND situacao='agendada'").run(motivo, timestamp, id);
+      this.db.prepare("UPDATE Aula SET situacao='cancelada', motivoCancelamento=?, canceladaEm=?, automatica=0 WHERE id=? AND situacao='agendada'").run(motivo, timestamp, id);
       this.db.prepare("UPDATE DebitoAula SET statusPagamento=CASE WHEN statusPagamento='pendente' THEN 'cancelado' ELSE statusPagamento END, canceladoEm=?, motivoCancelamento=? WHERE aulaId=? AND canceladoEm IS NULL").run(timestamp, motivo, id);
       for (const row of this.db.prepare('SELECT alunoId FROM CheckinAula WHERE aulaId=? ORDER BY alunoId').all(id)) this.sincronizarSaldoMensal(String(row.alunoId));
       this.db.exec('COMMIT');
@@ -573,6 +661,8 @@ export class SqliteRepository implements Repository {
         else { const keys=columns[item.table].filter(key=>key!=='id'&&key in item.row);const data=item.row as unknown as Record<string,unknown>;this.db.prepare('UPDATE "'+item.table+'" SET '+keys.map(key=>'"'+key+'"=?').join(',')+' WHERE id=?').run(...keys.map(key=>typeof data[key]==='boolean'?Number(data[key]):data[key]) as (string|number|null)[],item.row.id); }
       }
       for(const id of plano.revogarSessoes)this.db.prepare('DELETE FROM Sessao WHERE usuarioId=?').run(id);
+      const evento = planejarEventoMatricula(aluno, plano.aluno, acao.timestamp);
+      if (evento) this.insertRow('EventoMatricula', evento);
       this.db.exec('COMMIT');return {aluno:plano.aluno,usuarioId:plano.usuarioId};
     }catch(error){this.db.exec('ROLLBACK');throw error;}
   }
@@ -654,8 +744,20 @@ export class SqliteRepository implements Repository {
       const row={...dados,...graduacaoValida(dados,this.db.prepare('SELECT * FROM FaixaGraduacao').all() as unknown as FaixaGraduacao[],this.db.prepare('SELECT * FROM GrauFaixa').all() as unknown as GrauFaixa[],old)};
       if(create)this.insertRow('Aluno',row);
       else {const keys=columns.Aluno.filter(k=>k!=='id'&&k in row),data=row as unknown as Record<string,unknown>;this.db.prepare('UPDATE Aluno SET '+keys.map(k=>'"'+k+'"=?').join(',')+' WHERE id=?').run(...keys.map(k=>typeof data[k]==='boolean'?Number(data[k]):data[k]) as (string|number|null)[],row.id);}
+      const evento = planejarEventoMatricula(old, row, new Date().toISOString());
+      if (evento) this.insertRow('EventoMatricula', evento);
       this.db.exec('COMMIT');return this.decode('Aluno',row);
     }catch(error){this.db.exec('ROLLBACK');throw error;}
+  }
+  async resumoMatriculas(ano: number, hoje: string) {
+    this.db.exec('BEGIN');
+    try {
+      const alunos = this.db.prepare('SELECT id, dataMatricula, situacao FROM Aluno').all() as Pick<Aluno, 'id' | 'dataMatricula' | 'situacao'>[];
+      const eventos = this.db.prepare('SELECT referenciaAluno, tipo, dataEvento FROM EventoMatricula').all() as Pick<EventoMatricula, 'referenciaAluno' | 'tipo' | 'dataEvento'>[];
+      const resumo = resumirMatriculas(ano, alunos, eventos, hoje);
+      this.db.exec('COMMIT');
+      return resumo;
+    } catch (error) { this.db.exec('ROLLBACK'); throw error; }
   }
   async close() { this.db.close(); }
 }
@@ -722,10 +824,10 @@ export class PrismaRepository implements Repository {
   async saveConfiguracaoTecnicas(row:ConfiguracaoTecnicas){return this.client.configuracaoTecnicas.upsert({where:{id:row.id},create:row,update:row});}
   async saveAcessoTecnicas(row:AcessoTecnicas){return this.client.acessoTecnicas.upsert({where:{id:row.id},create:row,update:row});}
   private delegate(table: Table): Delegate { const name = table[0].toLowerCase() + table.slice(1); return (this.client as unknown as Record<string, Delegate>)[name]; }
-  async list<K extends Table>(table: K) { return (await this.delegate(table).findMany() as Tables[K][]).map(limparSaldoNulo); }
-  async get<K extends Table>(table: K, id: string) { return limparSaldoNulo(await this.delegate(table).findUnique({ where: { id } }) as Tables[K] | null); }
-  async insert<K extends Table>(table: K, row: Tables[K]) { return limparSaldoNulo(await this.delegate(table).create({ data: row }) as Tables[K]); }
-  async update<K extends Table>(table: K, id: string, row: Partial<Tables[K]>) { return limparSaldoNulo(await this.delegate(table).update({ where: { id }, data: row }) as Tables[K]); }
+  async list<K extends Table>(table: K) { return (await this.delegate(table).findMany() as Tables[K][]).map(row=>limparSaldoNulo(semMarcadorAgenda(row))); }
+  async get<K extends Table>(table: K, id: string) { return limparSaldoNulo(semMarcadorAgenda(await this.delegate(table).findUnique({ where: { id } }) as Tables[K] | null)); }
+  async insert<K extends Table>(table: K, row: Tables[K]) { return limparSaldoNulo(semMarcadorAgenda(await this.delegate(table).create({ data: row }) as Tables[K])); }
+  async update<K extends Table>(table: K, id: string, row: Partial<Tables[K]>) { return limparSaldoNulo(semMarcadorAgenda(await this.delegate(table).update({ where: { id }, data: {...row,...(table==='Aula'&&('titulo' in row||'professor' in row)?{automatica:false}:{})} }) as Tables[K])); }
   async salvarMensalidade(alteracao: AlteracaoMensalidade) {
     return this.client.$transaction(async client => {
       const atual = alteracao.tipo === 'criar' ? undefined : (await client.$queryRaw<Mensalidade[]>`SELECT * FROM "Mensalidade" WHERE id=${alteracao.id}::uuid FOR UPDATE`)[0];
@@ -742,29 +844,61 @@ export class PrismaRepository implements Repository {
     if (table === 'Sessao') { await this.client.sessao.deleteMany({ where: { id } }); return; }
     await this.delegate(table).delete({ where: { id } });
   }
-  async saveTurma(turma: Turma, horarios: HorarioTurma[], alunos: AlunoTurma[], create: boolean) {
+  async saveTurma(turma: Turma, horarios: HorarioTurma[], alunos: AlunoTurma[], create: boolean, agenda?: {inicio:string;fim:string;timestamp:string}) {
     await this.client.$transaction(async client => {
+      await client.$executeRaw`SELECT pg_advisory_xact_lock(74192504)`;
       if (create) await client.turma.create({ data: turma });
       else await client.turma.update({ where: { id: turma.id }, data: turma });
       await client.horarioTurma.deleteMany({ where: { turmaId: turma.id } });
       await client.alunoTurma.deleteMany({ where: { turmaId: turma.id } });
       if (horarios.length) await client.horarioTurma.createMany({ data: horarios });
       if (alunos.length) await client.alunoTurma.createMany({ data: alunos });
-    });
+      if(agenda)await this.sincronizarAgendaPrisma(client,agenda.inicio,agenda.fim,agenda.timestamp);
+    },{timeout:30000,maxWait:10000});
   }
-  async removeTurma(id: string) {
+  async removeTurma(id: string, agenda?: {inicio:string;fim:string;timestamp:string}) {
     await this.client.$transaction(async client => {
+      await client.$executeRaw`SELECT pg_advisory_xact_lock(74192504)`;
       await client.horarioTurma.deleteMany({ where: { turmaId: id } });
       await client.alunoTurma.deleteMany({ where: { turmaId: id } });
       await client.turma.delete({ where: { id } });
-    });
+      if(agenda)await this.sincronizarAgendaPrisma(client,agenda.inicio,agenda.fim,agenda.timestamp);
+    },{timeout:30000,maxWait:10000});
   }
   async createAula(aula: Aula, alunos: AulaAlunoPrevisto[]) {
     await this.client.$transaction(async client => {
+      await client.$executeRaw`SELECT pg_advisory_xact_lock(74192504)`;
       await client.aula.create({ data: aula });
       await client.aulaProfessor.create({ data: { id: randomUUID(), aulaId: aula.id, nome: aula.professor, ordem: 0 } });
       if (alunos.length) await client.aulaAlunoPrevisto.createMany({ data: alunos });
     });
+  }
+  private async sincronizarAgendaPrisma(client:Prisma.TransactionClient,inicio:string,fim:string,timestamp:string){
+      const aulas=await client.$queryRaw<AulaAutomatica[]>`SELECT * FROM "Aula" WHERE "dataAula">=${inicio} ORDER BY id FOR UPDATE`;
+      const [turmas,horarios,vinculos,alunos,checkins,chamada,liberacoes,debitos]=await Promise.all([
+        client.turma.findMany(),client.horarioTurma.findMany(),client.alunoTurma.findMany(),client.aluno.findMany(),
+        client.checkinAula.findMany({select:{aulaId:true}}),client.presencaAula.findMany({select:{aulaId:true}}),client.liberacaoAula.findMany({select:{aulaId:true}}),client.debitoAula.findMany({select:{aulaId:true}}),
+      ]);
+      const protegidas=new Set([...checkins,...chamada,...liberacoes,...debitos].map(r=>r.aulaId));
+      const plano=planejarAgenda({aulas,turmas:turmas as Turma[],horarios,vinculos,alunos:alunos as Aluno[],protegidas},inicio,fim,timestamp);
+      if(plano.criar.length){
+        await client.aula.createMany({data:plano.criar.map(i=>({...i.aula,automatica:true}))});
+        await client.aulaProfessor.createMany({data:plano.criar.map(i=>({id:randomUUID(),aulaId:i.aula.id,nome:i.aula.professor,ordem:0}))});
+        const previstos=plano.criar.flatMap(i=>i.alunos);
+        if(previstos.length)await client.aulaAlunoPrevisto.createMany({data:previstos});
+      }
+      for(const item of plano.atualizar){
+        await client.aula.update({where:{id:item.id},data:item.dados});
+        await client.aulaProfessor.deleteMany({where:{aulaId:item.id}});
+        await client.aulaProfessor.create({data:{id:randomUUID(),aulaId:item.id,nome:item.dados.professor,ordem:0}});
+      }
+      if(plano.cancelar.length)await client.aula.updateMany({where:{id:{in:plano.cancelar}},data:{situacao:'cancelada',motivoCancelamento:MOTIVO_GRADE,canceladaEm:timestamp}});
+  }
+  async sincronizarAgendaGrade(inicio:string,fim:string,timestamp:string){
+    await this.client.$transaction(async client=>{
+      await client.$executeRaw`SELECT pg_advisory_xact_lock(74192504)`;
+      await this.sincronizarAgendaPrisma(client,inicio,fim,timestamp);
+    },{timeout:30000,maxWait:10000});
   }
   async deleteAulaPersonalizada(id: string) {
     await this.client.$transaction(async client => {
@@ -786,13 +920,14 @@ export class PrismaRepository implements Repository {
       await client.aulaProfessor.deleteMany({ where: { aulaId } });
       await client.aulaProfessor.createMany({ data: nomes.map((nome, ordem) => ({ id: randomUUID(), aulaId, nome, ordem })) });
       await client.aula.update({ where: { id: aulaId }, data: { professor: nomes.join(' · ') } });
+      await client.$executeRaw`UPDATE "Aula" SET automatica=false WHERE id=${aulaId}::uuid`;
     });
   }
   async cancelAula(id: string, motivo: string, timestamp: string) {
     await this.client.$transaction(async client => {
       await client.$queryRaw`SELECT id FROM "Aula" WHERE id=${id}::uuid FOR UPDATE`;
       assertSemChamada(Boolean(await client.presencaAula.findFirst({ where: { aulaId: id }, select: { id: true } })));
-      await client.aula.updateMany({ where: { id, situacao: 'agendada' }, data: { situacao: 'cancelada', motivoCancelamento: motivo, canceladaEm: timestamp } });
+      await client.aula.updateMany({ where: { id, situacao: 'agendada' }, data: { situacao: 'cancelada', motivoCancelamento: motivo, canceladaEm: timestamp, automatica:false } });
       await client.debitoAula.updateMany({ where: { aulaId:id, statusPagamento:'pendente', canceladoEm:null }, data:{statusPagamento:'cancelado',canceladoEm:timestamp,motivoCancelamento:motivo} });
       await client.debitoAula.updateMany({ where: { aulaId:id,canceladoEm:null }, data:{canceladoEm:timestamp,motivoCancelamento:motivo} });
       const checkins = await client.checkinAula.findMany({ where: { aulaId: id }, orderBy: { alunoId: 'asc' } });
@@ -1004,6 +1139,8 @@ export class PrismaRepository implements Repository {
       const plano=planejarFamilia({aluno:aluno??null,usuarios:usuarios as Usuario[],vinculos:vinculos as ResponsavelAluno[],alunos:alunos as Aluno[],faixas:await client.faixaGraduacao.findMany() as FaixaGraduacao[],graus:await client.grauFaixa.findMany() as GrauFaixa[]},acao);
       for(const item of plano.mutacoes){const delegate=(client as unknown as Record<string,Delegate>)[item.table[0].toLowerCase()+item.table.slice(1)];if(item.update)await delegate.update({where:{id:item.row.id},data:item.row});else await delegate.create({data:item.row});}
       if(plano.revogarSessoes.length)await client.sessao.deleteMany({where:{usuarioId:{in:plano.revogarSessoes}}});
+      const evento = planejarEventoMatricula(aluno, plano.aluno, acao.timestamp);
+      if (evento) await client.eventoMatricula.create({ data: evento });
       return {aluno:plano.aluno,usuarioId:plano.usuarioId};
     });
   }
@@ -1073,8 +1210,20 @@ export class PrismaRepository implements Repository {
       if(!create&&!old)throw new HttpError(404,'Aluno não encontrado.');
       const [faixas,graus]=await Promise.all([client.faixaGraduacao.findMany(),client.grauFaixa.findMany()]);
       const dados=create?aluno:{...aluno,bolsista:aluno.bolsista??old!.bolsista,faixa:old!.faixa,faixaId:old!.faixaId,grauId:old!.grauId};const row={...dados,...graduacaoValida(dados,faixas as FaixaGraduacao[],graus as GrauFaixa[],old)};
-      return limparSaldoNulo(await (create?client.aluno.create({data:row}):client.aluno.update({where:{id:row.id},data:row})) as Aluno);
+      const salvo = limparSaldoNulo(await (create?client.aluno.create({data:row}):client.aluno.update({where:{id:row.id},data:row})) as Aluno);
+      const evento = planejarEventoMatricula(old, salvo, new Date().toISOString());
+      if (evento) await client.eventoMatricula.create({ data: evento });
+      return salvo;
     });
+  }
+  async resumoMatriculas(ano: number, hoje: string) {
+    return this.client.$transaction(async client => {
+      const [alunos, eventos] = await Promise.all([
+        client.aluno.findMany({ select: { id: true, dataMatricula: true, situacao: true } }),
+        client.eventoMatricula.findMany({ select: { referenciaAluno: true, tipo: true, dataEvento: true } }),
+      ]);
+      return resumirMatriculas(ano, alunos as Pick<Aluno, 'id' | 'dataMatricula' | 'situacao'>[], eventos as Pick<EventoMatricula, 'referenciaAluno' | 'tipo' | 'dataEvento'>[], hoje);
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead });
   }
   async close() { await this.client.$disconnect(); }
 }

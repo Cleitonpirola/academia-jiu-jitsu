@@ -3,9 +3,9 @@ import type { Repository } from '../../repository.js';
 import { createAulasService } from './service.js';
 import { createChamadaService } from '../chamada/service.js';
 
-export function aulasRouter(repo: Repository) {
+export function aulasRouter(repo: Repository, sincronizarAgenda?: () => Promise<void>) {
   const router = Router();
-  const service = createAulasService(repo);
+  const service = createAulasService(repo, sincronizarAgenda);
   const chamada = createChamadaService(repo);
   router.get('/', async (req, res) => res.json(await service.list(req.query)));
   router.get('/:id', async (req, res) => res.json(await service.detail(req.params.id)));
