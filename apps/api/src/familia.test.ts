@@ -35,8 +35,8 @@ describe('Acesso familiar e transferência de responsabilidade',()=>{
     const token=await pai(dependente),treino=await aula();
     await repo.saveCheckin(treino.id,outro.id,new Date().toISOString());
     const portal=(await call(token,'get',`/api/responsavel/${dependente.id}/portal`).expect(200)).body;
-    assert.deepEqual(portal.aulas.find((a:Aula)=>a.id===treino.id).participantes,[{nome:outro.nome}]);
-    assert(!JSON.stringify(portal).includes(outro.id));assert(!JSON.stringify(portal).includes(outro.email));
+    assert.deepEqual(portal.aulas.find((a:Aula)=>a.id===treino.id).participantes,[{nome:outro.nome,fotoUrl:`/api/equipe/alunos/${outro.id}/foto`}]);
+    assert(!JSON.stringify(portal,(key,value)=>key==='fotoUrl'?undefined:value).includes(outro.id));assert(!JSON.stringify(portal).includes(outro.email));
     await call(token,'get',`/api/responsavel/${outro.id}/portal`).expect(403);
   });
   it('cadastra menor sem telefone/e-mail próprios e vincula conta sem poderes administrativos',async()=>{

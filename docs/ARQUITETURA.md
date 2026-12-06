@@ -12,6 +12,12 @@ Renomeação atualiza Aluno.faixa na mesma transação sem alterar grau/estado/e
 
 Migrações: SQLite 25 (reconstrução apenas de RegraGraduacao para remover a unicidade antiga) e PostgreSQL 20261206032134_graduacao_personalizavel, identificador gerado pela CLI oficial do Supabase em diretório temporário e integrado ao catálogo Prisma. Nova tabela com RLS sem políticas públicas, acesso via backend privado. Nenhuma execução no banco online; schema Prisma validado e cliente regenerado. Build da API continua bloqueado pelos dois métodos anteriores de vídeos pausados; não é uma entrega global pronta para implantação.
 
+## Referência autenticada de foto nos participantes — 06/12/2026
+
+ParticipanteTreino, no pacote compartilhado, contém nome e fotoUrl opcional/anulável; AulaAlunoView.participantes usa esse contrato. A projeção do portal mapeia o identificador do seletor confirmadosAula somente para /api/equipe/alunos/:id/foto, sem adicionar alunoId separado, contatos, imagem base64 ou registros individuais da chamada. A URL inclui necessariamente o identificador interno usado pela rota; a afirmação histórica de ausência de identificadores da projeção de 30/11 referia-se ao contrato inicial, apenas com nomes.
+
+ParticipantesTreino recebe objetos, reutiliza AvatarFoto e mantém disclosure nativo recolhido, lista de coluna única e rolagem. Fotos carregam como imagens lazy e seguem tratamento de erro/atualização do componente existente. A gestão constrói as referências a partir de seus dados já autorizados. A rota permanece protegida por sessão, atende somente foto de aluno ativo e responde private, no-store. Não houve mudança de schema, repositório, Storage ou permissões. Conteúdo de fotos não passa a compor as respostas da agenda/portal.
+
 ## Movimentação de matrículas — 05/12/2026
 
 Módulo matriculas oferece GET /api/matriculas/relatorio após requireAdmin, com ano validado e retorno agregado ResumoMatriculas do pacote compartilhado. Entradas usam Aluno.dataMatricula; trancamentos e retornos usam EventoMatricula, com deduplicação mensal/anual por referência imutável do aluno. A situação Inativo existente representa matrícula trancada; nenhum terceiro estado foi introduzido. Estado atual e inativos sem data são contados separadamente, sem backfill.

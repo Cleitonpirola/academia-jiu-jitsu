@@ -109,7 +109,7 @@ export function portalRouter(repo: Repository, responsavel=false, sincronizarAge
         liberacaoSemanal = uso.aulasLiberadas.includes(aula.id);
       }
       const participantes=aula.situacao==='agendada'&&aula.dataAula>=hoje
-        ? confirmadosAula(participacao.get(aula.id)??{checkins:[],chamada:[]}).map(({nome})=>({nome})) : [];
+        ? confirmadosAula(participacao.get(aula.id)??{checkins:[],chamada:[]}).map(({alunoId,nome})=>({nome,fotoUrl:`/api/equipe/alunos/${encodeURIComponent(alunoId)}/foto`})) : [];
       return { ...aula, participantes, checkin: meusCheckins.get(aula.id) ?? null, presenca: minhasPresencas.get(aula.id) ?? null, limiteMensalAtingido, limiteSemanalAtingido, liberacaoSemanal };
     }).sort((a, b) => (a.dataAula + a.horaInicio).localeCompare(b.dataAula + b.horaInicio));
     res.json({ bloqueado: false, aluno, aulas: agenda,

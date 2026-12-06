@@ -1,10 +1,26 @@
 # Ponto de retomada do Tatame
 
+## Graduação registrada e fotos aprovadas para commit — 06/12/2026
+
+Commit local da graduação: b6ccb879621ec853579db4b3a295cd8a633a9460, branch codex/evolucao-tatame. Inclui remoção de Ordem de exibição e sequência automática no servidor. Fotos nos confirmados têm autorização explícita para commit separado. Preparar envio normal dos dois commits e verificar igualdade com o remoto; não confundir commit/push com migração ou implantação.
+
+Últimas verificações desta preparação: seleção de graduação passou 357 testes; conjunto com fotos passou 358 testes e build web; schema Prisma validado e interface conferida em 1440/390. Não repetidos nesta retomada, pois somente documentação de aprovação/seleção mudou. API mantém as duas pendências anteriores de vídeos. Migração PostgreSQL e publicação online continuam pendentes de fluxo próprio; não aplicar por inferência. Portfólio alheio fica fora do Git.
+
 ## Graduação personalizável aprovada para commit — 06/12/2026
 
 Implementados CRUD de categorias/idades/faixas, regras diferentes por intervalo dentro de uma faixa, renomeação segura e exclusão protegida. Ver docs/GRADUACOES.md e seção atual da arquitetura. Migração local 25 e PostgreSQL 20261206032134_graduacao_personalizavel preparadas; nenhuma aplicada ao Supabase ou banco pessoal. Não rodar seed nem migração online por inferência.
 
 Verificação desta etapa: 357 testes e build web passaram; prisma validate passou; API mantém os dois erros anteriores de vídeos pausados. UI em Chrome 1440/390 com API real de teste e SQLite em memória validou persistência/erros/seletores/exclusão, sem usar dados reais. Prévia visual regenerada com categorias por ID; nela nenhuma alteração é gravada. Usuário validou o menu e autorizou “pode commitar”. Preparar commit/push somente da graduação. Depois o usuário pediu explicitamente retirar Ordem de exibição e commitar as fotos. Campo retirado e posição final calculada atomicamente no servidor; fotos têm aprovação para commit separado. Preservar portfólio alheio. Publicação requer resolver/combinar a pendência anterior da API e aplicar migrações de forma autorizada.
+
+## Prévia de graduação corrigida — 06/12/2026
+
+A prévia sem senha tinha apenas uma faixa fictícia, deixando Infantil/Juvenil vazios. Auxiliar ignorado agora usa o catálogo compartilhado completo: 13 Infantil, 2 Juvenil e 5 Adulto. Leitura das regras e formulário conferidos no Chrome em desktop/celular, sem overflow; captura desktop revisada. Nenhuma modificação de produto ou banco real e nenhum novo teste geral. Para abrir diretamente, usar .test-output/perfis-sem-senha-20261205/professor.html?tela=graduacoes. Continua sendo prévia visual sem gravação. Fotos nos confirmados seguem locais aguardando validação/commit; não herdar autorização do checkpoint anterior.
+
+## Validar fotos nos confirmados — 06/12/2026
+
+Nova mudança após o checkpoint 48fd2b4: Confirmados mostra avatar circular de 32px e nome em coluna única, nos cartões de aluno/responsável e professor. Usa AvatarFoto; sem foto ou em erro, mostra iniciais. Disclosure continua recolhido por padrão. Portal acrescenta fotoUrl opcional, referência da rota autenticada da equipe, sem imagem incorporada ou contatos. Sem migração.
+
+344 testes e build web passaram; API mantém somente os dois erros anteriores da automação de vídeos. Chrome conferiu dois perfis em 1440/390, sem overflow, com expansão/recolhimento e círculos de 32px; captura móvel revisada. Prévias ignoradas em .test-output/perfis-sem-senha-20261205 regeneradas; nelas os alunos fictícios aparecem com iniciais. Evidências em .test-output/fotos-confirmados-20261206. Sem novos dados reais, teste externo ou alteração da autenticação. Aguardar validação para commit/push deste conjunto; não herdar a aprovação do checkpoint anterior.
 
 ## Checkpoint autorizado antes da decisão de hospedagem — 05/12/2026
 

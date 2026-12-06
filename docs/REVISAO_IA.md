@@ -8,6 +8,12 @@ Revisão React: hooks no nível superior, efeitos com descarte de resposta após
 
 Limitações: PostgreSQL tem migração/constraints/FKs/índices/RLS preparados e schema validado; não executado nem auditado em um banco externo. Nomes completos de faixas continuam únicos globalmente por compatibilidade do modelo Aluno.faixa e consultas existentes. Intervalos de categorias podem se sobrepor (professor escolhe a faixa); intervalos de regras da mesma faixa não. Categorias existentes não recebem limites presumidos. Posteriormente o usuário autorizou retirar Ordem de exibição e commitar fotos. Revisão adicional: o campo saiu dos dois formulários; o servidor acrescenta novos itens ao final sem reordenar antigos, inclusive em criações concorrentes. Fotos recebem commit próprio; portfólio permanece fora.
 
+## Revisão de fotos nos confirmados — 06/12/2026
+
+Revisão pelo Codex do DTO/projeção e dos três componentes TSX afetados: AvatarFoto existente reutilizado, sem novas consultas de metadados ou hooks no disclosure; loading lazy e fallback já existentes; linha flexível com nome quebrável e avatar fixo em coluna única. URL emitida pelo servidor é relativa e autenticada. Seu identificador interno serve à referência da foto; não se alega ausência absoluta de identificadores. Contatos e marcações detalhadas de terceiros seguem fora da projeção.
+
+344 testes e build web aprovados; nova cobertura HTTP confirma leitura autenticada, minimização e remoção da foto. Duas pendências anteriores no typecheck da API permanecem fora do escopo. Chrome com fixtures em desktop/390px confirmou disclosure e geometria dos avatares nos dois perfis; captura móvel inspecionada. Sem revisão humana inventada, teste de PostgreSQL externo ou gravação em ambiente real. Sem commit/publicação até validação específica.
+
 ## Revisão do checkpoint autorizado — 05/12/2026
 
 Revisão pelo Codex do conjunto local solicitado para sincronização: menus, Treinos, agenda automática transacional, matrículas, testes, migrações e documentação. Nenhuma nova funcionalidade implementada nessa etapa. Seleção explícita dos arquivos do Tatame, índice inicialmente vazio, remoto sem divergência e varredura de padrões de credenciais sem ocorrências. Materiais de portfólio e arquivos locais privados excluídos. Preservada a ordem das migrações SQLite 22/23/24.

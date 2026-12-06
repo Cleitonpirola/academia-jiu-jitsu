@@ -1,5 +1,11 @@
 # Processo
 
+## Commits de graduação e fotos autorizados — 06/12/2026
+
+Usuário autorizou retirar Ordem de exibição e commitar também as fotos nas presenças, e depois pediu continuar. A tentativa inicial de criar commit não foi executada porque a revisão automática de aprovação não pôde terminar por limite de uso; não foi uma determinação de ação insegura. Após a retomada pelo mesmo fluxo de aprovação, criado b6ccb879621ec853579db4b3a295cd8a633a9460, somente graduação, em codex/evolucao-tatame.
+
+Preparado segundo commit coeso com fotos nos confirmados para aluno/responsável/professor, teste HTTP de foto autenticada, privacidade e documentação correspondente. Incluídos registros da correção da prévia fictícia, sem versionar auxiliares gerados. Sem alteração adicional do comportamento após a autorização. Reutilizados os resultados reais desta preparação: 357 testes da seleção de graduação, 358 do conjunto completo, build web aprovado e UI em 1440/390. Não apresentados como novas execuções na retomada. API mantém as duas pendências anteriores de vídeos pausados. Sem migração online ou implantação manual. Conferir envio normal e hashes ao concluir; manter v1.0.0 e portfólio alheio.
+
 ## Catálogo de graduação personalizável — 06/12/2026
 
 Usuário pediu criar categorias/intervalos, separar critérios por idade e adicionar/renomear/excluir faixas. Conferidos Git/AGENTS/processo; preservadas fotos pendentes e portfólio alheio, sem acessar seu conteúdo. Consultadas skills Supabase/PostgreSQL/React e documentação oficial atual. CLI gerou identificador de migração local; não aplicada em Supabase nem no banco do proprietário.
@@ -17,6 +23,20 @@ Sem PostgreSQL externo/advisors locais (não há banco PostgreSQL local de teste
 O usuário disse “pode commitar” e, durante a seleção, corrigiu explicitamente: “pode remover a ordem de exibição, pedi para retirar, e commitar as fotos nas presenças”. A interpretação anterior de deixar o campo pendente foi corrigida. Removido dos formulários de categoria e faixa, com posição final automática calculada no servidor na mesma transação; edição mantém posição e movimentação de categoria acrescenta ao final do destino. Campo opcional no contrato por compatibilidade; valor manual não reordena cadastros.
 
 Validação adicional nova: teste HTTP de posições automáticas, concorrência e preservação dos itens anteriores passou; suíte completa com fotos passou 358/358 e build web passou. Chrome com API real/SQLite em memória verificou ausência do campo nos dois formulários em 1440/390px, salvamento, regras, edição e exclusão. Typecheck API continua somente com os dois erros anteriores de vídeos. Uma cópia isolada dos arquivos selecionados para o primeiro commit passou 357/357 testes, sem depender das alterações de fotos. Separação em dois commits coesos: graduação com organização automática e fotos dos confirmados. Sem nova alteração de schema além da migração já preparada, sem publicação ou escrita online. Portfólio alheio permanece fora.
+
+## Catálogo incompleto somente na prévia fictícia — 06/12/2026
+
+Ao navegar em Regras de graduação, o proprietário perguntou por que só aparecia Adulto Faixa Branca. Causa confirmada no auxiliar ignorado: GET /graduacoes devolvia apenas um registro fictício, enquanto a tela agrupa o catálogo por categoria. Não foi diagnosticada perda de dados do banco real. Corrigido somente o auxiliar para usar FAIXAS_CATEGORIA e limiteGrausRegistro do produto, mantendo o vínculo da branca adulta dos alunos fictícios e oferecendo leitura vazia de regras ainda não configuradas. Formulários continuam sem persistência, conforme o escopo de prévia visual.
+
+Chrome com perfil temporário conferiu 20 faixas (13 Infantil, 2 Juvenil, 5 Adulto), abertura do formulário sem falha de consulta e ausência de overflow em 1440/390px; captura desktop inspecionada. Sem alteração de código funcional, banco, migração ou login. Não repetida a suíte geral nem apresentados os 344 testes anteriores como nova execução. Sem commit/push/publicação; modificações anteriores de fotos e portfólio alheio preservadas.
+
+## Fotos nos confirmados — 06/12/2026
+
+Proprietário pediu uma bolinha com a foto de quem está na aula, apontando a lista vertical de confirmados. Conferidos Git/AGENTS: apenas portfólio alheio não rastreado, preservado. Implementados DTO com referência opcional, projeção do portal, componente compartilhado com AvatarFoto e ajustes de linhas/avatares, mantendo comportamento recolhível e seletores existentes. Não acessados dados reais ou segredos, nenhuma migração e nenhuma mudança no login online.
+
+Validação nova: 344/344 testes passaram, incluindo uma verificação HTTP nova de referência de foto, conteúdo JPEG autenticado para aluno/admin, privacidade da resposta e retirada da foto sem retirar participante. Ajustadas expectativas antigas de minimização para permitir somente o identificador contido na referência da foto; a primeira execução focada encontrou uma asserção antiga adicional, corrigida antes da suíte completa. Build web passou. Typecheck da API manteve apenas os dois erros anteriores dos métodos Prisma da automação de vídeos pausada; não foi apresentado como aprovado.
+
+Chrome sem interface com respostas fictícias verificou aluno/professor em 1440px e 390px: início recolhido, expansão/recolhimento, quatro linhas em coluna única, quatro círculos de 32px e ausência de overflow da página. Captura móvel inspecionada. Prévias sem senha regeneradas apenas em .test-output; os alunos fictícios não possuem fotos e demonstram as iniciais. Sem teste PostgreSQL externo, commit, push ou implantação desta alteração. A aprovação do checkpoint 48fd2b4 não foi aplicada automaticamente a esta nova funcionalidade.
 
 ## Sincronização do notebook com o GitHub solicitada — 05/12/2026
 

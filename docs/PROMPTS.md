@@ -1,8 +1,16 @@
 # Registro de prompts
 
+## 06/12/2026 — confirmação de retirada de ordem e commit das fotos
+
+Correção explícita do proprietário: “pode remover a ordem de exibição, pedi para retirar, e commitar as fotos nas presenças”. Depois, “continue”. Autorização aplicada a dois commits coesos com envio normal: graduação simplificada e fotos nos confirmados. Não autoriza merge, migração online, implantação manual, acesso a segredos ou inclusão de portfólio alheio.
+
 ## 06/12/2026 — categorias, idades e faixas personalizáveis
 
 Solicitação literal: “Criar categorias ou definir seus intervalos de idade. Separar regras para idades diferentes dentro da mesma categoria. Adicionar, renomear ou excluir faixas. faça isso”. Contexto: painel anterior permitia apenas configurar aulas das faixas fixas. Decisões de implementação: manter intervalos livres nos cadastros existentes, regras específicas sem sobreposição por faixa, identidade de categoria independente do nome, metadados de graus preservados em renomeação, exclusão protegida por vínculos/histórico e inativação como alternativa. Não foram solicitados subagentes ou utilizados segredos/dados online. Após a entrega, o usuário disse “gostei do menu” e depois “pode commitar”: autorização de commit/push do conjunto apresentado, sem implantação ou migração online. Em seguida, corrigiu o escopo: “pode remover a ordem de exibição, pedi para retirar, e commitar as fotos nas presenças”. Remoção e organização automática implementadas sob essa autorização; fotos serão incluídas em commit próprio.
+
+## Foto na lista de confirmados — 06/12/2026
+
+Pedido com imagem: “seria legal aqui mostrar aquela bolinha com a foto de quem está na aula”. Aplicado a alunos/responsáveis e professores, preservando lista vertical recolhível. Reutilizar foto de perfil e iniciais em ausência/falha; não criar upload ou banco novos. Referência autenticada no contrato, sem incorporar foto ou ampliar acesso às fichas. Implementação local nova após o checkpoint, dependente de validação antes de commit/push.
 
 ## Publicar código para igualar notebook e GitHub — 05/12/2026
 

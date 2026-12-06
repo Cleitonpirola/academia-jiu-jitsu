@@ -1,5 +1,9 @@
 # Aulas datadas — entrega 1B
 
+## Fotos ao lado dos confirmados — 06/12/2026
+
+O painel Confirmados nos cartões da agenda administrativa e do portal passou a mostrar avatar circular de 32px ao lado do nome, com iniciais quando não há foto ou o carregamento falha. Reutiliza AvatarFoto e a rota autenticada da equipe; não incorpora imagens ao JSON das aulas. A seleção de participantes, ordem alfabética, lista vertical recolhida, contador e rolagem permanecem. No portal, fotoUrl é uma referência opcional para compatibilidade com clientes/servidores anteriores. Sem migração de banco ou publicação online nesta etapa.
+
 ## Nomes dos confirmados no cartão — 30/11/2026
 
 A agenda do professor passa a oferecer **Confirmados** recolhido em cada treino ativo, permitindo consultar os nomes sem abrir Detalhes. A consulta detalhada e a chamada anteriores permanecem disponíveis. A mesma regra de seleção é compartilhada com o portal: check-in sem ausência registrada e presença manual, sem duplicar o aluno ou contar apenas os previstos da turma. O portal compartilha somente nomes em treinos de hoje/futuros não cancelados; a gestão mantém sua consulta histórica existente. Implementação local, ainda sem publicação online.

@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
 import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { createApp } from './app.js';
 import { SqliteRepository } from './repository.js';
 import { dateAt, monthAt, today } from './domain.js';
@@ -44,22 +45,43 @@ describe('Login, autorização e portal do aluno', () => {
   });
   afterEach(async () => { await repo.close(); });
 
+  it('confirmados oferecem referência de foto autenticada, sem incorporar a imagem ao portal', async () => {
+    const bytes = readFileSync(new URL('./fixtures/avatar-teste.jpg', import.meta.url));
+    const imagem = 'data:image/jpeg;base64,' + bytes.toString('base64');
+    await repo.saveFotoPerfil({ id: outro.id, alunoId: outro.id, usuarioId: null, imagem, atualizadoEm: new Date().toISOString() });
+    await repo.saveCheckin(aulas[0].id, outro.id, new Date().toISOString());
+    const portal = (await authenticated(alunoToken).get('/api/portal').expect(200)).body;
+    const [participante] = portal.aulas.find((a: Aula) => a.id === aulas[0].id).participantes;
+    assert.deepEqual(Object.keys(participante).sort(), ['fotoUrl', 'nome']);
+    assert.equal(participante.fotoUrl, `/api/equipe/alunos/${outro.id}/foto`);
+    assert(!JSON.stringify(portal).includes(imagem));
+    await request(app).get(participante.fotoUrl).expect(401);
+    for (const token of [alunoToken, adminToken]) {
+      const foto = await authenticated(token).get(participante.fotoUrl).expect('Content-Type', /image\/jpeg/).expect('Cache-Control', 'private, no-store').expect(200);
+      assert.deepEqual(foto.body, bytes);
+    }
+    await repo.remove('FotoPerfil', outro.id);
+    await authenticated(alunoToken).get(participante.fotoUrl).expect(404);
+    const atualizado = (await authenticated(alunoToken).get('/api/portal').expect(200)).body;
+    assert.equal(atualizado.aulas.find((a: Aula) => a.id === aulas[0].id).participantes.length, 1);
+  });
+
   it('mostra os nomes dos confirmados ao aluno sem expor registros ou dados de outras contas', async () => {
     await repo.saveCheckin(aulas[0].id,outro.id,new Date().toISOString());
     const portal=(await authenticated(alunoToken).get('/api/portal').expect(200)).body;
     const treino=portal.aulas.find((a:Aula)=>a.id===aulas[0].id);
-    assert.deepEqual(treino.participantes,[{nome:outro.nome}]);
+    assert.deepEqual(treino.participantes,[{nome:outro.nome,fotoUrl:`/api/equipe/alunos/${outro.id}/foto`}]);
     assert.equal(treino.checkin,null);assert.equal(treino.presenca,null);
-    assert(!JSON.stringify(portal).includes(outro.id));assert(!JSON.stringify(portal).includes(outro.email));
+    assert(!JSON.stringify(portal,(key,value)=>key==='fotoUrl'?undefined:value).includes(outro.id));assert(!JSON.stringify(portal).includes(outro.email));
     await request(app).get('/api/portal').expect(401);
   });
   it('fazer e cancelar check-in atualiza os confirmados sem retirar os demais participantes', async () => {
     await repo.saveCheckin(aulas[0].id,outro.id,new Date().toISOString());
     const checkin=(await authenticated(alunoToken).put(`/api/portal/aulas/${aulas[0].id}/checkin`).send({}).expect(200)).body;
     const lista=async()=>((await authenticated(alunoToken).get('/api/portal').expect(200)).body.aulas.find((a:Aula)=>a.id===aulas[0].id).participantes);
-    assert.deepEqual(await lista(),[{nome:aluno.nome},{nome:outro.nome}]);
+    assert.deepEqual(await lista(),[{nome:aluno.nome,fotoUrl:`/api/equipe/alunos/${aluno.id}/foto`},{nome:outro.nome,fotoUrl:`/api/equipe/alunos/${outro.id}/foto`}]);
     await authenticated(alunoToken).delete(`/api/portal/aulas/${aulas[0].id}/checkin/${checkin.id}`).expect(204);
-    assert.deepEqual(await lista(),[{nome:outro.nome}]);
+    assert.deepEqual(await lista(),[{nome:outro.nome,fotoUrl:`/api/equipe/alunos/${outro.id}/foto`}]);
   });
   it('separa horários e não inclui só previstos, ausências ou check-in duplicado da mesma pessoa',async()=>{
     await repo.insert('AulaAlunoPrevisto',{id:randomUUID(),aulaId:aulas[1].id,alunoId:outro.id,nome:outro.nome});
@@ -68,7 +90,7 @@ describe('Login, autorização e portal do aluno', () => {
     await repo.savePresencaAula(aulas[0].id,aluno.id,true,new Date().toISOString());
     await repo.savePresencaAula(aulas[0].id,outro.id,false,new Date().toISOString());
     const portal=(await authenticated(alunoToken).get('/api/portal').expect(200)).body;
-    assert.deepEqual(portal.aulas.find((a:Aula)=>a.id===aulas[0].id).participantes,[{nome:aluno.nome}]);
+    assert.deepEqual(portal.aulas.find((a:Aula)=>a.id===aulas[0].id).participantes,[{nome:aluno.nome,fotoUrl:`/api/equipe/alunos/${aluno.id}/foto`}]);
     assert.deepEqual(portal.aulas.find((a:Aula)=>a.id===aulas[1].id).participantes,[]);
   });
   it('não compartilha lista de participantes de aulas passadas ou canceladas pelo portal',async()=>{
@@ -230,7 +252,7 @@ describe('Login, autorização e portal do aluno', () => {
     const result = await authenticated(alunoToken).get('/api/portal?alunoId=' + outro.id).expect(200);
     assert.equal(result.body.aluno.id, aluno.id); assert.equal(result.body.mensalidades.length, 1);
     assert.equal(result.body.aulas[0].checkin, null);
-    assert.ok(!JSON.stringify(result.body).includes(outro.email)); assert.ok(!JSON.stringify(result.body).includes(outro.id));
+    assert.ok(!JSON.stringify(result.body).includes(outro.email)); assert.ok(!JSON.stringify(result.body,(key,value)=>key==='fotoUrl'?undefined:value).includes(outro.id));
     await authenticated(adminToken).get('/api/portal').expect(403);
   });
   it('não aceita alunoId do navegador nem permite ao aluno confirmar a própria presença', async () => {

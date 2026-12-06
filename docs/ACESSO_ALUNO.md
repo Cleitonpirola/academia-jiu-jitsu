@@ -1,5 +1,13 @@
 # Acesso e área do aluno
 
+## Fotos nos confirmados — 06/12/2026
+
+Ao expandir Confirmados, cada pessoa aparece em uma linha, com foto circular de 32px e nome. A foto é a mesma do perfil; sem cadastro ou se a imagem não carregar, o círculo mostra as iniciais. Lista permanece recolhida por padrão, com contador e rolagem para muitos participantes. Não foram alteradas as regras de check-in ou presença.
+
+O portal de aluno/responsável acrescenta fotoUrl à projeção de cada participante. A URL contém o identificador interno necessário para consultar a foto pela rota autenticada já usada no ranking. Não é um link público, nem acesso à ficha da pessoa. E-mails, telefones e detalhes da chamada de terceiros continuam ausentes. Uma API anterior que envie apenas nomes continua compatível: nesse caso são mostradas as iniciais. Esta ampliação substitui a descrição de somente nomes/sem identificadores da entrega de 30/11 abaixo.
+
+A visão do professor usa o mesmo componente e a mesma rota de fotos. Remover uma foto não retira a pessoa da lista. Atualizações de foto reutilizam o evento existente tatame:foto-updated; a listagem continua usando as atualizações já previstas no portal. Prévias locais fictícias regeneradas, sem alteração de login online ou dados reais. Implementação local aguardando validação, sem commit/publicação.
+
 ## Quem vai treinar — 30/11/2026
 
 Os nomes aparecem sempre em uma única coluna, um abaixo do outro, tanto no celular quanto no computador. A lista começa recolhida em **Confirmados · quantidade**; clicar abre os nomes e clicar novamente recolhe. Listas longas têm rolagem interna. A prévia local foi ajustada para também começar fechada, sem abertura automática.

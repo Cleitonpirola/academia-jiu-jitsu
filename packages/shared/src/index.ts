@@ -93,8 +93,9 @@ export interface AulaProfessor { id: string; aulaId: string; nome: string; ordem
 export interface AulaView extends Aula { professores: string[]; alunosPrevistos: AulaAlunoPrevisto[]; chamada: PresencaAula[]; checkins: CheckinAula[] }
 export interface UsuarioView { id: string; nome: string; email: string; perfil: 'admin' | 'aluno' | 'responsavel'; alunoId: string | null }
 export interface AuthState { configuracaoInicial: boolean; usuario: UsuarioView | null; recuperacaoDisponivel?: boolean }
+export interface ParticipanteTreino { nome: string; fotoUrl?: string | null }
 export interface AulaAlunoView extends Aula {
-  participantes?: { nome: string }[];
+  participantes?: ParticipanteTreino[];
   checkin: CheckinAula | null;
   presenca: PresencaAula | null;
   limiteMensalAtingido: boolean;
