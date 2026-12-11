@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## 10/12/2026 — domínio em registro durante a implantação
+
+Proprietário enviou captura de gestaotatame.com.br com estado Registrando. Tratada como progresso do registro, sem inferir conclusão nem autorização de nova compra. Mantido pedido anterior de publicar/commitar; executados builds na VPS, configuração HTTPS do painel e conferência do banco. Login manual no novo endereço solicitado e necessidade de conexão atual identificada, sem pedir segredo no chat.
+
 ## 10/12/2026 — aprovação e pedido de implantação
 
 Solicitações literais: “aprovo o conjunto de da api biblioteca”, seguida de “coloque na vps para rodar e commitar”. A segunda inclui a preparação Docker apresentada e a implantação na VPS existente, além de commit/push na branch de trabalho. Não autoriza compras, exclusão/reinstalação, merge ou alteração não relacionada. Antes disso, captura do domínio mostrou Não registrado, sem confirmação de ativação.

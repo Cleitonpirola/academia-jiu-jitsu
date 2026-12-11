@@ -1,5 +1,11 @@
 # Processo
 
+## Primeira execução real na VPS — 10/12/2026
+
+Após aprovação e push de `1587d4a`, conector Hostinger continuou sem ferramentas VPS nesta conversa; usada interface autenticada do Coolify e console web HTTPS já autorizado do servidor. Ajustados estratégia Compose, caminho e branch; clone e builds reais concluídos. Executado healthcheck Python em contêiner isolado e removido, e guard de configuração do Tatame. Corrigidas aspas no comando de consulta, sem alterar imagem/código. Sem repetir suítes locais como execução nova.
+
+Supabase pausado retomado e conferido saudável; metadados lidos, sem DDL/DML. Backup tentado com conexão brasileira privada antiga: autenticação recusada, nenhum backup/dado alterado. Verificação pública do hostname da VPS permitiu configurar HTTPS do painel; curl validou certificado e navegador abriu login. Solicitado login manual e controle entregue ao proprietário. Não contornar autenticação ou buscar credenciais no navegador. Domínio agora Registrando na captura, ainda NXDOMAIN no DNS. Aplicação completa continua pendente de conexão atual, backup, migrações, ambiente e testes integrados; não confundir build ou painel HTTPS com disponibilidade do Tatame.
+
 ## Aprovação do conjunto e publicação na VPS — 10/12/2026
 
 O proprietário aprovou “o conjunto de da api biblioteca” e, em seguida, ampliou explicitamente: “coloque na vps para rodar e commitar”. Autorizados commit/envio do conjunto apresentado (API/biblioteca e preparação Docker) e trabalho de implantação na VPS existente. Sem autorização para compras, exclusão/reinstalação do servidor, merge em main, troca de armazenamento ou enfraquecimento de segurança. Domínio apareceu no painel como Não registrado; verificar alternativa HTTPS temporária sem contratar outro domínio.

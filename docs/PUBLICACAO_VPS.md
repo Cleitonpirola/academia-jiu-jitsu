@@ -1,5 +1,19 @@
 # Publicação do Tatame na VPS com Coolify
 
+## Resultado parcial na VPS — 10/12/2026
+
+Conjunto aprovado enviado ao GitHub na branch `codex/evolucao-tatame`, commit `1587d4afd163a4b63490825939e01b75b828e05c`. Coolify ajustado da branch main/Railpack para essa branch/Docker Compose, base `/` e arquivo `/compose.yaml`, carregado com sucesso. Nenhum merge em main ou implantação automática habilitada nesta rodada.
+
+Código clonado em `/opt/tatame-deploy-20261210` na VPS. Builds Linux reais concluídos para as imagens locais `tatame:1587d4a` e `tatame-analytics:1587d4a`, sem credenciais no contexto. Teste da imagem Tatame sem DATABASE_URL recusou a inicialização, como previsto. Imagem Python executada com rede none, sem portas publicadas, respondeu `status: ok` no healthcheck interno; contêiner de QA encerrado e removido ao final. A primeira consulta do healthcheck teve erro de aspas no comando de teste; corrigida a consulta, sem alteração na imagem.
+
+Painel configurado em [HTTPS da VPS](https://srv2262591.hstgr.cloud), usando o hostname já atribuído pela Hostinger e DNS A conferido. Verificação externa retornou HTTP 302 e validação TLS 0 (sem ignorar certificado); navegador chegou ao login HTTPS. Novo login do proprietário solicitado, pois a sessão HTTP por IP não acompanha o novo hostname. Não houve reset de credenciais. Porta HTTP antiga não foi fechada nesta etapa; endurecimento final do acesso administrativo ainda deve ser conferido.
+
+Supabase `tatame-test`, região sa-east-1, estava INACTIVE e foi retomado; estado ACTIVE_HEALTHY conferido. Histórico Prisma contém 22 migrações concluídas, até cidade do treino. Quatro migrações locais continuam pendentes: agenda automática, movimentação de matrículas, graduação personalizável e notificações de técnicas. Nenhuma foi aplicada. Leitura de metadados confirmou RLS nas 35 tabelas existentes; as contagens estimadas da ferramenta não foram tratadas como ausência de dados.
+
+A tentativa de backup lógico privado com a conexão brasileira antiga falhou com PostgreSQL `28P01` (autenticação recusada), após uma primeira tentativa bloqueada pelo sandbox. Nenhum backup novo obtido e nenhum dado alterado. É necessário fornecer a conexão atual de forma privada, obter backup fora da VPS e conferir as migrações antes de iniciar o Tatame com dados reais. O arquivo local de homologação da região americana não foi usado. Nenhum segredo copiado para o painel HTTP ou para o Git.
+
+Domínio `gestaotatame.com.br` passou a **Registrando** na captura do proprietário. DNS público ainda retornou NXDOMAIN nesta rodada. Não foi comprado outro domínio nem alterado DNS. A documentação oficial do Coolify alerta para limites de certificados na zona compartilhada sslip.io; não foi usado como solução HTTPS de produção. Tatame ainda não está disponível para uso na VPS: faltam conexão atual, backup/migrações, ambiente/proxy do aplicativo e validação completa com aluno/professor. Builds e HTTPS do painel não equivalem a aplicação publicada.
+
 ## Autorização de execução — 10/12/2026
 
 Após a entrega da preparação, proprietário aprovou a API/biblioteca e pediu “coloque na vps para rodar e commitar”, incluindo Docker e publicação. Implantação em andamento; a preparação abaixo é o registro do estado anterior, não comprovação de imagens/servidor publicados. Domínio exibido como Não registrado no painel; verificar endereço HTTPS temporário sem nova compra. Resultado real será acrescentado após verificação.

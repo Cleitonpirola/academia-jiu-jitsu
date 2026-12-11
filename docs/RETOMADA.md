@@ -1,5 +1,11 @@
 # Ponto de retomada do Tatame
 
+## VPS: builds aprovados; aguardando login seguro e conexão atual — 10/12/2026
+
+Commit `1587d4a` enviado e confirmado em origin/codex/evolucao-tatame. Coolify configurado em Compose `/compose.yaml`, branch correta; imagens Tatame/analytics construídas na VPS. Analytics respondeu ao healthcheck em contêiner isolado sem portas; teste encerrado. Inicializador Tatame recusou falta de DATABASE_URL. Painel HTTPS configurado em https://srv2262591.hstgr.cloud, certificado validado externamente; navegador no login, com controle entregue ao proprietário para entrar. Aguardar retorno antes de usar CUA novamente.
+
+Supabase brasileiro tatame-test retomado e ACTIVE_HEALTHY. Históricos com 22 migrações, quatro locais pendentes; nenhuma aplicada. Backup novo não obtido: conexão brasileira antiga de `.test-output/regiao-br/.env.teste` retornou 28P01, não usar nem imprimir. `.env.homologacao` aponta ao projeto americano antigo; não usar. Falta receber conexão atual por canal privado, fazer backup/conferência, preparar ambiente/proxy e validar app completo. Captura nova do domínio: Registrando; DNS ainda NXDOMAIN. Nenhuma compra/DNS/seed/reset de senha. [Evidências e limites](PUBLICACAO_VPS.md#resultado-parcial-na-vps--10122026).
+
 ## Conjunto aprovado; implantação em andamento — 10/12/2026
 
 Após aprovação da API/biblioteca, proprietário pediu explicitamente “coloque na vps para rodar e commitar”, incluindo preparação Docker e implantação. Git autorizado em codex/evolucao-tatame, sem merge. Preservar portfólio/segredos e manter v1.0.0. Domínio ainda indicado como Não registrado na captura; verificar HTTPS temporário em vez de comprar algo por inferência. Conferir ambiente real e registrar backup/migrações/build/testes externos antes de afirmar disponibilidade. As notas abaixo de aprovação pendente descrevem a fase anterior.
