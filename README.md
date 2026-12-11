@@ -1,5 +1,7 @@
 # Tatame — Academia de Jiu-Jitsu
 
+**Carrossel com deslize suave — 11/12/2026, prévia local.** O destaque da data selecionada agora usa cor sem mudar o tamanho do cartão. As setas e o gesto horizontal continuam navegando por dia. [Área do aluno](docs/ACESSO_ALUNO.md).
+
 **Graduandos e cabeçalho móvel — 11/12/2026, prévia local.** A gestão reúne os alunos aptos e as solicitações de revisão em [Graduandos](docs/GRADUACOES.md). Na área do aluno, o cabeçalho móvel mostra apenas **Menu** e **Sair**.
 
 **Próximas aulas — 11/12/2026, ajuste local.** O botão da agenda alterna entre a lista de próximas aulas e o dia selecionado. [Área do aluno](docs/ACESSO_ALUNO.md).

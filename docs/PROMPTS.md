@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## 11/12/2026 — suavizar o carrossel de dias
+
+O proprietário pediu que o carrossel continuasse, com movimento suave e sem o salto do dia selecionado.
+
 ## 11/12/2026 — graduandos e área do aluno no celular
 
 O proprietário mostrou telas do aplicativo atual como referência de simplicidade e pediu uma aba para atualizar graus e faixas. Em seguida, pediu o aviso de check-in reduzido à intenção de participar, apenas Menu e Sair no topo do celular e retirada da frase decorativa do rodapé.

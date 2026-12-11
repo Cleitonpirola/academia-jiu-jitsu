@@ -1,5 +1,11 @@
 # Processo
 
+## Deslize suave no carrossel — 11/12/2026
+
+Os sete cartões visíveis têm a mesma altura e o dia selecionado mantém o destaque por cor. O trilho permanece montado e desliza pelos cartões vizinhos com as setas, o toque e a seleção de datas próximas. A preferência de movimento reduzido desativa a animação.
+
+O build e os 382 testes passaram. Na prévia com dados fictícios, conferidos o deslocamento horizontal em posições intermediárias, a altura estável dos cartões em largura de celular, a seleção de uma data no carrossel, o botão Hoje e a tela Presenças. O gesto físico fica para validação no aparelho. Alteração local aguardando aprovação para Git e implantação.
+
 ## Graduandos e área do aluno no celular — 11/12/2026
 
 A navegação administrativa ganhou Graduandos, reunindo quem atingiu critérios ou pediu revisão, com busca e acesso a todos os alunos ativos. A tela usa as mesmas operações de grau, faixa e ajuste da ficha do aluno. O cabeçalho móvel do aluno foi reduzido a Menu e Sair. O aviso em Confirmados ficou em uma frase e o slogan do rodapé foi retirado.

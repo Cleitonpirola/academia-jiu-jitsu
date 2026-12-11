@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Carrossel sem salto vertical — 11/12/2026
+
+Em largura de celular, os sete cartões mediram 72 px de altura antes e durante o deslize. A verificação confirmou mudança gradual da posição horizontal, foco nos dias visíveis e ausência de transbordamento da página. A navegação por data e o filtro das aulas passaram na prévia. A política de movimento reduzido está aplicada ao trilho e às cores; não foi alternada no aparelho durante o teste.
+
 ## Graduandos e cabeçalho móvel — 11/12/2026
 
 A projeção dos graduandos usa o cálculo de progresso e as permissões existentes. O teste de API cobre aluno apto, aluno sem data de início, exclusão de trancados, acesso restrito e atualização após grau e faixa. No navegador, a confirmação de graduação e o ajuste manual foram exercitados com dados fictícios. Confirmados mostrou apenas a frase pedida e o cabeçalho móvel abriu com o menu recolhido.

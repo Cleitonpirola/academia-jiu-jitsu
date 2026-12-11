@@ -1,23 +1,48 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useRef, useState, type TouchEvent } from 'react';
+import { useLayoutEffect, useRef, type TouchEvent } from 'react';
 import { Button, Field } from '../components';
 import { today } from '../lib';
 import { DATA_MINIMA_AULAS, DATA_MAXIMA_AULAS, dataAulasPermitida, deslocarDia, inicioDiasAulas, moverDiasAulas } from '../dias-aulas';
 export { deslocarDia } from '../dias-aulas';
 
+const diasVisiveis = 7;
+const margemDeslize = 3;
+
 export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; onChange: (dia: string) => void; diasComAula?: string[] }) {
   const atual = dia || today();
   const inicio = inicioDiasAulas(atual);
-  const [direcao,setDirecao] = useState<-1|0|1>(0);
+  const inicioAnterior = useRef(inicio);
+  const trilho = useRef<HTMLDivElement>(null);
+  const deslize = useRef<Animation | null>(null);
   const toque = useRef<{x:number;y:number}|null>(null);
+
+  useLayoutEffect(() => {
+    const anterior = inicioAnterior.current;
+    inicioAnterior.current = inicio;
+    const faixa = trilho.current;
+    if (!faixa || anterior === inicio) return;
+
+    const transicaoEmCurso = Number.parseFloat(getComputedStyle(faixa).translate) || 0;
+    deslize.current?.cancel();
+    const deslocamento = (Date.parse(inicio) - Date.parse(anterior)) / 86_400_000;
+    if (Math.abs(deslocamento) > margemDeslize || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const [primeiro, segundo] = Array.from(faixa.children);
+    const passo = segundo.getBoundingClientRect().left - primeiro.getBoundingClientRect().left;
+    const limite = passo * margemDeslize;
+    // Aproveita a posição atual se outra seta for acionada durante a animação.
+    const origem = Math.max(-limite, Math.min(limite, deslocamento * passo + transicaoEmCurso));
+    deslize.current = faixa.animate([{ translate: `${origem}px` }, { translate: '0px' }], { duration: 200, easing: 'ease-out' });
+  }, [inicio]);
+
   const selecionar = (valor:string) => {
     if (!dataAulasPermitida(valor)) return;
-    setDirecao(0);onChange(valor);
+    onChange(valor);
   };
   const mover = (sentido:-1|1) => {
     const proximo = moverDiasAulas(atual,sentido);
     if (!proximo) return;
-    setDirecao(sentido);onChange(proximo.dia);
+    onChange(proximo.dia);
   };
   const terminarToque = (event:TouchEvent<HTMLDivElement>) => {
     const inicial=toque.current;toque.current=null;
@@ -28,7 +53,7 @@ export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; on
     event.preventDefault();mover(x<0?1:-1);
   };
   const marcados = new Set(diasComAula);
-
+  const dias = Array.from({ length: diasVisiveis + 2 * margemDeslize }, (_, indice) => deslocarDia(inicio, indice - margemDeslize));
 
   return (
     <div className="dias-aulas">
@@ -51,18 +76,19 @@ export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; on
         <button type="button" aria-label="Dia anterior" disabled={atual<=DATA_MINIMA_AULAS} onClick={() => mover(-1)}>
           <ChevronLeft size={19} />
         </button>
-        <div className="dias-viewport"><div key={inicio} className="dias-carrossel" data-direcao={direcao}
+        <div className="dias-viewport"><div ref={trilho} className="dias-carrossel"
           onTouchStart={event => {const ponto=event.touches[0];toque.current=event.touches.length===1&&ponto?{x:ponto.clientX,y:ponto.clientY}:null;}}
           onTouchEnd={terminarToque} onTouchCancel={() => {toque.current=null;}}>
-        {[0, 1, 2, 3, 4, 5, 6].map(indice => {
-          const valor = deslocarDia(inicio, indice);
+        {dias.map((valor, indice) => {
           const data = new Date(valor + 'T12:00:00Z');
-          const selecionado = dia === valor;
+          const visivel = indice >= margemDeslize && indice < margemDeslize + diasVisiveis;
+          const selecionado = visivel && dia === valor;
           return (
             <button
               key={valor}
               type="button"
               className={selecionado ? 'selected' : ''}
+              inert={!visivel}
               aria-pressed={selecionado}
               aria-label={data.toLocaleDateString('pt-BR', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' })}
               disabled={!dataAulasPermitida(valor)}
