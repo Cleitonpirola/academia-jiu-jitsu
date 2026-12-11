@@ -1,5 +1,17 @@
 # Processo
 
+## Textos da interface — 11/12/2026
+
+Removidas frases decorativas de cabeçalhos, cartões, login e rodapés. O destaque dos títulos e a posição dos botões foram ajustados no celular. Permanecem instruções de cadastro, recuperação de acesso, agenda e avisos de falha, além dos rótulos e números dos painéis.
+
+Build e 384 testes passaram. Na prévia em largura de celular, conferidos login, Visão geral e nove seções da gestão, além da ação de check-in no portal do aluno. O título e o botão de cadastro ficaram alinhados, e a Visão geral coube na largura da tela.
+
+## Cabeçalho, rodapé e resumo de mensalidades — 11/12/2026
+
+O cabeçalho da gestão passou a começar no nome da seção. O rodapé mostra o status de sincronização quando há dados indisponíveis. Em Mensalidades, a barra de alunos ativos ocupa a largura do cartão e mostra a proporção de bolsistas e alunos com mensalidade, com as duas contagens na legenda.
+
+Build e 384 testes passaram. Em largura de celular com dados fictícios, conferidos o cabeçalho de Visão geral, o caminho da grade fixa e a barra para todos com mensalidade, proporção dividida, todos bolsistas e zero alunos ativos. Uma resposta 503 simulada exibiu os avisos. O botão Tentar novamente recuperou a consulta e o rodapé voltou ao estado normal.
+
 ## Seleção fixa no carrossel — 11/12/2026
 
 A prévia anterior deslocou o cartão escolhido de x=294 para x=193 em largura de celular, pois a janela era recalculada a cada seleção. A janela agora é mantida ao selecionar uma data visível. As setas e o gesto horizontal continuam avançando uma data por vez. O campo de data abre outra janela ao escolher um dia fora da faixa visível.

@@ -111,7 +111,7 @@ export function TurmasPage({ onAgenda }: { onAgenda: () => void }) {
     finally { setBusy(false); }
   };
   return <>
-    <div className="page-heading"><div><div className="eyebrow">CONFIGURAÇÃO DOS TREINOS</div><h1>Treinos fixos da semana<span className="heading-dot">.</span></h1><p>Cada turma reúne dias e horários que se repetem toda semana. As aulas aparecem automaticamente na agenda.</p></div><div className="aula-heading-actions"><Button variant="secondary" onClick={onAgenda}><ArrowLeft size={17}/>Voltar à agenda</Button><Button onClick={() => setEdit('new')}><Plus size={18}/>Criar turma fixa</Button></div></div>
+    <div className="page-heading"><div><h1>Treinos fixos da semana<span className="heading-dot">.</span></h1><p>Os horários se repetem e entram automaticamente na agenda.</p></div><div className="aula-heading-actions"><Button variant="secondary" onClick={onAgenda}><ArrowLeft size={17}/>Voltar à agenda</Button><Button onClick={() => setEdit('new')}><Plus size={18}/>Criar turma fixa</Button></div></div>
     <div className="turma-summary">
       <div className="card"><CalendarDays size={21}/><div><strong>{active.length}</strong><span>turmas ativas</span></div></div>
       <div className="card"><Clock3 size={21}/><div><strong>{active.reduce((total, turma) => total + turma.horarios.length, 0)}</strong><span>horários na semana</span></div></div>

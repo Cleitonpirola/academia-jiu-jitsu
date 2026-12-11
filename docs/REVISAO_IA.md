@@ -1,5 +1,13 @@
 # Revisão de IA
 
+## Telas com menos texto decorativo — 11/12/2026
+
+A revisão no navegador conferiu os botões após a retirada dos subtítulos. A contagem de cadastros em Alunos, o contexto de aulas adicionais em Débitos, a regra de presença no Ranking e a orientação de primeiro acesso no login apareceram na prévia.
+
+## Resumo de alunos ativos e avisos da gestão — 11/12/2026
+
+A barra representa os dois grupos com as contagens já calculadas no painel. No navegador, os segmentos preencheram a largura na proporção dos grupos e a barra saiu quando as duas contagens eram zero. A simulação de falha confirmou que o aviso aparece durante a indisponibilidade e sai após a recuperação.
+
 ## Dia selecionado na posição tocada — 11/12/2026
 
 A prova antes e depois confirmou que o cartão escolhido permanece na mesma posição e que o trilho só anima quando muda a janela. Acrescentados casos de regressão para datas visíveis, navegação fora do centro e virada de mês. Confirmadas a filtragem de aulas, a ação Hoje e a versão da tela Presenças em largura de celular.

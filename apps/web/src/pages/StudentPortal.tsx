@@ -224,6 +224,6 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
           <Button variant="danger" disabled={busy || loading} onClick={() => void checkin(cancelamento, 'cancelar')}>Confirmar cancelamento</Button>
         </div>
       </Modal>}
-      <footer className="app-footer"><span>Tatame · Área do aluno</span>{(loading || error) && <span>{loading ? 'Atualizando…' : 'Confira a conexão'}</span>}</footer>
+      {(loading || error) && <footer className="app-footer"><span>{loading ? 'Atualizando…' : 'Confira a conexão'}</span></footer>}
     </main></div>;
 }

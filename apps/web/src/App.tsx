@@ -70,7 +70,6 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
   const pageLoading=required.some(resource=>resourceStatus[resource].loading);
   const pageHasData=required.every(resource=>resourceStatus[resource].loaded);
   const pageError=required.filter(resource=>resourceStatus[resource].error).map(resource=>`${resourceLabels[resource]}: ${resourceStatus[resource].error}`).join(' ');
-  const loading=Object.values(resourceStatus).some(state=>state.loading);
   const partialUpdate=Object.values(resourceStatus).some(state=>state.error);
   return <StoreContext.Provider value={{...data,resourceStatus,month,revision,mutate,reload}}>
     <PreferenciasAcademiaProvider><div className="app-shell">
@@ -95,7 +94,10 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
       </aside>
       <div className="workspace">
         <header className="topbar">
-          <div className="breadcrumb">Academia <ChevronRight size={14}/><strong>{navigation.find(item=>item.id===navigationPage)?.label}</strong>{page==='turmas'&&<><ChevronRight size={14}/><span>Treinos fixos da semana</span></>}</div>
+          <div className="breadcrumb">
+            <strong>{navigation.find(item => item.id === navigationPage)?.label}</strong>
+            {page === 'turmas' && <><ChevronRight size={14} aria-hidden="true"/><span>Treinos fixos da semana</span></>}
+          </div>
           <div className="topbar-actions">
             <Button variant="ghost" onClick={onLogout} aria-label={`Sair da conta de ${usuario.nome}`}>Sair</Button>
             <span className={`env-badge ${data.health?'':'is-offline'}`}><i/>{data.health?(data.health.database==='supabase'?'Supabase conectado':'Banco local'):(resourceStatus.health.loading?'Conferindo conexão…':'Conexão indisponível')}</span>
@@ -120,10 +122,9 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
             {page==='presencas'&&<AttendancePage onAgenda={()=>goto('aulas')}/>}
             {page==='inteligencia'&&<IntelligencePage/>}
           </>}
-          <footer className="app-footer">
-            <span>Tatame <span>·</span> Gestão de academia</span>
-            <span>{loading?'Atualizando…':partialUpdate?'Alguns dados estão indisponíveis':'Dados sincronizados com o backend'} {partialUpdate?<X size={13}/>:<CheckCircle2 size={13}/>}</span>
-          </footer>
+          {partialUpdate && <footer className="app-footer">
+            <span>Alguns dados estão indisponíveis <X size={13} aria-hidden="true"/></span>
+          </footer>}
         </main>
       </div>
       {toast&&<div className="toast" role="status"><CheckCircle2 size={20}/><span>{toast}</span><button aria-label="Fechar aviso" onClick={()=>setToast('')}><X size={17}/></button></div>}

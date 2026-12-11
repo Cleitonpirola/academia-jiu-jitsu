@@ -107,7 +107,7 @@ export function AulasPage({ onGerenciarGrade }: { onGerenciarGrade: () => void }
     finally { setBusy(false); }
   };
   return <>
-    <div className="page-heading"><div><div className="eyebrow">A AGENDA DA EQUIPE</div><h1>Treinos<span className="heading-dot">.</span></h1><p>Consulte os check-ins e faça a chamada dos treinos de cada dia.</p></div></div>
+    <div className="page-heading"><div><h1>Treinos<span className="heading-dot">.</span></h1></div></div>
     <section className="treino-acoes" aria-label="Organizar os treinos">
       <button type="button" className="treino-acao" aria-label="Configurar treinos fixos da semana" onClick={onGerenciarGrade}><CalendarDays size={40}/><span><strong>Treinos fixos da semana</strong><small>Dias e horários que se repetem toda semana.</small></span><ChevronRight size={18}/></button>
       <button type="button" className="treino-acao treino-acao-extra" aria-label="Criar treino extra" onClick={() => setForm('personalizada')}><Plus size={40}/><span><strong>Treino extra em uma data</strong><small>Uma data específica, sem mudar os treinos fixos.</small></span><ChevronRight size={18}/></button>

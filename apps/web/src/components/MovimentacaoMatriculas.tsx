@@ -58,7 +58,7 @@ export function MovimentacaoMatriculas() {
   }, [ano, revision, tentativa]);
   const dados = resumo?.ano === ano ? resumo : null;
   return <section className="card matriculas-card" aria-label="Movimentação de matrículas">
-    <div className="card-heading"><div><h2>Matrículas ao longo do ano</h2><p>Entradas, trancamentos e retornos à academia.</p></div>
+    <div className="card-heading"><div><h2>Matrículas ao longo do ano</h2></div>
       <Field label="Ano das matrículas"><select value={ano} onChange={event => setAno(Number(event.target.value))}>{anos.map(valor => <option key={valor} value={valor}>{valor}</option>)}</select></Field>
     </div>
     {loading && <p className="helper" role="status">{dados ? 'Atualizando matrículas…' : 'Carregando matrículas…'}</p>}

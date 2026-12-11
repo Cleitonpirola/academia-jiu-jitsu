@@ -1,5 +1,13 @@
 # Registro de prompts
 
+## 11/12/2026 — retirar frases decorativas das telas
+
+O proprietário pediu mais espaço na interface e apontou como exemplo a frase “Alunos, finanças e treinos. Tudo no seu ritmo.”, na Visão geral.
+
+## 11/12/2026 — simplificar o cabeçalho, o rodapé e o resumo de mensalidades
+
+O proprietário perguntou se o prefixo “Academia” no cabeçalho e a mensagem técnica de sincronização no rodapé precisavam aparecer. Também apontou a barra cinza do resumo de alunos ativos, que mostrava zero bolsistas e quatro alunos com mensalidade.
+
 ## 11/12/2026 — dia selecionado no mesmo lugar
 
 O proprietário informou que o carrossel ainda dava um salto depois da primeira correção. A escolha direta foi separada do deslocamento das datas.
