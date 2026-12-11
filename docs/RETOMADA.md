@@ -1,5 +1,13 @@
 # Ponto de retomada do Tatame
 
+## Tatame publicado e dois acessos conferidos — 10/12/2026
+
+URL https://app.gestaotatame.com.br/ direta no login próprio, sem Vercel. Coolify deploy rodhmnl5t6becdg7czkhqhhk Success/Executando, fonte3f7dc6f10587225cb6a91b02890b0442e5c76004, branch codex/evolucao-tatame. Recurso tk3dagsefnvwllbn2t7dj0w2; nome antigo contém main, mas fonte correta verificada no log. Usuário informou “copiei”; tentativa de colagem virtual falhou sem dados, depois variável DATABASE_URL foi observada preenchida/salva, sem ler o valor. Flags literal/runtime/não-build e origem pública conferidas. Não pedir repetir senha ou migrações por causa das notas anteriores.
+
+HTTPS200/certificado válido; HTTP/www302 para origem canônica. Roteiro privado validar-acessos.mjs passou professor/admin, aluno/portal, 401/403, cookie seguro, logout; health banco supabase e analyticsAvailable=true. Navegador abriu login real, aba999633675 marcada entrega. Não houve login visual novo dos dois perfis. Nenhum dado de aulas/cobranças/mensagens criado. Novas suítes locais não repetidas; sem deploy extra só por atualização da documentação.
+
+Pendências: chave/remetente de e-mail (estado público recuperacaoDisponivel=false), validação real de recuperação, Drive/storage/Pix/WhatsApp e rotina automática de backup. Banco continua Supabase externo; backup lógico public no notebook, 26 migrações/38 tabelas já conferidas. Sistema funciona sem notebook/VSCode; mesmo domínio após cada Reimplantar, mas commit por si só não publica, auto-deploy Git não configurado. Hostinger Docker Manager retornou incompatibilidade do template Coolify; não trocar/reinstalar SO. Feedback técnico genérico enviado via plugin, sem dados pessoais/credenciais. [Entrega completa](PUBLICACAO_VPS.md#publicação-concluída-na-vps--10122026).
+
 ## Banco migrado; aguarda transferência da conexão ao Coolify — 10/12/2026
 
 Conexão atual salva no auxiliar privado e validada. Backup em `.test-output/deploy-vps-20261210/backup-antes-vps.json`, public com 35 tabelas/154 registros; restauração em PGlite e ensaio das quatro migrações aprovados com hashes. Ordem do histórico e fuso UTC corrigidos só no auxiliar de QA. Prisma migrate deploy aplicado com sucesso no banco brasileiro: 26 concluídas, 38 tabelas, RLS em todas e campos antigos preservados. Resumos privados backup/ensaio/migracao na mesma pasta; NÃO executar as quatro migrações novamente por inferência nem usar o script de backup que preserva o arquivo anterior.

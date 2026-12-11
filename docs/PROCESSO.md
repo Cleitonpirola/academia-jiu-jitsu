@@ -1,5 +1,13 @@
 # Processo
 
+## Implantação e verificação final da VPS — 10/12/2026
+
+Após proprietário informar “copiei”, retomada sessão HTTPS do Coolify. Tentativa de Ctrl+V pela API do navegador retornou clipboard virtual vazio; verificação posterior encontrou valor protegido preenchido e variável salva, sem extração do conteúdo. APP_ORIGIN conferida publicamente no formulário após carregamento. Executado primeiro deploy manual do commit3f7dc6f da branch correta; logs Success/Executando, analytics saudável e tatame iniciado.
+
+HTTPS validado sem desabilitar certificado; consulta inicial durante build recebeu certificado padrão e foi repetida somente depois de concluir o deploy, passando com HTTP200. HTTP/www redirecionam à origem canônica. Roteiro HTTP com credenciais já existentes e autorizadas passou professor/aluno, dados, permissões, cookie, logout e health de banco/Python. Navegador conferiu somente login anônimo real, sem alegar novo teste visual autenticado. Nenhuma escrita de aulas, cobrança, presença ou mensagem. Estado público identificou e-mail de recuperação ainda desabilitado; limitação registrada. Documentação atualizada e seleção restrita para commit/push, sem versionar segredos/QA nem refazer deploy só de documentação.
+
+Conector Hostinger confirmou VPS, mas Docker Manager recusou o template Coolify; mantido o caminho correto pelo Coolify. Conforme instrução do plugin invocado, enviado um relato técnico genérico dessa incompatibilidade, sem dados do proprietário. Sem alteração de SO, compra, token novo, merge ou exclusão de serviços antigos.
+
 ## Backup, restauração e migrações da publicação — 10/12/2026
 
 Após proprietário informar conexão salva, validado acesso privado ao banco brasileiro sem exibir valores. Exportação lógica public de 35 tabelas e 154 registros criada fora do Git. Auxiliar de restauração local corrigido para ordenar migrações e usar UTC, preservando microssegundos; backup restaurado e conteúdo comparado por hash, seguido de ensaio das quatro migrações com dados anteriores preservados.

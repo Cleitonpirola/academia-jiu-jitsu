@@ -1,5 +1,9 @@
 # Arquitetura — Academia de Jiu-Jitsu
 
+## VPS em execução — 10/12/2026
+
+Tatame publicado em https://app.gestaotatame.com.br pelo recurso Compose existente do Coolify, fonte `3f7dc6f` da branch de trabalho. Health autenticado confirmou banco Supabase e serviço Python disponíveis; acessos de professor/aluno, bloqueios, cookies e logout passaram via HTTP. Frontend/login abriu no navegador com certificado válido. Migrações e backup conferidos na etapa anterior. E-mail de recuperação ainda desabilitado e integrações reais de vídeos não validadas. Fluxo de publicação é manual por Reimplantar, mantendo o domínio; auto-deploy Git não foi configurado. [Evidências e limites](PUBLICACAO_VPS.md#publicação-concluída-na-vps--10122026).
+
 ## Estado externo da preparação VPS — 10/12/2026
 
 Banco brasileiro atualizado por Prisma: 26 migrações concluídas, 38 tabelas com RLS, campos anteriores preservados. Backup lógico public no notebook restaurado em PostgreSQL WASM local antes da execução externa; não é backup completo dos schemas gerenciados do Supabase. O contrato de runtime/serviços abaixo continua igual. Tatame ainda não implantado na VPS: segredo de execução aguarda salvar no Coolify e testes integrados permanecem pendentes. [Evidências](PUBLICACAO_VPS.md#banco-preparado-e-migrações-aplicadas--10122026).

@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## 10/12/2026 — conexão copiada e primeira implantação concluída
+
+Proprietário confirmou “copiei” após instrução de transferência privada para a VPS. Campo protegido foi observado preenchido e salvo; valor não foi extraído. Concluídos deploy manual da branch aprovada e testes HTTP dos dois perfis. Navegador abriu o login no domínio definitivo. Recuperação por e-mail na nova VPS identificada como pendência, sem envio de e-mail ou criação de chave por inferência.
+
 ## 10/12/2026 — conexão fornecida e continuidade da publicação
 
 Proprietário perguntou onde informar a senha e se a conexão era a URI PostgreSQL; orientado auxiliar privado, sem enviar valor no chat. Informou “coloquei” e depois “continua”. Confirmado arquivo privado, backup/restauração/ensaio e migrações necessários à publicação já autorizada. Dados preservados conferidos; credencial não incluída em prompts, respostas ou Git. Transferência ao Coolify ainda requer finalizar etapa local/browse com janela minimizada.

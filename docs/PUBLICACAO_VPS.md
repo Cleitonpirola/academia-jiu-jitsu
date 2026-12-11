@@ -1,5 +1,25 @@
 # Publicação do Tatame na VPS com Coolify
 
+## Publicação concluída na VPS — 10/12/2026
+
+[Acesso diário ao Tatame](https://app.gestaotatame.com.br/). O endereço abre o login próprio e serve para professor e aluno com seus acessos existentes; senhas não foram alteradas. Não depende do notebook ligado, VS Code, conta na Vercel ou link de compartilhamento. A VPS continua usando o PostgreSQL brasileiro externo no Supabase; não houve transferência do banco para disco local nem escolha do armazenamento de vídeos.
+
+DATABASE_URL foi observado salvo no Coolify, como literal, disponível na execução e indisponível no build, sem revelar valor. A tentativa de colar pela API de navegador retornou clipboard virtual vazio; uma observação posterior mostrou o campo protegido preenchido e depois a variável salva. Não foi lido o conteúdo da área de transferência nem contornada a proteção do campo. APP_ORIGIN reaberta após carregar e conferida como origem HTTPS definitiva. Não salvar credenciais de execução no gerenciador de senhas do navegador.
+
+Primeiro Deploy manual autorizado: `rodhmnl5t6becdg7czkhqhhk`, fonte `3f7dc6f10587225cb6a91b02890b0442e5c76004`, branch `codex/evolucao-tatame`, localhost. Coolify registrou Success/Executando em cerca de 65 segundos; analytics saudável antes de iniciar tatame. Contêineres criados pelo próprio Coolify/Compose, sem app paralelo no Docker Manager. O nome do recurso ainda contém main, mas o log confirma a branch e o commit corretos. Novos commits posteriores de documentação não mudam o código funcional desta implantação.
+
+Verificações novas: HTTPS público retornou 200 com certificado validado, sem ignorar TLS. HTTP e www retornaram 302 para a origem HTTPS canônica. A consulta HTTPS inicial durante o build recebeu o certificado padrão não confiável; nenhuma exceção adicionada e nenhum aviso do navegador contornado. Após iniciar o proxy/aplicação, a validação passou. Navegador abriu o login real e a aba foi mantida como entrega.
+
+Roteiro HTTP com os acessos privados existentes de demonstração passou: estado anônimo sem usuário/configuração inicial, dados protegidos 401, criação remota de primeiro admin 403 e origem estrangeira 403. Professor entrou como admin e consultou alunos e health; health confirmou Supabase e analyticsAvailable=true. Aluno entrou no portal e recebeu 403 em administração/configurações. Cookies Secure/HttpOnly/SameSite=Strict conferidos. Logout de ambos invalidou a sessão, com novo 401. Evidências privadas em `.test-output/deploy-vps-20261210/acessos-http/verificacao-api.json`; sem escrever aulas, check-ins, presenças, cobranças ou mensagens. Não foi feita nova navegação autenticada visual de ambos os perfis, nem repetida a suíte local inteira.
+
+Limites: recuperação por e-mail retorna recuperacaoDisponivel=false nesta VPS; falta configurar a chave atual do provedor e remetente adequado, validar origem do link e executar teste autorizado de entrega. Não recuperar a Secret da Vercel por contorno nem criar/rotacionar chave sem autorização correspondente. Pix, WhatsApp e armazenamento/Drive reais continuam no escopo pendente já documentado. Backup lógico do banco está no notebook e teve restauração local ensaiada; rotina automática externa e recuperação completa da VPS não foram implementadas por esta publicação. Nenhum serviço antigo foi apagado.
+
+### Atualizar mantendo o mesmo link
+
+1. Validar o conjunto local, executar as verificações adequadas e aprovar commit/push conforme AGENTS.
+2. Na aplicação deste projeto no Coolify, usar **Reimplantar** para buscar a branch `codex/evolucao-tatame` e acompanhar o resultado. Não fazer merge em main por causa do nome antigo do recurso.
+3. Depois de o deploy terminar e passar nas verificações, atualizar a página em `https://app.gestaotatame.com.br/`. O endereço permanece igual. Não há integração de auto-deploy por Git configurada nesta entrega; um commit sozinho não significa publicação.
+
 ## Banco preparado e migrações aplicadas — 10/12/2026
 
 Proprietário informou ter colocado a conexão no auxiliar privado. Arquivo ignorado confirmado, conexão ao Session pooler brasileiro com TLS verify-full aprovada. Backup lógico do schema public salvo no notebook, fora da VPS e do Git: 35 tabelas, 154 registros, colunas/proteções e histórico Prisma. Não é pg_dump completo nem cópia dos schemas gerenciados do Supabase.

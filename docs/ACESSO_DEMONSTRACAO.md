@@ -1,5 +1,9 @@
 # Acesso direto para demonstração — 24/11/2026
 
+## Endereço atual na VPS — 10/12/2026
+
+[Abrir Tatame](https://app.gestaotatame.com.br/). Professor e aluno usam esse mesmo endereço com os acessos privados já existentes, sem conta da Vercel e sem notebook ligado. Logins/permissões/logout conferidos via HTTP; health confirmou banco e Python. Aplicação publicada no Coolify da fonte `3f7dc6f`; não foi feita nova navegação visual autenticada dos dois perfis. Recuperação por e-mail ainda não habilitada nessa VPS; não confundir com a configuração antiga da Vercel. [Estado, atualização no mesmo link e pendências](PUBLICACAO_VPS.md#publicação-concluída-na-vps--10122026). As seções abaixo registram a demonstração anterior.
+
 [Abrir o Tatame](https://tatame-test-diario.vercel.app/). O endereço abre diretamente o login do Tatame, sem conta da Vercel, link temporário ou computador local ligado. O usuário autorizou o mestre a usar a conta existente de professor como administrador e a conta fictícia de aluno em outro celular. As credenciais permanecem privadas e não foram alteradas.
 
 ## Demonstração em dois celulares
