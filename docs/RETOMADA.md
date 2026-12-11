@@ -1,5 +1,29 @@
 # Ponto de retomada do Tatame
 
+## Conjunto aprovado; implantação em andamento — 10/12/2026
+
+Após aprovação da API/biblioteca, proprietário pediu explicitamente “coloque na vps para rodar e commitar”, incluindo preparação Docker e implantação. Git autorizado em codex/evolucao-tatame, sem merge. Preservar portfólio/segredos e manter v1.0.0. Domínio ainda indicado como Não registrado na captura; verificar HTTPS temporário em vez de comprar algo por inferência. Conferir ambiente real e registrar backup/migrações/build/testes externos antes de afirmar disponibilidade. As notas abaixo de aprovação pendente descrevem a fase anterior.
+
+## Preparação VPS/Coolify — 10/12/2026
+
+Proprietário concluiu contratação/configuração de VPS KVM 2 em Campinas com template Ubuntu 24.04/Coolify e criou recurso Git no painel; captura mostra main no nome, sem contêiner implantado. Não confundir com publicação feita pelo Codex. Conector Hostinger registrado/autenticado no perfil local; ferramentas VPS ainda ausentes neste chat, portanto conferência anterior foi pelo navegador, somente leitura. Não pedir repetidos reinícios como se fossem corrigir isso comprovadamente.
+
+Preparados Dockerfiles/Compose, inicializador restritivo e migrador isolado. Domínio informado: gestaotatame.com.br; propostos app/painel. Consulta NS/A ainda sem resolução no resolvedor utilizado; DNS não alterado. Corrigidos dois pacotes transitivos com avisos por versões do mesmo major, auditoria de produção final zero. Nova validação: 370 TypeScript + cinco inicializador + 15 Python, build completo, Prisma e configurações Compose aprovados. Docker Engine não disponível: build/run das imagens ainda pendente. [Roteiro completo](PUBLICACAO_VPS.md).
+
+Entrega inclui as alterações locais anteriores de API/biblioteca, todas ainda sem commit/push. Aguardar validação do conjunto antes de Git. Depois conferir/desligar auto-deploy durante preparação, enviar na branch codex/evolucao-tatame sem merge, configurar HTTPS/variáveis com sigilo, testar imagens e preparar backup/plano de migração antes de pedir autorização final online. Preservar portfólio e tag v1.0.0.
+
+## Complemento — armazenamento de vídeos a decidir, 10/12/2026
+
+Novo pedido após o passo 1: “teria como deixar tudo preparado para depois só decidir como vai ser o armazenamento dos vídeos?”. Implementados contrato de provedor e biblioteca no servidor, preservando os adaptadores existentes, metadados/acessos e referências. Rotas ligadas à publicação transacional e ao processamento sob demanda de comunicados agendados. A pendência de conectar essas rotas citada abaixo foi resolvida neste complemento.
+
+Nova suíte completa: 370 testes aprovados, incluindo cinco HTTP com troca de provedor simulado e sete Prisma/PGlite; build completo aprovado. Sem mudança visual ou nova inspeção de navegador. Ainda falta decidir/configurar/implementar o serviço de arquivos e fazer reprodução real; modelo/provedor de Pix continuam separados. Não há cron de horário exato, push ou WhatsApp nesta entrega. Migração do passo 1 permanece preparada e não aplicada online. Sem commit/push até validação do conjunto ampliado; nenhuma contratação, mudança em conta ou upload externo. Preservado portfólio alheio.
+
+## Passo 1 — API corrigida localmente, 10/12/2026
+
+Usuário pediu “vamos no passo 1” após o levantamento das pendências. Implementados os dois métodos faltantes do Prisma e processamento transacional equivalente ao SQLite. Nova migração `20261210174448_notificacoes_tecnicas`, sem backfill, com RLS e revogações. Sete testes novos Prisma/PGlite via pg, histórico SQL completo, permissões e rollback; suíte completa com 365 aprovados. `npm run build`, Prisma generate/validate aprovados. As antigas notas de bloqueio TypeScript são históricas a partir desta correção.
+
+Ainda falta o passo 2: conectar criação/edição de vídeos e processamento por data ao fluxo real e validar a experiência completa dos comunicados. Não foi ativado agora. Banco online e publicação permanecem sem alteração; teste local não comprova ambiente externo nem concorrência entre processos. Nenhum commit/push desta entrega até validação. Portfólio alheio preservado.
+
 ## Graduação registrada e fotos aprovadas para commit — 06/12/2026
 
 Commit local da graduação: b6ccb879621ec853579db4b3a295cd8a633a9460, branch codex/evolucao-tatame. Inclui remoção de Ordem de exibição e sequência automática no servidor. Fotos nos confirmados têm autorização explícita para commit separado. Preparar envio normal dos dois commits e verificar igualdade com o remoto; não confundir commit/push com migração ou implantação.

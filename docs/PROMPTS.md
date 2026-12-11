@@ -1,5 +1,21 @@
 # Registro de prompts
 
+## 10/12/2026 — aprovação e pedido de implantação
+
+Solicitações literais: “aprovo o conjunto de da api biblioteca”, seguida de “coloque na vps para rodar e commitar”. A segunda inclui a preparação Docker apresentada e a implantação na VPS existente, além de commit/push na branch de trabalho. Não autoriza compras, exclusão/reinstalação, merge ou alteração não relacionada. Antes disso, captura do domínio mostrou Não registrado, sem confirmação de ativação.
+
+## 10/12/2026 — recurso Coolify e domínio do Tatame
+
+Contexto do proprietário: migração para Hostinger, escolha de VPS KVM 2 mensal e template Coolify, seguida de capturas do cadastro da aplicação. Preparação local de Docker foi anunciada para tornar a publicação revisável. À pergunta sobre domínio, respondeu “Já registrei — vou informar o endereço” e informou “gestaotatame.com.br”. Isso orienta o roteiro de HTTPS; não constitui compra de domínio adicional nem autorização de mudar DNS, executar migrações, implantar ou commitar mudanças ainda não validadas. Mantida a aprovação explícita do conjunto como condição para Git.
+
+## 10/12/2026 — preparar vídeos sem definir fornecedor
+
+Solicitação literal: “teria como deixar tudo preparado para depois só decidir como vai ser o armazenamento dos vídeos?”. Interpretada como preparação da biblioteca independente do provedor: separar operações de arquivo, conectar publicação/comunicados e validar com simulação. Não autoriza contratar/configurar serviço externo, enviar vídeos, definir preço, escolher provedor de Pix ou executar commit/push. Escopo e limites apresentados na entrega local ampliada.
+
+## 10/12/2026 — primeiro passo das pendências
+
+Solicitação literal: “vamos no passo 1”. Referência: corrigir dois erros de compilação da API por ausência de saveVideoTecnica/processarComunicadosTecnicas no PrismaRepository. Implementação local e migração preparadas, sem conectar a automação completa das rotas (passo 2), sem migrar infraestrutura/banco online e sem autorização de commit/push. Testes e documentação acompanham a entrega para validação; nenhum subagente utilizado.
+
 ## 06/12/2026 — confirmação de retirada de ordem e commit das fotos
 
 Correção explícita do proprietário: “pode remover a ordem de exibição, pedi para retirar, e commitar as fotos nas presenças”. Depois, “continue”. Autorização aplicada a dois commits coesos com envio normal: graduação simplificada e fotos nos confirmados. Não autoriza merge, migração online, implantação manual, acesso a segredos ou inclusão de portfólio alheio.

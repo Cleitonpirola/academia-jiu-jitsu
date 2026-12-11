@@ -7,6 +7,7 @@ import { menorDeIdade, responsavelPodeAcessar, transferenciaSchema, vinculoSchem
 import { usuarioAtual } from './routes.js';
 import { newToken, tokenHash } from './password.js';
 import { portalRouter } from './portal.js';
+import { atualizarComunicadosTecnicas } from '../tecnicas/comunicados.js';
 
 export function familiaAdminRouter(repo: Repository) {
   const router=Router();
@@ -29,6 +30,7 @@ export function familiaAdminRouter(repo: Repository) {
   });
   router.get('/:id/comunicados',async(req,res)=>{
     const aluno=await alunoAtual(req.params.id);
+    await atualizarComunicadosTecnicas(repo);
     const [comunicados,usuarios]=await Promise.all([repo.list('ComunicadoAluno'),repo.list('Usuario')]);
     const porId=new Map(usuarios.map(usuario=>[usuario.id,usuario]));
     res.json(comunicados.filter(c=>c.alunoId===aluno.id).sort((a,b)=>b.criadoEm.localeCompare(a.criadoEm)).map(c=>{

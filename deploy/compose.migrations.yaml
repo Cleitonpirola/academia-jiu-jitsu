@@ -1,0 +1,10 @@
+# Não adicionar ao Compose do aplicativo nem a um comando de inicialização automática.
+services:
+  migrate:
+    build:
+      context: ..
+      target: migration
+    restart: "no"
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Configure a conexão PostgreSQL autorizada}
+      DIRECT_URL: ${DIRECT_URL:-}

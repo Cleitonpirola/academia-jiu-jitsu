@@ -482,6 +482,7 @@ model NotificacaoTecnica {
  autor Usuario @relation(fields:[autorId],references:[id],onDelete:Restrict)
  criadoEm String
  processadoEm String?
+ @@index([autorId])
 }
 model AcessoTecnicas {
  id String @id @db.Uuid

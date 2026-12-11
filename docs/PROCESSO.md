@@ -1,5 +1,31 @@
 # Processo
 
+## Aprovação do conjunto e publicação na VPS — 10/12/2026
+
+O proprietário aprovou “o conjunto de da api biblioteca” e, em seguida, ampliou explicitamente: “coloque na vps para rodar e commitar”. Autorizados commit/envio do conjunto apresentado (API/biblioteca e preparação Docker) e trabalho de implantação na VPS existente. Sem autorização para compras, exclusão/reinstalação do servidor, merge em main, troca de armazenamento ou enfraquecimento de segurança. Domínio apareceu no painel como Não registrado; verificar alternativa HTTPS temporária sem contratar outro domínio.
+
+Revisão do diff e seleção explícita de arquivos, preservando portfólio e segredos. Validação disponível desta preparação: 370 TS, cinco inicializador, 15 Python, build, Prisma, Compose e auditoria sem avisos, sem tratá-la como nova execução nesta aprovação. Conferência de ambiente, migrações/backup e build real das imagens prosseguem na etapa online. Registrar o resultado efetivo; não considerar a implantação concluída pela criação do recurso ou por um simples HTTP 200.
+
+## Preparação da publicação em Docker — 10/12/2026
+
+Em continuidade à migração para a VPS escolhida pelo proprietário, captura do Coolify mostrou aplicativo criado com porta padrão 3000 e main no nome, sem contêiner implantado. Conferidos Git/AGENTS e execução real do projeto; iniciado preparo local do Docker para a API 3333/frontend e Python interno 8000. Usuário informou domínio gestaotatame.com.br após pergunta assíncrona; nomes app/painel são proposta documentada, sem alteração de DNS. Consulta pública NS/A retornou nome inexistente no resolvedor usado, sem concluir ausência de registro.
+
+Implementados estágios build/runtime/migration, Compose com rede interna e sem portas de host, guard contra falta de PostgreSQL/HTTPS/flags inseguras e migrador separado para não aplicar mudanças do banco ao iniciar. tsx movido para produção. Instalação npm identificou avisos transitivos, corrigidos com overrides de cross-spawn 7.1.1 e effect 3.22.1; sem alterações principais forçadas. Lock regenerado e metadados opcionais de Tailwind preservados.
+
+Execução nova: 370 testes TS, cinco do inicializador e 15 Python aprovados, build completo e Prisma generate/validate aprovados; npm audit de produção final sem avisos. Compose oficial local 5.8.1 com SHA-256 validou dois arquivos, portas/rede/flags e ausência de migração automática. Docker Engine ausente, sem build/run real de imagem. Nenhum dado real, credencial ou banco local incorporado aos artefatos; portfólio alheio preservado. Sem UI/servidor/DNS alterados, banco migrado, commit/push ou implantação. Entrega concreta para validação do conjunto antes de Git e autorização separada para operações online.
+
+## Preparação da biblioteca sem escolha de armazenamento — 10/12/2026
+
+Após a entrega do passo 1, usuário pediu deixar preparado o restante e decidir onde guardar os vídeos depois. Mantidas as mudanças locais ainda sem aprovação para Git. Implementado contrato ProvedorVideo e fachada BibliotecaVideos, com adaptadores para os caminhos existentes e injeção somente no servidor. Publicação ligada à fila e processamento por data conectado às consultas autenticadas do catálogo/comunicados/gestão. Isso amplia o escopo funcional em relação ao passo 1 apresentado antes; conjunto atualizado deve ser validado antes do commit.
+
+Cinco testes HTTP novos usam provedor exclusivamente de QA; confirmam troca preservando metadados/permissões, bloqueios, falha sem publicação, Estou ciente e datas. Nova suíte inteira com 370 aprovados e build completo aprovado. Não houve escolha/contratação de armazenamento, upload real, configuração de credenciais, migração online, publicação, commit/push ou novo teste visual. Pagamento Pix, serviço externo e prova de concorrência PostgreSQL continuam pendentes. Documentação atualizada para distinguir interface pronta de integração real validada.
+
+## Correção dos bloqueios de compilação da API — 10/12/2026
+
+Usuário autorizou o passo 1 do levantamento: completar a implementação PostgreSQL dos métodos de técnicas que impediam o typecheck. Git inicialmente sem mudanças rastreadas; `portfolio-workana/` alheio preservado. Consultadas skills Supabase/PostgreSQL e changelog/documentação oficial. CLI criou o identificador da migração somente em diretório local ignorado; SQL correspondente entrou no catálogo Prisma, sem execução em banco do proprietário.
+
+Implementados persistência e processamento transacionais, compartilhando planejador e lock dos comunicados. Rotas e disparadores não alterados: automação completa permanece para o passo 2. Testes novos contra PostgreSQL WASM via Prisma/protocolo pg, sem serviço externo ou dados reais. Preparação dos testes precisou incluir o papel service_role esperado nas migrações históricas e formar URL PostgreSQL explícita para o socket local; ambas correções foram na fixture. Build completo e 365 testes aprovados; generate/validate Prisma aprovados. Limitação: sem teste de Supabase real ou concorrência entre processos. Aguardar validação explícita antes de commit/push; nenhum deploy ou migração online autorizado por esta etapa.
+
 ## Commits de graduação e fotos autorizados — 06/12/2026
 
 Usuário autorizou retirar Ordem de exibição e commitar também as fotos nas presenças, e depois pediu continuar. A tentativa inicial de criar commit não foi executada porque a revisão automática de aprovação não pôde terminar por limite de uso; não foi uma determinação de ação insegura. Após a retomada pelo mesmo fluxo de aprovação, criado b6ccb879621ec853579db4b3a295cd8a633a9460, somente graduação, em codex/evolucao-tatame.

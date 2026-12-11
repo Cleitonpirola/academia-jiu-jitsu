@@ -1,6 +1,7 @@
 import { confirmadosAula, type CheckinAula, type PresencaAula } from '@tatame/shared';
 import {rotasFoto} from '../equipe/fotos.js';
 import {tecnicasPortalRouter} from '../tecnicas/routes.js';
+import { atualizarComunicadosTecnicas } from '../tecnicas/comunicados.js';
 import { Router } from 'express';
 import { z } from 'zod';
 import type { Repository } from '../../repository.js';
@@ -59,7 +60,10 @@ export function portalRouter(repo: Repository, responsavel=false, sincronizarAge
     }
     res.json(await repo.savePerfilAluno(usuarioAtual(res).id,res.locals.sessao?.id??'',input,senhaHashVerificada));
   });
-  router.get('/comunicados',async(_req,res)=>res.json((await repo.list('ComunicadoAluno')).filter(c=>c.alunoId===alunoId(res)&&c.destinatarioId===usuarioAtual(res).id).sort((a,b)=>b.criadoEm.localeCompare(a.criadoEm))));
+  router.get('/comunicados',async(_req,res)=>{
+    await atualizarComunicadosTecnicas(repo);
+    res.json((await repo.list('ComunicadoAluno')).filter(c=>c.alunoId===alunoId(res)&&c.destinatarioId===usuarioAtual(res).id).sort((a,b)=>b.criadoEm.localeCompare(a.criadoEm)));
+  });
   router.put('/comunicados/:id/resposta',async(req,res)=>{
     const comunicado=await repo.get('ComunicadoAluno',z.string().uuid().parse(req.params.id));
     if(!comunicado||comunicado.alunoId!==alunoId(res)||comunicado.destinatarioId!==usuarioAtual(res).id)throw new HttpError(404,'Comunicado não encontrado.');

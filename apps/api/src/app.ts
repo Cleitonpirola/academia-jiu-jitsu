@@ -2,6 +2,7 @@ import { matriculasRouter } from './modules/matriculas/routes.js';
 import {equipeRouter,fotoPropriaRouter} from './modules/equipe/routes.js';
 import {tecnicasAdminRouter} from './modules/tecnicas/routes.js';
 import { configurarVideosDrive, type VideosDrive } from './modules/tecnicas/drive.js';
+import { configurarBibliotecaVideos, type BibliotecaVideos } from './modules/tecnicas/fontes.js';
 import {comunicadosEquipeRouter} from './modules/comunicados/routes.js';
 import { ordemFaixa } from '@tatame/shared';
 import { graduacoesRouter } from './modules/graduacoes/routes.js';
@@ -32,12 +33,13 @@ import { portalRouter } from './modules/auth/portal.js';
 import { planosRouter } from './modules/planos/routes.js';
 import { debitosRouter } from './modules/planos/debitos-routes.js';
 const fold = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-export function createApp(repo: Repository, options: { apiKey?: string; analyticsUrl?: string; localAdmin?: boolean; serveFrontend?:boolean;arquivos?:Arquivos; emailRecuperacao?:EmailRecuperacao; videosDrive?:VideosDrive; agendaAutomatica?:boolean } = {}) {
+export function createApp(repo: Repository, options: { apiKey?: string; analyticsUrl?: string; localAdmin?: boolean; serveFrontend?:boolean;arquivos?:Arquivos; emailRecuperacao?:EmailRecuperacao; videosDrive?:VideosDrive; bibliotecaVideos?:BibliotecaVideos; agendaAutomatica?:boolean } = {}) {
   const app = express();
   const sincronizarAgenda=options.agendaAutomatica===false?undefined:sincronizadorAgenda(repo);
   const arquivos=options.arquivos??configurarArquivos(process.env);
   app.locals.arquivos=arquivos;
   app.locals.videosDrive = options.videosDrive ?? configurarVideosDrive(process.env);
+  app.locals.bibliotecaVideos = options.bibliotecaVideos ?? configurarBibliotecaVideos(arquivos, app.locals.videosDrive);
   app.disable('x-powered-by'); app.use(helmet());
   const jsonNormal=express.json({limit:'32kb'}),jsonFoto=express.json({limit:'200kb'});
   app.use((req,res,next)=>(/^\/api\/(perfil\/foto|portal\/foto|responsavel\/[^/]+\/portal\/foto)$/.test(req.path)?jsonFoto:jsonNormal)(req,res,next));

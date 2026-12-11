@@ -1,5 +1,7 @@
 # Guia de funcionalidades do Tatame
 
+**Complemento local de 10/12/2026:** [Biblioteca independente do armazenamento](TECNICAS.md#biblioteca-independente-do-armazenamento--10122026) corrigiu a API PostgreSQL e conectou os comunicados automáticos, inclusive datas futuras na primeira consulta autenticada elegível. Serviço de arquivos continua a decidir/configurar/testar; Pix permanece planejado separadamente. Sem migração/publicação online; a tabela de pendências de 30/11 abaixo é histórica. PDF não regenerado nesta etapa.
+
 **Complemento local de 05/12/2026:** [Controle de matrículas por mês e ano](MATRICULAS.md), incluindo trancamentos/retornos e datas desconhecidas dos inativos antigos. A edição em PDF continua sendo a de 30/11/2026; este complemento ainda não foi publicado no endereço diário.
 
 Consulta para o proprietário e os professores da academia. Atualizado em **30/11/2026**. As mudanças de navegação e grade automática de 30/11 estão locais, em validação, e ainda não foram publicadas no endereço diário.

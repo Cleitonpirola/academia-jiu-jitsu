@@ -1,5 +1,11 @@
 # Fotos e vídeos no Supabase Storage
 
+## Escolha do armazenamento de vídeos adiada — 10/12/2026
+
+O título e as instruções abaixo descrevem o adaptador Storage existente, sem constituir decisão atual de contratação. Usuário pediu preparar o restante da biblioteca e escolher o serviço posteriormente. Criada camada `BibliotecaVideos`/`ProvedorVideo`, mantendo adaptadores existentes e referências persistidas. Cadastro, autorização, player e comunicados foram conectados e testados com provedor de QA; nenhum arquivo real foi enviado. Fotos não mudaram. [Preparação, verificação e decisões restantes](TECNICAS.md#biblioteca-independente-do-armazenamento--10122026).
+
+Depois da escolha, ainda será necessário configurar/implementar o adaptador e validar o serviço real, limites/CORS/CSP, credenciais, custos, backup e proteção da reprodução. Trocar a implementação não move arquivos automaticamente. Os 50 MiB/MP4 e TTL do adaptador atual são limites iniciais de teste, sem definição final de produto. Não se promete impossibilidade de cópia/gravação por quem consegue assistir; links públicos externos também não se tornam privados pela autorização da página do Tatame.
+
 **Direção posterior —01/11/2026:** usuário prefere manter vídeos no YouTube e avalia envio automático pelo Tatame com a API oficial. Proposta em [TECNICAS.md](TECNICAS.md), ainda sem integração/envio real. Upload de vídeo em bucket permanece adiado, código preservado. A mudança não define armazenamento de fotos nem resolve a intenção de vender acesso; as restrições comerciais e de compartilhamento do YouTube foram registradas para decisão futura.
 
 ## Decisão posterior — implementação adiada, 31/10/2026

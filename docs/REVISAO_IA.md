@@ -1,5 +1,23 @@
 # Revisão de IA
 
+## Preparação VPS/Coolify — 10/12/2026
+
+Revisão pelo Codex: Dockerfile separa build, dependências/runtime e ferramenta de migração; arquivos privados/QA/portfólio excluídos do contexto. Runtime sem root, login normal e seed desligado, guard exige conexão PostgreSQL e origem HTTPS. Compose não instala PostgreSQL, não publica portas de host e isola Python em rede interna; banco segue no Supabase. Migrador é arquivo separado, não serviço automático. Healthcheck do Node comprova somente liveness/frontend, sem afirmar banco disponível.
+
+Correções transitivas do mesmo major substituíram cross-spawn/effect vulneráveis, com Prisma generate/validate e build aprovados depois. Nova suíte: 370 TS, cinco inicializador e 15 Python aprovados. Compose 5.8.1 validou configuração sem daemon; auditoria de produção final zero. Sem build/run de imagem por ausência de Engine, teste de proxy/HTTPS, revisão humana ou integração externa inventada. Domínio real informado só entrou em documentação; consulta DNS não trouxe resolução, sem alteração externa. Aguardar validação para commits coesos da API/biblioteca e infraestrutura, sem incluir portfólio ou executar deploy/migração automaticamente.
+
+## Biblioteca sem escolha de armazenamento — complemento de 10/12/2026
+
+Revisão pelo Codex: normalização/seleção de origem saiu das rotas e foi centralizada no contrato de provedores. Implementações registradas no servidor; protocolos/hosts desconhecidos recusados; sem modo simulado exposto no aplicativo real. Referência drive:// existente pode ser editada sem exigir nova URL externa. Identidade, permissões e catálogo não dependem do provedor; chamadas de player/reprodução só ocorrem após autorização. Publicação transacional e consultas autenticadas ligadas à fila, sem timers ou inferência de pagamento/leitura.
+
+Nova execução completa com 370 testes aprovados e build completo aprovado. Cinco provas HTTP verificam dois provedores de QA, falta de configuração, falha antes da gravação, aviso idempotente, Estou ciente e chegada da data por consulta autenticada. Adaptadores anteriores continuam cobertos pela suíte existente. Sem revisão humana inventada, teste real de armazenamento ou nova prova visual/concorrência externa. Limites registrados: serviço escolhido ainda pode exigir adaptador/configuração, transferência de arquivos, teste real e definição separada de Pix. Conjunto ampliado não commitado/publicado.
+
+## API Prisma de técnicas — 10/12/2026
+
+Revisão pelo Codex: métodos ausentes implementados efetivamente, sem stubs, tipos opcionais ou supressão dos erros TypeScript. Mesmos critérios SQLite, lock compartilhado com exclusão, conflito não reabre fila processada e toda falha de persistência desfaz o lote. Migração aditiva corresponde ao schema e protege tabela interna por RLS/revogação; mantém vídeos antigos sem notificações retroativas. Rotas continuam no fluxo anterior para manter o escopo do passo 1.
+
+Verificações novas: Prisma generate/validate, build completo e 365 testes aprovados. Sete testes Prisma/pg/PGlite verificam SQL histórico, acesso negado aos papéis públicos, autoria/destinatário, publicação futura/desativada, idempotência, rollback com trigger de falha e exclusão. Dependências de QA declaradas explicitamente com as versões do lock existente. Sem evidência externa de Supabase, concorrência entre processos ou inspeção visual nova. Sem revisão humana inventada; entrega aguardando validação antes de commit/push.
+
 ## Revisão do catálogo personalizável — 06/12/2026
 
 Revisão feita pelo Codex, sem revisão humana externa nem subagentes. Conferidos autorização administrativa/CSRF, regras por idade sem ambiguidade, data de aniversário, mudanças de assinatura, proteção contra exclusão de faixa histórica, atualização transacional do nome e manutenção de snapshots. Metadados de grau independentes do nome evitam alterar limites da preta por renomeação; migração conserva limites maiores legados. Sem meta de aulas não libera promoção; nenhuma alteração rebaixa ou promove automaticamente.

@@ -825,7 +825,61 @@ export class PrismaRepository implements Repository {
     });
   }
   async saveFotoPerfil(foto:FotoPerfil){await this.client.fotoPerfil.upsert({where:{id:foto.id},create:foto,update:{imagem:foto.imagem,atualizadoEm:foto.atualizadoEm}});}
-  async saveConfiguracaoTecnicas(row:ConfiguracaoTecnicas){return this.client.configuracaoTecnicas.upsert({where:{id:row.id},create:row,update:row});}
+  async saveConfiguracaoTecnicas(row:ConfiguracaoTecnicas){
+    return this.client.$transaction(async client => {
+      await client.$executeRaw`SELECT pg_advisory_xact_lock(74192501)`;
+      const salvo = await client.configuracaoTecnicas.upsert({where:{id:row.id},create:row,update:row});
+      await this.emitirAvisosTecnicasPrisma(client, today(), row.atualizadoEm);
+      return salvo;
+    });
+  }
+  async saveVideoTecnica(row: VideoTecnica, autorId: string, criar: boolean) {
+    return this.client.$transaction(async client => {
+      // Mesmo lock dos comunicados: publicação, processamento e exclusão não se intercalam.
+      await client.$executeRaw`SELECT pg_advisory_xact_lock(74192501)`;
+      const anterior = await client.videoTecnica.findUnique({where:{id:row.id}});
+      if (!criar && !anterior) throw new HttpError(404, 'Vídeo não encontrado.');
+      const salvo = criar
+        ? await client.videoTecnica.create({data:row})
+        : await client.videoTecnica.update({where:{id:row.id},data:row});
+      if (row.publicado && !anterior?.publicado) {
+        await client.$executeRaw`
+          INSERT INTO "NotificacaoTecnica" ("videoId", "autorId", "criadoEm")
+          VALUES (${row.id}::uuid, ${autorId}::uuid, ${row.atualizadoEm})
+          ON CONFLICT ("videoId") DO UPDATE SET "autorId"=EXCLUDED."autorId"
+          WHERE "NotificacaoTecnica"."processadoEm" IS NULL`;
+      }
+      await this.emitirAvisosTecnicasPrisma(client, today(), row.atualizadoEm);
+      return salvo as VideoTecnica;
+    });
+  }
+  private async emitirAvisosTecnicasPrisma(client: Prisma.TransactionClient, hoje: string, timestamp: string) {
+    const config = await client.configuracaoTecnicas.findUnique({where:{id:'principal'}});
+    if (!config?.ativa) return;
+    const pendentes = await client.notificacaoTecnica.findMany({
+      where:{processadoEm:null,video:{publicado:true,semana:{lte:hoje}}},
+      include:{video:true}, orderBy:[{video:{semana:'asc'}},{videoId:'asc'}],
+    });
+    if (!pendentes.length) return;
+    const [alunos, usuarios, vinculos] = await Promise.all([
+      client.aluno.findMany(), client.usuario.findMany(), client.responsavelAluno.findMany(),
+    ]);
+    for (const pendente of pendentes) {
+      const plano = planejarAvisoTecnica({alunos:alunos as Aluno[],usuarios:usuarios as Usuario[],vinculos:vinculos as ResponsavelAluno[]}, pendente.video as VideoTecnica, pendente.autorId, timestamp);
+      if (plano) {
+        await client.loteComunicado.create({data:plano.lote});
+        await client.comunicadoAluno.createMany({data:plano.comunicados});
+        await client.entregaComunicado.createMany({data:plano.entregas});
+      }
+      await client.notificacaoTecnica.update({where:{videoId:pendente.videoId},data:{processadoEm:timestamp}});
+    }
+  }
+  async processarComunicadosTecnicas(hoje: string, timestamp: string) {
+    await this.client.$transaction(async client => {
+      await client.$executeRaw`SELECT pg_advisory_xact_lock(74192501)`;
+      await this.emitirAvisosTecnicasPrisma(client, hoje, timestamp);
+    });
+  }
   async saveAcessoTecnicas(row:AcessoTecnicas){return this.client.acessoTecnicas.upsert({where:{id:row.id},create:row,update:row});}
   private delegate(table: Table): Delegate { const name = table[0].toLowerCase() + table.slice(1); return (this.client as unknown as Record<string, Delegate>)[name]; }
   async list<K extends Table>(table: K) { return (await this.delegate(table).findMany() as Tables[K][]).map(row=>limparSaldoNulo(semMarcadorAgenda(row))); }

@@ -1,5 +1,34 @@
 # Técnicas da semana
 
+## Biblioteca independente do armazenamento — 10/12/2026
+
+Depois da entrega do passo 1, o usuário pediu deixar a biblioteca preparada e decidir onde guardar os vídeos posteriormente. Este complemento substitui a pendência de conexão das rotas descrita no registro do passo 1 abaixo. Não escolhe provedor, cria conta/pasta/bucket ou envia arquivos reais.
+
+`BibliotecaVideos` resolve provedores registrados no servidor por referência e oferece normalização, verificação, preparação de upload, abertura do player, reprodução e limpeza de arquivo substituído. `ProvedorVideo` é o contrato para integração futura. Drive, Storage e links externos existentes ficam em adaptadores; cadastro, publicação, direitos de acesso e comunicados não dependem de um deles. Provedores podem ser injetados na construção da API para testes; não há seletor público de implementação nem modo fictício em produção. Referências já persistidas continuam válidas, inclusive drive:// na edição. Nenhuma nova coluna/migração além da preparada no passo 1.
+
+POST/PUT de vídeos agora usam a gravação transacional com fila. Rascunhos e falhas de validação do provedor não geram aviso; a publicação disponível gera um único comunicado para os destinatários elegíveis, mantendo a confirmação Estou ciente, o contador existente e a consulta administrativa. Edição, republicação e exclusão do comunicado não o reenviam. A publicação não concede acesso pago nem cria cobrança. O catálogo do aluno não expõe a referência de origem; abertura e reprodução verificam a sessão/permissão antes de chamar o provedor.
+
+Publicações futuras são processadas **sob demanda**, na primeira consulta autenticada elegível ao catálogo, aos comunicados do aluno/responsável, aos lotes da gestão ou ao histórico da ficha, após a data. Biblioteca desativada continua suspendendo os avisos. Não existe execução em horário exato sem acesso ao sistema, cron externo ou envio de push/WhatsApp/e-mail nesta entrega.
+
+### O que resta quando escolher o armazenamento
+
+1. Escolher/configurar ou implementar o adaptador do serviço, com credenciais privadas, permissões e limites de arquivo adequados. O contrato reduz o acoplamento; um serviço ainda não suportado pode exigir código próprio.
+2. Fazer upload e reprodução reais; conferir conteúdo privado, expiração, busca de trechos, limites de hospedagem, CORS/CSP quando aplicáveis, custos, backup e retirada de acesso. Simulação não comprova essas condições do serviço.
+3. Aplicar a migração preparada e publicar a versão, com validação autorizada do ambiente online. Trocar o adaptador não transfere arquivos automaticamente entre serviços.
+4. Definir separadamente modelo de cobrança/provedor de Pix para integrar confirmação e liberação automática. Não foi implementado pagamento fictício ou liberação por clique em “paguei”.
+
+Validação nova do conjunto: 370 testes e build completo aprovados. Cinco testes HTTP novos utilizam um provedor apenas de QA e comprovam troca de implementação preservando cadastro/acesso, autorização antes do armazenamento, falha segura, aviso sem duplicação, Estou ciente e processamento por data na consulta. Os sete testes Prisma/PGlite da etapa anterior também passaram nesta execução completa. Drive real, outros serviços externos, navegador e concorrência entre processos PostgreSQL não foram validados nesta etapa. Sem alteração visual, commit, push, implantação ou migração externa.
+
+## Correção da API PostgreSQL — 10/12/2026
+
+Retomado somente o passo 1: corrigir a compilação da API. `PrismaRepository` implementa `saveVideoTecnica` e `processarComunicadosTecnicas`, com os mesmos critérios do repositório SQLite. Gravação do vídeo, fila e eventual lote/entregas são transacionais; o lock 74192501 também serializa as exclusões de comunicados. Cada vídeo pode gerar no máximo um aviso, mesmo se editado, despublicado/republicado ou se seu comunicado for excluído. Rascunhos, vídeos futuros e biblioteca desativada não emitem avisos. A ativação da biblioteca processa os itens elegíveis da fila. Isso não libera acesso pago, não cria cobrança e não considera publicação como confirmação de leitura.
+
+Migração PostgreSQL `20261210174448_notificacoes_tecnicas` gerada a partir de nome criado pela CLI Supabase, com FKs, índice do autor, RLS e revogação para PUBLIC/anon/authenticated/service_role. Não cria fila para vídeos existentes nem altera seu conteúdo. A API utiliza conexão privada ao banco; nenhuma política pública de leitura foi criada.
+
+**Limite desta entrega:** as rotas POST/PUT ainda utilizam a persistência anterior e não chamam `saveVideoTecnica`; também não foi conectado um disparador periódico/de consulta. Logo, o comunicado automático completo permanece pendente do passo 2. Migração não aplicada em banco do proprietário, sem envio de mensagens, implantação ou mudança de infraestrutura.
+
+Verificações novas: 365 testes e build completo aprovados, Prisma gerado/schema validado. Sete testes novos usam Prisma/adapter-pg contra PGlite descartável em memória, via TCP restrito a 127.0.0.1, aplicando o histórico SQL e a nova migração. Cobrem preservação, permissões, idempotência, datas, ativação, autor inválido, exclusão e rollback provocado por falha de entrega. PGlite e socket agora são dependências explícitas de desenvolvimento, nas mesmas versões já presentes no lock. Não substitui teste no Supabase real nem comprova concorrência entre processos PostgreSQL. Sem alteração visual; sem nova inspeção de navegador. Aguardando validação humana para commit/push.
+
 ## Próxima etapa adiada — comunicado de vídeo novo e Pix (22/11/2026)
 
 O usuário pediu **para depois**: quando houver um vídeo novo publicado, o aluno recebe um comunicado no Tatame. Abaixo do nome da técnica, aparece a contratação por Pix, e o acesso é liberado automaticamente após confirmação real do pagamento pelo provedor no servidor. Reutilizar o contador e a confirmação **Estou ciente** dos comunicados. Integração de pagamentos, modelo de cobrança, preço/validade e vínculo da liberação serão definidos na retomada. A mensalidade demonstrativa da captura não aprova cobrança avulsa nem recorrência. **Planejado, não implementado.** [Requisitos futuros](PLANO_FUNCIONAL.md#vídeo-novo-com-comunicado-e-pix--planejado-para-depois-22112026).

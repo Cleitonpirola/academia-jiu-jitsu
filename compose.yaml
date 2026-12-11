@@ -1,0 +1,56 @@
+services:
+  tatame:
+    build:
+      context: .
+      target: runtime
+    restart: unless-stopped
+    init: true
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3333"
+      SEED_LOCAL: "false"
+      TATAME_ADMIN_LOCAL: "false"
+      DATABASE_URL: ${DATABASE_URL:?Configure DATABASE_URL no ambiente de execução}
+      APP_ORIGIN: ${APP_ORIGIN:?Configure a origem HTTPS definitiva do Tatame}
+      ANALYTICS_URL: http://analytics:8000
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_FROM: ${RESEND_FROM:-}
+      PASSWORD_RESET_ORIGIN: ${PASSWORD_RESET_ORIGIN:-}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_SECRET_KEY: ${SUPABASE_SECRET_KEY:-}
+      GOOGLE_DRIVE_FOLDER_ID: ${GOOGLE_DRIVE_FOLDER_ID:-}
+      GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON: ${GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON:-}
+    expose:
+      - "3333"
+    depends_on:
+      analytics:
+        condition: service_healthy
+    networks:
+      - aplicacao
+      - analises
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  analytics:
+    build:
+      context: ./services/analytics
+    restart: unless-stopped
+    init: true
+    expose:
+      - "8000"
+    networks:
+      - analises
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  aplicacao:
+  analises:
+    internal: true
