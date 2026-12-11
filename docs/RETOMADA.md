@@ -1,5 +1,13 @@
 # Ponto de retomada do Tatame
 
+## Banco migrado; aguarda transferência da conexão ao Coolify — 10/12/2026
+
+Conexão atual salva no auxiliar privado e validada. Backup em `.test-output/deploy-vps-20261210/backup-antes-vps.json`, public com 35 tabelas/154 registros; restauração em PGlite e ensaio das quatro migrações aprovados com hashes. Ordem do histórico e fuso UTC corrigidos só no auxiliar de QA. Prisma migrate deploy aplicado com sucesso no banco brasileiro: 26 concluídas, 38 tabelas, RLS em todas e campos antigos preservados. Resumos privados backup/ensaio/migracao na mesma pasta; NÃO executar as quatro migrações novamente por inferência nem usar o script de backup que preserva o arquivo anterior.
+
+Aplicação ainda Exited, sem Deploy. Sessão Coolify HTTPS ativa no Chrome tab999633668; modal DATABASE_URL preparado com valor vazio, comentário técnico, literal, não disponível no build e disponível na execução — mudanças ainda sem salvar. Auxiliar `.test-output/deploy-vps-20261210/copiar_conexao_vps.py` abriu janela “Tatame — transferir conexão autorizada”, id5180104, mas está minimizada; tentativas documentadas de Raise/getApp não conseguiram restaurá-la. Nenhuma cópia automática foi confirmada. Usuário orientado restaurar e clicar Copiar; será solicitado colar no modal e Atualizar variável. Não ler clipboard nem mostrar segredo. Credencial correta existente em conexao-atual.env com versões local e Linux.
+
+Após usuário concluir: verificar estado real do modal; salvar/validar DATABASE_URL sem revelar valor, conferir APP_ORIGIN e PASSWORD_RESET_ORIGIN após carregamento completo (autofill e tradução podem confundir observações), fazer primeiro Deploy e acompanhar logs/HTTPS/login/health. Hostinger MCP agora disponível, consulta de VPS confirmou alvo; Docker API não foi usada para criar app paralelo ao Coolify. Nenhum token novo ou segredo obtido do navegador. Git e registro da etapa devem ficar sincronizados; portfólio intocado.
+
 ## Domínio ativo: DNS e origens preparados; falta conexão privada — 10/12/2026
 
 Usuário confirmou domínio ativo e login. Sessão correta está no Chrome tab 999633668, HTTPS srv2262591.hstgr.cloud (tab 999633624 antiga continua no login; não pedir login de novo). Hostinger tab 999633597 em DNS. Adicionados A app→VPS e CNAME www.app→app, TTL300; DNS público e SPF/DMARC/MX preservados conferidos. No recurso tk3dagsefnvwllbn2t7dj0w2, domínio HTTPS app.gestaotatame.com.br com porta3333 e www→não-www. APP_ORIGIN e PASSWORD_RESET_ORIGIN configurados; aplicação ainda Exited, nenhuma implantação.

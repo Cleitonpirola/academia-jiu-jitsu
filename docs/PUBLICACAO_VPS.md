@@ -1,5 +1,17 @@
 # Publicação do Tatame na VPS com Coolify
 
+## Banco preparado e migrações aplicadas — 10/12/2026
+
+Proprietário informou ter colocado a conexão no auxiliar privado. Arquivo ignorado confirmado, conexão ao Session pooler brasileiro com TLS verify-full aprovada. Backup lógico do schema public salvo no notebook, fora da VPS e do Git: 35 tabelas, 154 registros, colunas/proteções e histórico Prisma. Não é pg_dump completo nem cópia dos schemas gerenciados do Supabase.
+
+Restauração do backup ensaiada em PostgreSQL WASM local descartável: recriado histórico SQL, importadas as 35 tabelas e comparado o conteúdo de todos os registros, preservando microssegundos. No auxiliar de QA, primeira execução usou a ordem física das linhas do histórico e falhou; corrigida a ordenação por nome da migração. Segunda detectou somente representação de fuso nas datas técnicas; definido UTC no ensaio, sem arredondar timestamps ou mudar dados. Restauração e ensaio das quatro migrações passaram com hashes de todos os campos anteriores preservados.
+
+Antes da execução online, releitura do banco confirmou igualdade com o backup. Prisma migrate deploy aplicou agenda automática, movimentação de matrículas, graduação personalizável e notificações de técnicas. Verificação final: 26 migrações concluídas, 38 tabelas com RLS e campos anteriores das 34 tabelas de domínio preservados; nenhuma conta, senha, presença ou matrícula recriada. Não houve seed ou envio de mensagem. Exportação, conexão e logs privados permanecem ignorados.
+
+Conector Hostinger passou a disponibilizar ferramentas nesta etapa. Consulta confirmou a mesma VPS KVM2 em execução; busca de Docker mostra operações para projetos com imagens prontas, sem substituir o recurso existente do Coolify nem criar uma publicação paralela. Imagens construídas na etapa anterior continuam sendo a preparação disponível, sem afirmar novo build.
+
+Aplicação ainda não implantada. No Coolify foi aberto DATABASE_URL: comentário de autofill removido/substituído por finalidade técnica, valor vazio preparado, modo literal e indisponível no build selecionados, execução habilitada. Essas alterações do modal aguardam salvar junto ao valor. A conexão validada não foi revelada ou colada automaticamente: auxiliar local de transferência foi minimizado, e o controle da janela não conseguiu restaurá-lo. Proprietário deve restaurar o auxiliar, copiar a conexão autorizada e colar no Value do modal DATABASE_URL, mantendo o valor oculto, depois atualizar a variável. Depois conferir valor/configuração sem revelar senha, origens efetivamente persistidas, iniciar deploy e validar HTTPS/login/health e permissões. Não clicar Deploy antes de a variável estar salva.
+
 ## Domínio ativo e origem configurada — 10/12/2026
 
 Proprietário informou domínio ativo e login no Coolify; sessão autenticada confirmada no hostname HTTPS da VPS. Zona inicial conferida no hPanel: CNAME www para o domínio raiz (TTL 300), A @ de estacionamento (2.57.91.91, TTL 50), TXT @ SPF `v=spf1 -all`, TXT _dmarc `v=DMARC1; p=reject` e MX nulo @ (prioridade 0, destino ponto), esses três com TTL 3600. Sem DKIM/verificações adicionais apresentados. Histórico DNS inicialmente vazio, sem snapshot anterior disponível. Nenhum registro existente editado/removido, nem nameserver trocado.

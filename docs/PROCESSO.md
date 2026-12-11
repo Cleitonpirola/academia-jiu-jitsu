@@ -1,5 +1,13 @@
 # Processo
 
+## Backup, restauração e migrações da publicação — 10/12/2026
+
+Após proprietário informar conexão salva, validado acesso privado ao banco brasileiro sem exibir valores. Exportação lógica public de 35 tabelas e 154 registros criada fora do Git. Auxiliar de restauração local corrigido para ordenar migrações e usar UTC, preservando microssegundos; backup restaurado e conteúdo comparado por hash, seguido de ensaio das quatro migrações com dados anteriores preservados.
+
+Conferência online antes da mudança confirmou backup atual. Executado Prisma migrate deploy autorizado pela publicação: 26 migrações finais concluídas e 38 tabelas com RLS; campos anteriores conferidos sem diferenças. Sem seed, troca de senha ou mensagem. Não apresentadas suítes históricas como nova execução; esta validação nova cobriu restauração, migrações e preservação dos dados.
+
+Tentativa de controlar auxiliar de transferência encontrou inicialmente revisão automática indisponível por limite de uso, sem ação executada. Após usuário pedir continuar, seleção da janela passou; falha restante foi minimização/input manual, sem cópia confirmada. Não contornado o bloqueio ou extraída credencial do navegador. Campo DATABASE_URL no Coolify preparado, sem salvar segredo ou implantar, aguardando cópia/colagem pelo proprietário. Conector Hostinger agora disponível, usado para consulta do alvo e descoberta de capacidades, sem criar app paralelo.
+
 ## Conexão do domínio ativo — 10/12/2026
 
 Com confirmação do proprietário, retomada sessão HTTPS autenticada existente. Conferidos zona inicial e ausência de histórico/snapshot; adicionados somente app e www.app, sem editar e-mail ou raiz. Verificados DNS público e preservação de SPF/DMARC/MX. Coolify configurado para HTTPS na3333, redirecionamento canônico e origens do app/recuperação. Não realizado Deploy ou emissão/validação do certificado da aplicação.

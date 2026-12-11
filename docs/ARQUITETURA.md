@@ -1,5 +1,9 @@
 # Arquitetura — Academia de Jiu-Jitsu
 
+## Estado externo da preparação VPS — 10/12/2026
+
+Banco brasileiro atualizado por Prisma: 26 migrações concluídas, 38 tabelas com RLS, campos anteriores preservados. Backup lógico public no notebook restaurado em PostgreSQL WASM local antes da execução externa; não é backup completo dos schemas gerenciados do Supabase. O contrato de runtime/serviços abaixo continua igual. Tatame ainda não implantado na VPS: segredo de execução aguarda salvar no Coolify e testes integrados permanecem pendentes. [Evidências](PUBLICACAO_VPS.md#banco-preparado-e-migrações-aplicadas--10122026).
+
 ## Publicação em VPS — preparação local em 10/12/2026
 
 Compose define tatame (Node 24, frontend compilado e API em 3333) e analytics (Python 3.13, FastAPI/Pandas em 8000, rede interna). Apenas tatame deve receber domínio no proxy Coolify; nenhum serviço usa ports de host. Dockerfile multi-stage gera Prisma e frontend; runtime opera sem root, com tsx em produção. PostgreSQL continua externo; guard de entrada exige DATABASE_URL, APP_ORIGIN HTTPS e flags que impedem SQLite acidental, seed e admin local sem senha. Migração fica em Compose separado, sem execução automática. Liveness do runtime consulta a página HTML; readiness do banco/Python continua autenticada. [Contratos de execução e validação](PUBLICACAO_VPS.md).

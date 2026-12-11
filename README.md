@@ -1,5 +1,7 @@
 # Tatame — Academia de Jiu-Jitsu
 
+**Banco pronto para a VPS — 10/12/2026.** Conexão validada, backup lógico restaurado em ensaio local e quatro migrações aplicadas ao banco brasileiro. Resultado conferido: 26 migrações, 38 tabelas protegidas e dados anteriores preservados. Ainda falta salvar a conexão validada no Coolify e executar/testar o primeiro deploy; o sistema na VPS ainda não está liberado. [Estado e pendências](docs/PUBLICACAO_VPS.md#banco-preparado-e-migrações-aplicadas--10122026).
+
 **Domínio ativo e apontado — 10/12/2026.** `app.gestaotatame.com.br` já resolve para a VPS; origens e domínio HTTPS configurados no Coolify. Registros de e-mail preservados. Ainda falta fornecer a conexão privada atual do banco para backup, migrações e validação da aplicação; o Tatame na VPS continua indisponível para uso. [Estado e próximos passos](docs/PUBLICACAO_VPS.md#domínio-ativo-e-origem-configurada--10122026).
 
 **Publicação na VPS em andamento — 10/12/2026.** Código aprovado enviado em `1587d4a` à branch `codex/evolucao-tatame`; imagens Tatame/Python construídas no servidor e healthcheck Python validado em isolamento. Painel com HTTPS válido no hostname da VPS; login manual solicitado ao proprietário. Supabase retomado, mas a conexão privada antiga foi recusada: backup, quatro migrações e teste completo ainda pendentes. Domínio agora Registrando. O sistema completo ainda não está disponível na VPS. [Estado real e próximos passos](docs/PUBLICACAO_VPS.md#resultado-parcial-na-vps--10122026). As entradas abaixo registram etapas anteriores.

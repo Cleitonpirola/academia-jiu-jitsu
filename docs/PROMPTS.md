@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## 10/12/2026 — conexão fornecida e continuidade da publicação
+
+Proprietário perguntou onde informar a senha e se a conexão era a URI PostgreSQL; orientado auxiliar privado, sem enviar valor no chat. Informou “coloquei” e depois “continua”. Confirmado arquivo privado, backup/restauração/ensaio e migrações necessários à publicação já autorizada. Dados preservados conferidos; credencial não incluída em prompts, respostas ou Git. Transferência ao Coolify ainda requer finalizar etapa local/browse com janela minimizada.
+
 ## 10/12/2026 — domínio em registro durante a implantação
 
 Proprietário enviou captura de gestaotatame.com.br com estado Registrando. Tratada como progresso do registro, sem inferir conclusão nem autorização de nova compra. Mantido pedido anterior de publicar/commitar; executados builds na VPS, configuração HTTPS do painel e conferência do banco. Login manual no novo endereço solicitado e necessidade de conexão atual identificada, sem pedir segredo no chat.
