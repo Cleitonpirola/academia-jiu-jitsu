@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Dia selecionado na posição tocada — 11/12/2026
+
+A prova antes e depois confirmou que o cartão escolhido permanece na mesma posição e que o trilho só anima quando muda a janela. Acrescentados casos de regressão para datas visíveis, navegação fora do centro e virada de mês. Confirmadas a filtragem de aulas, a ação Hoje e a versão da tela Presenças em largura de celular.
+
 ## Carrossel sem salto vertical — 11/12/2026
 
 Em largura de celular, os sete cartões mediram 72 px de altura antes e durante o deslize. A verificação confirmou mudança gradual da posição horizontal, foco nos dias visíveis e ausência de transbordamento da página. A navegação por data e o filtro das aulas passaram na prévia. A política de movimento reduzido está aplicada ao trilho e às cores; não foi alternada no aparelho durante o teste.

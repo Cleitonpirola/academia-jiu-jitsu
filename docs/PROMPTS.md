@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## 11/12/2026 — dia selecionado no mesmo lugar
+
+O proprietário informou que o carrossel ainda dava um salto depois da primeira correção. A escolha direta foi separada do deslocamento das datas.
+
 ## 11/12/2026 — suavizar o carrossel de dias
 
 O proprietário pediu que o carrossel continuasse, com movimento suave e sem o salto do dia selecionado.

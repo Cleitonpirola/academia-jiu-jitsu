@@ -1,16 +1,16 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useLayoutEffect, useRef, type TouchEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type TouchEvent } from 'react';
 import { Button, Field } from '../components';
 import { today } from '../lib';
-import { DATA_MINIMA_AULAS, DATA_MAXIMA_AULAS, dataAulasPermitida, deslocarDia, inicioDiasAulas, moverDiasAulas } from '../dias-aulas';
+import { DATA_MINIMA_AULAS, DATA_MAXIMA_AULAS, DIAS_VISIVEIS, dataAulasPermitida, deslocarDia, inicioAposSelecao, inicioDiasAulas, moverDiasAulas } from '../dias-aulas';
 export { deslocarDia } from '../dias-aulas';
 
-const diasVisiveis = 7;
 const margemDeslize = 3;
 
 export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; onChange: (dia: string) => void; diasComAula?: string[] }) {
   const atual = dia || today();
-  const inicio = inicioDiasAulas(atual);
+  const [inicioJanela, setInicioJanela] = useState(() => inicioDiasAulas(atual));
+  const inicio = inicioAposSelecao(inicioJanela, atual);
   const inicioAnterior = useRef(inicio);
   const trilho = useRef<HTMLDivElement>(null);
   const deslize = useRef<Animation | null>(null);
@@ -37,11 +37,13 @@ export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; on
 
   const selecionar = (valor:string) => {
     if (!dataAulasPermitida(valor)) return;
+    setInicioJanela(inicioAposSelecao(inicio, valor));
     onChange(valor);
   };
   const mover = (sentido:-1|1) => {
-    const proximo = moverDiasAulas(atual,sentido);
+    const proximo = moverDiasAulas(atual, sentido, inicio);
     if (!proximo) return;
+    setInicioJanela(proximo.inicio);
     onChange(proximo.dia);
   };
   const terminarToque = (event:TouchEvent<HTMLDivElement>) => {
@@ -53,7 +55,7 @@ export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; on
     event.preventDefault();mover(x<0?1:-1);
   };
   const marcados = new Set(diasComAula);
-  const dias = Array.from({ length: diasVisiveis + 2 * margemDeslize }, (_, indice) => deslocarDia(inicio, indice - margemDeslize));
+  const dias = Array.from({ length: DIAS_VISIVEIS + 2 * margemDeslize }, (_, indice) => deslocarDia(inicio, indice - margemDeslize));
 
   return (
     <div className="dias-aulas">
@@ -81,7 +83,7 @@ export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; on
           onTouchEnd={terminarToque} onTouchCancel={() => {toque.current=null;}}>
         {dias.map((valor, indice) => {
           const data = new Date(valor + 'T12:00:00Z');
-          const visivel = indice >= margemDeslize && indice < margemDeslize + diasVisiveis;
+          const visivel = indice >= margemDeslize && indice < margemDeslize + DIAS_VISIVEIS;
           const selecionado = visivel && dia === valor;
           return (
             <button

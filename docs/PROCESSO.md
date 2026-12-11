@@ -1,5 +1,11 @@
 # Processo
 
+## Seleção fixa no carrossel — 11/12/2026
+
+A prévia anterior deslocou o cartão escolhido de x=294 para x=193 em largura de celular, pois a janela era recalculada a cada seleção. A janela agora é mantida ao selecionar uma data visível. As setas e o gesto horizontal continuam avançando uma data por vez. O campo de data abre outra janela ao escolher um dia fora da faixa visível.
+
+O build e 384 testes passaram, incluindo os novos casos de seleção sem deslocamento e avanço diário fora do centro. No navegador, a mesma seleção manteve x=294 e y=239 com a lista de aulas atualizada. As setas apresentaram posições intermediárias do deslize. Também foram conferidos o seletor de data, Hoje e a tela de Presenças. Testes visuais realizados com dados fictícios em largura de celular, com gesto físico pendente no aparelho.
+
 ## Deslize suave no carrossel — 11/12/2026
 
 Os sete cartões visíveis têm a mesma altura e o dia selecionado mantém o destaque por cor. O trilho permanece montado e desliza pelos cartões vizinhos com as setas, o toque e a seleção de datas próximas. A preferência de movimento reduzido desativa a animação.

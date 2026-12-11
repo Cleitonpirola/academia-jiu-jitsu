@@ -1,5 +1,7 @@
 # Tatame — Academia de Jiu-Jitsu
 
+**Seleção fixa no carrossel — 11/12/2026.** Escolher uma data visível muda o destaque no mesmo lugar. As setas e o deslize continuam avançando um dia por vez. [Área do aluno](docs/ACESSO_ALUNO.md).
+
 **Carrossel com deslize suave — 11/12/2026, prévia local.** O destaque da data selecionada agora usa cor sem mudar o tamanho do cartão. As setas e o gesto horizontal continuam navegando por dia. [Área do aluno](docs/ACESSO_ALUNO.md).
 
 **Graduandos e cabeçalho móvel — 11/12/2026, prévia local.** A gestão reúne os alunos aptos e as solicitações de revisão em [Graduandos](docs/GRADUACOES.md). Na área do aluno, o cabeçalho móvel mostra apenas **Menu** e **Sair**.
