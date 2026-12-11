@@ -1,5 +1,7 @@
 # Tatame — Academia de Jiu-Jitsu
 
+**Atualização no mesmo endereço — 11/12/2026.** Recarregar busca a página da versão publicada. Se uma nova versão sair enquanto o Tatame estiver aberto, a tela oferece **Atualizar Tatame** para aplicar a mudança quando você quiser.
+
 **Telas mais compactas — 11/12/2026.** Login, gestão e portais ganharam espaço com a retirada de chamadas decorativas e subtítulos repetidos. Os rótulos, avisos e instruções de uso continuam nas telas em que são necessários.
 
 **Visão geral da gestão — 11/12/2026.** O topo mostra o nome da seção e o caminho até a subseção, quando houver. Em Mensalidades, a barra de alunos ativos mostra a proporção de bolsistas e de alunos com mensalidade. O rodapé sinaliza quando há dados indisponíveis.

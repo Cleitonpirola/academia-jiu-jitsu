@@ -1,5 +1,11 @@
 # Processo
 
+## Atualização sem trocar o endereço — 11/12/2026
+
+As abas abertas na verificação já usavam o build publicado. O HTML era servido com `public, max-age=0`, que permite armazenar a entrada para revalidação. A VPS passou a servir o HTML com `no-store`. A interface consulta a versão publicada quando a aba ganha foco ou volta a ficar visível, e a cada minuto enquanto visível. Se detectar arquivos de uma versão nova, oferece recarga manual para preservar o trabalho em andamento.
+
+Build e 385 testes passaram. A regressão HTTP cobre a recarga com um ETag anterior na raiz, no `index.html` e em uma rota da interface. Em uma prévia com dados fictícios, a segunda versão chegou por recarga normal. A aba anterior exibiu o aviso, recarregou pelo botão e manteve a sessão.
+
 ## Textos da interface — 11/12/2026
 
 Removidas frases decorativas de cabeçalhos, cartões, login e rodapés. O destaque dos títulos e a posição dos botões foram ajustados no celular. Permanecem instruções de cadastro, recuperação de acesso, agenda e avisos de falha, além dos rótulos e números dos painéis.

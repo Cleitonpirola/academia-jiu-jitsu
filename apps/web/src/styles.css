@@ -294,3 +294,5 @@
 .aula-title .btn{flex-shrink:0}
 
 .portal-checkin-retorno{margin-top:6px;font-size:13px;color:#205d4b;line-height:1.4}
+.app-update{position:sticky;top:0;z-index:90;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;padding:8px 16px;background:#eaf4ee;border-bottom:1px solid #cbded4;color:#173c31;font-size:13px}
+.app-update .btn{min-height:44px}

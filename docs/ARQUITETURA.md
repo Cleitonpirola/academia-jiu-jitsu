@@ -1,5 +1,9 @@
 # Arquitetura — Academia de Jiu-Jitsu
 
+## Atualização da interface na VPS — 11/12/2026
+
+O Express serve o `index.html` com `Cache-Control: no-store` na entrada e nas rotas da interface. A página aberta compara os nomes dos arquivos JavaScript e CSS gerados pelo Vite com o HTML publicado. A consulta usa o mesmo domínio e ignora o cache. A troca ocorre quando a pessoa aciona o botão de atualização ou recarrega a página.
+
 ## Listagem de graduandos — alteração local de 11/12/2026
 
 `GET /api/graduacoes/graduandos` usa a autorização administrativa e o cálculo de `progressoGraduacao`. A projeção devolve somente identificação do aluno ativo, faixa, grau, contagem desde o início na faixa, aptidão para grau ou faixa e pedido de revisão. A tela usa a rota existente de graduação individual para registrar promoções e ajustes, incluindo a checagem de versão, critérios e histórico. A listagem reutiliza o modelo de dados atual.

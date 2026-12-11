@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Atualização da versão no navegador — 11/12/2026
+
+Nenhum aviso apareceu antes da troca. A prévia simulou uma publicação que alterava apenas o CSS. O botão apareceu na aba que continuou aberta, aplicou o novo arquivo no mesmo endereço e desapareceu após a recarga. O painel continuou autenticado com a conta fictícia.
+
 ## Telas com menos texto decorativo — 11/12/2026
 
 A revisão no navegador conferiu os botões após a retirada dos subtítulos. A contagem de cadastros em Alunos, o contexto de aulas adicionais em Débitos, a regra de presença no Ranking e a orientação de primeiro acesso no login apareceram na prévia.

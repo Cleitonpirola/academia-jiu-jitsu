@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## 11/12/2026 — recarregar uma página aberta após a publicação
+
+O proprietário relatou que, ao recarregar uma página já aberta, as atualizações do Tatame não apareciam.
+
 ## 11/12/2026 — retirar frases decorativas das telas
 
 O proprietário pediu mais espaço na interface e apontou como exemplo a frase “Alunos, finanças e treinos. Tudo no seu ritmo.”, na Visão geral.

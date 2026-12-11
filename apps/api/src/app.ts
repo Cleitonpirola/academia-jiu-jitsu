@@ -16,6 +16,7 @@ import helmet from 'helmet';
 import { randomUUID } from 'node:crypto';
 import { resolve } from 'node:path';
 import { existsSync } from 'node:fs';
+import { servirFrontend } from './frontend.js';
 import { z, ZodError } from 'zod';
 import OpenAI from 'openai';
 import type { Repository, Table } from './repository.js';
@@ -162,7 +163,7 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
   app.use('/api/aulas',aulasRouter(repo,sincronizarAgenda));
   app.use('/api',(_req,_res,next)=>next(new HttpError(404,'Rota não encontrada.')));
   const dist=resolve('apps/web/dist');
-  if(options.serveFrontend!==false && existsSync(dist)) { app.use(express.static(dist)); app.get('/{*path}',(_req,res)=>res.sendFile(resolve(dist,'index.html'))); }
+  if(options.serveFrontend!==false && existsSync(dist)) servirFrontend(app, dist);
   const errors: ErrorRequestHandler=(error,_req,res,_next)=>{
     if(error.status===400&&['Z_DATA_ERROR','Z_BUF_ERROR'].includes(String(error.code))){res.status(400).json({message:'O corpo comprimido da requisição é inválido.'});return;}
     if(error.type==='entity.too.large'){res.status(413).json({message:'O arquivo é muito grande. Escolha uma foto menor.'});return;}
