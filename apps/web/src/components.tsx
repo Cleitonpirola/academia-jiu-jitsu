@@ -1,6 +1,6 @@
 import {AvatarFoto} from './components/FotoPerfil';
 import { nomeGrau, useGraduacoes } from './graduacoes';
-import { fundoFaixa } from '@tatame/shared';
+import { aparenciaFaixa } from '@tatame/shared';
 import { useEffect, useId, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { X, ChevronLeft, ChevronRight, Inbox, type LucideIcon } from 'lucide-react';
 import { monthOffset, today } from './lib';
@@ -32,7 +32,7 @@ export function Modal({title,description,children,onClose,wide=false,closeOnBack
 export function Field({label,children,full=false}:{label:string;children:ReactNode;full?:boolean}) { return <label className={`field ${full?'field-full':''}`}><span>{label}</span>{children}</label>; }
 export function FormError({message}:{message:string}) { return message?<div className="form-error" role="alert">{message}</div>:null; }
 export function Badge({value}:{value:string}) { const labels:Record<string,string>={ativo:'Ativo',inativo:'Inativo',trancada:'Matrícula trancada',pago:'Pago',cancelado:'Cancelado',pendente:'Pendente',atrasado:'Atrasado',bolsista:'Bolsista',pausada:'Pausada pela bolsa',baixo:'Baixo',medio:'Médio',alto:'Alto'};return <span className={`badge badge-${value}`}><i/>{labels[value]||value}</span>; }
-export function Belt({value,grauId}:{value:string;grauId?:string|null}) {const faixa=useGraduacoes()?.faixas.find(f=>f.nome===value),grau=faixa?.graus.find(g=>g.id===grauId);return <span className={`belt belt-${value.toLowerCase()}`}><i style={{background:fundoFaixa(faixa?.referenciaVisual??value,faixa?.cor)}}/>{value}{grau?` · ${nomeGrau(grau.numero)}`:null}</span>;}
+export function Belt({value,grauId}:{value:string;grauId?:string|null}) {const faixa=useGraduacoes()?.faixas.find(f=>f.nome===value),grau=faixa?.graus.find(g=>g.id===grauId);return <span className={`belt belt-${value.toLowerCase()}`}><i style={{background:aparenciaFaixa(faixa??{nome:value}).fundo}}/><span>{value}{grau?` · ${nomeGrau(grau.numero)}`:null}</span></span>;}
 export function Person({name,secondary,alunoId}:{name:string;secondary?:string;alunoId?:string}) {return <div className="person"><AvatarFoto nome={name} src={alunoId?`/api/equipe/alunos/${alunoId}/foto`:null}/><div><strong>{name}</strong>{secondary&&<small>{secondary}</small>}</div></div>;}
 export function Empty({title='Nenhum registro encontrado',description='Os registros aparecerão aqui.',action}:{title?:string;description?:string;action?:ReactNode}) {return <div className="empty"><span><Inbox size={28}/></span><h3>{title}</h3><p>{description}</p>{action}</div>;}
 export function Stat({label,value,note,icon:Icon,tone='green'}:{label:string;value:ReactNode;note:string;icon:LucideIcon;tone?:string}) {return <div className="stat"><div className="stat-top"><span>{label}</span><i className={`stat-icon tone-${tone}`}><Icon size={19}/></i></div><strong>{value}</strong><small>{note}</small></div>;}

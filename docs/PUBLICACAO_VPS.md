@@ -1,5 +1,33 @@
 # Publicação do Tatame na VPS com Coolify
 
+## Backup diário do PostgreSQL na VPS
+
+Rotina ativa na VPS, implementada em `scripts/backup-vps.sh` com unidades `systemd` em `scripts/deploy/`. O agendamento é diário às 03h30 de São Paulo, com execução compensatória se a VPS estiver desligada no horário. A cópia abrange o esquema `public` do PostgreSQL do Tatame, incluindo o histórico de migrações. Arquivos ficam em `/var/lib/tatame-backup`, com permissões privadas e retenção de cerca de 14 dias. Mídias em provedores externos e outros esquemas estão fora desse escopo.
+
+O script localiza um único contêiner em execução pelo projeto Compose e serviço `tatame`. Usa a conexão de execução do aplicativo com certificado do Supabase e `verify-full`, sem gravar a senha no script ou nos arquivos de backup. `pg_restore` confere o catálogo e lê o arquivo inteiro antes de o tornar a cópia do dia. Isso verifica o arquivo, enquanto um ensaio de restauração em banco descartável confirma a recuperação. A cópia na VPS não cobre a perda do disco da própria VPS.
+
+### Instalação e primeira verificação
+
+No terminal administrativo da VPS, a partir de uma cópia dos três arquivos desta entrega, identifique o `com.docker.compose.project` do contêiner do Tatame e atribua seu valor a `projeto`. A instalação é independente de publicar o frontend.
+
+```bash
+docker ps --filter label=com.docker.compose.service=tatame --format '{{.Names}} {{.Label "com.docker.compose.project"}}'
+sudo install -m 0755 scripts/backup-vps.sh /usr/local/sbin/tatame-backup
+sudo install -m 0644 scripts/deploy/tatame-backup@.service /etc/systemd/system/
+sudo install -m 0644 scripts/deploy/tatame-backup@.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl start "tatame-backup@$projeto.service"
+sudo journalctl -u "tatame-backup@$projeto.service" -n 20 --no-pager
+sudo systemctl enable --now "tatame-backup@$projeto.timer"
+systemctl list-timers "tatame-backup@$projeto.timer"
+```
+
+Habilite o timer após a primeira execução retornar sucesso. Para ensaiar uma restauração, use um PostgreSQL 17 descartável, sem rede, com um banco vazio. Remova o esquema `public` vazio criado pela inicialização **somente dentro desse banco descartável**, pois o arquivo contém a criação do esquema. Restaure com `pg_restore --exit-on-error --no-owner --no-acl` e confira as tabelas esperadas. Para interromper o agendamento, use `sudo systemctl disable --now "tatame-backup@$projeto.timer"`.
+
+Em 11/12/2026, após o login no Coolify, os três arquivos foram instalados pelo terminal administrativo. SHA-256, sintaxe Bash e unidades `systemd` foram verificados. Primeira execução concluída às 05h56 de São Paulo. O arquivo `tatame-2026-12-11.dump` tem 136.039 bytes, pertence a `root` e tem modo `0600` em diretório `0700`. Timer confirmado `enabled` e `active`, com primeira execução automática prevista para 12/12/2026 às 03h30 de São Paulo.
+
+Ensaio em contêiner PostgreSQL 17 sem rede ou portas publicadas concluído com 38 tabelas e 4 registros em `Aluno`. A tentativa inicial encontrou o esquema `public` preexistente do PostgreSQL novo. A repetição começou com o esquema vazio removido apenas do banco descartável. O ensaio usou `--no-owner --no-acl` e não comprova restauração dos papéis e dos privilégios gerenciados do Supabase. O aplicativo seguiu na implantação existente.
+
 ## Publicação concluída na VPS — 10/12/2026
 
 [Acesso diário ao Tatame](https://app.gestaotatame.com.br/). O endereço abre o login próprio e serve para professor e aluno com seus acessos existentes; senhas não foram alteradas. Não depende do notebook ligado, VS Code, conta na Vercel ou link de compartilhamento. A VPS continua usando o PostgreSQL brasileiro externo no Supabase; não houve transferência do banco para disco local nem escolha do armazenamento de vídeos.

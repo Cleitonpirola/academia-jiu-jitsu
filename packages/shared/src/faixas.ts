@@ -34,17 +34,38 @@ export const FAIXAS_CATEGORIA = [
 ];
 const chave=(nome:string)=>nome.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLowerCase();
 export const faixaCategoria=(nome:string)=>FAIXAS_CATEGORIA.find(f=>chave(f.nome)===chave(nome));
-export const faixaPadrao=(nome:string)=>faixaCategoria(nome)??FAIXAS_PADRAO.find(f=>chave(f.nome)===chave(nome));
+const chaveVisual = (nome:string) => chave(nome).replace(/\s*(?:\/|–|-)\s*|\s+e\s+/g,' / ');
+export const faixaPadrao = (nome:string) => {
+  const visual=chaveVisual(nome);
+  return FAIXAS_CATEGORIA.find(f=>chaveVisual(f.nome)===visual) ??
+    FAIXAS_PADRAO.find(f=>chaveVisual(f.nome)===visual);
+};
 export const ordemFaixa=(nome:string)=>{const nova=faixaCategoria(nome);if(nova)return FAIXAS_CATEGORIA.indexOf(nova)+1;const antiga=FAIXAS_PADRAO.find(f=>chave(f.nome)===chave(nome));return antiga?10000+FAIXAS_PADRAO.indexOf(antiga):20000;};
+export type PadraoVisualFaixa = 'lisa' | 'listra' | 'blocos';
+
+export function aparenciaFaixa(faixa: {
+  nome: string; cor?: string; referenciaVisual?: string | null;
+  padraoVisual?: PadraoVisualFaixa | null; corDetalhe?: string | null;
+}) {
+  const legado = faixaPadrao(faixa.referenciaVisual ?? faixa.nome) ?? faixaPadrao(faixa.nome);
+  const padraoVisual = faixa.padraoVisual ?? (
+    legado?.padrao.startsWith('listra-') ? 'listra' :
+    legado?.padrao.startsWith('coral-') ? 'blocos' : 'lisa'
+  );
+  const cor = faixa.cor ?? legado?.cor;
+  const corDetalhe = faixa.corDetalhe ?? (
+    legado?.padrao.endsWith('preta') ? '#252B31' : '#F3F4F6'
+  );
+  const fundo = !cor ? undefined : padraoVisual === 'listra'
+    ? `linear-gradient(to bottom, ${cor} 0 35%, ${corDetalhe} 35% 65%, ${cor} 65% 100%)`
+    : padraoVisual === 'blocos'
+      ? `repeating-linear-gradient(to right, ${cor} 0 25%, ${corDetalhe} 25% 50%)`
+      : cor;
+  return { padraoVisual, corDetalhe, fundo };
+}
+
 export function fundoFaixa(nome:string,corLegada?:string){
-  const faixa=faixaPadrao(nome);if(!faixa)return corLegada;
-  const cor=corLegada??faixa.cor;
-  if(faixa.padrao==='listra-branca'||faixa.padrao==='listra-preta'){
-    const listra=faixa.padrao==='listra-branca'?'#F3F4F6':'#252B31';
-    return `linear-gradient(to bottom, ${cor} 0 35%, ${listra} 35% 65%, ${cor} 65% 100%)`;
-  }
-  if(faixa.padrao==='coral-preta'||faixa.padrao==='coral-branca')return `repeating-linear-gradient(to right, ${cor} 0 25%, ${faixa.padrao==='coral-preta'?'#252B31':'#F3F4F6'} 25% 50%)`;
-  return cor;
+  return aparenciaFaixa({nome,cor:corLegada}).fundo;
 }
 
 // Regra de produto definida pela academia; não impõe quatro graus à preta/corais.

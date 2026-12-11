@@ -5,7 +5,7 @@ import { ConfiguracoesPage } from './pages/ConfiguracoesPage';
 import { ComunicadosPage } from './pages/ComunicadosPage';
 import { GraduacoesPage } from './pages/GraduacoesPage';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Video, LayoutDashboard, Settings, Award, Megaphone, Users, CreditCard, DollarSign, CalendarCheck, CalendarDays, Sparkles, ArrowUpRight, X, RotateCw, CheckCircle2, Activity, ChevronRight } from 'lucide-react';
+import { Video, LayoutDashboard, Settings, Award, Megaphone, Users, CreditCard, DollarSign, CalendarCheck, CalendarDays, Sparkles, Menu, X, RotateCw, CheckCircle2, ChevronRight } from 'lucide-react';
 import { MonthPicker, Button } from './components';
 import { api, today } from './lib';
 import { StoreContext } from './store';
@@ -62,7 +62,8 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
   },[reload]);
   useEffect(()=>{if(!toast)return;const timer=setTimeout(()=>setToast(''),5000);return()=>clearTimeout(timer);},[toast]);
   const mutate=async(path:string,method:string,body:unknown,message:string)=>{const result=await api(path,{method,...(body!==undefined?{body:JSON.stringify(body)}:{})});setToast(message);void reload();return result;};
-  const goto=(id:string)=>{setPage(id);if(id==='mensalidades')setPaymentStudent('');};
+  const [menuAberto, setMenuAberto] = useState(false);
+  const goto=(id:string)=>{setMenuAberto(false);setPage(id);if(id==='mensalidades')setPaymentStudent('');};
   const viewPayments=(id:string)=>{setPaymentStudent(id);setPage('mensalidades');};
   const required=requiredResources[page] || [];
   const pageLoading=required.some(resource=>resourceStatus[resource].loading);
@@ -72,29 +73,28 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
   const partialUpdate=Object.values(resourceStatus).some(state=>state.error);
   return <StoreContext.Provider value={{...data,resourceStatus,month,revision,mutate,reload}}>
     <PreferenciasAcademiaProvider><div className="app-shell">
-      <aside className="sidebar">
+      <aside className="sidebar" onKeyDown={event => {
+        if (event.key === 'Escape' && menuAberto) {
+          setMenuAberto(false);
+          event.currentTarget.querySelector<HTMLButtonElement>('.sidebar-toggle')?.focus();
+        }
+      }}>
+        <button type="button" className="sidebar-toggle" aria-controls="navegacao-principal" aria-expanded={menuAberto} onClick={() => setMenuAberto(aberto => !aberto)}>
+          <Menu size={20} aria-hidden="true"/> Menu
+        </button>
         <a className="brand" href="#" onClick={event=>{event.preventDefault();goto('dashboard');}}>
           <span className="brand-mark">t</span><div>tatame<small>GESTÃO DE ACADEMIA</small></div>
         </a>
-        <div className="sidebar-label">ESPAÇO DA ACADEMIA</div>
-        <nav aria-label="Navegação principal">
+        <nav id="navegacao-principal" className={menuAberto ? 'is-open' : undefined} aria-label="Navegação principal">
           {navigation.map(({id,label,icon:Icon})=><button key={id} className={navigationPage===id?'nav-item active':'nav-item'} onClick={()=>goto(id)} aria-current={navigationPage===id?'page':undefined}>
             <Icon size={20}/><span>{label}</span>
             {id==='inteligencia'?<span className="new-tag">IA</span>:navigationPage===id?<ChevronRight size={16}/>:null}
           </button>)}
         </nav>
-        <div className="sidebar-bottom">
-          <div className="sidebar-note">
-            <span className="note-icon"><Activity size={19}/></span><strong>Do cadastro ao tatame.</strong>
-            <p>Mais tempo para ensinar.<br/>Mais clareza para gerir.</p>
-            <button onClick={()=>goto('presencas')}>Registrar um treino <ArrowUpRight size={16}/></button>
-          </div>
-          <div className="admin"><div className="admin-avatar">AD</div><div><strong>{usuario.nome}</strong><small>Administrador · Tatame</small></div><span className="online-dot"/></div>
-        </div>
       </aside>
       <div className="workspace">
         <header className="topbar">
-          <div className="breadcrumb">Academia <ChevronRight size={14}/><strong>{navigation.find(item=>item.id===navigationPage)?.label}</strong>{page==='turmas'&&<><ChevronRight size={14}/><span>Gerenciar grade</span></>}</div>
+          <div className="breadcrumb">Academia <ChevronRight size={14}/><strong>{navigation.find(item=>item.id===navigationPage)?.label}</strong>{page==='turmas'&&<><ChevronRight size={14}/><span>Treinos fixos da semana</span></>}</div>
           <div className="topbar-actions">
             <Button variant="ghost" onClick={onLogout} aria-label={`Sair da conta de ${usuario.nome}`}>Sair</Button>
             <span className={`env-badge ${data.health?'':'is-offline'}`}><i/>{data.health?(data.health.database==='supabase'?'Supabase conectado':'Banco local'):(resourceStatus.health.loading?'Conferindo conexão…':'Conexão indisponível')}</span>
@@ -124,9 +124,6 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
           </footer>
         </main>
       </div>
-      <nav className="mobile-nav" aria-label="Navegação móvel">
-        {navigation.map(({id,label,icon:Icon})=><button key={id} aria-label={label} aria-current={navigationPage===id?'page':undefined} className={navigationPage===id?'active':''} onClick={()=>goto(id)}><Icon size={21}/><span>{label}</span></button>)}
-      </nav>
       {toast&&<div className="toast" role="status"><CheckCircle2 size={20}/><span>{toast}</span><button aria-label="Fechar aviso" onClick={()=>setToast('')}><X size={17}/></button></div>}
       {studentForm&&<StudentForm onClose={()=>setStudentForm(false)}/>}
     </div>

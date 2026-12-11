@@ -1,5 +1,9 @@
 # Turmas e grade fixa — entrega 1A
 
+## Ações mais claras na agenda — alteração local de 11/12/2026
+
+Em **Treinos**, o cartão **Treinos fixos da semana** explica a repetição semanal e abre sua configuração. A página de configuração tem o mesmo título, com **Criar turma fixa** e **Voltar à agenda**. O formulário **Nova turma fixa** esclarece que seus encontros aparecem automaticamente na agenda. O cartão separado **Treino extra em uma data** abre um encontro pontual, sem mudar a programação semanal. Essa revisão muda nomes e apresentação; não muda turmas, publicação ou regras de check-in. Sem commit/publicação nesta etapa; os rótulos anteriores abaixo são históricos.
+
 ## Horários com agenda automática — 30/11/2026
 
 Em **Treinos → Gerenciar grade**, salvar uma turma ativa já disponibiliza os encontros dos próximos 60 dias. Não é necessário publicar por data. O período é renovado nas consultas da agenda e do portal. Horários extras continuam sendo criados separadamente na agenda. Encontros antigos, editados individualmente ou com participação/cobrança não são sobrescritos; veja as [regras completas](AULAS.md#grade-automática--30112026). Implementação local, ainda sem publicação online.

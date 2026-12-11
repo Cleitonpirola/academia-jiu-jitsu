@@ -1,5 +1,11 @@
 # Entradas e trancamentos de matrícula
 
+## Situação no cadastro — ajuste local de 11/12/2026
+
+Em **Cadastrar aluno**, o formulário não oferece Situação: novos cadastros enviam `ativo`. Para trancar ou reativar uma matrícula, use **Editar aluno** em um cadastro existente; o aviso da data da movimentação continua disponível nessa edição. Esta mudança é da interface, sem alteração do contrato da API, migração ou conversão de registros anteriores.
+
+Conferência de renderização do formulário confirmou ausência do seletor no cadastro e preservação das opções e da seleção atual na edição de alunos ativos/trancados. Build completo/typecheck aprovados. Sem teste visual novo em navegador ou gravação no banco online. Alteração ainda sem commit/publicação, aguardando validação do proprietário. Os registros seguintes descrevem a entrega original; a publicação da base na VPS foi concluída em 10/12/2026, conforme PUBLICACAO_VPS.md.
+
 Implementado localmente em 05/12/2026, aguardando validação do proprietário. Não foi publicado nem aplicado ao banco online.
 
 ## Como consultar

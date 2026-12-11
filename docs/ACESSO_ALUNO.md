@@ -1,5 +1,7 @@
 # Acesso e área do aluno
 
+Na página inicial do portal, os cartões do dia aparecem imediatamente após o carrossel. Título, horário e botão de check-in têm maior destaque. Os retornos de registro e cancelamento aparecem no mesmo cartão. **Ver todas as próximas aulas** fica abaixo da lista e remove o filtro da data.
+
 ## Fotos nos confirmados — 06/12/2026
 
 Ao expandir Confirmados, cada pessoa aparece em uma linha, com foto circular de 32px e nome. A foto é a mesma do perfil; sem cadastro ou se a imagem não carregar, o círculo mostra as iniciais. Lista permanece recolhida por padrão, com contador e rolagem para muitos participantes. Não foram alteradas as regras de check-in ou presença.
@@ -30,7 +32,7 @@ O contador de comunicados pendentes permanece no acionador mesmo fechado, além 
 
 ## Check-in antecipado
 
-Na agenda do aluno e em **Presenças**, a faixa vai de segunda a domingo. Ao escolher outro dia dessa semana, o destaque muda para o botão escolhido. Use as setas para mudar de semana mantendo o mesmo dia, por exemplo, de uma quinta-feira para a quinta seguinte.
+**Carrossel de datas — alteração local de 11/12/2026.** Na agenda do aluno/responsável e em **Presenças**, aparecem sete datas consecutivas. **Revisão posterior solicitada pelo proprietário:** o dia selecionado fica no centro (três datas antes e três depois), com cartão mais alto e número maior. A data por extenso e seu rótulo foram retirados na revisão posterior para reduzir informação repetida; o campo de data e o cartão central identificam a seleção. Cada seta seleciona o dia anterior/seguinte, sem saltar semanas; clicar em outro cartão passa a centralizar essa nova escolha. Nos limites mínimo/máximo aceitos, a janela fica contida no intervalo e o destaque pode sair do centro. No toque, um deslize horizontal avança/retorna um dia; o gesto vertical continua permitindo rolar a página. O campo de data e Hoje continuam disponíveis, trazendo a data para a janela quando necessário. Indicadores de aulas e regras de check-in permanecem iguais. Essa alteração ainda aguarda validação e publicação.
 
 Os horários extras publicados pela academia aparecem com o nome do treino na agenda e em **Meus treinos** após a participação. O check-in segue as mesmas condições de data e cota do plano.
 

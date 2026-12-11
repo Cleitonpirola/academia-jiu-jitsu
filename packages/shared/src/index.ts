@@ -4,12 +4,13 @@ export { confirmadosAula } from './participantes-aula.js';
 export const FAIXAS = ['Branca', 'Cinza', 'Amarela', 'Laranja', 'Verde', 'Azul', 'Roxa', 'Marrom', 'Preta'] as const;
 export const SENHA_MINIMA = 8;
 export type {ConfiguracaoTecnicas,VideoTecnica,AcessoTecnicas,BibliotecaTecnicas,GestaoTecnicas} from './tecnicas.js';
-export { FAIXAS_PADRAO, FAIXAS_CATEGORIA, CATEGORIAS_FAIXA, faixaCategoria, faixaPadrao, ordemFaixa, fundoFaixa, limiteGrausPadrao, limiteGrausRegistro } from './faixas.js';
+export { FAIXAS_PADRAO, FAIXAS_CATEGORIA, CATEGORIAS_FAIXA, faixaCategoria, faixaPadrao, ordemFaixa, fundoFaixa, aparenciaFaixa, limiteGrausPadrao, limiteGrausRegistro } from './faixas.js';
+export type { PadraoVisualFaixa } from './faixas.js';
 export type Faixa = string;
 export interface CategoriaGraduacao { id:string; nome:string; chave:string; idadeMinima:number|null; idadeMaxima:number|null; ordem:number; situacao:Situacao; criadoEm:string; atualizadoEm:string }
 export type CategoriaGraduacaoInput = Pick<CategoriaGraduacao,'nome'|'idadeMinima'|'idadeMaxima'|'situacao'> & {ordem?:number};
-export interface FaixaGraduacao { id: string; nome: string; chave: string; cor: string; ordem: number; situacao: Situacao; criadoEm: string; atualizadoEm: string; categoriaId?:string|null; limiteGraus?:number|null; referenciaVisual?:string|null }
-export type FaixaGraduacaoInput = Pick<FaixaGraduacao,'nome'|'cor'|'situacao'|'categoriaId'|'limiteGraus'> & {ordem?:number};
+export interface FaixaGraduacao { id: string; nome: string; chave: string; cor: string; ordem: number; situacao: Situacao; criadoEm: string; atualizadoEm: string; categoriaId?:string|null; limiteGraus?:number|null; referenciaVisual?:string|null; padraoVisual?:import('./faixas.js').PadraoVisualFaixa|null; corDetalhe?:string|null }
+export type FaixaGraduacaoInput = Pick<FaixaGraduacao,'nome'|'cor'|'situacao'|'categoriaId'|'limiteGraus'> & {ordem?:number;padraoVisual?:import('./faixas.js').PadraoVisualFaixa;corDetalhe?:string};
 export interface GrauFaixa { id: string; faixaId: string; numero: number; situacao: Situacao; criadoEm: string; atualizadoEm: string }
 export type GrauFaixaInput = Pick<GrauFaixa,'numero'|'situacao'>;
 export interface FaixaGraduacaoView extends FaixaGraduacao { graus: GrauFaixa[] }

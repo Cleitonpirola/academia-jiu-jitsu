@@ -1,5 +1,41 @@
 # Registro de prompts
 
+## 11/12/2026 — correções após testar no Android
+
+Usuário pediu check-in maior na abertura, carrossel por dia e proximidade entre recado e botão, navegação sem barras desnecessárias, gravação da faixa pela edição, cartões de graduação alinhados e listras corretas, renomeação de treino no próprio cartão e backup automático na VPS.
+
+## 11/12/2026 — reduzir textos e controles redundantes
+
+Usuário pediu remover os itens circulados em Presenças e reduzir explicações para evitar poluição no celular. Retirados slogan/descrição, modo por modalidade da interface e cabeçalho da data por extenso. Mantidos dados anteriores, chamada por aula e seleção central no carrossel. Em seguida, o usuário pediu conectar o Codex ao Android; orientação oficial de acesso remoto consultada, sem parear dispositivos ou habilitar acesso automaticamente.
+
+## 11/12/2026 — destacar a data selecionada
+
+Usuário pediu centralizar e ampliar o destaque do dia, com imagem da seleção fora do centro. Implementados centralização da escolha, cartão maior e data completa no cabeçalho. O pedido posterior substitui a preferência anterior de não recentralizar ao clicar; avanço diário mantido. Sem autorização de commit/publicação inferida.
+
+## 11/12/2026 — reduzir cartões dos treinos
+
+Usuário: “não ficaram grandes demais?”, com imagem das duas ações. Compactados cartões, ícones e descrições, preservando a distinção entre treinos semanais e data específica. Sem alteração de comportamento ou autorização de publicação.
+
+## 11/12/2026 — diferenciar configuração fixa e treino extra
+
+Usuário apontou os botões Gerenciar grade/Adicionar horário extra e Voltar aos treinos/Nova turma e pediu apresentação mais visível para evitar confusão. Substituídas ações compactas por cartões explicativos de recorrência semanal e data única; ajustados títulos/retorno/formulários. Sem alteração de backend, cadastro real ou permissões. Verificações registradas no processo.
+
+## 11/12/2026 — carrossel com navegação diária
+
+Usuário: “coloque em carrossel e faça pular por dias e não semanas”, com imagem da faixa de datas. Implementada navegação de um dia por seta/deslize e preservação da posição ao escolher cartão visível. Mudança no componente compartilhado do portal e de Presenças; sem mudanças em check-ins, permissões ou banco. Não implica aprovação de commit/publicação das outras alterações locais.
+
+## 11/12/2026 — simplificação dos desenhos
+
+Usuário: “pode tirar os blocos alternados”. Retirada a opção do formulário; mantidas Lisa/Listra central e compatibilidade de leitura dos desenhos anteriores. Nenhuma nova autorização de commit ou publicação inferida.
+
+## 11/12/2026 — criar e editar faixas com detalhes
+
+Usuário: “mas como eu adicionarei uma faixa com detalhe? e outro professor? teria que ter a possibilidade de adicionar”, com captura de Nova faixa. Implementados desenho liso/listra/blocos, cor principal/do detalhe e prévia independente do nome, para administradores existentes. Faixas anteriores preservadas por fallback. Validado em testes locais e navegador fictício; publicação e migração externa não realizadas. Não foi criado outro perfil/conta de professor por essa solicitação.
+
+## 11/12/2026 — matrícula trancada no novo cadastro
+
+Usuário mostrou o seletor de situação e perguntou por que aparecia ao cadastrar alguém. Ajustado o formulário: novo aluno ativo, sem seletor; situação editável somente após cadastro. Conferidos build/typecheck e renderização dos três estados (novo, ativo e trancado). Sem publicação ou commit até validação do conjunto. O relato anterior de edição de graduações permanece sem causa confirmada e não foi tratado como resolvido por essa mudança.
+
 ## 10/12/2026 — conexão copiada e primeira implantação concluída
 
 Proprietário confirmou “copiei” após instrução de transferência privada para a VPS. Campo protegido foi observado preenchido e salvo; valor não foi extraído. Concluídos deploy manual da branch aprovada e testes HTTP dos dois perfis. Navegador abriu o login no domínio definitivo. Recuperação por e-mail na nova VPS identificada como pendência, sem envio de e-mail ou criação de chave por inferência.

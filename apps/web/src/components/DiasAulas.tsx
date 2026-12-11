@@ -1,27 +1,34 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useRef, useState, type TouchEvent } from 'react';
 import { Button, Field } from '../components';
 import { today } from '../lib';
-
-const dataMinima = '1900-01-08';
-const dataMaxima = '9999-12-24';
-
-function dataPermitida(dia: string) {
-  return dia >= dataMinima && dia <= dataMaxima;
-}
-
-export function deslocarDia(dia: string, quantidade: number) {
-  const data = new Date(dia + 'T12:00:00Z');
-  data.setUTCDate(data.getUTCDate() + quantidade);
-  return data.toISOString().slice(0, 10);
-}
+import { DATA_MINIMA_AULAS, DATA_MAXIMA_AULAS, dataAulasPermitida, deslocarDia, inicioDiasAulas, moverDiasAulas } from '../dias-aulas';
+export { deslocarDia } from '../dias-aulas';
 
 export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; onChange: (dia: string) => void; diasComAula?: string[] }) {
   const atual = dia || today();
-  const diaDaSemana = new Date(atual + 'T12:00:00Z').getUTCDay();
-  const segunda = deslocarDia(atual, -((diaDaSemana + 6) % 7));
-  const semanaAnterior = deslocarDia(atual, -7);
-  const proximaSemana = deslocarDia(atual, 7);
+  const inicio = inicioDiasAulas(atual);
+  const [direcao,setDirecao] = useState<-1|0|1>(0);
+  const toque = useRef<{x:number;y:number}|null>(null);
+  const selecionar = (valor:string) => {
+    if (!dataAulasPermitida(valor)) return;
+    setDirecao(0);onChange(valor);
+  };
+  const mover = (sentido:-1|1) => {
+    const proximo = moverDiasAulas(atual,sentido);
+    if (!proximo) return;
+    setDirecao(sentido);onChange(proximo.dia);
+  };
+  const terminarToque = (event:TouchEvent<HTMLDivElement>) => {
+    const inicial=toque.current;toque.current=null;
+    const final=event.changedTouches[0];
+    if (!inicial||!final) return;
+    const x=final.clientX-inicial.x,y=final.clientY-inicial.y;
+    if (Math.abs(x)<40||Math.abs(x)<=Math.abs(y)) return;
+    event.preventDefault();mover(x<0?1:-1);
+  };
   const marcados = new Set(diasComAula);
+
 
   return (
     <div className="dias-aulas">
@@ -30,22 +37,25 @@ export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; on
           <input
             aria-label="Dia das aulas"
             type="date"
-            min={dataMinima}
-            max={dataMaxima}
+            min={DATA_MINIMA_AULAS}
+            max={DATA_MAXIMA_AULAS}
             value={dia}
             onChange={e => {
-              if (dataPermitida(e.target.value)) onChange(e.target.value);
+              selecionar(e.target.value);
             }}
           />
         </Field>
-        <Button variant="ghost" onClick={() => onChange(today())}>Hoje</Button>
+        <Button variant="ghost" onClick={() => selecionar(today())}>Hoje</Button>
       </div>
-      <div className="dias-faixa">
-        <button type="button" aria-label="Semana anterior" disabled={!dataPermitida(semanaAnterior)} onClick={() => onChange(semanaAnterior)}>
+      <div className="dias-faixa" role="group" aria-label="Carrossel de dias das aulas">
+        <button type="button" aria-label="Dia anterior" disabled={atual<=DATA_MINIMA_AULAS} onClick={() => mover(-1)}>
           <ChevronLeft size={19} />
         </button>
+        <div className="dias-viewport"><div key={inicio} className="dias-carrossel" data-direcao={direcao}
+          onTouchStart={event => {const ponto=event.touches[0];toque.current=event.touches.length===1&&ponto?{x:ponto.clientX,y:ponto.clientY}:null;}}
+          onTouchEnd={terminarToque} onTouchCancel={() => {toque.current=null;}}>
         {[0, 1, 2, 3, 4, 5, 6].map(indice => {
-          const valor = deslocarDia(segunda, indice);
+          const valor = deslocarDia(inicio, indice);
           const data = new Date(valor + 'T12:00:00Z');
           const selecionado = dia === valor;
           return (
@@ -55,8 +65,8 @@ export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; on
               className={selecionado ? 'selected' : ''}
               aria-pressed={selecionado}
               aria-label={data.toLocaleDateString('pt-BR', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' })}
-              disabled={!dataPermitida(valor)}
-              onClick={() => onChange(valor)}
+              disabled={!dataAulasPermitida(valor)}
+              onClick={() => selecionar(valor)}
             >
               <small>{data.toLocaleDateString('pt-BR', { timeZone: 'UTC', weekday: 'short' }).replace('.', '')}</small>
               <strong>{data.getUTCDate()}</strong>
@@ -64,7 +74,8 @@ export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; on
             </button>
           );
         })}
-        <button type="button" aria-label="Próxima semana" disabled={!dataPermitida(proximaSemana)} onClick={() => onChange(proximaSemana)}>
+        </div></div>
+        <button type="button" aria-label="Próximo dia" disabled={atual>=DATA_MAXIMA_AULAS} onClick={() => mover(1)}>
           <ChevronRight size={19} />
         </button>
       </div>

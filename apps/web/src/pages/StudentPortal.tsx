@@ -31,7 +31,7 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
   const data = response && !response.bloqueado ? response : null;
   const bloqueio = response?.bloqueado ? response : null;
   const [error, setError] = useState('');
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState<{mensagem:string; aulaId?:string}|null>(null);
   const [page, setPage] = useState('agenda');
   const menuPortal = useRef<HTMLDetailsElement>(null);
   const menuId = useId();
@@ -83,10 +83,10 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
       const result = await api<RespostaPortalAluno>(apiBase);
       if (id === sequence.current) {
         setResponse(result); setError(''); setDia(today());
-        if (result.bloqueado) setNotice('');
+        if (result.bloqueado) setNotice(null);
         return result;
       }
-    } catch (error) { if (id === sequence.current) { setResponse(null); setNotice(''); setError((error as Error).message); } }
+    } catch (error) { if (id === sequence.current) { setResponse(null); setNotice(null); setError((error as Error).message); } }
     finally { if (id === sequence.current) setLoading(false); }
   }, [apiBase]);
   useEffect(() => {
@@ -100,15 +100,15 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
     const path = `${apiBase}/aulas/${aula.id}/checkin`;
     const cancelando = acao === 'cancelar';
     if (cancelando && !aula.checkin) return;
-    setBusy(true); setNotice(''); setError('');
+    setBusy(true); setNotice(null); setError('');
     try {
       if (cancelando) {
         await api(`${path}/${aula.checkin!.id}`, { method: 'DELETE' });
         setCancelamento(null);
-        setNotice('Check-in cancelado.');
+        setNotice({aulaId:aula.id,mensagem:'Check-in cancelado.'});
       } else {
         await api(path, { method: 'PUT', body: '{}' });
-        setNotice(`Check-in registrado para ${dateLabel(aula.dataAula)}, às ${aula.horaInicio}. O professor confirmará sua presença na chamada.`);
+        setNotice({aulaId:aula.id,mensagem:'Check-in registrado. Aguarde a confirmação do professor.'});
       }
       await load();
     } catch (error) {
@@ -120,8 +120,8 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
   const adicionalConfirmado=(id:string)=>data?.debitos?.some(item=>item.aulaId===id&&!item.canceladoEm&&item.statusPagamento!=='cancelado')??false;
   const confirmarAdicional=async()=>{
     if(!adicional||!data?.condicoesAdicionais||data.condicoesAdicionais.valorAulaAdicionalCentavos===null)return;
-    setBusy(true);setError('');setNotice('');
-    try{await api(`${apiBase}/aulas/${adicional.id}/adicional`,{method:'POST',body:JSON.stringify({confirmo:true,valorEsperadoCentavos:data.condicoesAdicionais.valorAulaAdicionalCentavos,prazoEsperadoDias:data.condicoesAdicionais.prazoPagamentoDias})});setAdicional(null);setPage('debitos');await load();setNotice('Aula adicional reservada. Consulte a cobrança em Débitos e faça o check-in na agenda.');}
+    setBusy(true);setError('');setNotice(null);
+    try{await api(`${apiBase}/aulas/${adicional.id}/adicional`,{method:'POST',body:JSON.stringify({confirmo:true,valorEsperadoCentavos:data.condicoesAdicionais.valorAulaAdicionalCentavos,prazoEsperadoDias:data.condicoesAdicionais.prazoPagamentoDias})});setAdicional(null);setPage('debitos');await load();setNotice({mensagem:'Aula adicional reservada. Consulte a cobrança em Débitos e faça o check-in na agenda.'});}
     catch(error){await load();setError((error as Error).message);}finally{setBusy(false);}
   };
   const nav = [{ id: 'agenda', label: 'Aulas e check-in', icon: CalendarDays }, { id: 'historico', label: 'Meus treinos', icon: CheckCircle2 }, {id:'tecnicas',label:'Técnicas da semana',icon:CheckCircle2}, {id:'ranking',label:'Ranking',icon:CheckCircle2}, { id: 'mensalidades', label: 'Mensalidades', icon: DollarSign }, { id: 'debitos', label: 'Débitos', icon: CreditCard }, { id: 'avisos', label: 'Comunicados', icon: User }, { id: 'perfil', label: 'Meu perfil', icon: User }];
@@ -172,13 +172,19 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
       {data && <ResumoPlano uso={data.plano}/>}
       {data?.saldoMensal && <ResumoSaldoMensal saldo={data.saldoMensal} valorAdicionalCentavos={data.condicoesAdicionais?.valorAulaAdicionalCentavos}/>}
       {data?.debitoVencido&&<p className="portal-notice" role="alert">Você possui débito de aula adicional vencido. Regularize com a academia para fazer novos check-ins.</p>}<FormError message={error}/>{error && <Button variant="secondary" disabled={loading} onClick={() => void load()}>Tentar novamente</Button>}
-      {notice && <p className="portal-notice" role="status"><CheckCircle2 size={19}/>{notice}</p>}
+      {notice&&!notice.aulaId&&<p className="portal-notice" role="status"><CheckCircle2 size={19}/>{notice.mensagem}</p>}
       {responsavel&&!podeCheckin&&<p className="portal-notice">O aluno possui celular próprio e faz o próprio check-in. Você acompanha os dados, débitos e comunicados.</p>}
       {page==='tecnicas'?<TecnicasAluno apiBase={apiBase}/>:page==='ranking'&&!bloqueio ? <RankingPage/> : page==='perfil'&&responsavel ? <FotoPerfilEditor base={apiBase} titulo="Foto do aluno"/> : page==='perfil'&&!responsavel ? <><PerfilAluno onSaved={load}/><GraduacaoAluno apiBase={apiBase}/></> : page === 'avisos' ? <div ref={painelComunicados} tabIndex={-1} aria-label="Mensagens da academia"><Comunicados base={apiBase} caixa={caixaComunicados}/></div> : page === 'debitos' ? <DebitosAluno apiBase={apiBase}/> : bloqueio ? <BloqueioFinanceiro bloqueio={bloqueio} loading={loading} onRefresh={() => void load()}/> : !data ? <Empty title={loading ? 'Preparando sua área…' : 'Não foi possível carregar seus dados'} description="Confira sua conexão e tente novamente."/> : <>
-        {page === 'agenda' && <><div className="portal-section-heading"><div><h2>Faça o seu check-in abaixo</h2><p>{pendentes ? `${pendentes} check-in(s) aguardando validação.` : 'Escolha uma aula publicada pela academia.'}</p></div></div><DiasAulas dia={filter} onChange={setFilter} diasComAula={data.aulas.filter(a=>a.situacao!=='cancelada').map(a=>a.dataAula)}/><div className="portal-agenda-actions"><Button variant="ghost" onClick={() => setFilter('')}>Ver próximas aulas</Button></div><p className="helper">Faça check-in para hoje ou para uma aula futura já publicada. Você pode escolher mais de um horário no mesmo dia. O professor confirma sua presença na chamada.</p>
-          <div className="portal-aulas">{selected.map(aula => <article className={`card portal-aula ${aula.situacao === 'cancelada' ? 'is-cancelled' : ''}`} key={aula.id}><div className="portal-aula-time"><CalendarDays size={19}/><strong>{dateLabel(aula.dataAula)}</strong><span>{aula.horaInicio} – {aula.horaFim}</span></div><div className="portal-aula-info"><span className="eyebrow">{aula.origem === 'extra' ? (aula.turmaNome ? 'HORÁRIO EXTRA' : 'REGISTRO ANTERIOR') : 'GRADE DA TURMA'}</span><h3>{tituloDaAula(aula)}</h3><CidadeTreino cidade={aula.cidade}/>{aula.liberacaoSemanal && <span className="attendance-status is-present">Aula extra autorizada</span>}<p>{aula.professor} {aula.turmaNome && aula.turmaNome !== aula.titulo ? `· ${aula.turmaNome}` : ''}</p>{aula.situacao === 'cancelada' && <p className="portal-cancelled">Cancelada · {aula.motivoCancelamento}</p>}</div><div className="portal-aula-action">{acaoAula(aula)}</div>{aula.situacao==='agendada'&&aula.dataAula>=dia&&<ParticipantesTreino participantes={aula.participantes}/>}</article>)}</div>
-          {!selected.length && <Empty title="Nenhum treino disponível para este período" description="Os horários fixos aparecem automaticamente nos próximos 60 dias. Consulte as próximas datas ou converse com seu professor."/>}
-        </>}
+        {page === 'agenda' && <section className="portal-checkin" aria-labelledby="portal-checkin-titulo">
+          <h2 id="portal-checkin-titulo">Check-in</h2>
+          <DiasAulas dia={filter} onChange={setFilter} diasComAula={data.aulas.filter(a => a.situacao !== 'cancelada').map(a => a.dataAula)}/>
+          <div className="portal-aulas">{selected.map(aula => <article className={`card portal-aula ${aula.situacao === 'cancelada' ? 'is-cancelled' : ''}`} key={aula.id}><div className="portal-aula-time"><CalendarDays size={19}/><strong>{dateLabel(aula.dataAula)}</strong><span>{aula.horaInicio} – {aula.horaFim}</span></div><div className="portal-aula-info"><span className="eyebrow">{aula.origem === 'extra' ? (aula.turmaNome ? 'HORÁRIO EXTRA' : 'REGISTRO ANTERIOR') : 'GRADE DA TURMA'}</span><h3>{tituloDaAula(aula)}</h3><CidadeTreino cidade={aula.cidade}/>{aula.liberacaoSemanal && <span className="attendance-status is-present">Aula extra autorizada</span>}<p>{aula.professor} {aula.turmaNome && aula.turmaNome !== aula.titulo ? `· ${aula.turmaNome}` : ''}</p>{aula.situacao === 'cancelada' && <p className="portal-cancelled">Cancelada · {aula.motivoCancelamento}</p>}</div><div className="portal-aula-action">{acaoAula(aula)}{notice?.aulaId===aula.id&&<p className="portal-checkin-retorno" role="status">{notice.mensagem}</p>}</div>{aula.situacao==='agendada'&&aula.dataAula>=dia&&<ParticipantesTreino participantes={aula.participantes}/>}</article>)}</div>
+          {!selected.length && <Empty title={filter ? 'Nenhum treino neste dia' : 'Nenhum próximo treino publicado'} description=""/>}
+          <div className="portal-agenda-actions">
+            {pendentes > 0 && <small>{pendentes} {pendentes === 1 ? 'check-in aguardando confirmação' : 'check-ins aguardando confirmação'}</small>}
+            {filter && <Button variant="ghost" onClick={() => setFilter('')}>Ver todas as próximas aulas</Button>}
+          </div>
+        </section>}
         {page === 'historico' && <section className="card portal-panel"><h2>Meus treinos</h2>{data.plano.limiteSemanal===null&&data.saldoMensal?.limiteMensal==null&&<p><strong>{contarAulasRealizadas(data.aulas,dia)}</strong> aulas realizadas</p>}<p className="helper">Check-ins pendentes não contam como presença. Mais de uma aula no dia aparece separadamente.</p>{historico.length ? <div className="portal-history">{historico.map(aula => <div key={aula.id}><div><strong>{tituloDaAula(aula)}</strong><CidadeTreino cidade={aula.cidade}/><small>{dateLabel(aula.dataAula)} · {aula.horaInicio} – {aula.horaFim}</small></div><span className={`attendance-status ${aula.situacao === 'cancelada' ? 'is-absent' : aula.presenca ? aula.presenca.presente ? 'is-present' : 'is-absent' : 'unmarked'}`}>{aula.situacao === 'cancelada' ? 'Aula cancelada' : aula.presenca ? aula.presenca.presente ? 'Presente' : 'Ausente' : 'Aguardando confirmação'}</span></div>)}</div> : <Empty title="Seu histórico começa no próximo treino" description="Seus check-ins e confirmações aparecerão aqui."/>}{data.historicoAntigo.length > 0 && <><h3>Registros anteriores por modalidade</h3><p className="helper">Histórico preservado; esses registros não identificam uma aula da agenda.</p><div className="portal-history">{data.historicoAntigo.map(item => <div key={item.id}><div><strong>{item.tipoTreino}</strong><small>{dateLabel(item.dataTreino)}</small></div><Badge value={item.presente ? 'Presente' : 'Ausente'}/></div>)}</div></>}</section>}
         {page === 'mensalidades' && <section className="card portal-panel"><h2>Minhas mensalidades</h2>{data.aluno.bolsista && <p className="helper">Você tem bolsa ativa e está isento da mensalidade.</p>}<p className="helper">Consulte as cobranças e pagamentos registrados pela academia. Pagamentos online ainda não estão disponíveis.</p>{data.mensalidades.length ? <div className="portal-history">{data.mensalidades.map(item => <div key={item.id}><div><strong>{money(item.valorCentavos)} · {item.competencia.split('-').reverse().join('/')}</strong><small>Vencimento: {dateLabel(item.dataVencimento)}{item.dataPagamento ? ` · Pago em ${dateLabel(item.dataPagamento)}` : ''}</small></div><Badge value={item.status}/></div>)}</div> : <Empty title="Nenhuma mensalidade registrada" description="As cobranças cadastradas pela academia aparecerão aqui."/>}</section>}
         {page === 'perfil' && <section className="card portal-panel"><h2>Meu perfil</h2><Person name={data.aluno.nome} secondary={data.aluno.email.endsWith('@cadastro.invalid')?'Sem e-mail próprio':data.aluno.email}/><dl className="detail-grid"><div><dt>Telefone</dt><dd>{telefoneLabel(data.aluno.telefone)}</dd></div><div><dt>Nascimento</dt><dd>{dateLabel(data.aluno.dataNascimento)}</dd></div><div><dt>Matrícula</dt><dd>{dateLabel(data.aluno.dataMatricula)}</dd></div><div><dt>Faixa</dt><dd><Belt value={data.aluno.faixa}/></dd></div></dl><p className="helper">Precisa corrigir seu cadastro ou recuperar o acesso? Converse com a academia.</p></section>}

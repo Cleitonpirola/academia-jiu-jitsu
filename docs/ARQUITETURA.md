@@ -1,5 +1,15 @@
 # Arquitetura — Academia de Jiu-Jitsu
 
+## Backup do banco de produção — 11/12/2026
+
+A VPS executa um serviço `systemd` diário independente do deploy. A tarefa localiza o contêiner do Tatame pelas etiquetas do Compose e passa a conexão do PostgreSQL ao cliente temporário via entrada padrão. O cliente valida o certificado do Supabase, gera o dump do esquema `public` e confere o arquivo antes de gravar a cópia diária no disco privado da VPS. [Escopo, agendamento e restauração](PUBLICACAO_VPS.md#backup-diário-do-postgresql-na-vps).
+
+## Aparência das faixas — alteração local de 11/12/2026
+
+FaixaGraduacao acrescenta `padraoVisual` opcional (lisa/listra/blocos) e `corDetalhe` opcional (hexadecimal #RRGGBB), com migrações aditivas SQLite 26/PostgreSQL e checks no banco. O contrato de escrita aceita campos opcionais; listra/blocos explícitos exigem cor de detalhe. Escritas sem os campos preservam os valores existentes. Persistência reutiliza a transação/lock do catálogo e as permissões administrativas existentes. RLS não muda.
+
+`aparenciaFaixa` no pacote compartilhado resolve desenho, detalhe e CSS de fundo para prévia e `Belt`. Campos NULL usam a referência legada, conservando listras após renomeação; desenho explícito tem precedência sobre o nome/referência. O formulário inicializa com essa aparência efetiva e grava a escolha. Nenhum vínculo de aluno, grau, critério ou snapshot é reescrito para mudar o desenho. Implementado/testado localmente, sem migração online ou implantação nesta entrega.
+
 ## VPS em execução — 10/12/2026
 
 Tatame publicado em https://app.gestaotatame.com.br pelo recurso Compose existente do Coolify, fonte `3f7dc6f` da branch de trabalho. Health autenticado confirmou banco Supabase e serviço Python disponíveis; acessos de professor/aluno, bloqueios, cookies e logout passaram via HTTP. Frontend/login abriu no navegador com certificado válido. Migrações e backup conferidos na etapa anterior. E-mail de recuperação ainda desabilitado e integrações reais de vídeos não validadas. Fluxo de publicação é manual por Reimplantar, mantendo o domínio; auto-deploy Git não foi configurado. [Evidências e limites](PUBLICACAO_VPS.md#publicação-concluída-na-vps--10122026).

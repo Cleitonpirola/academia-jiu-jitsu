@@ -43,7 +43,7 @@ function TurmaForm({ turma, onClose }: { turma?: TurmaView; onClose: () => void 
     } catch (error) { setError((error as Error).message); }
     finally { setBusy(false); }
   };
-  return <Modal wide title={turma ? 'Editar turma' : 'Nova turma'} description="Organize os horários fixos da turma." onClose={() => { if (!busy) onClose(); }}>
+  return <Modal wide title={turma ? 'Editar turma fixa' : 'Nova turma fixa'} description="Escolha os dias e horários que se repetem toda semana. As aulas entram automaticamente na agenda." onClose={() => { if (!busy) onClose(); }}>
     <form onSubmit={save}><FormError message={error}/><fieldset className="turma-form-fields" disabled={busy}>
       <div className="form-grid">
         <div className="field-full turma-name-field">
@@ -111,7 +111,7 @@ export function TurmasPage({ onAgenda }: { onAgenda: () => void }) {
     finally { setBusy(false); }
   };
   return <>
-    <div className="page-heading"><div><div className="eyebrow">CONFIGURAÇÃO DOS TREINOS</div><h1>Gerenciar grade<span className="heading-dot">.</span></h1><p>Organize as turmas, os professores e os horários fixos da semana.</p></div><div className="aula-heading-actions"><Button variant="secondary" onClick={onAgenda}><ArrowLeft size={17}/>Voltar aos treinos</Button><Button onClick={() => setEdit('new')}><Plus size={18}/>Nova turma</Button></div></div>
+    <div className="page-heading"><div><div className="eyebrow">CONFIGURAÇÃO DOS TREINOS</div><h1>Treinos fixos da semana<span className="heading-dot">.</span></h1><p>Cada turma reúne dias e horários que se repetem toda semana. As aulas aparecem automaticamente na agenda.</p></div><div className="aula-heading-actions"><Button variant="secondary" onClick={onAgenda}><ArrowLeft size={17}/>Voltar à agenda</Button><Button onClick={() => setEdit('new')}><Plus size={18}/>Criar turma fixa</Button></div></div>
     <div className="turma-summary">
       <div className="card"><CalendarDays size={21}/><div><strong>{active.length}</strong><span>turmas ativas</span></div></div>
       <div className="card"><Clock3 size={21}/><div><strong>{active.reduce((total, turma) => total + turma.horarios.length, 0)}</strong><span>horários na semana</span></div></div>
@@ -121,7 +121,7 @@ export function TurmasPage({ onAgenda }: { onAgenda: () => void }) {
       <div className="search"><Search size={18}/><input aria-label="Buscar turma ou professor" placeholder="Buscar turma ou professor…" value={search} onChange={event => setSearch(event.target.value)}/></div>
       <div className="filters"><select aria-label="Filtrar turmas por situação" value={situation} onChange={event => setSituation(event.target.value)}><option value="">Todas as situações</option><option value="ativo">Ativas</option><option value="inativo">Inativas</option></select><select aria-label="Filtrar turmas por dia" value={day} onChange={event => setDay(event.target.value)}><option value="">Todos os dias</option>{week.map(value => <option key={value} value={value}>{DIAS_SEMANA[value]}</option>)}</select></div>
     </div><div className="turma-view-switch"><button type="button" aria-pressed={view === 'turmas'} onClick={() => setView('turmas')}><List size={16}/>Turmas</button><button type="button" aria-pressed={view === 'grade'} onClick={() => setView('grade')}><CalendarDays size={16}/>Grade semanal</button><span>{rows.length} {rows.length === 1 ? 'turma' : 'turmas'}</span></div></section>
-    {!rows.length ? <section className="card"><Empty title={turmas.length ? 'Nenhuma turma corresponde à busca' : 'Sua grade começa aqui'} description={turmas.length ? 'Ajuste o nome, a situação ou o dia da semana.' : 'Crie uma turma, adicione os horários fixos e escolha os alunos habituais.'} action={!turmas.length ? <Button onClick={() => setEdit('new')}><Plus size={17}/>Criar primeira turma</Button> : undefined}/></section> : view === 'turmas' ? <div className="turma-cards">{rows.map(turma => <article className="card turma-card" key={turma.id}>
+    {!rows.length ? <section className="card"><Empty title={turmas.length ? 'Nenhuma turma corresponde à busca' : 'Seus treinos fixos começam aqui'} description={turmas.length ? 'Ajuste o nome, a situação ou o dia da semana.' : 'Crie uma turma e escolha os dias, os horários e o professor dos treinos semanais.'} action={!turmas.length ? <Button onClick={() => setEdit('new')}><Plus size={17}/>Criar primeira turma fixa</Button> : undefined}/></section> : view === 'turmas' ? <div className="turma-cards">{rows.map(turma => <article className="card turma-card" key={turma.id}>
       <div className="turma-card-heading"><span className="turma-mark"><CalendarDays size={23}/></span><Badge value={turma.situacao}/></div><h2>{turma.nome}</h2><p className="turma-professor"><UserRound size={15}/>{turma.professor}</p>
       <ul className="turma-schedule">{turma.horarios.map(horario => <li key={horario.id}><span>{shortDay(horario.diaSemana)}</span><div className="turma-horario-local"><strong>{horario.horaInicio}–{horario.horaFim}</strong><CidadeTreino cidade={horario.cidade}/></div></li>)}</ul>
       <button className="turma-members" onClick={() => setDetailId(turma.id)}><Users size={16}/>{turma.alunoIds.length} {turma.alunoIds.length === 1 ? 'aluno habitual' : 'alunos habituais'}<span>Ver detalhes</span></button>

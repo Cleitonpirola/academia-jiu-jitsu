@@ -1,5 +1,19 @@
 # Faixas padrão e graus da academia
 
+Na gestão, **Alunos → Editar aluno → Alterar faixa ou grau** abre o registro da graduação. Use **Registrar graduação** para gravar a faixa, o grau, a data de início e o histórico. Ao trocar de faixa, informe a data real da nova faixa e os créditos anteriores que se aplicam a ela. Os cartões do catálogo mantêm as ações alinhadas e o nome completo disponível pelo rótulo. As combinações padrão preservam as listras branca e preta mesmo com grafias legadas reconhecidas.
+
+## Aparência configurável — alteração local de 11/12/2026
+
+Em **Regras de graduação → Nova faixa** ou no lápis **Editar faixa**, qualquer professor administrador pode definir **Cor principal**, **Desenho da faixa** (Lisa ou Listra central) e **Cor do detalhe** (quando há listra). A prévia reflete cores e desenho antes de salvar. Branco e preto são opções do seletor de cor; detalhes também aceitam outras cores. Essas configurações são da faixa e ficam disponíveis aos demais administradores da mesma instalação.
+
+**Simplificação posterior, 11/12/2026:** a pedido do proprietário, Blocos alternados foi retirado das opções de cadastro/edição. Desenhos anteriores desse tipo continuam sendo lidos; ao editar, aparecem como Manter desenho anterior, sem permitir escolher esse padrão para novas faixas. É possível substituí-los explicitamente por Lisa ou Listra central.
+
+Nome, categoria, limite de graus e situação continuam independentes da aparência. Renomear uma faixa não troca seu desenho; escolher Lisa remove visualmente a listra mesmo que o nome contenha “Branca” ou “Preta”. Os cartões e as fichas usam o mesmo gerador visual da prévia. Isso configura a aparência das faixas do catálogo; a atribuição de faixa a um aluno continua em sua ficha de graduação.
+
+Faixas anteriores mantêm `referenciaVisual` e sua aparência até uma escolha explícita no editor. As novas colunas opcionais `padraoVisual` e `corDetalhe` não alteram alunos, graus, regras ou histórico. Migrações SQLite 26 e PostgreSQL `20261211010000_aparencia_faixas` preparadas e verificadas em bancos descartáveis; não aplicadas no banco online nem no SQLite do proprietário nesta entrega.
+
+Verificação nova: 376 testes aprovados, build/typecheck e Prisma generate/validate aprovados. PostgreSQL WASM/PGlite com Prisma verificou gravação transacional e preservação/RLS. Chrome com API real local/SQLite em memória e autenticação ativa confirmou criar faixa com listra, salvar/reabrir e editar nome/desenho para blocos. Sem nova prova em dispositivo móvel ou Supabase externo. Sem commit/push/deploy, aguardando validação do proprietário. As seções anteriores abaixo são históricas.
+
 ## Catálogo personalizável — implementação local em 06/12/2026
 
 Esta seção substitui o fluxo fixo descrito nos registros históricos abaixo. A mudança foi implementada e testada localmente, sem migração no Supabase, implantação, commit ou push.

@@ -1,5 +1,47 @@
 # Revisão de IA
 
+## Agenda, menu e graduação — 11/12/2026
+
+Verificados os fluxos reais com banco fictício no navegador e 381 testes locais. O novo atalho usa o salvamento de graduação já existente, com atualização da lista e histórico. Validadas variantes dos nomes do catálogo e precedência de escolhas explícitas. A rotina de backup é independente da publicação web. Depois da autenticação, foram conferidos na VPS os arquivos instalados, a execução inicial, o agendamento e a restauração em PostgreSQL descartável. [Detalhes operacionais](PUBLICACAO_VPS.md#backup-diário-do-postgresql-na-vps).
+
+## Menos informação redundante em Presenças — 11/12/2026
+
+Retirada apenas a interface administrativa de marcação por modalidade e os textos destacados pelo usuário. Persistência/endpoints/histórico/indicadores anteriores conservados. Sem estados ou imports mortos do formulário antigo. Removidos o cabeçalho e CSS de data duplicada, preservando destaque central e rótulos acessíveis das datas. Build web/typecheck aprovado. Sem nova validação visual final, escrita externa, commit ou publicação.
+
+## Destaque central da data — 11/12/2026
+
+Pedido posterior mudou a direção do carrossel: a seleção agora determina a janela, com três dias de cada lado e ajuste nos extremos. Retirado estado redundante do início da janela; prop de data é a fonte de seleção. Cabeçalho usa data completa em UTC e anuncia a seleção; filtro vazio mostra Próximas aulas sem inventar seleção. Cartão ativo maior, animação/movimento reduzido e setas de um dia preservados.
+
+Quatro testes de datas atualizados passaram; build web/typecheck e conferência desktop no Chrome aprovados. Sem nova prova de toque/tela móvel, backend, banco ou publicação. Preservadas as mudanças locais anteriores.
+
+## Ações compactas dos treinos — 11/12/2026
+
+Revisão visual local: reduzidas dimensões e textos dos cartões, conservando nomes acessíveis, área clicável e disposição em uma coluna em telas estreitas. Apenas CSS e descrições da agenda; handlers e regras mantidos. Build web/typecheck aprovado, sem repetição de suítes de backend ou publicação.
+
+## Ações da agenda com propósito explícito — 11/12/2026
+
+Revisão pelo Codex: cartões são botões nativos com nomes acessíveis e foco visível, em duas colunas com quebra para uma coluna em telas estreitas. Explicações distinguem repetição semanal de data única; abertura dos formulários chama os mesmos handlers anteriores. Textos da página de configuração, breadcrumb e estados vazios alinhados. Sem mudança de comportamento de recorrência/check-in, permissões ou dados. Build/typecheck e navegação local de ambos os caminhos conferidos, sem criar turma/aula. Sem teste móvel novo, commit ou publicação.
+
+## Carrossel diário — 11/12/2026
+
+Revisão pelo Codex: datas calculadas em UTC ao meio-dia, com janela de sete dias limitada ao intervalo aceito. Setas ±1 dia mantêm a posição relativa do destaque; clicar em outro cartão não recentraliza. Seleção externa traz a data à janela sem alterar aulas/check-ins. Gesto horizontal exige deslocamento mínimo e predominância horizontal, preservando rolagem vertical; animação respeita movimento reduzido.
+
+Build/typecheck e quatro testes novos passaram. Chrome autenticado na base fictícia confirmou setas, clique sem recentralizar, campo de data, virada de ano e Hoje. Sem teste físico de toque no celular, teste visual novo do portal do aluno, alteração de dados online, commit/push ou publicação. Presenças e portal compartilham o mesmo componente.
+
+## Seletor somente com lisa/listra — 11/12/2026
+
+Retirada a seleção de blocos sem alterar registros ou contratos de leitura existentes. Um cadastro anterior desse tipo pode ser mantido ou substituído explicitamente; não é convertido ao abrir/salvar outra informação. Build/typecheck aprovados e seletor de Nova faixa conferido no Chrome com a base fictícia. A suíte 376/376 pertence à etapa anterior, sem repetição nesta simplificação visual. Sem publicação ou commit.
+
+## Aparência configurável de faixas — 11/12/2026
+
+Revisão pelo Codex: somente enums e cores hexadecimais entram na aparência; CSS é gerado por função compartilhada, sem CSS arbitrário. Novo desenho tem precedência explícita e NULL preserva padrões legados. Migrações só adicionam colunas com checks, sem renomear/reclassificar registros ou alterar permissões/RLS. As rotas mantêm requireAdmin e transações existentes; edição por cliente anterior conserva detalhes já salvos. Campos opcionais do contrato de escrita não aceitam NULL; NULL no modelo permanece para compatibilidade de leitura legada.
+
+376 testes passaram após corrigir as fixtures de verificação, sem reduzir garantias de preservação. Incluem Prisma/PGlite, API e migração SQLite. A revisão de tipos posterior também exigiu tipar os registros retornados por PGlite no teste novo; correção somente da fixture. Build/typecheck, geração/validação Prisma e UI autenticada local de criação/edição passaram. Nenhum teste de concorrência entre processos PostgreSQL, Supabase externo ou dispositivo móvel novo. Prévia em memória não grava dados reais. Não houve commit/push, migração online ou publicação; validação humana pendente.
+
+## Cadastro sem trancamento inicial — 11/12/2026
+
+Revisão pelo Codex: seletor e aviso condicionados à existência de aluno; payload do cadastro fixa ativo, enquanto edição mantém situação escolhida. Não houve mudança no contrato da API, permissões, histórico ou estrutura do banco. Build/typecheck aprovados e renderização estática confirmou seletor ausente no novo cadastro e seleção preservada para ativo/inativo na edição. Esse teste não comprova navegação visual nem gravação online. Mudança local aguardando validação; sem commit/push/deploy.
+
 ## Preparação VPS/Coolify — 10/12/2026
 
 Revisão pelo Codex: Dockerfile separa build, dependências/runtime e ferramenta de migração; arquivos privados/QA/portfólio excluídos do contexto. Runtime sem root, login normal e seed desligado, guard exige conexão PostgreSQL e origem HTTPS. Compose não instala PostgreSQL, não publica portas de host e isola Python em rede interna; banco segue no Supabase. Migrador é arquivo separado, não serviço automático. Healthcheck do Node comprova somente liveness/frontend, sem afirmar banco disponível.

@@ -1,5 +1,61 @@
 # Processo
 
+## Correções de check-in, navegação, graduação, treinos e backup — 11/12/2026
+
+Aplicadas as correções pedidas nas telas locais. Editar aluno agora oferece alteração de faixa pela operação transacional de graduação. A página inicial do aluno põe treinos do dia junto ao carrossel e o retorno ao lado da ação. Gestão reúne navegação desktop e móvel, alinha ações do catálogo e renomeia direto no cartão. Criada rotina de backup do PostgreSQL para a VPS com timer diário e verificação do arquivo.
+
+Suíte com 381 testes e build passaram. Navegador com banco fictício verificou troca de faixa, persistência após editar cadastro, renomeação em linha e check-in antecipado. Em largura de celular, verificados menu único recolhível, ausência de rolagem horizontal, status de registro e cancelamento dentro do cartão e prévia cinza e branca.
+
+Após o proprietário informar o login, retomado o terminal de servidor autenticado no Coolify. Arquivos conferidos pelo SHA-256, sintaxe Bash e unidades `systemd` validadas. Primeira cópia real conferida no journal e no disco, timer diário ativo e restauração das 38 tabelas ensaiada em contêiner descartável sem rede. O teste inicial encontrou `public` já criado no banco de ensaio, e foi repetido com o banco descartável preparado. Aplicação segue na implantação existente. A segunda cópia em provedor externo ficou adiada por decisão do proprietário.
+
+Proprietário autorizou commit após nova validação. Passaram 381 testes TypeScript, 15 Python e 10 de scripts, além de build, typecheck e validação do Prisma. O Chrome com banco em memória confirmou check-in de hoje e antecipado, cancelamento com retorno no cartão, cadastro sem trancamento, graduação persistida após salvar a ficha, renomeação direta de treino, acesso à grade fixa e ao formulário de treino extra, faixa cinza e branca com listra após salvar e alinhamento dos botões das 13 faixas infantis. A 390 px, Presenças abriu pelo menu único, que recolheu após a navegação, sem transbordamento horizontal. Deploy e migração de aparência no banco de produção seguem para uma etapa posterior.
+
+## Limpeza visual de Presenças — 11/12/2026
+
+Usuário marcou slogan, descrição da página, Registro por modalidade e data por extenso como excessivos no celular. Retirados o slogan/descrição, os seletores de modo e o formulário legado da tela; permanece a chamada por aula. Registros antigos, endpoints de presença e indicadores não foram apagados ou migrados. Componente compartilhado de datas mantém cartão central maior, setas diárias, campo de data e Hoje; cabeçalho duplicado foi removido.
+
+Build web/typecheck aprovado, com resultado em auxiliar ignorado. Verificação da navegação diária continua coberta pelos testes de datas; sem nova validação visual depois da limpeza, pois o proprietário passou à configuração de acesso móvel do Codex. Sem publicação, commit/push ou alteração de banco. A preferência por menos texto decorativo foi registrada, sem remover validações ou orientações necessárias de outros formulários.
+
+## Dia selecionado centralizado e destacado — 11/12/2026
+
+Usuário pediu “quero que fique centralizado e mais destacado, talvez maior, mostrando em que dia está”, com captura do carrossel. Essa direção substitui o comportamento anterior de conservar a janela ao clicar. Janela agora calculada pela data selecionada (três dias de cada lado, limitada ao intervalo aceito), cartão destacado mais alto/número maior e cabeçalho com data completa. Setas/toque continuam ±1 dia; próximos treinos sem filtro continuam sem seleção falsa. Sem mudança de API ou dados.
+
+Quatro testes de janela/navegação atualizados e aprovados; build web/typecheck aprovado. Chrome na base fictícia confirmou domingo no quarto cartão com data completa, escolha de terça seguida de avanço para quarta mantendo o centro; captura desktop inspecionada. Gesto físico e tela móvel não revalidados nesta revisão. Sem commit/push ou publicação. Demais mudanças locais preservadas.
+
+## Compactação das ações dos treinos — 11/12/2026
+
+Usuário apontou que os cartões estavam grandes demais. Reduzidos altura, padding, ícones e tipografia, com largura máxima e explicações mais curtas. Mantidos os destinos de configuração fixa e encontro extra. Build web/typecheck aprovado; sem testes de backend por mudança apenas visual. Sem commit/push ou publicação.
+
+## Clareza das ações de treino — 11/12/2026
+
+Usuário apontou que Gerenciar grade/Adicionar horário extra e Voltar aos treinos/Nova turma poderiam confundir. Git conferido, demais alterações locais preservadas. Agenda recebeu dois cartões clicáveis com explicações: repetição semanal versus encontro em data única. Configuração, breadcrumb, retorno, criação de turma e textos dos formulários/vazio foram alinhados. Sem alteração de contratos/API, banco, recorrência ou permissões.
+
+Build/typecheck aprovados. Chrome na base fictícia conferiu a apresentação, entrada na configuração fixa, abertura/cancelamento de Nova turma fixa, retorno à agenda e abertura/fechamento de Novo treino extra. Nenhuma turma/aula foi salva. Captura desktop inspecionada; sem nova prova no celular ou suíte geral. Textos finais de breadcrumb e estado vazio revisados após essa navegação. Sem commit/push/publicação, aguardando validação.
+
+## Carrossel diário da agenda — 11/12/2026
+
+Usuário pediu carrossel e avanço por dias, em vez de semanas. Conferidos Git e componente compartilhado DiasAulas; preservadas alterações locais anteriores e portfólio alheio. Janela móvel de sete datas, setas ±1 dia, clique sem recentralização, gesto horizontal no toque e respeito a movimento reduzido. Campo de data, Hoje e marcações de aulas mantidos. Sem alteração de banco/API.
+
+Quatro testes novos passaram para deslocamento unitário, posição do destaque, escolha sem mover janela, datas externas, viradas de mês/ano/bissexto e limites. Primeiro typecheck identificou inferência circular no teste com reatribuição desestruturada; adicionada tipagem da variável da fixture. Sem alteração da lógica do produto para esse ajuste. Nova execução após a correção: build completo/typecheck e quatro testes aprovados. Chrome na base fictícia confirmou seta de sexta para sábado com deslocamento de um dia, clique em quinta mantendo a janela, retorno diário, campo de data, virada 31/12 → 01/01 e Hoje. Captura desktop inspecionada. Gesto em aparelho físico não verificado; não repetida a suíte geral. Sem commit/push/deploy.
+
+## Retirada de Blocos alternados — 11/12/2026
+
+Proprietário pediu retirar a opção após a entrega local. Removida do seletor de Nova faixa/Editar faixa; Lisa e Listra central permanecem. Leitura de desenhos anteriores conservada, com opção desabilitada Manter desenho anterior para não converter cadastros silenciosamente. Sem mudança de banco ou permissões. Build/typecheck aprovados nesta revisão. Chrome na base fictícia confirmou que Nova faixa oferece somente Lisa e Listra central; não repetida a suíte completa nem a gravação visual. Sem commit/push ou publicação.
+
+## Faixas com desenho e cor de detalhe — 11/12/2026
+
+Após mostrar o editor e o cartão de uma faixa infantil listrada, usuário pediu permitir que ele e outros professores acrescentem faixas com detalhes. Conferidos Git/AGENTS; preservados o ajuste anterior de situação do novo aluno e o portfólio alheio. Consultada skill PostgreSQL do Supabase. Criados campos opcionais e migrações aditivas, gerador visual compartilhado e editor com prévia. Sem mudanças em atribuições de faixa, graus ou histórico.
+
+Seis testes novos verificam APIs, migração SQLite, aparência e persistência Prisma/PostgreSQL WASM. Uma primeira prova de preservação assumia coluna id em todas as tabelas; corrigida a fixture para ordenar pela primeira coluna. A primeira suíte completa encontrou somente o teste histórico da migração 25 aplicando também a nova 26; seu escopo foi limitado à versão que testa, mantendo verificações. Nova suíte passou 376/376; build e Prisma generate/validate passaram.
+
+Prévia local isolada inicialmente inacessível pelo Chrome; reiniciada fora do isolamento, com revisão automática aprovada e bind somente 127.0.0.1. Fixture de administrador corrigida para usar o ID inicial esperado pelo login; nenhuma proteção do produto desativada. Chrome validou criar listra verde/preta, salvar/reabrir, renomear e trocar para blocos. Prévia marcada como entrega com banco fictício em memória. Sem migração em banco do proprietário, dados reais, commit/push ou deploy. Aguardar validação explícita desse conjunto conforme AGENTS.
+
+## Situação somente na edição do aluno — 11/12/2026
+
+Usuário apontou que oferecer matrícula trancada ao cadastrar alguém não fazia sentido. Git inicialmente apenas com portfólio alheio não rastreado, preservado. StudentForm passou a exibir situação e aviso de movimentação somente para aluno existente; envio de cadastro novo fixa ativo. Sem alteração de API/banco ou do fluxo de graduação que estava em diagnóstico.
+
+Build completo/typecheck aprovados. Auxiliar ignorado de renderização React conferiu cadastro sem situação e edição de ativo/trancado com seleção preservada. Não houve navegação visual nova, escrita online, commit, push ou implantação. Documentação atualizada para validação conforme AGENTS.
+
 ## Implantação e verificação final da VPS — 10/12/2026
 
 Após proprietário informar “copiei”, retomada sessão HTTPS do Coolify. Tentativa de Ctrl+V pela API do navegador retornou clipboard virtual vazio; verificação posterior encontrou valor protegido preenchido e variável salva, sem extração do conteúdo. APP_ORIGIN conferida publicamente no formulário após carregamento. Executado primeiro deploy manual do commit3f7dc6f da branch correta; logs Success/Executando, analytics saudável e tatame iniciado.

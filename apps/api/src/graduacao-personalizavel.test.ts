@@ -175,7 +175,7 @@ it('migração 25 preserva regras e snapshots antigos, vincula faixas e pode ser
     db.prepare('INSERT INTO EventoGraduacao(id,alunoId,tipo,faixaAnterior,faixaNova,grauAnterior,grauNovo,aulasConsideradas,motivo,autorId,versaoEstado,regraSnapshot,criadoEm) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)').run(eventoId,alunoId,'grau','Adulto Faixa Branca','Adulto Faixa Branca',0,1,30,'Registro preservado',autorId,1,snapshot,'2026-01-01');
     const alunos=db.prepare('SELECT * FROM Aluno').all();
     const faixas=db.prepare('SELECT id,nome,cor,ordem FROM FaixaGraduacao ORDER BY id').all();
-    assert.deepEqual(migrateSqlite(db).applied,[25]);
+    assert.deepEqual(migrateSqlite(db,undefined,sqliteMigrations.slice(0,25)).applied,[25]);
     assert.deepEqual(db.prepare('SELECT id,nome,cor,ordem FROM FaixaGraduacao ORDER BY id').all(),faixas);
     const regra=db.prepare('SELECT * FROM RegraGraduacao WHERE id=?').get(id)!;assert.equal(regra.aulasPorGrau,30);assert.equal(regra.idadeMinima,null);
     assert.deepEqual(db.prepare('SELECT * FROM Aluno').all(),alunos);
@@ -185,6 +185,6 @@ it('migração 25 preserva regras e snapshots antigos, vincula faixas e pode ser
     assert.equal(db.prepare('SELECT count(*) n FROM CategoriaGraduacao').get()!.n,3);
     assert.equal(db.prepare('SELECT count(*) n FROM FaixaGraduacao WHERE categoriaId IS NOT NULL').get()!.n,20);
     assert.throws(()=>db.prepare('UPDATE RegraGraduacao SET idadeMaxima=10 WHERE id=?').run(id),/CHECK constraint/);
-    assert.deepEqual(migrateSqlite(db).applied,[]);assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
+    assert.deepEqual(migrateSqlite(db,undefined,sqliteMigrations.slice(0,25)).applied,[]);assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
   }finally{db.close();}
 });

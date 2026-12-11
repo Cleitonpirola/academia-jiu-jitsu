@@ -69,6 +69,8 @@ model FaixaGraduacao {
   categoria CategoriaGraduacao? @relation(fields:[categoriaId],references:[id],onDelete:Restrict)
   limiteGraus Int?
   referenciaVisual String?
+  padraoVisual String?
+  corDetalhe String? @db.VarChar(7)
   eventosAnteriores EventoGraduacao[] @relation("faixaAnteriorEvento")
   eventosNovos EventoGraduacao[] @relation("faixaNovaEvento")
   @@index([categoriaId])

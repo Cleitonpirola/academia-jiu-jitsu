@@ -1,5 +1,13 @@
 # Aulas datadas — entrega 1B
 
+Na gestão, a ação **Renomear** abre o campo de nome diretamente no cartão do treino. **Salvar nome** altera o título do encontro, e **Cancelar** descarta o texto digitado. Para configurar horários recorrentes, use **Treinos fixos da semana**.
+
+## Treinos fixos e extras com ações explicadas — 11/12/2026, alteração local
+
+**Ajuste visual posterior:** ações compactadas a pedido do proprietário, com altura mínima de 68px no computador/64px em telas estreitas, ícones de 30px e largura conjunta limitada a 920px. Explicações encurtadas, sem mudar destinos ou regras.
+
+A agenda distingue dois cartões de ação: **Treinos fixos da semana** (dias/horários que se repetem, criação/gestão de turmas) e **Treino extra em uma data** (um encontro pontual). O segundo abre **Novo treino extra**, com a explicação de que não altera os horários fixos da turma. O botão de confirmação é **Criar treino extra**. Regras, campos e endpoints permanecem iguais; é necessário escolher uma turma ativa como antes. Na configuração fixa, **Voltar à agenda** retorna aos encontros do dia. Os textos Gerenciar grade/Adicionar horário extra/Nova turma das seções abaixo descrevem a interface anterior. Sem publicação ou commit desta revisão.
+
 ## Fotos ao lado dos confirmados — 06/12/2026
 
 O painel Confirmados nos cartões da agenda administrativa e do portal passou a mostrar avatar circular de 32px ao lado do nome, com iniciais quando não há foto ou o carregamento falha. Reutiliza AvatarFoto e a rota autenticada da equipe; não incorpora imagens ao JSON das aulas. A seleção de participantes, ordem alfabética, lista vertical recolhida, contador e rolagem permanecem. No portal, fotoUrl é uma referência opcional para compatibilidade com clientes/servidores anteriores. Sem migração de banco ou publicação online nesta etapa.

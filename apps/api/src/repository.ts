@@ -105,7 +105,7 @@ const columns: Record<Table, string[]> = {
   EstadoGraduacao:['id','alunoId','faixaId','dataInicioFaixa','aulasAnteriores','marcoAulas','versao','atualizadoEm'],
   EventoGraduacao:['id','alunoId','tipo','faixaAnterior','faixaNova','faixaAnteriorId','faixaNovaId','grauAnterior','grauNovo','aulasConsideradas','motivo','autorId','versaoEstado','regraSnapshot','criadoEm'],
   AulaProfessor:['id','aulaId','nome','ordem'],
-  FaixaGraduacao:['id','nome','chave','cor','ordem','situacao','categoriaId','limiteGraus','referenciaVisual','criadoEm','atualizadoEm'],
+  FaixaGraduacao:['id','nome','chave','cor','ordem','situacao','categoriaId','limiteGraus','referenciaVisual','padraoVisual','corDetalhe','criadoEm','atualizadoEm'],
   GrauFaixa:['id','faixaId','numero','situacao','criadoEm','atualizadoEm'],
   ResponsavelAluno: ['id','alunoId','usuarioId','telefone','parentesco','tipoVinculo','criadoEm','atualizadoEm'],
   EventoAcessoAluno: ['id','alunoId','usuarioId','tipo','detalhes','criadoEm'],
