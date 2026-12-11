@@ -1,5 +1,9 @@
 # Tatame — Academia de Jiu-Jitsu
 
+**Graduandos e cabeçalho móvel — 11/12/2026, prévia local.** A gestão reúne os alunos aptos e as solicitações de revisão em [Graduandos](docs/GRADUACOES.md). Na área do aluno, o cabeçalho móvel mostra apenas **Menu** e **Sair**.
+
+**Próximas aulas — 11/12/2026, ajuste local.** O botão da agenda alterna entre a lista de próximas aulas e o dia selecionado. [Área do aluno](docs/ACESSO_ALUNO.md).
+
 **Ajustes da agenda e da gestão — 11/12/2026, prévia local.** O carrossel do aluno exibe os treinos do dia com botão e retorno do check-in no mesmo cartão. A gestão usa uma navegação responsiva, permite renomear no cartão e oferece o ajuste de faixa a partir da edição do aluno. O catálogo preserva os desenhos conhecidos e mantém ações alinhadas.
 
 **Backup do PostgreSQL — 11/12/2026, ativo na VPS.** A primeira cópia foi restaurada em banco descartável. O agendamento roda às 03h30 de São Paulo, com retenção de cerca de 14 dias na VPS. [Instalação e verificação](docs/PUBLICACAO_VPS.md#backup-diário-do-postgresql-na-vps).

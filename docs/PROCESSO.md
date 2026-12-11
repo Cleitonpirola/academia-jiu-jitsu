@@ -1,5 +1,17 @@
 # Processo
 
+## Graduandos e área do aluno no celular — 11/12/2026
+
+A navegação administrativa ganhou Graduandos, reunindo quem atingiu critérios ou pediu revisão, com busca e acesso a todos os alunos ativos. A tela usa as mesmas operações de grau, faixa e ajuste da ficha do aluno. O cabeçalho móvel do aluno foi reduzido a Menu e Sair. O aviso em Confirmados ficou em uma frase e o slogan do rodapé foi retirado.
+
+A suíte passou com 382 testes. No Chrome em base fictícia, foram conferidos filtros, busca sem acento, promoção de grau e faixa, ajuste manual e atualização dos cartões. Em largura de celular, testados o menu, o aviso curto, o recolhimento das próximas aulas e o encaixe da lista de Graduandos. A revisão automática havia adiado a abertura da prévia e o teste foi concluído na retomada. Conjunto local para validação antes de commit e implantação.
+
+## Recolher próximas aulas — 11/12/2026
+
+O controle anterior desaparecia após abrir a lista. O portal agora guarda o dia selecionado e oferece no cabeçalho um botão para abrir ou recolher a lista. Ao recolher, volta ao dia anterior à abertura. Escolher uma data ou clicar em Hoje também encerra a lista. A alteração é local, sem mudança de contrato ou banco, e segue para validação antes de Git e implantação.
+
+Build, typecheck e 381 testes passaram. No Chrome em largura de celular e com dados fictícios, conferidos abertura, retorno à data selecionada, atalho Hoje, ausência de rolagem horizontal, check-in antecipado e cancelamento com a lista aberta.
+
 ## Correções de check-in, navegação, graduação, treinos e backup — 11/12/2026
 
 Aplicadas as correções pedidas nas telas locais. Editar aluno agora oferece alteração de faixa pela operação transacional de graduação. A página inicial do aluno põe treinos do dia junto ao carrossel e o retorno ao lado da ação. Gestão reúne navegação desktop e móvel, alinha ações do catálogo e renomeia direto no cartão. Criada rotina de backup do PostgreSQL para a VPS com timer diário e verificação do arquivo.

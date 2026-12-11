@@ -1,5 +1,13 @@
 # Revisão de IA
 
+## Graduandos e cabeçalho móvel — 11/12/2026
+
+A projeção dos graduandos usa o cálculo de progresso e as permissões existentes. O teste de API cobre aluno apto, aluno sem data de início, exclusão de trancados, acesso restrito e atualização após grau e faixa. No navegador, a confirmação de graduação e o ajuste manual foram exercitados com dados fictícios. Confirmados mostrou apenas a frase pedida e o cabeçalho móvel abriu com o menu recolhido.
+
+## Recolher próximas aulas — 11/12/2026
+
+Confirmado que o controle fica antes dos cartões também com a lista aberta e que o estado expandido é informado ao navegador. A conferência com dados fictícios cobriu reabertura, retorno à data selecionada e check-in antecipado seguido de cancelamento. O mesmo portal usa a mudança na visão do responsável. A validação no navegador usou o perfil de aluno.
+
 ## Agenda, menu e graduação — 11/12/2026
 
 Verificados os fluxos reais com banco fictício no navegador e 381 testes locais. O novo atalho usa o salvamento de graduação já existente, com atualização da lista e histórico. Validadas variantes dos nomes do catálogo e precedência de escolhas explícitas. A rotina de backup é independente da publicação web. Depois da autenticação, foram conferidos na VPS os arquivos instalados, a execução inicial, o agendamento e a restauração em PostgreSQL descartável. [Detalhes operacionais](PUBLICACAO_VPS.md#backup-diário-do-postgresql-na-vps).

@@ -1,5 +1,11 @@
 # Faixas padrão e graus da academia
 
+## Graduandos — prévia local
+
+Na gestão, abra **Graduandos**. **Para graduar** mostra quem atende aos critérios do próximo grau ou faixa e quem pediu revisão. **Todos os ativos** também inclui alunos cuja graduação precisa ser informada ou ajustada. A busca filtra pelo nome, com ou sem acentos.
+
+Cada cartão mostra foto ou iniciais, faixa, grau e aulas na faixa quando há data de início registrada. **Graduar** abre as promoções disponíveis e **Alterar faixa ou grau** usa o registro existente. Toda promoção precisa de confirmação e a operação grava o histórico. **Regras de graduação** continua sendo a área de configuração do catálogo e dos critérios.
+
 Na gestão, **Alunos → Editar aluno → Alterar faixa ou grau** abre o registro da graduação. Use **Registrar graduação** para gravar a faixa, o grau, a data de início e o histórico. Ao trocar de faixa, informe a data real da nova faixa e os créditos anteriores que se aplicam a ela. Os cartões do catálogo mantêm as ações alinhadas e o nome completo disponível pelo rótulo. As combinações padrão preservam as listras branca e preta mesmo com grafias legadas reconhecidas.
 
 ## Aparência configurável — alteração local de 11/12/2026

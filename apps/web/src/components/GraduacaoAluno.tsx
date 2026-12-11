@@ -5,18 +5,12 @@ import { Belt, Button, Field, FormError, Modal } from '../components';
 import { api, dateLabel, today } from '../lib';
 import { SeletorGraduacao } from './SeletorGraduacao';
 import { StoreContext } from '../store';
-import { useGraduacoes } from '../graduacoes';
+import { nomeGrau, useGraduacoes } from '../graduacoes';
 
 function Meta({title,meta}:{title:string;meta:MetaGraduacao}){
   return <div className={'graduacao-meta '+(meta.apto?'is-ready':'')}><strong>{title}</strong><p>{meta.aulasNecessarias===null?'Sem meta de aulas configurada':meta.aulasRestantes?`${meta.aulasRestantes===1?'Falta 1 aula confirmada':'Faltam '+meta.aulasRestantes+' aulas confirmadas'} (meta: ${meta.aulasNecessarias}).`:`Meta de ${meta.aulasNecessarias} aulas atingida.`}</p><small>{meta.apto?'Critérios atingidos · aguardando confirmação do mestre':'Aguardando os requisitos e os graus anteriores.'}</small></div>;
 }
-export function PendenciasGraduacao({onAbrir}:{onAbrir:(id:string)=>void}){
-  const store=useContext(StoreContext);
-  const [rows,setRows]=useState<{alunoId:string;nome:string;faixa:string;solicitacaoPendente:boolean}[]>([]),[error,setError]=useState('');
-  useEffect(()=>{let active=true;void api<typeof rows>('/graduacoes/pendencias').then(data=>{if(active){setRows(data);setError('');}}).catch(e=>{if(active)setError((e as Error).message);});return()=>{active=false;};},[store?.revision]);
-  return error?<FormError message={'Não foi possível consultar revisões de graduação: '+error}/>:rows.length?<section className="card portal-panel"><h2>Graduações para revisar · {rows.length}</h2><p className="helper">Alunos que atingiram critérios ou sinalizaram ao professor. A promoção depende da sua avaliação.</p><div className="graduacao-pedidos">{rows.map(row=><Button key={row.alunoId} variant="secondary" onClick={()=>onAbrir(row.alunoId)}><Bell size={14}/>{row.nome} · {row.faixa}{row.solicitacaoPendente?' · aluno avisou':' · critérios atingidos'}</Button>)}</div></section>:null;
-}
-export function GraduacaoAluno({alunoId,apiBase='/portal',onUpdated,somenteAjuste=false}:{alunoId?:string;apiBase?:string;onUpdated?:(aluno:Aluno)=>void;somenteAjuste?:boolean}){
+export function GraduacaoAluno({alunoId,apiBase='/portal',onUpdated,modo='ficha'}:{alunoId?:string;apiBase?:string;onUpdated?:(aluno:Aluno)=>void;modo?:'ficha'|'ajuste'|'graduandos'}){
   const store=useContext(StoreContext),catalogo=useGraduacoes(),admin=Boolean(alunoId),base=admin?`/alunos/${alunoId}/graduacao`:apiBase+'/graduacao';
   const [data,setData]=useState<ProgressoGraduacao|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[notice,setNotice]=useState('');
   const [ajuste,setAjuste]=useState(false),[form,setForm]=useState({versao:0,faixa:'',faixaId:'',grauId:null as string|null,grauNumero:undefined as number|undefined,dataInicioFaixa:'',aulasAnteriores:0});
@@ -53,8 +47,8 @@ export function GraduacaoAluno({alunoId,apiBase='/portal',onUpdated,somenteAjust
       }),
     }));
   };
-  const modalAjuste = ajuste ? <Modal wide title="Registrar graduação do aluno" onClose={()=>{if(!busy)setAjuste(false);}}><form onSubmit={saveAjuste}><FormError message={error}/><p className="helper aula-form-note">Use a graduação e a data reais. A alteração será registrada automaticamente no histórico. Aulas anteriores devem ser somente as que ainda não constam na chamada do sistema.</p><fieldset className="turma-form-fields" disabled={busy}><div className="form-grid"><SeletorGraduacao faixa={form.faixa} grauId={form.grauId} grauNumero={form.grauNumero} onChange={mudarGraduacao}/><Field label="Data de início nesta faixa"><input required type="date" min="1900-01-01" max={today()} value={form.dataInicioFaixa} onChange={e=>setForm(v=>({...v,dataInicioFaixa:e.target.value}))}/></Field><Field label="Aulas anteriores não registradas"><input required type="number" min={0} max={100000} value={form.aulasAnteriores} onChange={e=>setForm(v=>({...v,aulasAnteriores:Number(e.target.value)}))}/></Field></div></fieldset><div className="form-actions"><Button variant="secondary" disabled={busy} onClick={()=>setAjuste(false)}>Cancelar</Button><Button type="submit" disabled={busy||!form.faixaId}>{busy?'Salvando…':'Registrar graduação'}</Button></div></form></Modal> : null;
-  if(somenteAjuste) return <section className="student-access">
+  const modalAjuste = ajuste ? <Modal wide title="Registrar graduação do aluno" onClose={()=>{if(!busy)setAjuste(false);}}><form onSubmit={saveAjuste}><FormError message={error}/>{modo !== 'graduandos' && <p className="helper aula-form-note">Use a graduação e a data reais. A alteração será registrada automaticamente no histórico. Aulas anteriores devem ser somente as que ainda não constam na chamada do sistema.</p>}<fieldset className="turma-form-fields" disabled={busy}><div className="form-grid"><SeletorGraduacao faixa={form.faixa} grauId={form.grauId} grauNumero={form.grauNumero} onChange={mudarGraduacao}/><Field label="Data de início nesta faixa"><input required type="date" min="1900-01-01" max={today()} value={form.dataInicioFaixa} onChange={e=>setForm(v=>({...v,dataInicioFaixa:e.target.value}))}/></Field><Field label="Aulas anteriores não registradas"><input required type="number" min={0} max={100000} value={form.aulasAnteriores} onChange={e=>setForm(v=>({...v,aulasAnteriores:Number(e.target.value)}))}/></Field></div></fieldset><div className="form-actions"><Button variant="secondary" disabled={busy} onClick={()=>setAjuste(false)}>Cancelar</Button><Button type="submit" disabled={busy||!form.faixaId}>{busy?'Salvando…':'Registrar graduação'}</Button></div></form></Modal> : null;
+  if(modo==='ajuste') return <section className="student-access">
     <div className="graduacao-actions">
       <strong>Faixa atual</strong>
       {data&&<Belt value={data.faixa}/>}
@@ -66,6 +60,35 @@ export function GraduacaoAluno({alunoId,apiBase='/portal',onUpdated,somenteAjust
     {notice&&<p className="helper" role="status">{notice}</p>}
     {modalAjuste}
   </section>;
+  const acoesPromocao = data && <>
+    {data.metaGrau && (modo !== 'graduandos' || data.metaGrau.apto) && <Button disabled={busy || !data.metaGrau.apto} onClick={() => setConfirmar({ tipo:'grau', versao:data.estado!.versao, regraAssinatura:data.regraAssinatura!, rotulo:`Conceder o ${data.proximoGrau}º grau` })}>
+      {modo === 'graduandos' ? `Conceder ${data.proximoGrau}º grau` : 'Adicionar próximo grau'}
+    </Button>}
+    {data.metaFaixa && (modo !== 'graduandos' || data.metaFaixa.apto) && <Button disabled={busy || !data.metaFaixa.apto} onClick={() => setConfirmar({ tipo:'faixa', versao:data.estado!.versao, regraAssinatura:data.regraAssinatura!, rotulo:`Promover para a faixa ${data.proximaFaixa}` })}>
+      Promover para {data.proximaFaixa}
+    </Button>}
+  </>;
+  const modalConfirmar = confirmar && <Modal title="Confirmar graduação" onClose={() => { if (!busy) setConfirmar(null); }}>
+    <p className="confirm-text">{confirmar.rotulo} para {data?.nome}?</p>
+    {modo !== 'graduandos' && <p className="helper">A alteração será registrada no histórico. Os critérios e a versão da graduação serão conferidos novamente ao confirmar.</p>}
+    <FormError message={error}/>
+    <div className="form-actions">
+      <Button variant="secondary" disabled={busy} onClick={() => setConfirmar(null)}>Voltar</Button>
+      <Button disabled={busy} onClick={() => { const {rotulo, ...body} = confirmar; void run(body); }}>{busy ? 'Registrando…' : 'Confirmar promoção'}</Button>
+    </div>
+  </Modal>;
+  if(modo==='graduandos') return <>
+    {erroConsulta ? <><FormError message={erroConsulta}/><Button variant="secondary" disabled={loading} onClick={() => void load()}>Tentar novamente</Button></> : !data ? <p role="status">Carregando graduação…</p> : <>
+      <div className="graduandos-meta"><Belt value={data.faixa}/><span>{data.grauAtual === null ? 'Grau não informado' : nomeGrau(data.grauAtual)}</span></div>
+      <div className="graduandos-editar-acoes">
+        {acoesPromocao}
+        <Button variant="secondary" disabled={busy} onClick={openAjuste}>Alterar faixa ou grau</Button>
+      </div>
+    </>}
+    {notice && <p className="portal-notice" role="status">{notice}</p>}
+    {modalAjuste}
+    {modalConfirmar}
+  </>;
   const grausRecebidos=data?.historico.filter(e=>e.tipo==='grau')??[];
   const pronto=Boolean(data?.metaGrau?.apto||data?.metaFaixa?.apto);
   return <section className="card portal-panel graduacao-aluno"><div className="portal-section-heading"><div><h2><Award size={18}/> {admin?'Evolução da graduação':'Minha trajetória'}</h2><p className="helper">Contagem por presenças confirmadas pelo professor, sem promoção automática.</p></div><Button variant="ghost" disabled={busy||loading} onClick={()=>void load()}><RefreshCw size={14}/>Atualizar</Button></div><FormError message={error||erroConsulta}/>{notice&&<p className="portal-notice" role="status">{notice}</p>}
@@ -76,7 +99,7 @@ export function GraduacaoAluno({alunoId,apiBase='/portal',onUpdated,somenteAjust
     {data.estado&&data.grauAtual===null&&<p className="helper aula-form-note">O grau atual precisa ser informado pelo mestre. Use Sem graus quando for o ponto de partida.</p>}
     {data.estado&&<><div className="graduacao-contagem"><strong>{data.aulasTotal} aulas nesta faixa</strong><span>{data.aulasConfirmadas} confirmadas no sistema + {data.aulasAnteriores} anteriores reconhecidas pelo mestre.</span></div><div className="graduacao-metas">{data.metaGrau&&<Meta title={`Próximo objetivo: ${data.proximoGrau}º grau`} meta={data.metaGrau}/>}{data.metaFaixa&&<Meta title={`Próxima faixa: ${data.proximaFaixa}`} meta={data.metaFaixa}/>}</div></>}
     {data.solicitacaoPendente&&<p className="portal-notice" role="status">{admin?'O aluno sinalizou que atingiu os critérios e pediu revisão da graduação.':'Seu aviso ao professor está registrado. Aguarde a revisão da graduação.'}</p>}
-    {admin?<div className="graduacao-actions"><Button variant="secondary" disabled={busy} onClick={openAjuste}>{data.estado?'Ajustar graduação':'Definir ponto de partida'}</Button>{data.metaGrau&&<Button disabled={busy||!data.metaGrau.apto} onClick={()=>setConfirmar({tipo:'grau',versao:data.estado!.versao,regraAssinatura:data.regraAssinatura!,rotulo:`Conceder o ${data.proximoGrau}º grau`})}>Adicionar próximo grau</Button>}{data.metaFaixa&&<Button disabled={busy||!data.metaFaixa.apto} onClick={()=>setConfirmar({tipo:'faixa',versao:data.estado!.versao,regraAssinatura:data.regraAssinatura!,rotulo:`Promover para a faixa ${data.proximaFaixa}`})}>Promover para {data.proximaFaixa}</Button>}</div>:<Button variant="secondary" disabled={busy||!pronto||data.solicitacaoPendente} onClick={()=>void run({versao:data.estado!.versao},true)}><Bell size={15}/>{data.solicitacaoPendente?'Professor avisado':'Sinalizar ao professor'}</Button>}
+    {admin?<div className="graduacao-actions"><Button variant="secondary" disabled={busy} onClick={openAjuste}>{data.estado?'Ajustar graduação':'Definir ponto de partida'}</Button>{acoesPromocao}</div>:<Button variant="secondary" disabled={busy||!pronto||data.solicitacaoPendente} onClick={()=>void run({versao:data.estado!.versao},true)}><Bell size={15}/>{data.solicitacaoPendente?'Professor avisado':'Sinalizar ao professor'}</Button>}
     <h3 className="turma-detail-label">Graus recebidos</h3>{!grausRecebidos.length?<p className="helper">Nenhum grau recebido registrado.</p>:<div className="graduacao-historico">{grausRecebidos.map(e=><article key={e.id}><strong>{e.grauNovo}º grau · {e.faixaNova}</strong><span>{new Date(e.criadoEm).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'})}</span></article>)}</div>}</>}
 
     {!!data?.historicoFaixas?.length && <details>
@@ -91,6 +114,6 @@ export function GraduacaoAluno({alunoId,apiBase='/portal',onUpdated,somenteAjust
     </details>}
 
     {modalAjuste}
-    {confirmar&&<Modal title="Confirmar graduação" onClose={()=>{if(!busy)setConfirmar(null);}}><p className="confirm-text">{confirmar.rotulo} para {data?.nome}?</p><p className="helper">A alteração será registrada no histórico. Os critérios e a versão da graduação serão conferidos novamente ao confirmar.</p><FormError message={error}/><div className="form-actions"><Button variant="secondary" disabled={busy} onClick={()=>setConfirmar(null)}>Voltar</Button><Button disabled={busy} onClick={()=>{const {rotulo,...body}=confirmar;void run(body);}}>{busy?'Registrando…':'Confirmar promoção'}</Button></div></Modal>}
+    {modalConfirmar}
   </section>;
 }

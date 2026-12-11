@@ -1,5 +1,9 @@
 # Arquitetura — Academia de Jiu-Jitsu
 
+## Listagem de graduandos — alteração local de 11/12/2026
+
+`GET /api/graduacoes/graduandos` usa a autorização administrativa e o cálculo de `progressoGraduacao`. A projeção devolve somente identificação do aluno ativo, faixa, grau, contagem desde o início na faixa, aptidão para grau ou faixa e pedido de revisão. A tela usa a rota existente de graduação individual para registrar promoções e ajustes, incluindo a checagem de versão, critérios e histórico. A listagem reutiliza o modelo de dados atual.
+
 ## Backup do banco de produção — 11/12/2026
 
 A VPS executa um serviço `systemd` diário independente do deploy. A tarefa localiza o contêiner do Tatame pelas etiquetas do Compose e passa a conexão do PostgreSQL ao cliente temporário via entrada padrão. O cliente valida o certificado do Supabase, gera o dump do esquema `public` e confere o arquivo antes de gravar a cópia diária no disco privado da VPS. [Escopo, agendamento e restauração](PUBLICACAO_VPS.md#backup-diário-do-postgresql-na-vps).

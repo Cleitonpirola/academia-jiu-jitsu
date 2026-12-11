@@ -22,6 +22,11 @@ export interface EventoGraduacao { id:string; alunoId:string; tipo:'ajuste'|'gra
 export interface RegistroHistoricoFaixa { eventoId:string; tipo:'ajuste'|'faixa'; faixa:string; grau:number|null; registradoEm:string; aulasTotal:number; dataInicio:string|null; aulasConfirmadas:number|null; aulasAnteriores:number|null }
 export interface MetaGraduacao { aulasNecessarias:number|null; aulasRestantes:number; dataMinima:string; apto:boolean }
 export interface ProgressoGraduacao { alunoId:string; nome:string; faixa:string; grauAtual:number|null; estado:EstadoGraduacao|null; regra:RegraGraduacao|null; regraAssinatura:string|null; aulasConfirmadas:number; aulasAnteriores:number; aulasTotal:number; proximoGrau:number|null; metaGrau:MetaGraduacao|null; proximaFaixa:string|null; metaFaixa:MetaGraduacao|null; solicitacaoPendente:boolean; historico:EventoGraduacao[]; historicoFaixas:RegistroHistoricoFaixa[] }
+export type ResumoGraduando = Pick<ProgressoGraduacao, 'alunoId' | 'nome' | 'faixa' | 'grauAtual' | 'solicitacaoPendente'> & {
+  aulasNaFaixa: number | null;
+  aptoGrau: boolean;
+  aptoFaixa: boolean;
+};
 export type Situacao = 'ativo' | 'inativo';
 export type Status = 'pendente' | 'pago' | 'atrasado';
 export interface Aluno {

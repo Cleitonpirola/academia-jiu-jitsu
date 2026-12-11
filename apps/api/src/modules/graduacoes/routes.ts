@@ -4,7 +4,7 @@ import { z } from 'zod';
 import type { Repository } from '../../repository.js';
 import { HttpError } from '../../http-error.js';
 import { grauSchema, faixaSchema, categoriaSchema, chaveFaixa } from './rules.js';
-import { contextoEvolucao, progressoGraduacao } from './evolucao.js';
+import { contextoEvolucao, listarGraduandos } from './evolucao.js';
 
 export function graduacoesRouter(repo:Repository,requireAdmin:import('express').RequestHandler){
   const router=Router();
@@ -26,9 +26,11 @@ export function graduacoesRouter(repo:Repository,requireAdmin:import('express').
   });
   router.delete('/categorias/:id',async(req,res)=>{await repo.saveCatalogoGraduacao({tipo:'excluir',tabela:'CategoriaGraduacao',id:z.string().uuid().parse(req.params.id)});res.status(204).end();});
   router.get('/regras',async(_req,res)=>res.json(await repo.list('RegraGraduacao')));
+  router.get('/graduandos', async (_req, res) => res.json(listarGraduandos(await contextoEvolucao(repo))));
   router.get('/pendencias',async(_req,res)=>{
-    const ctx=await contextoEvolucao(repo);
-    res.json(ctx.alunos.filter(a=>a.situacao==='ativo').map(a=>progressoGraduacao(ctx,a.id)).filter(p=>p.solicitacaoPendente||p.metaGrau?.apto||p.metaFaixa?.apto).map(p=>({alunoId:p.alunoId,nome:p.nome,faixa:p.faixa,solicitacaoPendente:p.solicitacaoPendente})));
+    const rows = listarGraduandos(await contextoEvolucao(repo));
+    res.json(rows.filter(row => row.solicitacaoPendente || row.aptoGrau || row.aptoFaixa)
+      .map(({ alunoId, nome, faixa, solicitacaoPendente }) => ({ alunoId, nome, faixa, solicitacaoPendente })));
   });
   router.put('/faixas/:id/regra',async(req,res)=>res.json(await repo.saveRegraGraduacao(z.string().uuid().parse(req.params.id),req.body,new Date().toISOString())));
   router.delete('/regras/:id',async(req,res)=>{await repo.saveCatalogoGraduacao({tipo:'excluir',tabela:'RegraGraduacao',id:z.string().uuid().parse(req.params.id)});res.status(204).end();});

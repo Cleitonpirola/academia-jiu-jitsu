@@ -118,6 +118,45 @@ describe('Categorias e regras de graduação personalizáveis',()=>{
     await request(app).post(`/api/alunos/${a.id}/graduacao`).send({tipo:'grau',versao:p.estado!.versao,regraAssinatura:p.regraAssinatura}).expect(409);
     assert.equal(progressoGraduacao(await contextoEvolucao(repo),a.id).grauAtual,0);
   });
+  it('lista graduandos ativos e atualiza a aptidão e a contagem depois de registrar grau e faixa', async () => {
+    const categoria = await criarCategoria();
+    const faixa = await criarFaixa(categoria.id, { limiteGraus: 1 });
+    const destino = await criarFaixa(categoria.id, { nome: 'Mirim Faixa Cinza' });
+    const aluno = await iniciar(faixa);
+    await regra(faixa.id, { aulasPorGrau: 30, proximaFaixaId: destino.id });
+    const semInicio = (await request(app).post('/api/alunos').send({
+      ...alunoInput, email: 'sem-inicio@teste.invalid', faixa: faixa.nome, faixaId: faixa.id,
+    }).expect(201)).body;
+    const trancado = (await request(app).post('/api/alunos').send({
+      ...alunoInput, email: 'trancado@teste.invalid', faixa: faixa.nome, faixaId: faixa.id, situacao: 'inativo',
+    }).expect(201)).body;
+
+    const listar = async () => (await request(app).get('/api/graduacoes/graduandos').expect(200)).body;
+    const inicial = await listar();
+    assert.equal(inicial.length, 2);
+    assert.ok(!inicial.some((row: { alunoId: string }) => row.alunoId === trancado.id));
+    assert.deepEqual(inicial.find((row: { alunoId: string }) => row.alunoId === aluno.id), {
+      alunoId: aluno.id, nome: aluno.nome, faixa: faixa.nome, grauAtual: 0, aulasNaFaixa: 120,
+      aptoGrau: true, aptoFaixa: false, solicitacaoPendente: false,
+    });
+    assert.equal(inicial.find((row: { alunoId: string }) => row.alunoId === semInicio.id).aulasNaFaixa, null);
+
+    const progredir = async (tipo: 'grau' | 'faixa') => {
+      const progresso = progressoGraduacao(await contextoEvolucao(repo), aluno.id);
+      await request(app).post(`/api/alunos/${aluno.id}/graduacao`)
+        .send({ tipo, versao: progresso.estado!.versao, regraAssinatura: progresso.regraAssinatura }).expect(200);
+      return (await listar()).find((row: { alunoId: string }) => row.alunoId === aluno.id);
+    };
+    const comGrau = await progredir('grau');
+    assert.equal(comGrau.grauAtual, 1);
+    assert.equal(comGrau.aptoGrau, false);
+    assert.equal(comGrau.aptoFaixa, true);
+    const promovido = await progredir('faixa');
+    assert.equal(promovido.faixa, destino.nome);
+    assert.equal(promovido.aulasNaFaixa, 0);
+    assert.equal(promovido.aptoFaixa, false);
+    assert.deepEqual((await repo.list('EventoGraduacao')).map(evento => evento.tipo), ['ajuste', 'grau', 'faixa']);
+  });
   it('inativar categoria suspende critérios e novas escolhas; preserva o aluno e sua trajetória',async()=>{
     const c=await criarCategoria(),f=await criarFaixa(c.id),a=await iniciar(f);await regra(f.id,{aulasPorGrau:30});
     await request(app).put(`/api/graduacoes/categorias/${c.id}`).send({...categoriaInput,situacao:'inativo'}).expect(200);
@@ -153,6 +192,8 @@ describe('Categorias e regras de graduação personalizáveis',()=>{
     await repo.insert('Sessao',{id:randomUUID(),usuarioId:uid,tokenHash:tokenHash(token),credencialHash:tokenHash('fixture'),expiraEm:'2099-01-01',criadoEm:now});
     const auth={Cookie:'tatame_sessao='+token,'X-Tatame-Request':'1'};
     await supertest(app).get('/api/graduacoes/categorias').set(auth).expect(200);
+    await supertest(app).get('/api/graduacoes/graduandos').set(auth).expect(403);
+    await supertest(app).get('/api/graduacoes/graduandos').expect(401);
     await supertest(app).post('/api/graduacoes/categorias').set(auth).send(categoriaInput).expect(403);
     await supertest(app).put(`/api/graduacoes/faixas/${f.id}`).set(auth).send(faixaInput).expect(403);
     await supertest(app).delete(`/api/graduacoes/categorias/${c.id}`).set(auth).expect(403);

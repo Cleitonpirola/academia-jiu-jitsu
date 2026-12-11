@@ -1,6 +1,8 @@
 # Acesso e área do aluno
 
-Na página inicial do portal, os cartões do dia aparecem imediatamente após o carrossel. Título, horário e botão de check-in têm maior destaque. Os retornos de registro e cancelamento aparecem no mesmo cartão. **Ver todas as próximas aulas** fica abaixo da lista e remove o filtro da data.
+Na prévia local, o cabeçalho da área do aluno em telas de até 700 px mostra **Menu** e **Sair**. O menu começa recolhido. A lista de confirmados usa o aviso curto “Check-in indica intenção de participar.”
+
+Na página inicial do portal, os cartões do dia aparecem imediatamente após o carrossel. Título, horário e botão de check-in têm maior destaque. Os retornos de registro e cancelamento aparecem no mesmo cartão. Na correção em validação local de 11/12/2026, **Ver próximas aulas** fica no cabeçalho de Check-in. Depois de abrir a lista, o botão passa a **Recolher próximas aulas** e retorna à última data selecionada. Escolher uma data pelo carrossel ou clicar em **Hoje** também volta à visualização de um dia.
 
 ## Fotos nos confirmados — 06/12/2026
 

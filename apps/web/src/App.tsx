@@ -4,8 +4,9 @@ import { PreferenciasAcademiaProvider } from './preferencias-academia';
 import { ConfiguracoesPage } from './pages/ConfiguracoesPage';
 import { ComunicadosPage } from './pages/ComunicadosPage';
 import { GraduacoesPage } from './pages/GraduacoesPage';
+import { GraduandosPage } from './pages/GraduandosPage';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Video, LayoutDashboard, Settings, Award, Megaphone, Users, CreditCard, DollarSign, CalendarCheck, CalendarDays, Sparkles, Menu, X, RotateCw, CheckCircle2, ChevronRight } from 'lucide-react';
+import { Video, LayoutDashboard, Settings, Award, GraduationCap, Megaphone, Users, CreditCard, DollarSign, CalendarCheck, CalendarDays, Sparkles, Menu, X, RotateCw, CheckCircle2, ChevronRight } from 'lucide-react';
 import { MonthPicker, Button } from './components';
 import { api, today } from './lib';
 import { StoreContext } from './store';
@@ -20,9 +21,9 @@ import { TurmasPage } from './pages/TurmasPage';
 import { AulasPage } from './pages/AulasPage';
 import { DebitosPage } from './pages/DebitosPage';
 import type { UsuarioView } from '@tatame/shared';
-const navigation=[{id:'dashboard',label:'Visão geral',icon:LayoutDashboard},{id:'alunos',label:'Alunos',icon:Users},{id:'graduacoes',label:'Regras de graduação',icon:Award},{id:'aulas',label:'Treinos',icon:CalendarDays},{id:'tecnicas',label:'Técnicas da semana',icon:Video},{id:'mensalidades',label:'Mensalidades',icon:DollarSign},{id:'debitos',label:'Débitos',icon:CreditCard},{id:'comunicados',label:'Comunicados',icon:Megaphone},{id:'ranking',label:'Ranking',icon:Award},{id:'presencas',label:'Presenças',icon:CalendarCheck},{id:'inteligencia',label:'Inteligência',icon:Sparkles},{id:'configuracoes',label:'Configurações',icon:Settings}];
+const navigation=[{id:'dashboard',label:'Visão geral',icon:LayoutDashboard},{id:'alunos',label:'Alunos',icon:Users},{id:'graduandos',label:'Graduandos',icon:GraduationCap},{id:'graduacoes',label:'Regras de graduação',icon:Award},{id:'aulas',label:'Treinos',icon:CalendarDays},{id:'tecnicas',label:'Técnicas da semana',icon:Video},{id:'mensalidades',label:'Mensalidades',icon:DollarSign},{id:'debitos',label:'Débitos',icon:CreditCard},{id:'comunicados',label:'Comunicados',icon:Megaphone},{id:'ranking',label:'Ranking',icon:Award},{id:'presencas',label:'Presenças',icon:CalendarCheck},{id:'inteligencia',label:'Inteligência',icon:Sparkles},{id:'configuracoes',label:'Configurações',icon:Settings}];
 const requiredResources: Record<string, Resource[]> = {
-  dashboard: ['dashboard', 'alunos', 'mensalidades'], alunos: ['alunos'],
+  dashboard: ['dashboard', 'alunos', 'mensalidades'], alunos: ['alunos'], graduandos: [],
   tecnicas: [], ranking: [], graduacoes: [], configuracoes: [], comunicados: ['alunos'], debitos: [], mensalidades: ['mensalidades', 'alunos'], presencas: ['alunos','aulas'], inteligencia: [], turmas: ['turmas', 'alunos'], aulas: ['aulas', 'turmas'],
 };
 export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLogout: () => void }) {
@@ -98,7 +99,7 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
           <div className="topbar-actions">
             <Button variant="ghost" onClick={onLogout} aria-label={`Sair da conta de ${usuario.nome}`}>Sair</Button>
             <span className={`env-badge ${data.health?'':'is-offline'}`}><i/>{data.health?(data.health.database==='supabase'?'Supabase conectado':'Banco local'):(resourceStatus.health.loading?'Conferindo conexão…':'Conexão indisponível')}</span>
-            {!['turmas','aulas','presencas','graduacoes','comunicados','configuracoes','ranking','tecnicas'].includes(page)&&<MonthPicker value={month} onChange={setMonth}/>}
+            {!['turmas','aulas','presencas','graduandos','graduacoes','comunicados','configuracoes','ranking','tecnicas'].includes(page)&&<MonthPicker value={month} onChange={setMonth}/>}
           </div>
         </header>
         <main>
@@ -107,6 +108,7 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
           {!pageError&&pageLoading&&!pageHasData?<div className="loading-screen"><div className="spinner"/><h2>Preparando sua academia</h2><p>Carregando os dados desta área…</p></div>:pageError?null:<>
             {page==='dashboard'&&<DashboardPage onNewStudent={()=>setStudentForm(true)} onPayments={()=>goto('mensalidades')} onStudents={()=>goto('alunos')}/>}
             {page==='alunos'&&<StudentsPage onPayments={viewPayments}/>}
+            {page==='graduandos'&&<GraduandosPage/>}
             {page==='graduacoes'&&<GraduacoesPage/>}
             {page==='comunicados'&&<ComunicadosPage/>}
             {page==='configuracoes'&&<ConfiguracoesPage/>}

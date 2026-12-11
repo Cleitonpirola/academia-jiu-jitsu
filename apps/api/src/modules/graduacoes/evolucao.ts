@@ -1,7 +1,7 @@
 import { limiteGrausFaixa, dentroIdades } from '@tatame/shared';
 import { randomUUID, createHash } from 'node:crypto';
 import { z } from 'zod';
-import type { Aluno, Aula, PresencaAula, FaixaGraduacao, GrauFaixa, RegraGraduacao, EstadoGraduacao, EventoGraduacao, ProgressoGraduacao, MetaGraduacao, RegistroHistoricoFaixa, ResponsavelAluno, CategoriaGraduacao } from '@tatame/shared';
+import type { Aluno, Aula, PresencaAula, FaixaGraduacao, GrauFaixa, RegraGraduacao, EstadoGraduacao, EventoGraduacao, ProgressoGraduacao, MetaGraduacao, RegistroHistoricoFaixa, ResponsavelAluno, CategoriaGraduacao, ResumoGraduando } from '@tatame/shared';
 import type { Usuario } from '../auth/models.js';
 import type { Repository } from '../../repository.js';
 import { isDate, today } from '../../domain.js';
@@ -101,6 +101,22 @@ export function progressoGraduacao(ctx:ContextoEvolucao,alunoId:string,referenci
   const historico=ctx.eventos.filter(e=>e.alunoId===alunoId).sort((a,b)=>b.criadoEm.localeCompare(a.criadoEm)||b.id.localeCompare(a.id));
   return {alunoId,nome:aluno.nome,faixa:aluno.faixa,grauAtual,estado,regra,regraAssinatura:assinaturaRegra(regra),aulasConfirmadas,aulasAnteriores,aulasTotal,proximoGrau,metaGrau,proximaFaixa:destino?.nome??null,metaFaixa,solicitacaoPendente:historico.some(e=>e.tipo==='solicitacao'&&e.versaoEstado===estado?.versao),historico,historicoFaixas:projetarHistoricoFaixas(historico)};
 }
+export function listarGraduandos(ctx: ContextoEvolucao, referencia = today()): ResumoGraduando[] {
+  return ctx.alunos.filter(aluno => aluno.situacao === 'ativo').map(aluno => {
+    const progresso = progressoGraduacao(ctx, aluno.id, referencia);
+    return {
+      alunoId: aluno.id,
+      nome: aluno.nome,
+      faixa: progresso.faixa,
+      grauAtual: progresso.grauAtual,
+      aulasNaFaixa: progresso.estado ? progresso.aulasTotal : null,
+      aptoGrau: progresso.metaGrau?.apto ?? false,
+      aptoFaixa: progresso.metaFaixa?.apto ?? false,
+      solicitacaoPendente: progresso.solicitacaoPendente,
+    };
+  });
+}
+
 export function planejarRegra(ctx:ContextoEvolucao,faixaId:string,body:unknown,timestamp:string) {
   const input=regraEvolucaoSchema.parse(body),faixa=ctx.faixas.find(f=>f.id===faixaId);
   if(!faixa)throw new HttpError(404,'Faixa não encontrada.');

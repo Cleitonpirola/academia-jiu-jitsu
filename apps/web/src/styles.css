@@ -99,7 +99,26 @@
 .aula-title{display:flex;align-items:center;gap:8px;margin-bottom:9px}.aula-info .aula-title h2{margin:0}.aula-title .icon-btn{flex-shrink:0;min-width:32px;min-height:32px;color:#628773}.aula-confirmado{flex-wrap:wrap}.aula-confirmado>.btn{font-size:10px}.chamada-row .attendance-buttons{flex-wrap:wrap}
 .professores-aula-list{display:grid;gap:14px;margin:18px 0}.professor-aula-row{display:flex;align-items:flex-end;gap:10px}.professor-aula-row>.field{flex:1;min-width:0}.professor-aula-row>.icon-btn{min-height:40px}.aula-professores-heading{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}.aula-professores-heading>.turma-professor{margin:0}.aula-professores-heading>.btn{font-size:10px}
 .graduacao-regras{padding-bottom:22px;border-bottom:1px solid #e7eeea;margin-bottom:22px}.graduacao-regras>h3{font-size:16px;color:#416a54;margin-bottom:8px}.graduacao-regras .form-grid{margin-top:16px}.graduacao-aluno h2{display:flex;gap:8px;align-items:center}.graduacao-resumo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}.graduacao-resumo>span:last-child{font-size:11px;color:#82998d}.graduacao-contagem{display:grid;gap:7px;padding:18px;background:#f1f7f3;border-radius:9px;margin:18px 0;color:#467359}.graduacao-contagem>span{font-size:11px;color:#849b8d}.graduacao-metas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:20px}.graduacao-meta{padding:16px;border:1px solid #e1eae4;border-radius:9px;font-size:12px;color:#536d60}.graduacao-meta p{margin:8px 0;line-height:1.7}.graduacao-meta small{color:#8ca296}.graduacao-meta.is-ready{background:#eff8eb;border-color:#cfe4c2}.graduacao-actions{display:flex;flex-wrap:wrap;gap:8px}.graduacao-historico{display:grid;gap:10px;max-height:300px;overflow:auto}.graduacao-historico article{padding:13px;border:1px solid #e4ece6;border-radius:7px;font-size:11px;color:#5b7566}.graduacao-historico span{display:block;margin:7px 0;color:#84978c}.graduacao-historico p{line-height:1.6;overflow-wrap:anywhere}
-.graduacao-pedidos{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.graduandos{max-width:860px}
+.graduandos-filtros{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px}
+.graduandos-opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.graduandos-filtros .search{flex:1 1 230px;min-width:0}
+.graduandos-filtros .search input{min-width:0}
+.graduandos-lista{display:grid;gap:10px}
+.graduandos-cartao{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px}
+.graduandos-cartao .avatar{width:44px;height:44px}
+.graduandos-aluno{min-width:0}
+.graduandos-aluno h2{margin:0 0 5px;font-size:16px;overflow-wrap:anywhere}
+.graduandos-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;color:#536b61;font-size:13px}
+.graduandos-meta+.graduandos-meta{margin-top:5px}
+.graduandos-meta .belt{max-width:100%;white-space:normal}
+.graduandos-apto{padding:3px 7px;border-radius:6px;background:#eaf4ee;color:#205d4b;font-weight:600}
+.graduandos-editar-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+@media (max-width:480px){
+  .graduandos-cartao{grid-template-columns:auto minmax(0,1fr);align-items:start}
+  .graduandos-cartao>.btn{grid-column:1/-1;min-height:44px}
+  .graduandos-editar-acoes .btn{white-space:normal;text-align:center}
+}
 
 /* Listras das faixas kids e coral, com contraste em tamanho compacto. */
 .belt i{width:25px;height:9px;flex-shrink:0;border:1px solid #29382e25;border-radius:2px}
@@ -147,7 +166,20 @@
 .portal-aula,.aula-card{flex-wrap:wrap}.participantes-treino{flex-basis:100%;width:100%;min-width:0;border-top:1px solid #e4ebe7;padding-top:12px;color:#344f46}.participantes-treino>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:13px;font-weight:600;min-height:44px}.participantes-treino>summary::-webkit-details-marker{display:none}.participantes-treino>summary>svg:last-child{margin-left:auto;transition:transform .15s}.participantes-treino[open]>summary>svg:last-child{transform:rotate(180deg)}.participantes-treino>summary:focus-visible{outline:2px solid #20765f;outline-offset:3px;border-radius:4px}.participantes-treino>div{padding:6px 0}.participantes-treino ul{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 18px;max-height:240px;overflow:auto;list-style:none;padding:0;margin:0 0 12px}.participantes-treino li{display:flex;align-items:center;gap:10px;font-size:13px;overflow-wrap:anywhere;min-width:0}.participantes-treino li>span:last-child{min-width:0}.participantes-treino .avatar{width:32px;height:32px;font-size:10px}.participantes-treino p{font-size:12px}.participantes-treino .helper{margin-top:10px}
 .portal-aluno .portal-header .brand{flex-shrink:0}
 .portal-menu{position:relative;z-index:30}.portal-menu>summary{cursor:pointer;list-style:none;min-height:44px;white-space:nowrap}.portal-menu>summary::-webkit-details-marker{display:none}.portal-menu>summary:focus-visible,.portal-menu-nav button:focus-visible{outline:3px solid #c9ed7c;outline-offset:3px}.portal-menu[open]>summary{background:#eaf4ee;border-color:#8bb7a8;color:#17644f}.portal-menu .portal-menu-nav{position:absolute;right:0;top:calc(100% + 10px);width:min(310px,calc(100vw - 32px));max-height:70vh;overflow-y:auto;display:flex;flex-direction:column;flex-wrap:nowrap;gap:6px;margin:0;padding:10px;background:#fff;border:1px solid #dce6e2;border-radius:12px;box-shadow:0 12px 35px #111f2a29}.portal-menu-nav button{justify-content:flex-start;min-height:44px;padding:12px 14px;text-align:left}.portal-menu-nav .comunicados-contador{margin-left:auto}.portal-aluno .portal-welcome-compact{margin-bottom:18px;gap:12px}.portal-welcome-compact h1{font-size:26px}.portal-aluno .portal-section-heading{margin-top:18px}
-@media(max-width:700px){.portal-aluno .portal-header{padding:12px 12px;gap:8px}.portal-aluno .portal-header .brand{font-size:21px;gap:7px}.portal-aluno .portal-header .brand-mark{width:32px;height:36px;font-size:34px}.portal-aluno .portal-header>div{gap:5px;position:relative}.portal-aluno .portal-header .btn{padding:10px;min-height:44px}.portal-aluno .portal-header .btn svg{width:16px;flex-shrink:0}.portal-aluno .portal-main{padding:20px 16px}.portal-aluno .portal-welcome-compact{align-items:flex-start;margin-bottom:16px}.portal-aluno .portal-welcome-compact h1{font-size:24px}.portal-welcome-compact .belt{max-width:45%}.portal-menu{position:static}.portal-menu .portal-menu-nav{right:0}.portal-menu-nav button{font-size:12px}}
+@media (max-width:700px) {
+  .portal-aluno .portal-header{background:transparent;justify-content:flex-end;padding:8px 16px 0}
+  .portal-aluno .portal-header .brand,.portal-aluno .portal-header .portal-recarregar{display:none}
+  .portal-aluno .portal-header>div{gap:6px;position:relative}
+  .portal-aluno .portal-header .btn{padding:10px;min-width:44px;min-height:44px}
+  .portal-aluno .portal-header .btn svg{width:16px;flex-shrink:0}
+  .portal-aluno .portal-main{padding:8px 16px 20px}
+  .portal-aluno .portal-welcome-compact{align-items:flex-start;margin-bottom:16px}
+  .portal-aluno .portal-welcome-compact h1{font-size:24px}
+  .portal-welcome-compact .belt{max-width:45%}
+  .portal-menu{position:static}
+  .portal-menu .portal-menu-nav{right:0}
+  .portal-menu-nav button{font-size:12px}
+}
 @media(max-width:400px){.portal-menu-label,.portal-logout-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .matriculas-card { margin: 24px 0; padding: 24px; }
 .matriculas-card .card-heading { flex-wrap: wrap; gap: 16px; }
@@ -220,7 +252,8 @@
   .workspace main{padding-bottom:24px}
   .toast{bottom:16px}
 }
-.portal-checkin>h2{font-size:clamp(22px,3.5vw,28px);color:#1e3f35}
+.portal-checkin-cabecalho{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px}
+.portal-checkin-cabecalho>h2{font-size:clamp(22px,3.5vw,28px);color:#1e3f35}
 .portal-checkin .dias-aulas{margin:12px 0 10px}
 .portal-checkin .portal-aulas{margin-top:0}
 .portal-checkin .portal-aula-info h3{font-size:clamp(18px,4vw,22px)}
