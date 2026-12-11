@@ -1,5 +1,11 @@
 # Processo
 
+## Conexão do domínio ativo — 10/12/2026
+
+Com confirmação do proprietário, retomada sessão HTTPS autenticada existente. Conferidos zona inicial e ausência de histórico/snapshot; adicionados somente app e www.app, sem editar e-mail ou raiz. Verificados DNS público e preservação de SPF/DMARC/MX. Coolify configurado para HTTPS na3333, redirecionamento canônico e origens do app/recuperação. Não realizado Deploy ou emissão/validação do certificado da aplicação.
+
+Pendente credencial atual do banco: Vercel consultada somente com decrypt=false, segredo não recuperável. Pergunta sobre credencial guardada e auxiliar local privado preparados. Checagem nova do auxiliar com dados fictícios confirmou codificação e certificado, sem rede/escrita de segredo. Nenhuma senha resetada, migração executada ou e-mail enviado. Sem alterações do código funcional ou repetição das suítes históricas.
+
 ## Primeira execução real na VPS — 10/12/2026
 
 Após aprovação e push de `1587d4a`, conector Hostinger continuou sem ferramentas VPS nesta conversa; usada interface autenticada do Coolify e console web HTTPS já autorizado do servidor. Ajustados estratégia Compose, caminho e branch; clone e builds reais concluídos. Executado healthcheck Python em contêiner isolado e removido, e guard de configuração do Tatame. Corrigidas aspas no comando de consulta, sem alterar imagem/código. Sem repetir suítes locais como execução nova.

@@ -1,5 +1,15 @@
 # Publicação do Tatame na VPS com Coolify
 
+## Domínio ativo e origem configurada — 10/12/2026
+
+Proprietário informou domínio ativo e login no Coolify; sessão autenticada confirmada no hostname HTTPS da VPS. Zona inicial conferida no hPanel: CNAME www para o domínio raiz (TTL 300), A @ de estacionamento (2.57.91.91, TTL 50), TXT @ SPF `v=spf1 -all`, TXT _dmarc `v=DMARC1; p=reject` e MX nulo @ (prioridade 0, destino ponto), esses três com TTL 3600. Sem DKIM/verificações adicionais apresentados. Histórico DNS inicialmente vazio, sem snapshot anterior disponível. Nenhum registro existente editado/removido, nem nameserver trocado.
+
+Adicionados somente A `app` para a VPS e CNAME `www.app` para `app.gestaotatame.com.br`, TTL 300. DNS público confirmou ambos; SPF/DMARC/MX relidos sem mudança. Coolify recebeu domínio HTTPS do serviço tatame, porta interna 3333 e redirecionamento www para não-www. `APP_ORIGIN` e `PASSWORD_RESET_ORIGIN` configurados para `https://app.gestaotatame.com.br`; não houve envio de e-mail. A origem APP_ORIGIN foi reaberta e conferida no formulário após salvar. Campos de comentário preenchidos automaticamente pelo navegador foram limpos antes de salvar. Não inferir sucesso de um formulário ainda carregando nem de textos traduzidos reutilizados: hPanel recarregado confirmou o registro real.
+
+Segredo DATABASE_URL da Vercel confirmado somente por metadados como sensitive/secret, sem valor recuperável. Também existe RESEND_API_KEY secreta. Nenhuma tentativa de extrair sessão/tokens ou resetar senha. Preparado e testado com credencial fictícia um auxiliar local ignorado para receber senha atual ou URI do pooler brasileiro, codificar símbolos e salvar conexão privada para backup/publicação, com certificado local/no contêiner. O auxiliar não usa rede nem altera senha; pergunta enviada ao proprietário sobre o que tem guardado, sem solicitar o valor no chat.
+
+Aplicação ainda Exited, sem clique em Deploy nesta rodada. Certificado e tráfego HTTPS do aplicativo só poderão ser validados após configuração real do banco, backup, migrações e implantação. DNS correto e campo de domínio salvo não comprovam aplicação disponível. As pendências do banco do registro anterior permanecem.
+
 ## Resultado parcial na VPS — 10/12/2026
 
 Conjunto aprovado enviado ao GitHub na branch `codex/evolucao-tatame`, commit `1587d4afd163a4b63490825939e01b75b828e05c`. Coolify ajustado da branch main/Railpack para essa branch/Docker Compose, base `/` e arquivo `/compose.yaml`, carregado com sucesso. Nenhum merge em main ou implantação automática habilitada nesta rodada.

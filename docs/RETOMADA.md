@@ -1,5 +1,11 @@
 # Ponto de retomada do Tatame
 
+## Domínio ativo: DNS e origens preparados; falta conexão privada — 10/12/2026
+
+Usuário confirmou domínio ativo e login. Sessão correta está no Chrome tab 999633668, HTTPS srv2262591.hstgr.cloud (tab 999633624 antiga continua no login; não pedir login de novo). Hostinger tab 999633597 em DNS. Adicionados A app→VPS e CNAME www.app→app, TTL300; DNS público e SPF/DMARC/MX preservados conferidos. No recurso tk3dagsefnvwllbn2t7dj0w2, domínio HTTPS app.gestaotatame.com.br com porta3333 e www→não-www. APP_ORIGIN e PASSWORD_RESET_ORIGIN configurados; aplicação ainda Exited, nenhuma implantação.
+
+Metadados Vercel confirmam DATABASE_URL sensitive/secret sem valor exportável; não tentar contornar. Pergunta assíncrona pendente: tem senha atual, URI completa ou nenhum? Auxiliar `.test-output/deploy-vps-20261210/conexao_privada.py` aceita as duas primeiras opções, não muda senha/nem usa rede e salva `.test-output/deploy-vps-20261210/conexao-atual.env` ignorado, com DATABASE_URL local e VPS_DATABASE_URL. Iniciado via python para entrada manual; conferir existência do arquivo sem imprimir valores após usuário avisar. Backup privado mjs nesta pasta já aponta ao novo arquivo, mas não executado com nova conexão. Não usar credenciais antigas. Certificado no contêiner: /app/apps/api/certs/supabase-root.crt. Nenhuma migração nova aplicada. [Estado e registros DNS](PUBLICACAO_VPS.md#domínio-ativo-e-origem-configurada--10122026).
+
 ## VPS: builds aprovados; aguardando login seguro e conexão atual — 10/12/2026
 
 Commit `1587d4a` enviado e confirmado em origin/codex/evolucao-tatame. Coolify configurado em Compose `/compose.yaml`, branch correta; imagens Tatame/analytics construídas na VPS. Analytics respondeu ao healthcheck em contêiner isolado sem portas; teste encerrado. Inicializador Tatame recusou falta de DATABASE_URL. Painel HTTPS configurado em https://srv2262591.hstgr.cloud, certificado validado externamente; navegador no login, com controle entregue ao proprietário para entrar. Aguardar retorno antes de usar CUA novamente.
