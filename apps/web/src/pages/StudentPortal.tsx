@@ -184,7 +184,7 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
               {mostrarProximas ? 'Recolher próximas aulas' : 'Ver próximas aulas'}
             </Button>
           </div>
-          <DiasAulas dia={mostrarProximas ? '' : diaSelecionado} onChange={valor => {
+          <DiasAulas dia={diaSelecionado} destacarSelecao={!mostrarProximas} onChange={valor => {
             setDiaSelecionado(valor);
             setMostrarProximas(false);
           }} diasComAula={data.aulas.filter(a => a.situacao !== 'cancelada').map(a => a.dataAula)}/>

@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Arraste contínuo do carrossel — 11/12/2026
+
+Na prévia, o arraste passou de 11 para 12 e um arraste curto preservou a seleção. O cartão tocado em largura de celular manteve posição e dimensões. A lista de próximas aulas ficou na mesma faixa ao abrir e recolher, e a tela Presenças acompanhou a data escolhida. A verificação de arraste utilizou o mouse.
+
 ## Atualização da versão no navegador — 11/12/2026
 
 Nenhum aviso apareceu antes da troca. A prévia simulou uma publicação que alterava apenas o CSS. O botão apareceu na aba que continuou aberta, aplicou o novo arquivo no mesmo endereço e desapareceu após a recarga. O painel continuou autenticado com a conta fictícia.

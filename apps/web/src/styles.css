@@ -234,6 +234,7 @@
 .faixa-previa{gap:8px}.faixa-previa-desenho{width:100%;height:42px;border:1px solid #cbd5dc;border-radius:6px}.faixa-previa strong{font-size:13px;font-weight:550;overflow-wrap:anywhere}
 
 /* Carrossel contínuo de sete datas; cada seta/toque avança somente um dia. */
+html:has(.dias-aulas){scrollbar-gutter:stable}
 .dias-viewport{overflow:clip;min-width:0}
 .dias-carrossel{
   --dias-espaco:8px;
@@ -241,18 +242,14 @@
   grid-auto-flow:column;
   grid-auto-columns:calc((100% - 6 * var(--dias-espaco)) / 7);
   gap:var(--dias-espaco);
-  touch-action:pan-y;
+  touch-action:pan-y pinch-zoom;
+  user-select:none;
   /* As três datas de margem aparecem apenas enquanto o trilho desliza. */
   transform:translateX(calc((100% + var(--dias-espaco)) / 7 * -3));
 }
-.dias-carrossel button{min-width:0;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
-.dias-carrossel button strong{transition:color .18s ease}
-.dias-carrossel i{transition:background-color .18s ease}
+.dias-carrossel button{min-width:0}
 .dias-carrossel button:focus-visible{outline-offset:-3px}
 @media(max-width:640px){.dias-carrossel{--dias-espaco:3px}}
-@media(prefers-reduced-motion:reduce){
-  .dias-carrossel button,.dias-carrossel button strong,.dias-carrossel i{transition:none}
-}
 
 /* Ações da agenda distinguem repetição semanal de encontro em data única. */
 .treino-acoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:920px;margin:0 0 18px}.treino-acao{display:flex;align-items:center;gap:10px;width:100%;min-width:0;min-height:68px;padding:11px 13px;border:1px solid #dce5e1;border-radius:12px;background:#fff;text-align:left;color:#28493f}.treino-acao>svg:first-child{width:30px;height:30px;flex-shrink:0;padding:6px;background:#edf3f6;border-radius:10px;color:#516f7e}.treino-acao>svg:last-child{margin-left:auto;flex-shrink:0}.treino-acao>span{display:flex;flex-direction:column;gap:3px;min-width:0}.treino-acao strong{font-size:13px;line-height:1.35}.treino-acao small{font-size:11px;line-height:1.5;color:#667e75}.treino-acao:hover{border-color:#619f89;background:#f5faf7}.treino-acao-extra{background:#edf7f1;border-color:#bad9c9}.treino-acao-extra>svg:first-child{background:#d5ebde;color:#20775f}@media(max-width:640px){.treino-acoes{grid-template-columns:minmax(0,1fr);gap:10px}.treino-acao{min-height:64px;padding:10px 12px}.treino-acao strong{font-size:13px}}

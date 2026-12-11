@@ -1,5 +1,7 @@
 # Tatame — Academia de Jiu-Jitsu
 
+**Carrossel com arraste — 11/12/2026.** Os cartões acompanham o gesto e avançam um dia ao soltar. Abrir e recolher próximas aulas mantém a faixa de datas onde estava.
+
 **Atualização no mesmo endereço — 11/12/2026.** Recarregar busca a página da versão publicada. Se uma nova versão sair enquanto o Tatame estiver aberto, a tela oferece **Atualizar Tatame** para aplicar a mudança quando você quiser.
 
 **Telas mais compactas — 11/12/2026.** Login, gestão e portais ganharam espaço com a retirada de chamadas decorativas e subtítulos repetidos. Os rótulos, avisos e instruções de uso continuam nas telas em que são necessários.

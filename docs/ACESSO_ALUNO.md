@@ -1,5 +1,7 @@
 # Acesso e área do aluno
 
+Ao arrastar o carrossel, os cartões acompanham o dedo ou o mouse. Soltar após um deslize avança uma data. Um movimento curto volta ao lugar e a rolagem vertical continua disponível. Abrir ou recolher **Próximas aulas** mantém o mesmo trecho do calendário.
+
 Escolher um dia visível muda o destaque sem mover a janela. A centralização ocorre ao abrir o carrossel ou quando o seletor de data ou **Hoje** leva a uma data fora da janela atual. As setas e o deslize movem a janela e a seleção um dia por vez. Esse comportamento vale na agenda e em **Presenças**.
 
 O ajuste local do carrossel usa cartões de tamanho uniforme e destaca a data selecionada pela cor. Dias próximos deslizam horizontalmente na agenda e em **Presenças**. A preferência de movimento reduzido do aparelho mostra as datas imediatamente.

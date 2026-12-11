@@ -1,20 +1,37 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useLayoutEffect, useRef, useState, type TouchEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
 import { Button, Field } from '../components';
 import { today } from '../lib';
 import { DATA_MINIMA_AULAS, DATA_MAXIMA_AULAS, DIAS_VISIVEIS, dataAulasPermitida, deslocarDia, inicioAposSelecao, inicioDiasAulas, moverDiasAulas } from '../dias-aulas';
 export { deslocarDia } from '../dias-aulas';
 
 const margemDeslize = 3;
+const movimentoReduzido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const posicaoDoTrilho = (faixa: HTMLDivElement) => Number.parseFloat(getComputedStyle(faixa).translate) || 0;
 
-export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; onChange: (dia: string) => void; diasComAula?: string[] }) {
+function passoDoTrilho(faixa: HTMLDivElement) {
+  const [primeiro, segundo] = faixa.children;
+  return segundo.getBoundingClientRect().left - primeiro.getBoundingClientRect().left;
+}
+
+type Arraste = { id: number; x: number; y: number; origem: number; passo: number; ativo: boolean };
+
+export function DiasAulas({ dia, onChange, diasComAula = [], destacarSelecao = true }: { dia: string; onChange: (dia: string) => void; diasComAula?: string[]; destacarSelecao?: boolean }) {
   const atual = dia || today();
   const [inicioJanela, setInicioJanela] = useState(() => inicioDiasAulas(atual));
   const inicio = inicioAposSelecao(inicioJanela, atual);
   const inicioAnterior = useRef(inicio);
   const trilho = useRef<HTMLDivElement>(null);
   const deslize = useRef<Animation | null>(null);
-  const toque = useRef<{x:number;y:number}|null>(null);
+  const arraste = useRef<Arraste | null>(null);
+  const arrastou = useRef(false);
+
+  function acomodar(faixa: HTMLDivElement, origem: number) {
+    deslize.current?.cancel();
+    faixa.style.removeProperty('translate');
+    if (Math.abs(origem) < 1 || movimentoReduzido()) return;
+    deslize.current = faixa.animate([{ translate: `${origem}px` }, { translate: '0px' }], { duration: 200, easing: 'ease-out' });
+  }
 
   useLayoutEffect(() => {
     const anterior = inicioAnterior.current;
@@ -22,17 +39,12 @@ export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; on
     const faixa = trilho.current;
     if (!faixa || anterior === inicio) return;
 
-    const transicaoEmCurso = Number.parseFloat(getComputedStyle(faixa).translate) || 0;
-    deslize.current?.cancel();
     const deslocamento = (Date.parse(inicio) - Date.parse(anterior)) / 86_400_000;
-    if (Math.abs(deslocamento) > margemDeslize || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const [primeiro, segundo] = Array.from(faixa.children);
-    const passo = segundo.getBoundingClientRect().left - primeiro.getBoundingClientRect().left;
+    const passo = passoDoTrilho(faixa);
     const limite = passo * margemDeslize;
-    // Aproveita a posição atual se outra seta for acionada durante a animação.
-    const origem = Math.max(-limite, Math.min(limite, deslocamento * passo + transicaoEmCurso));
-    deslize.current = faixa.animate([{ translate: `${origem}px` }, { translate: '0px' }], { duration: 200, easing: 'ease-out' });
+    // Compensa a troca de datas a partir da posição do dedo ou da animação anterior.
+    const origem = Math.max(-limite, Math.min(limite, deslocamento * passo + posicaoDoTrilho(faixa)));
+    acomodar(faixa, Math.abs(deslocamento) > margemDeslize ? 0 : origem);
   }, [inicio]);
 
   const selecionar = (valor:string) => {
@@ -42,17 +54,53 @@ export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; on
   };
   const mover = (sentido:-1|1) => {
     const proximo = moverDiasAulas(atual, sentido, inicio);
-    if (!proximo) return;
+    if (!proximo) return false;
     setInicioJanela(proximo.inicio);
     onChange(proximo.dia);
+    return proximo.inicio !== inicio;
   };
-  const terminarToque = (event:TouchEvent<HTMLDivElement>) => {
-    const inicial=toque.current;toque.current=null;
-    const final=event.changedTouches[0];
-    if (!inicial||!final) return;
-    const x=final.clientX-inicial.x,y=final.clientY-inicial.y;
-    if (Math.abs(x)<40||Math.abs(x)<=Math.abs(y)) return;
-    event.preventDefault();mover(x<0?1:-1);
+
+  const iniciarArraste = (event: PointerEvent<HTMLDivElement>) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    arrastou.current = false;
+    arraste.current = {id: event.pointerId, x: event.clientX, y: event.clientY, origem: 0, passo: 0, ativo: false};
+  };
+
+  const acompanharArraste = (event: PointerEvent<HTMLDivElement>) => {
+    const inicial = arraste.current;
+    if (!inicial || inicial.id !== event.pointerId || (event.buttons & 1) === 0) return;
+    const faixa = event.currentTarget;
+    const x = event.clientX - inicial.x;
+    const y = event.clientY - inicial.y;
+    if (!inicial.ativo) {
+      if (Math.abs(y) > 8 && Math.abs(y) >= Math.abs(x)) {
+        arraste.current = null;
+        return;
+      }
+      if (Math.abs(x) < 8) return;
+      inicial.ativo = true;
+      arrastou.current = true;
+      inicial.origem = posicaoDoTrilho(faixa);
+      inicial.passo = passoDoTrilho(faixa);
+      faixa.setPointerCapture(event.pointerId);
+      deslize.current?.cancel();
+    }
+    if (movimentoReduzido()) return;
+    const delta = Math.max(-inicial.passo, Math.min(inicial.passo, x));
+    const limite = inicial.passo * margemDeslize;
+    const posicao = Math.max(-limite, Math.min(limite, inicial.origem + delta));
+    faixa.style.translate = `${posicao}px`;
+  };
+
+  const terminarArraste = (event: PointerEvent<HTMLDivElement>) => {
+    const inicial = arraste.current;
+    if (!inicial || inicial.id !== event.pointerId) return;
+    arraste.current = null;
+    if (!inicial.ativo) return;
+    const faixa = event.currentTarget;
+    const x = event.clientX - inicial.x;
+    const navegou = event.type === 'pointerup' && Math.abs(x) >= Math.min(40, inicial.passo / 2) && mover(x < 0 ? 1 : -1);
+    if (!navegou) acomodar(faixa, posicaoDoTrilho(faixa));
   };
   const marcados = new Set(diasComAula);
   const dias = Array.from({ length: DIAS_VISIVEIS + 2 * margemDeslize }, (_, indice) => deslocarDia(inicio, indice - margemDeslize));
@@ -66,7 +114,7 @@ export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; on
             type="date"
             min={DATA_MINIMA_AULAS}
             max={DATA_MAXIMA_AULAS}
-            value={dia}
+            value={destacarSelecao ? dia : ''}
             onChange={e => {
               selecionar(e.target.value);
             }}
@@ -79,12 +127,20 @@ export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; on
           <ChevronLeft size={19} />
         </button>
         <div className="dias-viewport"><div ref={trilho} className="dias-carrossel"
-          onTouchStart={event => {const ponto=event.touches[0];toque.current=event.touches.length===1&&ponto?{x:ponto.clientX,y:ponto.clientY}:null;}}
-          onTouchEnd={terminarToque} onTouchCancel={() => {toque.current=null;}}>
+          onPointerDown={iniciarArraste} onPointerMove={acompanharArraste}
+          onPointerUp={terminarArraste} onPointerCancel={terminarArraste}
+          onLostPointerCapture={event => {
+            if (event.target === event.currentTarget) terminarArraste(event);
+          }}
+          onClickCapture={event => {
+            if (!arrastou.current || event.detail === 0) return;
+            event.preventDefault();
+            event.stopPropagation();
+          }}>
         {dias.map((valor, indice) => {
           const data = new Date(valor + 'T12:00:00Z');
           const visivel = indice >= margemDeslize && indice < margemDeslize + DIAS_VISIVEIS;
-          const selecionado = visivel && dia === valor;
+          const selecionado = destacarSelecao && visivel && dia === valor;
           return (
             <button
               key={valor}

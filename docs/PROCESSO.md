@@ -1,5 +1,11 @@
 # Processo
 
+## Continuidade do carrossel — 11/12/2026
+
+O proprietário voltou a apontar estranheza no carrossel. O gesto anterior só iniciava o movimento ao soltar o dedo. O trilho agora acompanha o arraste e termina o movimento a partir da posição atual. O destaque muda de imediato, o espaço da barra de rolagem é reservado e abrir ou fechar próximas aulas mantém a faixa de datas escolhida.
+
+Build e 385 testes passaram. A prévia com dados fictícios confirmou arraste com mouse, retorno após movimento curto, clique sem deslocar o cartão em largura de celular, avanço diário, Hoje e a tela de Presenças. Com o dia 24 selecionado, abrir e fechar a lista manteve as datas de 21 a 27. O toque físico fica para o aparelho.
+
 ## Atualização sem trocar o endereço — 11/12/2026
 
 As abas abertas na verificação já usavam o build publicado. O HTML era servido com `public, max-age=0`, que permite armazenar a entrada para revalidação. A VPS passou a servir o HTML com `no-store`. A interface consulta a versão publicada quando a aba ganha foco ou volta a ficar visível, e a cada minuto enquanto visível. Se detectar arquivos de uma versão nova, oferece recarga manual para preservar o trabalho em andamento.
