@@ -286,6 +286,18 @@ html:has(.dias-aulas){scrollbar-gutter:stable}
   .portal-checkin .portal-aulas{gap:18px}
   .portal-checkin .portal-aula{gap:14px;padding:18px}
 }
+.dias-cabecalho-compacto{align-items:center;flex-wrap:wrap;gap:6px 12px}
+.dias-data-destaque{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:1px solid #dce5e1;border-radius:10px;background:#fff;color:#255347}
+.dias-data-destaque:focus-within{outline:2px solid #20775f;outline-offset:2px}
+.dias-data-destaque span,.dias-data-destaque strong{display:block;line-height:1.3}
+.dias-data-destaque span{font-size:11px;color:#567266}
+.dias-data-destaque strong{font-size:clamp(13px,3.7vw,17px)}
+.dias-data-destaque strong::first-letter{text-transform:uppercase}
+.dias-data-destaque input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.dias-data-destaque input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;cursor:pointer}
+.portal-aula-hora{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.portal-aula-hora strong{font-size:20px;line-height:1.15}
+.portal-checkin .portal-aula-time{color:#506d63}
 .faixa-catalogo .card>.graduacao-faixa-cabecalho{min-width:0;min-height:42px;width:100%;display:flex;align-items:center;gap:6px}
 .graduacao-faixa-cabecalho>.belt{min-width:0;flex:1}
 .graduacao-faixa-cabecalho>.belt>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}

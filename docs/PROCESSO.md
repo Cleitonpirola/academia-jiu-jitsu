@@ -1,5 +1,11 @@
 # Processo
 
+## Data e horários na agenda do aluno — 12/12/2026
+
+A agenda mostra a data selecionada por extenso e destaca a hora de início em cada cartão. O campo de data, o carrossel dia a dia e a ação Voltar para hoje usam a mesma seleção.
+
+Build e 394 testes passaram. Em base fictícia, o navegador confirmou o calendário, as setas, Voltar para hoje e um check-in antecipado. A tela de 320 px manteve os elementos dentro da largura disponível.
+
 ## Piloto de lembretes de mensalidade pelo WhatsApp — 12/12/2026
 
 O lembrete automático usa WAHA na primeira etapa e elege mensalidades em aberto no dia do vencimento. A lista de teste é explícita e o agendamento fica desligado por padrão. Pareamento e entrega em aparelho físico são etapas de validação do piloto.

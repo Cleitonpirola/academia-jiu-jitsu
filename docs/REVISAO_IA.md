@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Revisão da data e horários na agenda — 12/12/2026
+
+O teste no navegador com aluno fictício confirmou a seleção pelo calendário, as setas do carrossel, Voltar para hoje e o registro de um check-in antecipado. A apresentação com o título, a data por extenso e dois cartões coube na largura de 320 px.
+
 ## Revisão dos lembretes pelo WhatsApp — 12/12/2026
 
 A integração foi conferida com transporte simulado. Os cenários incluem pagamento durante a consulta, autorização do telefone, responsável vinculado, duas execuções para a mesma mensalidade e perda de resposta do WAHA.

@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
 import { Button, Field } from '../components';
 import { today } from '../lib';
@@ -16,8 +16,9 @@ function passoDoTrilho(faixa: HTMLDivElement) {
 
 type Arraste = { id: number; x: number; y: number; origem: number; passo: number; ativo: boolean };
 
-export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; onChange: (dia: string) => void; diasComAula?: string[] }) {
-  const atual = dia || today();
+export function DiasAulas({ dia, onChange, diasComAula = [], dataEmDestaque = false }: { dia: string; onChange: (dia: string) => void; diasComAula?: string[]; dataEmDestaque?: boolean }) {
+  const hoje = today();
+  const atual = dia || hoje;
   const [inicioJanela, setInicioJanela] = useState(() => inicioDiasAulas(atual));
   const inicio = inicioAposSelecao(inicioJanela, atual);
   const inicioAnterior = useRef(inicio);
@@ -104,24 +105,35 @@ export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; on
   };
   const marcados = new Set(diasComAula);
   const dias = Array.from({ length: DIAS_VISIVEIS + 2 * margemDeslize }, (_, indice) => deslocarDia(inicio, indice - margemDeslize));
+  const dataPorExtenso = new Date(atual + 'T12:00:00Z').toLocaleDateString('pt-BR', {
+    timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long',
+  });
+  const seletor = <input
+    aria-label="Dia das aulas"
+    type="date"
+    min={DATA_MINIMA_AULAS}
+    max={DATA_MAXIMA_AULAS}
+    value={dia}
+    onChange={event => selecionar(event.target.value)}
+  />;
 
   return (
     <div className="dias-aulas">
-      <div className="dias-cabecalho">
-        <Field label="Dia das aulas">
-          <input
-            aria-label="Dia das aulas"
-            type="date"
-            min={DATA_MINIMA_AULAS}
-            max={DATA_MAXIMA_AULAS}
-            value={dia}
-            onChange={e => {
-              selecionar(e.target.value);
-            }}
-          />
-        </Field>
-        <Button variant="ghost" onClick={() => selecionar(today())}>Hoje</Button>
-      </div>
+      {dataEmDestaque ? <div className="dias-cabecalho dias-cabecalho-compacto">
+        <div className="dias-data-destaque">
+          <CalendarDays size={19} aria-hidden="true"/>
+          <div>
+            {atual === hoje && <span>Hoje</span>}
+            <strong>{dataPorExtenso}</strong>
+          </div>
+          <ChevronDown size={14} aria-hidden="true"/>
+          {seletor}
+        </div>
+        {atual !== hoje && <Button variant="ghost" onClick={() => selecionar(hoje)}>Voltar para hoje</Button>}
+      </div> : <div className="dias-cabecalho">
+        <Field label="Dia das aulas">{seletor}</Field>
+        <Button variant="ghost" onClick={() => selecionar(hoje)}>Hoje</Button>
+      </div>}
       <div className="dias-faixa" role="group" aria-label="Carrossel de dias das aulas">
         <button type="button" aria-label="Dia anterior" disabled={atual<=DATA_MINIMA_AULAS} onClick={() => mover(-1)}>
           <ChevronLeft size={19} />

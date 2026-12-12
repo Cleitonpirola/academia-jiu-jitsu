@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## 12/12/2026 — ajuste da agenda e recuperação por e-mail
+
+O usuário pediu finalizar a prévia da agenda do aluno e habilitar a recuperação de senha por e-mail no endereço diário da academia.
+
 ## 12/12/2026 — lembretes automáticos de mensalidade pelo WhatsApp
 
 O usuário pediu avisos automáticos conforme o vencimento, com o bloqueio de check-in já existente após atraso. Escolheu iniciar com a integração WAHA e manter a possibilidade de trocar para a API oficial.

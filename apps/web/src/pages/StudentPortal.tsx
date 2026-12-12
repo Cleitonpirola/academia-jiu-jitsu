@@ -186,11 +186,13 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
         <FinanceiroAluno resposta={response} apiBase={apiBase} secao={page === 'adicionais' ? 'adicionais' : 'mensalidades'} onSecao={secao => setPage(secao === 'adicionais' ? 'adicionais' : 'financeiro')} loading={loading} onRefresh={() => void load()}/> :
         bloqueio ? <BloqueioFinanceiro bloqueio={bloqueio} loading={loading} onRefresh={() => void load()}/> : !data ? <Empty title={loading ? 'Preparando sua área…' : 'Não foi possível carregar seus dados'} description="Confira sua conexão e tente novamente."/> : <>
         {page === 'agenda' && <section className="portal-checkin" aria-labelledby="portal-checkin-titulo">
-          <h2 id="portal-checkin-titulo">Check-in</h2>
-          <DiasAulas dia={diaSelecionado} onChange={setDiaSelecionado} diasComAula={data.aulas.filter(aula => aula.situacao !== 'cancelada').map(aula => aula.dataAula)}/>
+          <h2 id="portal-checkin-titulo">Aulas e check-in</h2>
+          <DiasAulas dia={diaSelecionado} dataEmDestaque onChange={setDiaSelecionado} diasComAula={data.aulas.filter(aula => aula.situacao !== 'cancelada').map(aula => aula.dataAula)}/>
           <div className="portal-aulas">
             {aulasDoDia.map(aula => <article className={`card portal-aula ${aula.situacao === 'cancelada' ? 'is-cancelled' : ''}`} key={aula.id}>
-              <div className="portal-aula-time"><CalendarDays size={19}/><strong>{dateLabel(aula.dataAula)}</strong><span>{aula.horaInicio} – {aula.horaFim}</span></div>
+              <div className="portal-aula-time">
+                <div className="portal-aula-hora"><Clock3 size={18} aria-hidden="true"/><strong>{aula.horaInicio}</strong><span>– {aula.horaFim}</span></div>
+              </div>
               <div className="portal-aula-info">
                 <span className="eyebrow">{aula.origem === 'extra' ? (aula.turmaNome ? 'HORÁRIO EXTRA' : 'REGISTRO ANTERIOR') : 'GRADE DA TURMA'}</span>
                 <h3>{tituloDaAula(aula)}</h3><CidadeTreino cidade={aula.cidade}/>

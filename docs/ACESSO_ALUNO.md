@@ -1,5 +1,9 @@
 # Acesso e área do aluno
 
+## Data e horários na agenda
+
+Em **Aulas e check-in**, a data escolhida aparece por extenso. Toque nela para abrir o calendário ou navegue pelo carrossel. **Voltar para hoje** aparece quando outra data está selecionada. Cada cartão mostra o início e o término da aula.
+
 Na agenda, a situação do check-in aparece no cartão da aula.
 
 Em **Meus treinos**, o histórico mostra a situação diretamente em cada aula, como **Aguardando confirmação** ou **Presente**.

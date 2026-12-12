@@ -1,5 +1,7 @@
 # Tatame — Academia de Jiu-Jitsu
 
+**Agenda do aluno.** A data selecionada aparece por extenso acima do carrossel, e o horário de início ganha destaque no cartão de cada aula.
+
 **Piloto de lembretes de mensalidade pelo WhatsApp.** O Tatame pode checar vencimentos do dia e enviar um lembrete por mensalidade pelo WAHA para números autorizados. A ativação depende da configuração privada e do pareamento do número de teste. [Configuração do piloto](docs/WHATSAPP_MENSALIDADES.md).
 
 **Gestão de alunos e interface — 11/12/2026.** A gestão oferece cadastro em lote pela planilha, primeira mensalidade opcional no cadastro e mensagem de aniversário editável. Os valores são digitados com vírgula, os filtros de período ficam nas telas e as configurações ficam no menu da foto.
