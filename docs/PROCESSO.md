@@ -1,5 +1,9 @@
 # Processo
 
+## Espaçamento da agenda no celular — 12/12/2026
+
+Aumentados os intervalos entre a saudação, o título da agenda, o calendário e os cartões de treino em telas de até 700 px.
+
 ## Agenda por dia na área do aluno — 12/12/2026
 
 A agenda mostra os treinos do dia selecionado. O aluno pode navegar pelas setas, arrastar o carrossel ou escolher uma data no calendário para fazer check-in antecipado.

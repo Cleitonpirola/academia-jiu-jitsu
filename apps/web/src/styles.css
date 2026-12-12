@@ -278,6 +278,14 @@ html:has(.dias-aulas){scrollbar-gutter:stable}
 .portal-checkin .portal-aula-time,.portal-checkin .portal-aula-info p{font-size:14px}
 .portal-checkin .portal-aula-action .btn{min-height:48px;font-size:15px}
 @media(max-width:760px){.portal-checkin .portal-aula{gap:11px;padding:16px}}
+@media(max-width:700px){
+  .portal-aluno .portal-main:has(.portal-checkin){padding-top:14px}
+  .portal-main:has(.portal-checkin) .portal-welcome-compact{margin-bottom:22px}
+  .portal-checkin .dias-aulas{margin:16px 0 18px}
+  .portal-checkin .dias-cabecalho{margin-bottom:20px}
+  .portal-checkin .portal-aulas{gap:18px}
+  .portal-checkin .portal-aula{gap:14px;padding:18px}
+}
 .faixa-catalogo .card>.graduacao-faixa-cabecalho{min-width:0;min-height:42px;width:100%;display:flex;align-items:center;gap:6px}
 .graduacao-faixa-cabecalho>.belt{min-width:0;flex:1}
 .graduacao-faixa-cabecalho>.belt>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}

@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## 12/12/2026 — espaçamento da agenda no celular
+
+O usuário mostrou a agenda do aluno no celular e pediu um pouco mais de espaço entre os elementos.
+
 ## 12/12/2026 — simplificação da agenda do aluno
 
 O usuário pediu retirar o botão Ver próximas aulas e manter a navegação de check-ins futuros pelo calendário e pelos dias.

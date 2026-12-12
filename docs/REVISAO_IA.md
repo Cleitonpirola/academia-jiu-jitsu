@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Revisão do espaçamento da agenda — 12/12/2026
+
+O ajuste foi conferido em largura de celular com duas aulas fictícias e na largura de desktop.
+
 ## Revisão do check-in por dia — 12/12/2026
 
 No navegador com dados fictícios, conferidos a seleção pelo calendário, o avanço por um dia e o registro de check-in antecipado.
