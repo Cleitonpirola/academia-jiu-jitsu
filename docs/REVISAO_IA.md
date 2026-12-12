@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Revisão dos ícones gerados do PNG original — 12/12/2026
+
+Conferidos tamanhos de 180, 192 e 512 pixels, transparência nos cantos dos ícones padrão e preenchimento nos ícones para instalação. O navegador confirmou o carregamento do novo arquivo do símbolo nas telas.
+
 ## Revisão da imagem de marca — 12/12/2026
 
 Os ícones foram exportados a partir da imagem anexada. A versão adaptável recebeu margem para o recorte do iniciador. O navegador confirmou o carregamento da imagem no login, na gestão e na área do aluno.

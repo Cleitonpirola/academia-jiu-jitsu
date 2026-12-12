@@ -1,5 +1,9 @@
 # Processo
 
+## Ícones a partir do PNG transparente — 12/12/2026
+
+O PNG de 2048 × 2048 enviado pelo usuário é a fonte dos ícones do Tatame. O recorte foi definido pelo canal alfa e as bordas transparentes foram preservadas nos ícones padrão. As versões Apple e adaptável usam fundo verde opaco e o manifesto conserva o identificador da instalação.
+
 ## Logo enviada pelo usuário — 12/12/2026
 
 A imagem fornecida passou a ser usada no login, na gestão, na área do aluno e nos ícones do navegador e da instalação. O recorte tira a margem branca e preserva o desenho e as cores.

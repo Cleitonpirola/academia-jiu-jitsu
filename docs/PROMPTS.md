@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## 12/12/2026 — gerar os ícones com o PNG transparente
+
+Depois de enviar o PNG com transparência, o usuário solicitou que ele fosse usado para gerar os ícones do Tatame.
+
 ## 12/12/2026 — uso da imagem de marca enviada
 
 O usuário solicitou a aplicação da logo anexada, com nó escuro sobre verde-lima.
