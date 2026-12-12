@@ -1,3 +1,4 @@
+import {RefreshButton} from './RefreshButton';
 import { TelefoneInput } from './TelefoneInput';
 import { useCallback, useEffect, useState } from 'react';
 import type { Aluno, ControleParental as Dados } from '@tatame/shared';
@@ -33,7 +34,7 @@ export function ControleParental({aluno,onUpdated}:{aluno:Aluno;onUpdated:(aluno
   };
   if(!menor||data?.menor===false)return null;
   return <section className="student-access">
-    <div className="portal-section-heading"><h3>{celular?'Acesso do aluno':'Responsável e acesso'}</h3><Button variant="ghost" disabled={busy} onClick={()=>{void load().catch(e=>setError((e as Error).message));}}>Atualizar acesso</Button></div>
+    <div className="portal-section-heading"><h3>{celular?'Acesso do aluno':'Responsável e acesso'}</h3><RefreshButton variant="ghost" disabled={busy} onRefresh={()=>load().catch(e=>setError((e as Error).message))}>Atualizar acesso</RefreshButton></div>
     <FormError message={error}/>
     {!data?<p className="helper">Consultando acesso…</p>:<form onSubmit={e=>{e.preventDefault();void executar(ativarProprio?'transferir':'salvar');}}>
       <label className="checkbox-label"><input type="checkbox" disabled={busy} checked={celular} onChange={e=>{setCelular(e.target.checked);setLink('');}}/>Possui celular</label>

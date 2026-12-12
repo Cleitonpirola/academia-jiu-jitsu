@@ -291,3 +291,25 @@ html:has(.dias-aulas){scrollbar-gutter:stable}
 .portal-checkin-retorno{margin-top:6px;font-size:13px;color:#205d4b;line-height:1.4}
 .app-update{position:sticky;top:0;z-index:90;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;padding:8px 16px;background:#eaf4ee;border-bottom:1px solid #cbded4;color:#173c31;font-size:13px}
 .app-update .btn{min-height:44px}
+.workspace .topbar{height:60px;justify-content:flex-end}
+.sidebar .nav-item{column-gap:8px}
+.sidebar .nav-item>svg.nav-seta{width:12px;flex:0 0 12px;margin-left:0}
+.sidebar .nav-item:not(.active)>svg.nav-seta{visibility:hidden}
+.page-heading-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 12px}
+.menu-conta{position:relative;z-index:20}
+.menu-conta summary{display:grid;place-items:center;list-style:none;width:44px;height:44px;border-radius:50%;background:#eaf4ee;color:#20775f;cursor:pointer;overflow:hidden}
+.menu-conta summary::-webkit-details-marker{display:none}
+.menu-conta summary img{width:100%;height:100%;object-fit:cover}
+.menu-conta-opcoes{position:absolute;right:0;top:calc(100% + 8px);display:grid;min-width:160px;padding:6px;background:white;border:1px solid #dce5e1;border-radius:10px;box-shadow:0 8px 24px #122b1920}
+.menu-conta-opcoes .btn{justify-content:flex-start;min-height:44px}
+.refresh-girando{animation:refresh-girar .75s linear infinite}
+@keyframes refresh-girar{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.refresh-girando{animation:none}}
+.configuracoes-preferencias{display:grid;gap:12px}
+.tabela-importacao{max-height:260px;overflow:auto;margin:12px 0}
+.tabela-importacao th{position:sticky;top:0;background:#f3f6f5}
+@media(max-width:760px){
+  .app-shell{position:relative}
+  .app-shell .sidebar-toggle{min-height:54px}
+  .workspace .topbar{position:absolute;top:0;right:0;height:54px;border:0;background:transparent}
+}

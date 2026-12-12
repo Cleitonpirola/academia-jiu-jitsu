@@ -47,7 +47,7 @@ export interface ComunicadoAluno { id: string; alunoId: string; destinatarioId: 
 export interface ComunicadoAlunoView extends ComunicadoAluno { destinatario?: Pick<UsuarioView, 'nome' | 'perfil'> | null }
 export interface ControleParental { aluno: Aluno; menor: boolean; responsaveis: (ResponsavelAluno & { nome: string; email: string; ativado: boolean })[]; eventos: EventoAcessoAluno[] }
 export interface SaldoMensal { competencia: string; limiteMensal: number | null; utilizadas: number; adicionaisUtilizadas: number; restantes: number | null; limiteAtingido: boolean }
-export interface PreferenciasAcademia { id:string; exibirControlePlanos:boolean; atualizadoEm:string; atualizadoPorId:string }
+export interface PreferenciasAcademia { id:string; exibirControlePlanos:boolean; mensagemAniversario:string|null; atualizadoEm:string; atualizadoPorId:string }
 export interface ConfiguracaoAcademia { id: string; valorAulaAdicionalCentavos: number | null; prazoPagamentoDias: number; atualizadoEm: string; atualizadoPorId: string }
 export type CondicoesAulaAdicional = Pick<ConfiguracaoAcademia, 'valorAulaAdicionalCentavos' | 'prazoPagamentoDias'>;
 export interface AceiteAulaAdicional { valorEsperadoCentavos: number; prazoEsperadoDias: number }
@@ -111,6 +111,7 @@ export interface AulaAlunoView extends Aula {
 export interface PortalAluno {
   bloqueado: false;
   aluno: Aluno; aulas: AulaAlunoView[];
+  mensagemAniversario?: string | null;
   mensalidades: (Mensalidade & { status: Status })[];
   historicoAntigo: Presenca[];
   plano: UsoPlano;

@@ -49,10 +49,10 @@ it('migração 26 preserva todos os campos anteriores e não muda o desenho das 
     const colunas=tabelas.map(t=>db.prepare(`PRAGMA table_info("${t}")`).all().map(c=>`"${c.name}"`).join(','));
     const snapshot=()=>tabelas.map((t,i)=>db.prepare(`SELECT ${colunas[i]} FROM "${t}" ORDER BY 1`).all());
     const antes=snapshot();
-    assert.deepEqual(migrateSqlite(db).applied,[26]);assert.deepEqual(snapshot(),antes);
+    assert.deepEqual(migrateSqlite(db,undefined,sqliteMigrations.slice(0,26)).applied,[26]);assert.deepEqual(snapshot(),antes);
     assert.equal(db.prepare('SELECT count(*) n FROM FaixaGraduacao WHERE padraoVisual IS NOT NULL OR corDetalhe IS NOT NULL').get()!.n,0);
     assert.throws(()=>db.exec("UPDATE FaixaGraduacao SET padraoVisual='invalido'"),/CHECK constraint/);
     assert.throws(()=>db.exec("UPDATE FaixaGraduacao SET corDetalhe='red'"),/CHECK constraint/);
-    assert.deepEqual(migrateSqlite(db).applied,[]);assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
+    assert.deepEqual(migrateSqlite(db,undefined,sqliteMigrations.slice(0,26)).applied,[]);assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
   } finally { db.close(); }
 });

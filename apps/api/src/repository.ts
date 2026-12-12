@@ -37,6 +37,7 @@ import { adicionalAtivo, assertDebitosEmDia, condicoesPadrao, novoDebito, valida
 
 export type Tables = { CategoriaGraduacao:CategoriaGraduacao; EventoMatricula: EventoMatricula; ConfiguracaoTecnicas:ConfiguracaoTecnicas; VideoTecnica:VideoTecnica; AcessoTecnicas:AcessoTecnicas; FotoPerfil:FotoPerfil; LoteComunicado:LoteComunicado; EntregaComunicado:EntregaComunicado; PreferenciasAcademia:PreferenciasAcademia; RegraGraduacao:RegraGraduacao; EstadoGraduacao:EstadoGraduacao; EventoGraduacao:EventoGraduacao; AulaProfessor:AulaProfessor; FaixaGraduacao:FaixaGraduacao; GrauFaixa:GrauFaixa; ResponsavelAluno: ResponsavelAluno; EventoAcessoAluno: EventoAcessoAluno; ComunicadoAluno: ComunicadoAluno; ConfiguracaoAcademia: ConfiguracaoAcademia; DebitoAula: DebitoAula; Aluno: Aluno; Mensalidade: Mensalidade; Presenca: Presenca; Analise: Analise; Turma: Turma; HorarioTurma: HorarioTurma; AlunoTurma: AlunoTurma; Aula: Aula; AulaAlunoPrevisto: AulaAlunoPrevisto; PresencaAula: PresencaAula; Usuario: Usuario; Sessao: Sessao; CheckinAula: CheckinAula; PlanoAluno: PlanoAluno; LiberacaoAula: LiberacaoAula };
 export type Table = keyof Tables;
+export type NovaMatricula = {aluno: Aluno; mensalidade?: Mensalidade};
 type AlteracaoMensalidade = { tipo: 'criar'; registro: Mensalidade }
   | { tipo: 'editar'; id: string; dados: MensalidadeInput }
   | { tipo: 'pagar'; id: string; dados: { dataPagamento: string } };
@@ -59,6 +60,7 @@ export interface Repository {
   saveRegraGraduacao(faixaId:string,body:unknown,timestamp:string):Promise<RegraGraduacao>;
   saveEvolucaoGraduacao(alunoId:string,autorId:string,input:EntradaEvolucao,timestamp:string):Promise<void>;
   saveCadastroAluno(aluno: Aluno, create: boolean): Promise<Aluno>;
+  saveNovosAlunos(registros: NovaMatricula[]): Promise<Aluno[]>;
   salvarMensalidade(alteracao: AlteracaoMensalidade): Promise<Mensalidade>;
   savePerfilAluno(usuarioId: string, sessaoId: string, input: PerfilBasicoAluno, senhaHashVerificada?: string): Promise<Aluno>;
   responderComunicado(id: string, usuarioId: string, resposta: NonNullable<ComunicadoAluno['resposta']>, timestamp: string): Promise<ComunicadoAluno>;
@@ -82,7 +84,7 @@ export interface Repository {
   cancelCheckin(aulaId: string, alunoId: string, checkinId: string, ator: Pick<UsuarioView, 'id'|'perfil'>): Promise<void>;
   removeCheckin(aulaId: string, alunoId: string, timestamp: string): Promise<void>;
   saveSaldoMensalAluno(alunoId: string, limiteMensal: number | null): Promise<ReturnType<typeof saldoMensal>>;
-  savePreferenciasAcademia(exibirControlePlanos:boolean,usuarioId:string,timestamp:string):Promise<PreferenciasAcademia>;
+  savePreferenciasAcademia(exibirControlePlanos:boolean,usuarioId:string,timestamp:string,mensagemAniversario?:string|null):Promise<PreferenciasAcademia>;
   saveConfiguracaoAdicionais(input: CondicoesAulaAdicional, usuarioId: string, timestamp: string): Promise<ConfiguracaoAcademia>;
   confirmarAulaAdicional(alunoId: string, aulaId: string, aceite: AceiteAulaAdicional, timestamp: string, ator?: Pick<UsuarioView, 'id'|'perfil'>): Promise<DebitoAula>;
   baixarDebito(id: string, usuarioId: string, dataPagamento: string): Promise<DebitoAula>;
@@ -100,7 +102,7 @@ const columns: Record<Table, string[]> = {
   FotoPerfil:['id','alunoId','usuarioId','imagem','atualizadoEm'],
   LoteComunicado:['id','tipo','titulo','mensagem','autorId','criadoEm','pendencias'],
   EntregaComunicado:['id','loteId','comunicadoId','nome'],
-  PreferenciasAcademia:['id','exibirControlePlanos','atualizadoEm','atualizadoPorId'],
+  PreferenciasAcademia:['id','exibirControlePlanos','mensagemAniversario','atualizadoEm','atualizadoPorId'],
   RegraGraduacao:['id','faixaId','idadeMinima','idadeMaxima','aulasPorGrau','mesesPorGrau','grausParaFaixa','mesesMinimosFaixa','proximaFaixaId','atualizadoEm'],
   EstadoGraduacao:['id','alunoId','faixaId','dataInicioFaixa','aulasAnteriores','marcoAulas','versao','atualizadoEm'],
   EventoGraduacao:['id','alunoId','tipo','faixaAnterior','faixaNova','faixaAnteriorId','faixaNovaId','grauAnterior','grauNovo','aulasConsideradas','motivo','autorId','versaoEstado','regraSnapshot','criadoEm'],
@@ -592,8 +594,12 @@ export class SqliteRepository implements Repository {
     try { const saldo = this.sincronizarSaldoMensal(alunoId, limiteMensal); this.db.exec('COMMIT'); return saldo; }
     catch (error) { this.db.exec('ROLLBACK'); throw error; }
   }
-  async savePreferenciasAcademia(exibirControlePlanos:boolean,usuarioId:string,timestamp:string){
-    this.db.prepare('INSERT INTO PreferenciasAcademia(id,exibirControlePlanos,atualizadoEm,atualizadoPorId) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET exibirControlePlanos=excluded.exibirControlePlanos,atualizadoEm=excluded.atualizadoEm,atualizadoPorId=excluded.atualizadoPorId').run('principal',Number(exibirControlePlanos),timestamp,usuarioId);
+  async savePreferenciasAcademia(exibirControlePlanos:boolean,usuarioId:string,timestamp:string,mensagemAniversario?:string|null){
+    this.db.prepare(`INSERT INTO PreferenciasAcademia(id,exibirControlePlanos,mensagemAniversario,atualizadoEm,atualizadoPorId) VALUES(?,?,?,?,?)
+      ON CONFLICT(id) DO UPDATE SET exibirControlePlanos=excluded.exibirControlePlanos,
+      mensagemAniversario=CASE WHEN ? THEN excluded.mensagemAniversario ELSE PreferenciasAcademia.mensagemAniversario END,
+      atualizadoEm=excluded.atualizadoEm,atualizadoPorId=excluded.atualizadoPorId`)
+      .run('principal',Number(exibirControlePlanos),mensagemAniversario??null,timestamp,usuarioId,Number(mensagemAniversario!==undefined));
     return (await this.get('PreferenciasAcademia','principal'))!;
   }
   async saveConfiguracaoAdicionais(input: CondicoesAulaAdicional, usuarioId: string, timestamp: string) {
@@ -664,6 +670,7 @@ export class SqliteRepository implements Repository {
       for(const id of plano.revogarSessoes)this.db.prepare('DELETE FROM Sessao WHERE usuarioId=?').run(id);
       const evento = planejarEventoMatricula(aluno, plano.aluno, acao.timestamp);
       if (evento) this.insertRow('EventoMatricula', evento);
+      if (acao.mensalidadeInicial) this.insertRow('Mensalidade', acao.mensalidadeInicial);
       this.db.exec('COMMIT');return {aluno:plano.aluno,usuarioId:plano.usuarioId};
     }catch(error){this.db.exec('ROLLBACK');throw error;}
   }
@@ -752,6 +759,27 @@ export class SqliteRepository implements Repository {
       if (evento) this.insertRow('EventoMatricula', evento);
       this.db.exec('COMMIT');return this.decode('Aluno',row);
     }catch(error){this.db.exec('ROLLBACK');throw error;}
+  }
+  async saveNovosAlunos(registros: NovaMatricula[]) {
+    this.db.exec('BEGIN IMMEDIATE');
+    try {
+      const faixas = this.db.prepare('SELECT * FROM FaixaGraduacao').all() as unknown as FaixaGraduacao[];
+      const graus = this.db.prepare('SELECT * FROM GrauFaixa').all() as unknown as GrauFaixa[];
+      const categorias = this.db.prepare('SELECT * FROM CategoriaGraduacao').all() as unknown as CategoriaGraduacao[];
+      const alunos = registros.map(({aluno,mensalidade}) => {
+        const row={...aluno,...graduacaoValida(aluno,faixas,graus,null,categorias)};
+        this.insertRow('Aluno',row);
+        const evento = planejarEventoMatricula(undefined,row,row.criadoEm);
+        if (evento) this.insertRow('EventoMatricula',evento);
+        if (mensalidade) this.insertRow('Mensalidade',mensalidade);
+        return this.decode('Aluno',row);
+      });
+      this.db.exec('COMMIT');
+      return alunos;
+    } catch (error) {
+      this.db.exec('ROLLBACK');
+      throw error;
+    }
   }
   async resumoMatriculas(ano: number, hoje: string) {
     this.db.exec('BEGIN');
@@ -1135,8 +1163,8 @@ export class PrismaRepository implements Repository {
   async saveSaldoMensalAluno(alunoId: string, limiteMensal: number | null) {
     return this.client.$transaction(client => sincronizarSaldoPrisma(client, alunoId, limiteMensal));
   }
-  async savePreferenciasAcademia(exibirControlePlanos:boolean,usuarioId:string,timestamp:string){
-    const data={exibirControlePlanos,atualizadoEm:timestamp,atualizadoPorId:usuarioId};
+  async savePreferenciasAcademia(exibirControlePlanos:boolean,usuarioId:string,timestamp:string,mensagemAniversario?:string|null){
+    const data={exibirControlePlanos,atualizadoEm:timestamp,atualizadoPorId:usuarioId,...(mensagemAniversario===undefined?{}:{mensagemAniversario})};
     return this.client.preferenciasAcademia.upsert({where:{id:'principal'},create:{id:'principal',...data},update:data});
   }
   async saveConfiguracaoAdicionais(input: CondicoesAulaAdicional, usuarioId: string, timestamp: string) {
@@ -1199,6 +1227,7 @@ export class PrismaRepository implements Repository {
       if(plano.revogarSessoes.length)await client.sessao.deleteMany({where:{usuarioId:{in:plano.revogarSessoes}}});
       const evento = planejarEventoMatricula(aluno, plano.aluno, acao.timestamp);
       if (evento) await client.eventoMatricula.create({ data: evento });
+      if (acao.mensalidadeInicial) await client.mensalidade.create({data:acao.mensalidadeInicial});
       return {aluno:plano.aluno,usuarioId:plano.usuarioId};
     });
   }
@@ -1281,6 +1310,22 @@ export class PrismaRepository implements Repository {
       return salvo;
     });
   }
+  async saveNovosAlunos(registros: NovaMatricula[]) {
+    return this.client.$transaction(async client => {
+      const [faixas,graus,categorias] = await Promise.all([client.faixaGraduacao.findMany(),client.grauFaixa.findMany(),client.categoriaGraduacao.findMany()]);
+      const novos = registros.map(({aluno}) => ({...aluno,...graduacaoValida(aluno,faixas as FaixaGraduacao[],graus as GrauFaixa[],null,categorias as CategoriaGraduacao[])}));
+      const salvos = await client.aluno.createManyAndReturn({data:novos});
+      const eventos = salvos.flatMap(row => {
+        const evento=planejarEventoMatricula(undefined,row as Aluno,row.criadoEm);
+        return evento ? [evento] : [];
+      });
+      const mensalidades = registros.flatMap(({mensalidade}) => mensalidade ? [mensalidade] : []);
+      if (eventos.length) await client.eventoMatricula.createMany({data:eventos});
+      if (mensalidades.length) await client.mensalidade.createMany({data:mensalidades});
+      return salvos.map(row => limparSaldoNulo(row as Aluno));
+    });
+  }
+
   async resumoMatriculas(ano: number, hoje: string) {
     return this.client.$transaction(async client => {
       const [alunos, eventos] = await Promise.all([

@@ -5,7 +5,9 @@ export function aniversariantesDoDia(alunos: readonly Aluno[], dia: string): Alu
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 }
 
-export function mensagemAniversario(nome: string): string {
+export const mensagemAniversarioPadrao = 'Parabéns pelo seu aniversário, {nome}! Que este novo ciclo traga saúde, alegria e muitas conquistas dentro e fora do tatame. Oss!';
+
+export function mensagemAniversario(nome: string, modelo?: string | null): string {
   const primeiroNome = nome.trim().split(/\s+/)[0] || 'aluno';
-  return `Parabéns pelo seu aniversário, ${primeiroNome}! Que este novo ciclo traga saúde, alegria e muitas conquistas dentro e fora do tatame. Oss!`;
+  return (modelo?.trim() || mensagemAniversarioPadrao).replaceAll('{nome}', () => primeiroNome);
 }

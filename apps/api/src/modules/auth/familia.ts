@@ -2,7 +2,7 @@ import { graduacaoValida } from '../graduacoes/rules.js';
 import type { FaixaGraduacao,GrauFaixa,CategoriaGraduacao } from '@tatame/shared';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
-import type { Aluno, ResponsavelAluno, UsuarioView } from '@tatame/shared';
+import type { Aluno, Mensalidade, ResponsavelAluno, UsuarioView } from '@tatame/shared';
 import type { Usuario } from './models.js';
 import type { Table, Tables } from '../../repository.js';
 import { today } from '../../domain.js';
@@ -27,7 +27,7 @@ export const transferenciaSchema = z.object({
   telefone: responsavelSchema.shape.telefone, maioridade: z.boolean(), manterContato: z.boolean(),
 }).strict();
 export type AcaoFamiliar = {
-  alunoId: string; autorId: string; timestamp: string; novoAluno?: Aluno;
+  alunoId: string; autorId: string; timestamp: string; novoAluno?: Aluno; mensalidadeInicial?: Mensalidade;
 } & ({ tipo: 'vincular'; input: z.infer<typeof vinculoSchema> }
   | { tipo: 'transferir'; input: z.infer<typeof transferenciaSchema>; conviteHash: string; expiraEm: string }
   | { tipo: 'convidar'; conviteHash: string; expiraEm: string });

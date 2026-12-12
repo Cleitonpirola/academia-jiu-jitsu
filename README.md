@@ -1,5 +1,7 @@
 # Tatame — Academia de Jiu-Jitsu
 
+**Gestão de alunos e interface — 11/12/2026.** A gestão oferece cadastro em lote pela planilha, primeira mensalidade opcional no cadastro e mensagem de aniversário editável. Os valores são digitados com vírgula, os filtros de período ficam nas telas e as configurações ficam no menu da foto.
+
 **Carrossel com arraste — 11/12/2026.** Os cartões acompanham o gesto e avançam um dia ao soltar. Abrir e recolher próximas aulas mantém a faixa de datas onde estava.
 
 **Atualização no mesmo endereço — 11/12/2026.** Recarregar busca a página da versão publicada. Se uma nova versão sair enquanto o Tatame estiver aberto, a tela oferece **Atualizar Tatame** para aplicar a mudança quando você quiser.

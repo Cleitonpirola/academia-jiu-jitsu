@@ -1,6 +1,7 @@
+import {RefreshButton} from './RefreshButton';
 import { useCallback, useContext, useEffect, useRef, useState, type FormEvent } from 'react';
 import { intervaloIdades, type Aluno, type MetaGraduacao, type ProgressoGraduacao } from '@tatame/shared';
-import { Award, Bell, RefreshCw } from 'lucide-react';
+import { Award, Bell } from 'lucide-react';
 import { Belt, Button, Field, FormError, Modal } from '../components';
 import { api, dateLabel, today } from '../lib';
 import { SeletorGraduacao } from './SeletorGraduacao';
@@ -55,7 +56,7 @@ export function GraduacaoAluno({alunoId,apiBase='/portal',onUpdated,modo='ficha'
       <Button variant="secondary" disabled={!data||busy} onClick={openAjuste}>Alterar faixa ou grau</Button>
     </div>
     {loading&&!data&&<p className="helper">Carregando graduação…</p>}
-    {!data&&!loading&&erroConsulta&&<Button variant="ghost" onClick={()=>void load()}>Recarregar graduação</Button>}
+    {!data&&!loading&&erroConsulta&&<RefreshButton variant="ghost" onRefresh={load}>Recarregar graduação</RefreshButton>}
     {!ajuste&&<FormError message={error||erroConsulta}/>}
     {notice&&<p className="helper" role="status">{notice}</p>}
     {modalAjuste}
@@ -91,7 +92,7 @@ export function GraduacaoAluno({alunoId,apiBase='/portal',onUpdated,modo='ficha'
   </>;
   const grausRecebidos=data?.historico.filter(e=>e.tipo==='grau')??[];
   const pronto=Boolean(data?.metaGrau?.apto||data?.metaFaixa?.apto);
-  return <section className="card portal-panel graduacao-aluno"><div className="portal-section-heading"><div><h2><Award size={18}/> {admin?'Evolução da graduação':'Minha trajetória'}</h2><p className="helper">Contagem por presenças confirmadas pelo professor, sem promoção automática.</p></div><Button variant="ghost" disabled={busy||loading} onClick={()=>void load()}><RefreshCw size={14}/>Atualizar</Button></div><FormError message={error||erroConsulta}/>{notice&&<p className="portal-notice" role="status">{notice}</p>}
+  return <section className="card portal-panel graduacao-aluno"><div className="portal-section-heading"><div><h2><Award size={18}/> {admin?'Evolução da graduação':'Minha trajetória'}</h2><p className="helper">Contagem por presenças confirmadas pelo professor, sem promoção automática.</p></div><RefreshButton variant="ghost" disabled={busy||loading} onRefresh={load}>Atualizar</RefreshButton></div><FormError message={error||erroConsulta}/>{notice&&<p className="portal-notice" role="status">{notice}</p>}
     {!data?<p className="helper">{loading?'Carregando evolução…':'Não foi possível carregar a evolução.'}</p>:<><div className="graduacao-resumo"><Belt value={data.faixa}/><strong>{data.grauAtual===null?'Grau ainda não informado':`${data.grauAtual} grau(s)`}</strong><span>{data.estado?`Nesta faixa desde ${dateLabel(data.estado.dataInicioFaixa)}`:'Data de início na faixa ainda não informada'}</span></div>
     {!data.estado&&<p className="portal-notice">{admin?'Defina o ponto de partida com a data real de início na faixa. Cadastros antigos não foram preenchidos automaticamente.':'O professor precisa informar o ponto de partida da sua graduação para liberar o acompanhamento.'}</p>}
     {!data.regra&&<p className="helper aula-form-note">Não há regra de evolução aplicável à faixa e à idade atual do aluno. A academia pode conferir a configuração.</p>}

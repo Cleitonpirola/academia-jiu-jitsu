@@ -1,3 +1,4 @@
+import {RefreshButton} from './RefreshButton';
 import { useCallback, useEffect, useState } from 'react';
 import type { DebitoAula } from '@tatame/shared';
 import { Badge, Button, Empty, Field, FormError } from '../components';
@@ -19,5 +20,5 @@ export function DebitosAluno({apiBase='/portal'}:{apiBase?:string}) {
   const [rows,setRows]=useState<DebitoAula[]|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(false);
   const load=useCallback(async()=>{setLoading(true);try{setRows(await api<DebitoAula[]>(apiBase+'/debitos'));setError('');}catch(error){setError((error as Error).message);}finally{setLoading(false);}},[apiBase]);
   useEffect(()=>{void load();const refresh=()=>{if(!document.hidden)void load();};const timer=window.setInterval(refresh,30000);window.addEventListener('focus',refresh);return()=>{clearInterval(timer);window.removeEventListener('focus',refresh);};},[load]);
-  return <section className="portal-panel"><div className="portal-section-heading"><div><h2>Meus débitos</h2><p className="helper">Consulte o professor para pagar e registrar a baixa. Pagamento online ainda não está disponível.</p></div><Button variant="secondary" disabled={loading} onClick={()=>void load()}>Atualizar débitos</Button></div><FormError message={error}/>{rows?<ListaDebitos itens={rows}/>:<p>{loading?'Consultando débitos…':'Não foi possível consultar os débitos.'}</p>}</section>;
+  return <section className="portal-panel"><div className="portal-section-heading"><div><h2>Meus débitos</h2><p className="helper">Consulte o professor para pagar e registrar a baixa. Pagamento online ainda não está disponível.</p></div><RefreshButton variant="secondary" disabled={loading} onRefresh={load}>Atualizar débitos</RefreshButton></div><FormError message={error}/>{rows?<ListaDebitos itens={rows}/>:<p>{loading?'Consultando débitos…':'Não foi possível consultar os débitos.'}</p>}</section>;
 }

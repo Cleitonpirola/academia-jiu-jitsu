@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Revisão das melhorias de gestão — 12/12/2026
+
+No navegador, clicar em Revisar alunos chegava a confirmar o lote no mesmo clique. O formulário agora trata cada envio como uma etapa e só grava após a confirmação final. O novo teste manual verificou a revisão separada da gravação, a isenção de bolsista, a rejeição de ponto e sinal no valor e a preservação da altura de Técnicas da semana ao selecionar o menu.
+
 ## Status de check-in no cartão — 11/12/2026
 
 A prévia com uma aula fictícia confirmou o status visível na agenda e no histórico após a retirada da contagem.

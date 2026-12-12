@@ -6,8 +6,9 @@ import { ComunicadosPage } from './pages/ComunicadosPage';
 import { GraduacoesPage } from './pages/GraduacoesPage';
 import { GraduandosPage } from './pages/GraduandosPage';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Video, LayoutDashboard, Settings, Award, GraduationCap, Megaphone, Users, CreditCard, DollarSign, CalendarCheck, CalendarDays, Sparkles, Menu, X, RotateCw, CheckCircle2, ChevronRight } from 'lucide-react';
-import { MonthPicker, Button } from './components';
+import { Video, LayoutDashboard, Award, GraduationCap, Megaphone, Users, CreditCard, DollarSign, CalendarCheck, CalendarDays, Sparkles, Menu, X, CheckCircle2, ChevronRight } from 'lucide-react';
+import { MenuConta } from './components/MenuConta';
+import { RefreshButton } from './components/RefreshButton';
 import { api, today } from './lib';
 import { StoreContext } from './store';
 import { initialData, initialResourceStatus, startLoading, resourceLabels, type Resource } from './data';
@@ -21,7 +22,7 @@ import { TurmasPage } from './pages/TurmasPage';
 import { AulasPage } from './pages/AulasPage';
 import { DebitosPage } from './pages/DebitosPage';
 import type { UsuarioView } from '@tatame/shared';
-const navigation=[{id:'dashboard',label:'Visão geral',icon:LayoutDashboard},{id:'alunos',label:'Alunos',icon:Users},{id:'graduandos',label:'Graduandos',icon:GraduationCap},{id:'graduacoes',label:'Regras de graduação',icon:Award},{id:'aulas',label:'Treinos',icon:CalendarDays},{id:'tecnicas',label:'Técnicas da semana',icon:Video},{id:'mensalidades',label:'Mensalidades',icon:DollarSign},{id:'debitos',label:'Débitos',icon:CreditCard},{id:'comunicados',label:'Comunicados',icon:Megaphone},{id:'ranking',label:'Ranking',icon:Award},{id:'presencas',label:'Presenças',icon:CalendarCheck},{id:'inteligencia',label:'Inteligência',icon:Sparkles},{id:'configuracoes',label:'Configurações',icon:Settings}];
+const navigation=[{id:'dashboard',label:'Visão geral',icon:LayoutDashboard},{id:'alunos',label:'Alunos',icon:Users},{id:'graduandos',label:'Graduandos',icon:GraduationCap},{id:'graduacoes',label:'Regras de graduação',icon:Award},{id:'aulas',label:'Treinos',icon:CalendarDays},{id:'tecnicas',label:'Técnicas da semana',icon:Video},{id:'mensalidades',label:'Mensalidades',icon:DollarSign},{id:'debitos',label:'Débitos',icon:CreditCard},{id:'comunicados',label:'Comunicados',icon:Megaphone},{id:'ranking',label:'Ranking',icon:Award},{id:'presencas',label:'Presenças',icon:CalendarCheck},{id:'inteligencia',label:'Inteligência',icon:Sparkles}];
 const requiredResources: Record<string, Resource[]> = {
   dashboard: ['dashboard', 'alunos', 'mensalidades'], alunos: ['alunos'], graduandos: [],
   tecnicas: [], ranking: [], graduacoes: [], configuracoes: [], comunicados: ['alunos'], debitos: [], mensalidades: ['mensalidades', 'alunos'], presencas: ['alunos','aulas'], inteligencia: [], turmas: ['turmas', 'alunos'], aulas: ['aulas', 'turmas'],
@@ -88,27 +89,19 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
         <nav id="navegacao-principal" className={menuAberto ? 'is-open' : undefined} aria-label="Navegação principal">
           {navigation.map(({id,label,icon:Icon})=><button key={id} className={navigationPage===id?'nav-item active':'nav-item'} onClick={()=>goto(id)} aria-current={navigationPage===id?'page':undefined}>
             <Icon size={20}/><span>{label}</span>
-            {id==='inteligencia'?<span className="new-tag">IA</span>:navigationPage===id?<ChevronRight size={16}/>:null}
+            {id==='inteligencia'?<span className="new-tag">IA</span>:<ChevronRight size={12} className="nav-seta" aria-hidden="true"/>}
           </button>)}
         </nav>
       </aside>
       <div className="workspace">
         <header className="topbar">
-          <div className="breadcrumb">
-            <strong>{navigation.find(item => item.id === navigationPage)?.label}</strong>
-            {page === 'turmas' && <><ChevronRight size={14} aria-hidden="true"/><span>Treinos fixos da semana</span></>}
-          </div>
-          <div className="topbar-actions">
-            <Button variant="ghost" onClick={onLogout} aria-label={`Sair da conta de ${usuario.nome}`}>Sair</Button>
-            <span className={`env-badge ${data.health?'':'is-offline'}`}><i/>{data.health?(data.health.database==='supabase'?'Supabase conectado':'Banco local'):(resourceStatus.health.loading?'Conferindo conexão…':'Conexão indisponível')}</span>
-            {!['turmas','aulas','presencas','graduandos','graduacoes','comunicados','configuracoes','ranking','tecnicas'].includes(page)&&<MonthPicker value={month} onChange={setMonth}/>}
-          </div>
+          <MenuConta nome={usuario.nome} onSettings={()=>goto('configuracoes')} onLogout={onLogout}/>
         </header>
         <main>
           {data.health?.database==='sqlite'&&<div className="demo-label"><span className="demo-dot"/>Ambiente local para validação · dados iniciais fictícios · alterações salvas neste computador</div>}
-          {pageError&&<div className="connection-error" role="alert"><span>{pageError}</span><Button variant="secondary" onClick={()=>void reload()}><RotateCw size={15}/>Tentar novamente</Button></div>}
+          {pageError&&<div className="connection-error" role="alert"><span>{pageError}</span><RefreshButton variant="secondary" onRefresh={reload}>Tentar novamente</RefreshButton></div>}
           {!pageError&&pageLoading&&!pageHasData?<div className="loading-screen"><div className="spinner"/><h2>Preparando sua academia</h2><p>Carregando os dados desta área…</p></div>:pageError?null:<>
-            {page==='dashboard'&&<DashboardPage onNewStudent={()=>setStudentForm(true)} onPayments={()=>goto('mensalidades')} onStudents={()=>goto('alunos')}/>}
+            {page==='dashboard'&&<DashboardPage onMonthChange={setMonth} onNewStudent={()=>setStudentForm(true)} onPayments={()=>goto('mensalidades')} onStudents={()=>goto('alunos')}/>}
             {page==='alunos'&&<StudentsPage onPayments={viewPayments}/>}
             {page==='graduandos'&&<GraduandosPage/>}
             {page==='graduacoes'&&<GraduacoesPage/>}
@@ -120,7 +113,7 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
             {page==='debitos'&&<DebitosPage/>}
             {page==='ranking'&&<RankingPage/>}{page==='tecnicas'&&<TecnicasPage/>}
             {page==='presencas'&&<AttendancePage onAgenda={()=>goto('aulas')}/>}
-            {page==='inteligencia'&&<IntelligencePage/>}
+            {page==='inteligencia'&&<IntelligencePage onMonthChange={setMonth}/>}
           </>}
           {partialUpdate && <footer className="app-footer">
             <span>Alguns dados estão indisponíveis <X size={13} aria-hidden="true"/></span>

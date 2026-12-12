@@ -1,3 +1,4 @@
+import {RefreshButton} from './RefreshButton';
 import {useCallback,useEffect,useRef,useState,type FormEvent} from 'react';
 import type {LoteComunicadoView} from '@tatame/shared';
 import {Button,Field,FormError} from '../components';
@@ -12,7 +13,7 @@ export function ComunicadoEquipe(){
  useEffect(()=>{void load();const timer=setInterval(()=>void load(),30000);return()=>clearInterval(timer);},[load]);
  const changed=()=>{envio.current=crypto.randomUUID();setNotice('');};
  const send=async(e:FormEvent)=>{e.preventDefault();setBusy(true);setError('');try{await api('/comunicados/lotes',{method:'POST',body:JSON.stringify({id:envio.current,tipo:'aviso',titulo,mensagem})});setTitulo('');setMensagem('');envio.current=crypto.randomUUID();setNotice('Comunicado enviado. Acompanhe as confirmações abaixo.');await load();}catch(e){setError((e as Error).message);}finally{setBusy(false);}};
- return <section className="card portal-panel"><div className="portal-section-heading"><h2>Todos da equipe</h2><Button variant="ghost" onClick={()=>void load()}>Atualizar confirmações</Button></div><p className="helper">Uma mensagem para todos os alunos ativos. Quando o acesso principal for do responsável, ele receberá pelo aluno.</p><FormError message={error}/>{notice&&<p className="portal-notice" role="status">{notice}</p>}
+ return <section className="card portal-panel"><div className="portal-section-heading"><h2>Todos da equipe</h2><RefreshButton variant="ghost" onRefresh={load}>Atualizar confirmações</RefreshButton></div><p className="helper">Uma mensagem para todos os alunos ativos. Quando o acesso principal for do responsável, ele receberá pelo aluno.</p><FormError message={error}/>{notice&&<p className="portal-notice" role="status">{notice}</p>}
  {preview&&<p><strong>{preview.destinatarios.length}</strong> aluno(s) com acesso para receber.{preview.naoEnviados.length>0&&<span> {preview.naoEnviados.length} sem acesso preparado.</span>}</p>}
  {preview?.naoEnviados.length? <details><summary>Cadastros que precisam de atenção</summary>{preview.naoEnviados.map((p,i)=><p key={i}>{p.nome} · {p.motivo}</p>)}</details>:null}
  <form onSubmit={send}><fieldset disabled={busy} className="turma-form-fields"><div className="form-grid"><Field full label="Título"><input required minLength={2} maxLength={120} value={titulo} onChange={e=>{setTitulo(e.target.value);changed();}}/></Field><Field full label="Mensagem"><textarea required minLength={2} maxLength={3000} rows={4} value={mensagem} onChange={e=>{setMensagem(e.target.value);changed();}}/></Field></div><Button disabled={!preview?.destinatarios.length} type="submit">{busy?'Enviando…':'Enviar para toda a equipe'}</Button></fieldset></form>

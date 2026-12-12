@@ -1,5 +1,11 @@
 # Processo
 
+## Cadastro, valores em reais e cabeçalho da gestão — 11/12/2026
+
+Padronizados os campos de reais, o retorno visual dos botões de atualização e a navegação da gestão. Cadastro em lote aceita linhas de planilha com revisão prévia. A primeira mensalidade é opcional, pede valor e vencimento e dispensa bolsistas. Configurações permite editar a mensagem de aniversário.
+
+Em 12/12/2026, o teste no navegador confirmou a gravação somente após a confirmação da revisão, uma cobrança de R$ 300,00 apenas para a aluna pagante, o formato do campo em reais e o estado de atualização em Débitos. A mensagem personalizada apareceu na gestão e na área do aluno de teste.
+
 ## Status de check-in no cartão — 11/12/2026
 
 A contagem de check-ins pendentes saiu do fim da agenda. Cada cartão exibe a situação da aula e **Meus treinos** mantém os registros por aula.

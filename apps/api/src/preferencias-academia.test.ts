@@ -9,6 +9,17 @@ import {migrateSqlite,sqliteMigrations} from './database/sqlite/migrate.js';
 import {tokenHash} from './modules/auth/password.js';
 import {today} from './domain.js';
 
+it('guarda a mensagem de aniversário e mantém a compatibilidade com preferências antigas',async t=>{
+ const repo=new SqliteRepository(':memory:');
+ t.after(()=>repo.close());
+ const api=request(createApp(repo));
+ await api.put('/api/configuracoes/academia').send({exibirControlePlanos:true,mensagemAniversario:'Feliz aniversário, {nome}!'}).expect(200);
+ await api.put('/api/configuracoes/academia').send({exibirControlePlanos:false}).expect(200);
+ assert.equal((await api.get('/api/configuracoes/academia').expect(200)).body.mensagemAniversario,'Feliz aniversário, {nome}!');
+ await api.put('/api/configuracoes/academia').send({exibirControlePlanos:false,mensagemAniversario:'a'.repeat(401)}).expect(400);
+ assert.equal((await api.put('/api/configuracoes/academia').send({exibirControlePlanos:false,mensagemAniversario:null}).expect(200)).body.mensagemAniversario,null);
+});
+
 it('preferência começa oculta e alternar não altera planos, saldos, débitos ou check-ins existentes',async()=>{
  const repo=new SqliteRepository(':memory:');try{
   const app=createApp(repo),now=new Date().toISOString();

@@ -1,5 +1,9 @@
 # Arquitetura — Academia de Jiu-Jitsu
 
+## Cadastro em lote e preferências da academia — 11/12/2026
+
+`POST /api/alunos/lote` valida até 100 cadastros antes da gravação. O repositório grava o lote e as primeiras mensalidades na mesma transação em SQLite e PostgreSQL. A cobrança inicial também é opcional no cadastro individual, usa a competência do vencimento e é omitida para bolsistas. A preferência `mensagemAniversario` é texto opcional em `PreferenciasAcademia`, com o modelo padrão quando estiver vazia. O portal recebe a mensagem personalizada no dia do aniversário.
+
 ## Atualização da interface na VPS — 11/12/2026
 
 O Express serve o `index.html` com `Cache-Control: no-store` na entrada e nas rotas da interface. A página aberta compara os nomes dos arquivos JavaScript e CSS gerados pelo Vite com o HTML publicado. A consulta usa o mesmo domínio e ignora o cache. A troca ocorre quando a pessoa aciona o botão de atualização ou recarrega a página.

@@ -19,8 +19,8 @@ import { existsSync } from 'node:fs';
 import { servirFrontend } from './frontend.js';
 import { z, ZodError } from 'zod';
 import OpenAI from 'openai';
-import type { Repository, Table } from './repository.js';
-import { alunoSchema, mensalidadeSchema, mensalidadePausada, paymentSchema, presencaSchema, monthSchema, statusOf, dashboard, currentMonth } from './domain.js';
+import type { NovaMatricula, Repository, Table } from './repository.js';
+import { alunoSchema, mensalidadeSchema, primeiraMensalidadeSchema, validarMensalidade, mensalidadePausada, paymentSchema, presencaSchema, monthSchema, statusOf, dashboard, currentMonth } from './domain.js';
 import { HttpError } from './http-error.js';
 import {configurarArquivos,type Arquivos} from './modules/arquivos/storage.js';
 import {arquivosRouter} from './modules/arquivos/routes.js';
@@ -42,8 +42,12 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
   app.locals.videosDrive = options.videosDrive ?? configurarVideosDrive(process.env);
   app.locals.bibliotecaVideos = options.bibliotecaVideos ?? configurarBibliotecaVideos(arquivos, app.locals.videosDrive);
   app.disable('x-powered-by'); app.use(helmet());
-  const jsonNormal=express.json({limit:'32kb'}),jsonFoto=express.json({limit:'200kb'});
-  app.use((req,res,next)=>(/^\/api\/(perfil\/foto|portal\/foto|responsavel\/[^/]+\/portal\/foto)$/.test(req.path)?jsonFoto:jsonNormal)(req,res,next));
+  const jsonNormal=express.json({limit:'32kb'}),jsonFoto=express.json({limit:'200kb'}),jsonLote=express.json({limit:'128kb'});
+  app.use((req,res,next)=>{
+    if (/^\/api\/alunos\/lote\/?$/i.test(req.path)) return jsonLote(req,res,next);
+    const parser=/^\/api\/(perfil\/foto|portal\/foto|responsavel\/[^/]+\/portal\/foto)$/.test(req.path)?jsonFoto:jsonNormal;
+    return parser(req,res,next);
+  });
   const auth = authModule(repo, { localAdmin: options.localAdmin, emailRecuperacao: options.emailRecuperacao });
   app.use('/api', protectWrites, auth.identify);
   app.use('/api/auth', auth.router);
@@ -58,10 +62,10 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
   app.use('/api/armazenamento',arquivosRouter(arquivos));
   app.use('/api/tecnicas',tecnicasAdminRouter(repo));
   app.use('/api/comunicados',comunicadosEquipeRouter(repo));
-  app.get('/api/configuracoes/academia',async(_req,res)=>res.json(await repo.get('PreferenciasAcademia','principal')??{exibirControlePlanos:false}));
+  app.get('/api/configuracoes/academia',async(_req,res)=>res.json(await repo.get('PreferenciasAcademia','principal')??{exibirControlePlanos:false,mensagemAniversario:null}));
   app.put('/api/configuracoes/academia',async(req,res)=>{
-    const {exibirControlePlanos}=z.object({exibirControlePlanos:z.boolean()}).strict().parse(req.body);
-    res.json(await repo.savePreferenciasAcademia(exibirControlePlanos,usuarioAtual(res).id,new Date().toISOString()));
+    const {exibirControlePlanos,mensagemAniversario}=z.object({exibirControlePlanos:z.boolean(),mensagemAniversario:z.string().trim().min(1).max(400).nullable().optional()}).strict().parse(req.body);
+    res.json(await repo.savePreferenciasAcademia(exibirControlePlanos,usuarioAtual(res).id,new Date().toISOString(),mensagemAniversario));
   });
   app.use('/api/alunos', familiaAdminRouter(repo));
   app.use('/api/alunos/:alunoId/graduacao',evolucaoRouter(repo));
@@ -84,17 +88,41 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
     res.json(rows.sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR')));
   });
   app.get('/api/alunos/:id',async(req,res)=>res.json(await find('Aluno',req.params.id)));
+  const faixaInicial = async () => (await repo.list('FaixaGraduacao')).filter(f=>f.situacao==='ativo')
+    .sort((a,b)=>Number(b.nome==='Branca')-Number(a.nome==='Branca')||ordemFaixa(a.nome)-ordemFaixa(b.nome))[0]?.nome;
+  function novaMatricula(input: z.infer<typeof alunoSchema>, opcao?: z.infer<typeof primeiraMensalidadeSchema>): NovaMatricula {
+    const id=randomUUID(), criadoEm=new Date().toISOString();
+    const aluno={...input,email:input.email||'sem-email-'+id+'@cadastro.invalid',id,criadoEm};
+    if (!opcao || aluno.bolsista) return {aluno};
+    const competencia=opcao.dataVencimento.slice(0,7);
+    validarMensalidade(aluno,competencia);
+    return {aluno,mensalidade:{...opcao,competencia,id:randomUUID(),alunoId:id,criadoEm,dataPagamento:null}};
+  }
   app.post('/api/alunos',async(req,res)=>{
-    const {responsavel,...dados}=req.body??{};
-    const padrao=(await repo.list('FaixaGraduacao')).filter(f=>f.situacao==='ativo').sort((a,b)=>Number(b.nome==='Branca')-Number(a.nome==='Branca')||ordemFaixa(a.nome)-ordemFaixa(b.nome))[0];
-    const parsed=alunoSchema.parse({faixa:padrao?.nome,...dados}),id=randomUUID();
-    const input={...parsed,...graduacaoValida(parsed,await repo.list('FaixaGraduacao'),await repo.list('GrauFaixa'),null,await repo.list('CategoriaGraduacao'))};
-    const aluno={...input,email:input.email||'sem-email-'+id+'@cadastro.invalid',id,criadoEm:new Date().toISOString()};
+    const {responsavel,primeiraMensalidade,...dados}=req.body??{};
+    const input=alunoSchema.parse({faixa:await faixaInicial(),...dados});
+    const {aluno,mensalidade}=novaMatricula(input,primeiraMensalidadeSchema.optional().parse(primeiraMensalidade));
     if(responsavel!==undefined||input.possuiCelular===false){
       const familia=vinculoSchema.parse({possuiCelular:input.possuiCelular!==false,responsavel});
-      const result=await repo.saveFamilia({tipo:'vincular',alunoId:id,autorId:usuarioAtual(res).id,timestamp:aluno.criadoEm,novoAluno:aluno,input:familia});
+      const graduacao=graduacaoValida(input,await repo.list('FaixaGraduacao'),await repo.list('GrauFaixa'),null,await repo.list('CategoriaGraduacao'));
+      const result=await repo.saveFamilia({tipo:'vincular',alunoId:aluno.id,autorId:usuarioAtual(res).id,timestamp:aluno.criadoEm,novoAluno:{...aluno,...graduacao},mensalidadeInicial:mensalidade,input:familia});
       res.status(201).json(result.aluno);
-    }else res.status(201).json(await repo.saveCadastroAluno(aluno,true));
+    }else res.status(201).json((await repo.saveNovosAlunos([{aluno,mensalidade}]))[0]);
+  });
+  app.post('/api/alunos/lote',async(req,res)=>{
+    const lote=z.object({alunos:z.array(z.record(z.string(),z.unknown())).min(1).max(100),primeiraMensalidade:primeiraMensalidadeSchema.optional()}).strict().parse(req.body);
+    const faixa=await faixaInicial();
+    const emails=new Set((await repo.list('Aluno')).map(aluno=>aluno.email.toLowerCase()));
+    const registros=lote.alunos.map((dados,indice)=>{
+      const resultado=alunoSchema.safeParse({faixa,...dados,situacao:'ativo',possuiCelular:true});
+      if (!resultado.success) throw new HttpError(400,`Aluno ${indice+1}. ${resultado.error.issues.map(item=>item.message).join(' ')}`);
+      const input=resultado.data;
+      if (emails.has(input.email)) throw new HttpError(409,`Aluno ${indice+1}. O e-mail ${input.email} já está cadastrado ou se repete no lote.`);
+      emails.add(input.email);
+      return novaMatricula(input,lote.primeiraMensalidade);
+    });
+    const alunos=await repo.saveNovosAlunos(registros);
+    res.status(201).json({alunos:alunos.length,mensalidades:registros.filter(registro=>registro.mensalidade).length});
   });
   app.put('/api/alunos/:id',async(req,res)=>{
     const aluno=await repo.get('Aluno',z.string().uuid().parse(req.params.id));if(!aluno)throw new HttpError(404,'Aluno não encontrado.');

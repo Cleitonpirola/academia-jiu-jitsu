@@ -1,3 +1,4 @@
+import {RefreshButton} from './RefreshButton';
 import { useState } from 'react';
 import { Button, Empty, Field, FormError } from '../components';
 import { api } from '../lib';
@@ -17,7 +18,7 @@ export function Comunicados({base,admin=false,somenteConsulta=false,caixa}:{base
   const [form,setForm]=useState({destino:'principal',titulo:'',mensagem:''});
   const enviar=async()=>{setEnviando(true);setError('');try{await api(base+'/comunicados',{method:'POST',body:JSON.stringify({...form,tipo:'aviso'})});setForm(v=>({...v,titulo:'',mensagem:''}));await comunicados.load();}catch(e){setError((e as Error).message);}finally{setEnviando(false);}};
   const conteudo = <section className={somenteConsulta?'comunicados-conteudo':'student-access'}>
-    <div className="portal-section-heading">{!somenteConsulta && <h3>Comunicados</h3>}<Button variant="ghost" disabled={busy} onClick={()=>void comunicados.load()}>Atualizar comunicados</Button></div>
+    <div className="portal-section-heading">{!somenteConsulta && <h3>Comunicados</h3>}<RefreshButton variant="ghost" disabled={busy} onRefresh={comunicados.load}>Atualizar comunicados</RefreshButton></div>
     <p className="helper">{admin?'Leitura confirmada significa que a conta destinatária marcou Estou ciente. Sem confirmação não significa que a pessoa não abriu o recado.':'Histórico de recados enviados e confirmados. Os recados continuam aqui depois da confirmação de leitura.'}</p>
     {admin && !somenteConsulta && comunicados.loaded && <p className="helper">{resumo}</p>}
     <FormError message={error || comunicados.error}/>

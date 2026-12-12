@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## 11/12/2026 — melhorias nos cadastros e na navegação da gestão
+
+Foram pedidas melhorias no preenchimento de valores, cadastro de alunos em lote, primeira mensalidade, largura da seta no menu, indicação de atualização, menu de conta com foto, posição dos filtros, remoção do título repetido e personalização da mensagem de aniversário.
+
 ## 11/12/2026 — retirar a contagem de check-ins pendentes
 
 O proprietário perguntou se a contagem era necessária quando o cartão de check-in já informava a situação.

@@ -1,7 +1,7 @@
 import {createContext,useCallback,useContext,useEffect,useState,type ReactNode} from 'react';
 import type {PreferenciasAcademia} from '@tatame/shared';
 import {api} from './lib';
-type Preferencia=Pick<PreferenciasAcademia,'exibirControlePlanos'>;
+type Preferencia=Pick<PreferenciasAcademia,'exibirControlePlanos'|'mensagemAniversario'>;
 const Context=createContext<{preferencias:Preferencia|null;error:string;reload:()=>Promise<void>}|null>(null);
 export function PreferenciasAcademiaProvider({children}:{children:ReactNode}){
  const [preferencias,setPreferencias]=useState<Preferencia|null>(null),[error,setError]=useState('');

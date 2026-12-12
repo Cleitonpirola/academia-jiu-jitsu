@@ -1,3 +1,4 @@
+import {RefreshButton} from '../components/RefreshButton';
 import { ParticipantesTreino } from '../components/ParticipantesTreino';
 import {TecnicasAluno} from './TecnicasPage';
 import {RankingPage} from './RankingPage';
@@ -10,7 +11,7 @@ import { telefoneLabel } from '../telefone';
 import { Comunicados } from '../components/Comunicados';
 import { useComunicados } from '../use-comunicados';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { Bell, CalendarDays, CheckCircle2, Clock3, CreditCard, DollarSign, LogOut, Menu, RefreshCw, User, PartyPopper } from 'lucide-react';
+import { Bell, CalendarDays, CheckCircle2, Clock3, CreditCard, DollarSign, LogOut, Menu, User, PartyPopper } from 'lucide-react';
 import type { AulaAlunoView, RespostaPortalAluno } from '@tatame/shared';
 import { Badge, Belt, Button, Empty, FormError, Field, Modal, Person } from '../components';
 import { api, dateLabel, money, today } from '../lib';
@@ -153,7 +154,7 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
         <summary className="btn btn-secondary" aria-controls={menuId}><Menu size={18} aria-hidden="true"/><span className="portal-menu-label">Menu</span>{comunicadosPendentes.length > 0 && <span className="comunicados-contador" aria-label={`${comunicadosPendentes.length} comunicados aguardando confirmação`}>{comunicadosPendentes.length}</span>}</summary>
         <nav id={menuId} className="portal-nav portal-menu-nav" aria-label="Minha área">{nav.filter(item=>!bloqueio||item.id==='tecnicas'||item.id==='debitos'||item.id==='avisos'||(!responsavel&&item.id==='perfil')).map(({ id, label, icon: Icon }) => <button key={id} type="button" onClick={() => navegar(id)} aria-current={page === id ? 'page' : undefined} className={page === id ? 'active' : ''}><Icon size={18} aria-hidden="true"/>{label}{id==='avisos' && comunicadosPendentes.length > 0 && <span className="comunicados-contador" aria-label={`${comunicadosPendentes.length} aguardando confirmação`}>{comunicadosPendentes.length}</span>}</button>)}</nav>
       </details>}
-      <Button variant="ghost" className="portal-recarregar" disabled={loading} onClick={() => void load()} aria-label="Atualizar minha área"><RefreshCw size={17}/></Button><Button variant="secondary" onClick={onLogout}><LogOut size={16} aria-hidden="true"/><span className="portal-logout-label">Sair</span></Button></div></header>
+      <RefreshButton variant="ghost" className="portal-recarregar" disabled={loading} onRefresh={load} aria-label="Atualizar minha área"/><Button variant="secondary" onClick={onLogout}><LogOut size={16} aria-hidden="true"/><span className="portal-logout-label">Sair</span></Button></div></header>
     <main className="portal-main">
       {destaque && <section className="comunicados-destaque" aria-label="Comunicados aguardando confirmação">
         <Bell size={26} aria-hidden="true"/>
@@ -169,7 +170,7 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
         <Button variant="secondary" onClick={() => void caixaComunicados.load()}>Tentar novamente</Button>
       </div>}
       {!bloqueio && <section className="portal-welcome portal-welcome-compact"><h1>Oss{data ? `, ${data.aluno.nome.trim().split(/\s+/)[0]}` : ''}!</h1>{data && <Belt value={data.aluno.faixa} grauId={data.aluno.grauId}/>}</section>}
-      {data && data.aluno.dataNascimento.slice(5) === dia.slice(5) && <div className="portal-birthday"><PartyPopper size={28}/><div><strong>Hoje o tatame celebra você!</strong><p>{mensagemAniversario(data.aluno.nome)}</p></div></div>}
+      {data && data.aluno.dataNascimento.slice(5) === dia.slice(5) && <div className="portal-birthday"><PartyPopper size={28}/><div><strong>Hoje o tatame celebra você!</strong><p>{mensagemAniversario(data.aluno.nome, data.mensagemAniversario)}</p></div></div>}
       {data && <ResumoPlano uso={data.plano}/>}
       {data?.saldoMensal && <ResumoSaldoMensal saldo={data.saldoMensal} valorAdicionalCentavos={data.condicoesAdicionais?.valorAulaAdicionalCentavos}/>}
       {data?.debitoVencido&&<p className="portal-notice" role="alert">Você possui débito de aula adicional vencido. Regularize com a academia para fazer novos check-ins.</p>}<FormError message={error}/>{error && <Button variant="secondary" disabled={loading} onClick={() => void load()}>Tentar novamente</Button>}

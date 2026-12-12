@@ -36,6 +36,9 @@ export const mensalidadeSchema = z.object({
   dataVencimento: date,
   dataPagamento: date.refine(v => v <= today(), 'Pagamento não pode estar no futuro.').nullable(),
 }).strict();
+export const primeiraMensalidadeSchema = mensalidadeSchema.pick({valorCentavos:true,dataVencimento:true}).extend({
+  dataVencimento: date.refine(v => v >= today(), 'O primeiro vencimento deve ser hoje ou em uma data futura.'),
+});
 export const paymentSchema = z.object({ dataPagamento: date.refine(v => v <= today(), 'Pagamento não pode estar no futuro.') }).strict();
 export const presencaSchema = z.object({
   alunoId: z.string().uuid(), dataTreino: date.refine(v => v <= today(), 'Treino não pode estar no futuro.'),

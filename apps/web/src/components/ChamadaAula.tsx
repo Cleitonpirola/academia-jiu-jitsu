@@ -1,3 +1,4 @@
+import {RefreshButton} from './RefreshButton';
 import { useState } from 'react';
 import { Check, X, RotateCcw, Search, UserPlus, UserCheck, CalendarCheck } from 'lucide-react';
 import type { AulaView } from '@tatame/shared';
@@ -114,7 +115,7 @@ export function ChamadaAula({ aula }: { aula: AulaView }) {
       })}</div> : <Empty title={search ? 'Nenhum aluno corresponde à busca' : 'Nenhum aluno nesta chamada'} description={search ? 'Ajuste o nome pesquisado.' : readOnly ? 'Não há marcações guardadas para esta aula.' : 'Os check-ins aparecerão aqui. Você também pode registrar um participante abaixo.'}/>}
     </div>
     {!readOnly && <div className="chamada-add"><h3><UserPlus size={17}/>Incluir outro aluno</h3><p className="helper">Alunos ativos de qualquer turma podem participar. Isso não altera a turma habitual e não gera cobrança.</p>
-      {resourceStatus.alunos.error ? <><FormError message={resourceStatus.alunos.error}/><Button variant="secondary" onClick={() => void reload()}>Recarregar alunos</Button></> : <div className="chamada-add-controls"><label className="field"><span>Aluno participante</span><select aria-label="Aluno participante de outra turma" value={extraId} disabled={disabled || resourceStatus.alunos.loading} onChange={event => setExtraId(event.target.value)}><option value="">{candidates.length ? 'Selecione um aluno cadastrado' : 'Nenhum outro aluno disponível'}</option>{candidates.map(aluno => <option key={aluno.id} value={aluno.id}>{aluno.nome}</option>)}</select></label><Button disabled={disabled || !extraId || resourceStatus.alunos.loading} onClick={() => void mark(extraId, true)}><Check size={16}/>Adicionar como presente</Button></div>}
+      {resourceStatus.alunos.error ? <><FormError message={resourceStatus.alunos.error}/><RefreshButton variant="secondary" onRefresh={reload}>Recarregar alunos</RefreshButton></> : <div className="chamada-add-controls"><label className="field"><span>Aluno participante</span><select aria-label="Aluno participante de outra turma" value={extraId} disabled={disabled || resourceStatus.alunos.loading} onChange={event => setExtraId(event.target.value)}><option value="">{candidates.length ? 'Selecione um aluno cadastrado' : 'Nenhum outro aluno disponível'}</option>{candidates.map(aluno => <option key={aluno.id} value={aluno.id}>{aluno.nome}</option>)}</select></label><Button disabled={disabled || !extraId || resourceStatus.alunos.loading} onClick={() => void mark(extraId, true)}><Check size={16}/>Adicionar como presente</Button></div>}
     </div>}
     <p className="helper chamada-intro">Registre cada treino uma única vez: por aula ou pelo registro antigo por modalidade. O histórico antigo foi preservado e não é associado automaticamente aos horários.</p>
   </div>;

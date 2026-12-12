@@ -421,6 +421,7 @@ model EventoGraduacao {
 model PreferenciasAcademia {
   id String @id
   exibirControlePlanos Boolean @default(false)
+  mensagemAniversario String?
   atualizadoEm String
   atualizadoPorId String @db.Uuid
   atualizadoPor Usuario @relation(fields:[atualizadoPorId],references:[id],onDelete:Restrict)

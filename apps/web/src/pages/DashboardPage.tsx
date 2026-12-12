@@ -1,10 +1,10 @@
 import { Users, UserCheck, Wallet, Clock3, Plus, ArrowRight, ChevronRight, CalendarDays, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useAcademia } from '../store';
-import { Badge, Button, Stat, Person, Empty } from '../components';
+import { Badge, Button, Stat, Person, Empty, MonthPicker } from '../components';
 import { money, dateLabel, monthLabel } from '../lib';
 import { MovimentacaoMatriculas } from '../components/MovimentacaoMatriculas';
 import { Aniversariantes } from '../components/Aniversariantes';
-export function DashboardPage({onNewStudent,onPayments,onStudents}:{onNewStudent:()=>void;onPayments:()=>void;onStudents:()=>void}) {
+export function DashboardPage({onNewStudent,onPayments,onStudents,onMonthChange}:{onNewStudent:()=>void;onPayments:()=>void;onStudents:()=>void;onMonthChange:(month:string)=>void}) {
   const {dashboard:d,mensalidades,alunos,month}=useAcademia();if(!d)return null;
   const overdue=mensalidades.filter(m=>m.status==='atrasado').sort((a,b)=>a.dataVencimento.localeCompare(b.dataVencimento));
   const max=Math.max(1,...d.receita.map(v=>Math.max(v.recebidoCentavos,v.previstoCentavos)));
@@ -12,7 +12,7 @@ export function DashboardPage({onNewStudent,onPayments,onStudents}:{onNewStudent
   const bolsistasAtivos = d.bolsistasAtivos ?? 0;
   const comMensalidade = d.ativos - bolsistasAtivos;
   const newest=[...alunos].sort((a,b)=>b.dataMatricula.localeCompare(a.dataMatricula)).slice(0,4);
-  return <><div className="page-heading"><div><h1>Visão geral<span className="heading-dot">.</span></h1></div><Button onClick={onNewStudent}><Plus size={18}/>Cadastrar aluno</Button></div>
+  return <><div className="page-heading"><div><h1>Visão geral<span className="heading-dot">.</span></h1></div><div className="page-heading-actions"><MonthPicker value={month} onChange={onMonthChange}/><Button onClick={onNewStudent}><Plus size={18}/>Cadastrar aluno</Button></div></div>
   <div className="stats-grid"><Stat label="Alunos cadastrados" value={d.totalAlunos} note={`${d.novos} novos em ${monthLabel(month,true)}`} icon={Users} tone="blue"/><Stat label="Alunos ativos" value={d.ativos} note={`${d.inativos} matrículas trancadas`} icon={UserCheck}/><Stat label="Recebido no mês" value={money(d.recebidoCentavos)} note="Pela data de pagamento" icon={Wallet}/><Stat label="A receber no mês" value={money(d.pendenteCentavos)} note="Vencimentos sem pagamento" icon={Clock3} tone="orange"/></div>
   <Aniversariantes/>
   <MovimentacaoMatriculas/>

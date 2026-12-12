@@ -116,7 +116,9 @@ export function portalRouter(repo: Repository, responsavel=false, sincronizarAge
         ? confirmadosAula(participacao.get(aula.id)??{checkins:[],chamada:[]}).map(({alunoId,nome})=>({nome,fotoUrl:`/api/equipe/alunos/${encodeURIComponent(alunoId)}/foto`})) : [];
       return { ...aula, participantes, checkin: meusCheckins.get(aula.id) ?? null, presenca: minhasPresencas.get(aula.id) ?? null, limiteMensalAtingido, limiteSemanalAtingido, liberacaoSemanal };
     }).sort((a, b) => (a.dataAula + a.horaInicio).localeCompare(b.dataAula + b.horaInicio));
+    const preferencias = aluno.dataNascimento.slice(5) === hoje.slice(5) ? await repo.get('PreferenciasAcademia','principal') : undefined;
     res.json({ bloqueado: false, aluno, aulas: agenda,
+      mensagemAniversario: preferencias?.mensagemAniversario ?? null,
       mensalidades: mensalidades.filter(item => item.alunoId === id && !mensalidadePausada(item, aluno)).map(item => ({ ...item, status: statusOf(item) })).sort((a, b) => b.dataVencimento.localeCompare(a.dataVencimento)),
       historicoAntigo: antigas.filter(item => item.alunoId === id).sort((a, b) => b.dataTreino.localeCompare(a.dataTreino)),
       plano, saldoMensal: saldo, debitos, debitoVencido:debitos.some(item=>debitoVencido(item)),
