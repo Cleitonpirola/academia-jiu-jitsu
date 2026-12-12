@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## 11/12/2026 — retirar a contagem de check-ins pendentes
+
+O proprietário perguntou se a contagem era necessária quando o cartão de check-in já informava a situação.
+
 ## 11/12/2026 — simplificar o histórico de treinos
 
 O proprietário perguntou se a frase sobre check-ins pendentes e aulas separadas era necessária em **Meus treinos**.

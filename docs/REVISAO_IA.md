@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Status de check-in no cartão — 11/12/2026
+
+A prévia com uma aula fictícia confirmou o status visível na agenda e no histórico após a retirada da contagem.
+
 ## Histórico de treinos mais compacto — 11/12/2026
 
 A prévia mostrou o status no registro da aula e a contagem de aulas realizadas após a retirada da frase.

@@ -1,5 +1,11 @@
 # Processo
 
+## Status de check-in no cartão — 11/12/2026
+
+A contagem de check-ins pendentes saiu do fim da agenda. Cada cartão exibe a situação da aula e **Meus treinos** mantém os registros por aula.
+
+Build e 385 testes passaram. Na prévia local, a aula com check-in pendente manteve **Aguardando confirmação** no cartão e no histórico, sem a contagem abaixo da agenda.
+
 ## Histórico de treinos mais compacto — 11/12/2026
 
 A frase introdutória foi retirada de **Meus treinos**. A situação continua junto de cada registro de aula e a contagem usa a mesma regra de presença confirmada.

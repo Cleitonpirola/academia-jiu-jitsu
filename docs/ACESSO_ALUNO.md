@@ -1,5 +1,7 @@
 # Acesso e área do aluno
 
+Na agenda, a situação do check-in aparece no cartão da aula.
+
 Em **Meus treinos**, o histórico mostra a situação diretamente em cada aula, como **Aguardando confirmação** ou **Presente**.
 
 Ao arrastar o carrossel, os cartões acompanham o dedo ou o mouse. Soltar após um deslize avança uma data. Um movimento curto volta ao lugar e a rolagem vertical continua disponível. Abrir ou recolher **Próximas aulas** mantém o mesmo trecho do calendário.
