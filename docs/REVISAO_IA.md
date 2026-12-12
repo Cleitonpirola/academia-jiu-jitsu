@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Histórico de treinos mais compacto — 11/12/2026
+
+A prévia mostrou o status no registro da aula e a contagem de aulas realizadas após a retirada da frase.
+
 ## Arraste contínuo do carrossel — 11/12/2026
 
 Na prévia, o arraste passou de 11 para 12 e um arraste curto preservou a seleção. O cartão tocado em largura de celular manteve posição e dimensões. A lista de próximas aulas ficou na mesma faixa ao abrir e recolher, e a tela Presenças acompanhou a data escolhida. A verificação de arraste utilizou o mouse.

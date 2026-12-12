@@ -1,5 +1,11 @@
 # Processo
 
+## Histórico de treinos mais compacto — 11/12/2026
+
+A frase introdutória foi retirada de **Meus treinos**. A situação continua junto de cada registro de aula e a contagem usa a mesma regra de presença confirmada.
+
+Build e 385 testes passaram. A prévia local confirmou a ausência da frase, a contagem visível e o status **Aguardando confirmação** em uma aula fictícia.
+
 ## Continuidade do carrossel — 11/12/2026
 
 O proprietário voltou a apontar estranheza no carrossel. O gesto anterior só iniciava o movimento ao soltar o dedo. O trilho agora acompanha o arraste e termina o movimento a partir da posição atual. O destaque muda de imediato, o espaço da barra de rolagem é reservado e abrir ou fechar próximas aulas mantém a faixa de datas escolhida.

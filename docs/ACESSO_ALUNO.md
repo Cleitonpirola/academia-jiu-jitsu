@@ -1,5 +1,7 @@
 # Acesso e área do aluno
 
+Em **Meus treinos**, o histórico mostra a situação diretamente em cada aula, como **Aguardando confirmação** ou **Presente**.
+
 Ao arrastar o carrossel, os cartões acompanham o dedo ou o mouse. Soltar após um deslize avança uma data. Um movimento curto volta ao lugar e a rolagem vertical continua disponível. Abrir ou recolher **Próximas aulas** mantém o mesmo trecho do calendário.
 
 Escolher um dia visível muda o destaque sem mover a janela. A centralização ocorre ao abrir o carrossel ou quando o seletor de data ou **Hoje** leva a uma data fora da janela atual. As setas e o deslize movem a janela e a seleção um dia por vez. Esse comportamento vale na agenda e em **Presenças**.

@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## 11/12/2026 — simplificar o histórico de treinos
+
+O proprietário perguntou se a frase sobre check-ins pendentes e aulas separadas era necessária em **Meus treinos**.
+
 ## 11/12/2026 — revisar o movimento do carrossel
 
 O proprietário disse que o carrossel ainda parecia estranho e mostrou a faixa de datas com a quinta-feira, 24, selecionada. A revisão retomou o pedido de evitar pulos ao navegar.
