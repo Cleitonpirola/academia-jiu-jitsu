@@ -1,5 +1,9 @@
 # Processo
 
+## Logo enviada pelo usuário — 12/12/2026
+
+A imagem fornecida passou a ser usada no login, na gestão, na área do aluno e nos ícones do navegador e da instalação. O recorte tira a margem branca e preserva o desenho e as cores.
+
 ## Refinamento do nó da faixa — 12/12/2026
 
 O nó do modelo 5 ganhou pontas arredondadas e um traço contínuo entre a faixa e o centro. O cabeçalho e os ícones de instalação usam a nova versão da marca.

@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## 12/12/2026 — uso da imagem de marca enviada
+
+O usuário solicitou a aplicação da logo anexada, com nó escuro sobre verde-lima.
+
 ## 12/12/2026 — refinamento da faixa do modelo 5
 
 O usuário pediu para melhorar o desenho da faixa que aparece ao lado do nome Tatame.

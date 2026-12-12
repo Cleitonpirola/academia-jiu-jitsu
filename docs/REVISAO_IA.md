@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Revisão da imagem de marca — 12/12/2026
+
+Os ícones foram exportados a partir da imagem anexada. A versão adaptável recebeu margem para o recorte do iniciador. O navegador confirmou o carregamento da imagem no login, na gestão e na área do aluno.
+
 ## Revisão dos contornos da faixa — 12/12/2026
 
 O cruzamento foi simplificado, com separação entre as pontas para facilitar a leitura do nó em tamanho pequeno. A imagem foi conferida nas telas de login, gestão e aluno com a base fictícia.
