@@ -1,3 +1,4 @@
+import {TatameMark} from './components/TatameMark';
 import { GraduacoesProvider } from './graduacoes';
 import { ResponsavelPortal } from './pages/ResponsavelPortal';
 import { useEffect, useId, useState, type FormEvent, type InputHTMLAttributes } from 'react';
@@ -95,7 +96,7 @@ export default function AuthGate() {
   const titulo = solicitando ? 'Recupere seu acesso' : recuperacaoInvalida ? 'Link inválido ou expirado' : tokenRecuperacao ? 'Escolha uma nova senha' : token ? 'Ative seu acesso' : setup ? 'Vamos preparar sua academia' : 'Bom ter você por aqui.';
   const descricao = solicitando ? 'Informe o e-mail que você usa no Tatame.' : recuperacaoInvalida ? 'Solicite um novo e-mail para redefinir sua senha.' : tokenRecuperacao ? 'Depois de salvar, entre com sua nova senha.' : token ? 'Escolha sua senha para entrar na sua área. O link vale por 24 horas e pode ser usado uma vez.' : setup ? 'Crie a conta do administrador. Essa configuração acontece uma única vez, neste computador.' : '';
   const acao = solicitando ? 'Enviar link' : tokenRecuperacao ? 'Salvar nova senha' : token ? 'Ativar minha conta' : setup ? 'Criar minha conta' : 'Entrar';
-  return <div className="auth-shell"><aside className="auth-story"><a className="brand" href="/"><span className="brand-mark">t</span><div>tatame</div></a><div><h1>Dentro do tatame.<br/>Conectado com a sua evolução.</h1></div></aside>
+  return <div className="auth-shell"><aside className="auth-story"><a className="brand" href="/"><TatameMark/><div>tatame</div></a><div><h1>Dentro do tatame.<br/>Conectado com a sua evolução.</h1></div></aside>
     <main className="auth-main"><section className="auth-card"><span className="auth-icon"><LockKeyhole size={25}/></span><h2>{titulo}</h2>{descricao && <p className="auth-description">{descricao}</p>}<FormError message={error}/>{aviso && <p className="portal-notice" role="status">{aviso}</p>}
       {!state ? error ? <Button variant="secondary" onClick={() => void load()}>Tentar conexão novamente</Button> : <p role="status" aria-live="polite">Conferindo acesso…</p> : recuperacaoInvalida ? (
         state.recuperacaoDisponivel && <Button onClick={solicitarLink}>Solicitar novo link</Button>

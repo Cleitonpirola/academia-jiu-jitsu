@@ -1,3 +1,4 @@
+import {TatameMark} from '../components/TatameMark';
 import {RefreshButton} from '../components/RefreshButton';
 import { ParticipantesTreino } from '../components/ParticipantesTreino';
 import {TecnicasAluno} from './TecnicasPage';
@@ -149,7 +150,7 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
     if (aula.limiteSemanalAtingido && !aula.liberacaoSemanal && !aulaAdicionalReservada) return <span className="attendance-status unmarked">Limite semanal atingido</span>;
     return <Button disabled={indisponivel} onClick={() => void checkin(aula)}>{aula.dataAula > dia ? 'Fazer check-in antecipado' : 'Fazer check-in'}</Button>;
   };
-  return <div className="portal-shell portal-aluno"><header className="portal-header"><a className="brand" href="#" onClick={event => { event.preventDefault(); navegar('agenda'); }}><span className="brand-mark">t</span><div>tatame<small>{responsavel?'ALUNO ACOMPANHADO':'ÁREA DO ALUNO'}</small></div></a><div>
+  return <div className="portal-shell portal-aluno"><header className="portal-header"><a className="brand" href="#" onClick={event => { event.preventDefault(); navegar('agenda'); }}><TatameMark/><div>tatame<small>{responsavel?'ALUNO ACOMPANHADO':'ÁREA DO ALUNO'}</small></div></a><div>
       {(data || bloqueio) && <details className="portal-menu" ref={menuPortal}>
         <summary className="btn btn-secondary" aria-controls={menuId}><Menu size={18} aria-hidden="true"/><span className="portal-menu-label">Menu</span>{comunicadosPendentes.length > 0 && <span className="comunicados-contador" aria-label={`${comunicadosPendentes.length} comunicados aguardando confirmação`}>{comunicadosPendentes.length}</span>}</summary>
         <nav id={menuId} className="portal-nav portal-menu-nav" aria-label="Minha área">{nav.filter(item=>!bloqueio||item.id==='tecnicas'||item.id==='debitos'||item.id==='avisos'||(!responsavel&&item.id==='perfil')).map(({ id, label, icon: Icon }) => <button key={id} type="button" onClick={() => navegar(id)} aria-current={page === id ? 'page' : undefined} className={page === id ? 'active' : ''}><Icon size={18} aria-hidden="true"/>{label}{id==='avisos' && comunicadosPendentes.length > 0 && <span className="comunicados-contador" aria-label={`${comunicadosPendentes.length} aguardando confirmação`}>{comunicadosPendentes.length}</span>}</button>)}</nav>

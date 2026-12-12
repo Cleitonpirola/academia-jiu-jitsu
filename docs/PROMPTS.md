@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## 12/12/2026 — adoção do modelo 5
+
+O usuário escolheu o modelo 5 original, que usa o nó de uma faixa de jiu-jitsu como símbolo do Tatame.
+
 ## 11/12/2026 — melhorias nos cadastros e na navegação da gestão
 
 Foram pedidas melhorias no preenchimento de valores, cadastro de alunos em lote, primeira mensalidade, largura da seta no menu, indicação de atualização, menu de conta com foto, posição dos filtros, remoção do título repetido e personalização da mensagem de aniversário.

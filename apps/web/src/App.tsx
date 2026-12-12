@@ -1,3 +1,4 @@
+import {TatameMark} from './components/TatameMark';
 import {TecnicasPage} from './pages/TecnicasPage';
 import {RankingPage} from './pages/RankingPage';
 import { PreferenciasAcademiaProvider } from './preferencias-academia';
@@ -84,7 +85,7 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
           <Menu size={20} aria-hidden="true"/> Menu
         </button>
         <a className="brand" href="#" onClick={event=>{event.preventDefault();goto('dashboard');}}>
-          <span className="brand-mark">t</span><div>tatame<small>GESTÃO DE ACADEMIA</small></div>
+          <TatameMark/><div>tatame<small>GESTÃO DE ACADEMIA</small></div>
         </a>
         <nav id="navegacao-principal" className={menuAberto ? 'is-open' : undefined} aria-label="Navegação principal">
           {navigation.map(({id,label,icon:Icon})=><button key={id} className={navigationPage===id?'nav-item active':'nav-item'} onClick={()=>goto(id)} aria-current={navigationPage===id?'page':undefined}>

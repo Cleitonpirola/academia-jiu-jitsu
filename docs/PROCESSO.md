@@ -1,5 +1,9 @@
 # Processo
 
+## Marca com nó de faixa — 12/12/2026
+
+Aplicado o modelo 5 original no login, na gestão e na área do aluno. A mesma marca serve à aba do navegador e aos ícones de instalação. O desenho foi conferido no navegador com as contas fictícias e nos arquivos PNG de 180, 192 e 512 pixels.
+
 ## Cadastro, valores em reais e cabeçalho da gestão — 11/12/2026
 
 Padronizados os campos de reais, o retorno visual dos botões de atualização e a navegação da gestão. Cadastro em lote aceita linhas de planilha com revisão prévia. A primeira mensalidade é opcional, pede valor e vencimento e dispensa bolsistas. Configurações permite editar a mensagem de aniversário.

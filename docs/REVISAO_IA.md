@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Revisão da marca com nó de faixa — 12/12/2026
+
+A versão em produção deriva do símbolo escolhido na apresentação de ideias. A geometria foi ajustada para manter os recortes do nó legíveis em tamanho pequeno, incluindo a versão com margem interna para o ícone adaptável.
+
 ## Revisão das melhorias de gestão — 12/12/2026
 
 No navegador, clicar em Revisar alunos chegava a confirmar o lote no mesmo clique. O formulário agora trata cada envio como uma etapa e só grava após a confirmação final. O novo teste manual verificou a revisão separada da gravação, a isenção de bolsista, a rejeição de ponto e sinal no valor e a preservação da altura de Técnicas da semana ao selecionar o menu.
