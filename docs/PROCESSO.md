@@ -1,5 +1,9 @@
 # Processo
 
+## Financeiro e saída da conta do aluno — 12/12/2026
+
+O menu da área do aluno reúne Mensalidades e Aulas adicionais em Financeiro. Sair da conta aparece no fim de Meu perfil. O Financeiro continua acessível durante o bloqueio por mensalidade, exibindo as pendências existentes.
+
 ## Ícones a partir do PNG transparente — 12/12/2026
 
 O PNG de 2048 × 2048 enviado pelo usuário é a fonte dos ícones do Tatame. O recorte foi definido pelo canal alfa e as bordas transparentes foram preservadas nos ícones padrão. As versões Apple e adaptável usam fundo verde opaco e o manifesto conserva o identificador da instalação.

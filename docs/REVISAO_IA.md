@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Revisão do menu e do Financeiro do aluno — 12/12/2026
+
+Conferidos em base fictícia os caminhos do aluno ativo e do aluno com mensalidade vencida. O navegador confirmou a separação entre os tipos de cobrança e o acesso à saída pelo perfil.
+
 ## Revisão dos ícones gerados do PNG original — 12/12/2026
 
 Conferidos tamanhos de 180, 192 e 512 pixels, transparência nos cantos dos ícones padrão e preenchimento nos ícones para instalação. O navegador confirmou o carregamento do novo arquivo do símbolo nas telas.

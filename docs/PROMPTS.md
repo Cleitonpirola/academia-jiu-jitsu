@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## 12/12/2026 — sugestões sobre o botão Sair e a área financeira
+
+O usuário pediu a implementação das sugestões dos áudios sobre o botão de sair junto do menu e a separação entre Mensalidades e Débitos na área do aluno.
+
 ## 12/12/2026 — gerar os ícones com o PNG transparente
 
 Depois de enviar o PNG com transparência, o usuário solicitou que ele fosse usado para gerar os ícones do Tatame.

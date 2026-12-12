@@ -16,9 +16,9 @@ export function ListaDebitos({ itens, onPagar }: { itens: (DebitoAula & { alunoN
       {onPagar&&item.statusPagamento==='pendente'&&!item.canceladoEm&&<Button variant="secondary" onClick={()=>onPagar(item)}>Marcar como pago</Button>}
     </article>)}</div>{!rows.length&&<Empty title="Nenhum débito neste filtro" description="Aulas adicionais confirmadas e seus pagamentos aparecerão aqui."/>}</>;
 }
-export function DebitosAluno({apiBase='/portal'}:{apiBase?:string}) {
+export function AulasAdicionaisAluno({apiBase='/portal'}:{apiBase?:string}) {
   const [rows,setRows]=useState<DebitoAula[]|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(false);
   const load=useCallback(async()=>{setLoading(true);try{setRows(await api<DebitoAula[]>(apiBase+'/debitos'));setError('');}catch(error){setError((error as Error).message);}finally{setLoading(false);}},[apiBase]);
   useEffect(()=>{void load();const refresh=()=>{if(!document.hidden)void load();};const timer=window.setInterval(refresh,30000);window.addEventListener('focus',refresh);return()=>{clearInterval(timer);window.removeEventListener('focus',refresh);};},[load]);
-  return <section className="portal-panel"><div className="portal-section-heading"><div><h2>Meus débitos</h2><p className="helper">Consulte o professor para pagar e registrar a baixa. Pagamento online ainda não está disponível.</p></div><RefreshButton variant="secondary" disabled={loading} onRefresh={load}>Atualizar débitos</RefreshButton></div><FormError message={error}/>{rows?<ListaDebitos itens={rows}/>:<p>{loading?'Consultando débitos…':'Não foi possível consultar os débitos.'}</p>}</section>;
+  return <section className="card portal-panel"><div className="portal-section-heading"><p className="helper">Combine o pagamento com a academia.</p><RefreshButton variant="secondary" disabled={loading} onRefresh={load}>Atualizar cobranças</RefreshButton></div><FormError message={error}/>{rows?<ListaDebitos itens={rows}/>:<p role="status">{loading?'Consultando aulas adicionais…':'Não foi possível consultar as aulas adicionais.'}</p>}</section>;
 }

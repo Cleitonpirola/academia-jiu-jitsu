@@ -8,19 +8,18 @@ import {DiasAulas} from '../components/DiasAulas';
 import { nomeAulaPorHorario } from '../nome-aula';
 import { contarAulasRealizadas } from '../treinos-realizados';
 import { GraduacaoAluno } from '../components/GraduacaoAluno';
-import { telefoneLabel } from '../telefone';
 import { Comunicados } from '../components/Comunicados';
 import { useComunicados } from '../use-comunicados';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { Bell, CalendarDays, CheckCircle2, Clock3, CreditCard, DollarSign, LogOut, Menu, User, PartyPopper } from 'lucide-react';
+import { Bell, CalendarDays, CheckCircle2, Clock3, CreditCard, LogOut, Menu, User, PartyPopper } from 'lucide-react';
 import type { AulaAlunoView, RespostaPortalAluno } from '@tatame/shared';
-import { Badge, Belt, Button, Empty, FormError, Field, Modal, Person } from '../components';
+import { Badge, Belt, Button, Empty, FormError, Modal } from '../components';
 import { api, dateLabel, money, today } from '../lib';
 import { mensagemAniversario } from '../aniversarios';
 import { BloqueioFinanceiro } from '../components/BloqueioFinanceiro';
 import { ResumoPlano } from '../components/ResumoPlano';
 import { ResumoSaldoMensal } from '../components/SaldoMensalAluno';
-import { DebitosAluno } from '../components/DebitosAluno';
+import { FinanceiroAluno } from '../components/FinanceiroAluno';
 import { PerfilAluno } from '../components/PerfilAluno';
 import { CidadeTreino } from '../components/CidadeTreino';
 
@@ -125,10 +124,15 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
   const confirmarAdicional=async()=>{
     if(!adicional||!data?.condicoesAdicionais||data.condicoesAdicionais.valorAulaAdicionalCentavos===null)return;
     setBusy(true);setError('');setNotice(null);
-    try{await api(`${apiBase}/aulas/${adicional.id}/adicional`,{method:'POST',body:JSON.stringify({confirmo:true,valorEsperadoCentavos:data.condicoesAdicionais.valorAulaAdicionalCentavos,prazoEsperadoDias:data.condicoesAdicionais.prazoPagamentoDias})});setAdicional(null);setPage('debitos');await load();setNotice({mensagem:'Aula adicional reservada. Consulte a cobrança em Débitos e faça o check-in na agenda.'});}
+    try{await api(`${apiBase}/aulas/${adicional.id}/adicional`,{method:'POST',body:JSON.stringify({confirmo:true,valorEsperadoCentavos:data.condicoesAdicionais.valorAulaAdicionalCentavos,prazoEsperadoDias:data.condicoesAdicionais.prazoPagamentoDias})});setAdicional(null);setPage('adicionais');await load();setNotice({mensagem:'Aula adicional reservada. Faça o check-in na agenda.'});}
     catch(error){await load();setError((error as Error).message);}finally{setBusy(false);}
   };
-  const nav = [{ id: 'agenda', label: 'Aulas e check-in', icon: CalendarDays }, { id: 'historico', label: 'Meus treinos', icon: CheckCircle2 }, {id:'tecnicas',label:'Técnicas da semana',icon:CheckCircle2}, {id:'ranking',label:'Ranking',icon:CheckCircle2}, { id: 'mensalidades', label: 'Mensalidades', icon: DollarSign }, { id: 'debitos', label: 'Débitos', icon: CreditCard }, { id: 'avisos', label: 'Comunicados', icon: User }, { id: 'perfil', label: 'Meu perfil', icon: User }];
+  const nav = [{ id: 'agenda', label: 'Aulas e check-in', icon: CalendarDays }, { id: 'historico', label: 'Meus treinos', icon: CheckCircle2 }, {id:'tecnicas',label:'Técnicas da semana',icon:CheckCircle2}, {id:'ranking',label:'Ranking',icon:CheckCircle2}, { id: 'financeiro', label: 'Financeiro', icon: CreditCard }, { id: 'avisos', label: 'Comunicados', icon: User }, { id: 'perfil', label: 'Meu perfil', icon: User }];
+  const paginaAtiva = page === 'adicionais' ? 'financeiro' : page;
+  const itensMenu = nav.filter(item => {
+    if (!response) return item.id === 'perfil';
+    return !bloqueio || ['tecnicas', 'financeiro', 'avisos', 'perfil'].includes(item.id);
+  });
   const historico = data?.aulas.filter(aula => aula.presenca || aula.checkin).sort((a, b) => (b.dataAula + b.horaInicio).localeCompare(a.dataAula + a.horaInicio)) ?? [];
   const selected = data?.aulas.filter(aula => mostrarProximas ? aula.dataAula >= dia : aula.dataAula === diaSelecionado) ?? [];
   const acaoAula = (aula: AulaAlunoView) => {
@@ -151,11 +155,11 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
     return <Button disabled={indisponivel} onClick={() => void checkin(aula)}>{aula.dataAula > dia ? 'Fazer check-in antecipado' : 'Fazer check-in'}</Button>;
   };
   return <div className="portal-shell portal-aluno"><header className="portal-header"><a className="brand" href="#" onClick={event => { event.preventDefault(); navegar('agenda'); }}><TatameMark/><div>tatame<small>{responsavel?'ALUNO ACOMPANHADO':'ÁREA DO ALUNO'}</small></div></a><div>
-      {(data || bloqueio) && <details className="portal-menu" ref={menuPortal}>
+      <details className="portal-menu" ref={menuPortal}>
         <summary className="btn btn-secondary" aria-controls={menuId}><Menu size={18} aria-hidden="true"/><span className="portal-menu-label">Menu</span>{comunicadosPendentes.length > 0 && <span className="comunicados-contador" aria-label={`${comunicadosPendentes.length} comunicados aguardando confirmação`}>{comunicadosPendentes.length}</span>}</summary>
-        <nav id={menuId} className="portal-nav portal-menu-nav" aria-label="Minha área">{nav.filter(item=>!bloqueio||item.id==='tecnicas'||item.id==='debitos'||item.id==='avisos'||(!responsavel&&item.id==='perfil')).map(({ id, label, icon: Icon }) => <button key={id} type="button" onClick={() => navegar(id)} aria-current={page === id ? 'page' : undefined} className={page === id ? 'active' : ''}><Icon size={18} aria-hidden="true"/>{label}{id==='avisos' && comunicadosPendentes.length > 0 && <span className="comunicados-contador" aria-label={`${comunicadosPendentes.length} aguardando confirmação`}>{comunicadosPendentes.length}</span>}</button>)}</nav>
-      </details>}
-      <RefreshButton variant="ghost" className="portal-recarregar" disabled={loading} onRefresh={load} aria-label="Atualizar minha área"/><Button variant="secondary" onClick={onLogout}><LogOut size={16} aria-hidden="true"/><span className="portal-logout-label">Sair</span></Button></div></header>
+        <nav id={menuId} className="portal-nav portal-menu-nav" aria-label="Minha área">{itensMenu.map(({ id, label, icon: Icon }) => <button key={id} type="button" onClick={() => navegar(id)} aria-current={paginaAtiva === id ? 'page' : undefined} className={paginaAtiva === id ? 'active' : ''}><Icon size={18} aria-hidden="true"/>{label}{id==='avisos' && comunicadosPendentes.length > 0 && <span className="comunicados-contador" aria-label={`${comunicadosPendentes.length} aguardando confirmação`}>{comunicadosPendentes.length}</span>}</button>)}</nav>
+      </details>
+      <RefreshButton variant="ghost" className="portal-recarregar" disabled={loading} onRefresh={load} aria-label="Atualizar minha área"/></div></header>
     <main className="portal-main">
       {destaque && <section className="comunicados-destaque" aria-label="Comunicados aguardando confirmação">
         <Bell size={26} aria-hidden="true"/>
@@ -177,7 +181,12 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
       {data?.debitoVencido&&<p className="portal-notice" role="alert">Você possui débito de aula adicional vencido. Regularize com a academia para fazer novos check-ins.</p>}<FormError message={error}/>{error && <Button variant="secondary" disabled={loading} onClick={() => void load()}>Tentar novamente</Button>}
       {notice&&!notice.aulaId&&<p className="portal-notice" role="status"><CheckCircle2 size={19}/>{notice.mensagem}</p>}
       {responsavel&&!podeCheckin&&<p className="portal-notice">O aluno possui celular próprio e faz o próprio check-in. Você acompanha os dados, débitos e comunicados.</p>}
-      {page==='tecnicas'?<TecnicasAluno apiBase={apiBase}/>:page==='ranking'&&!bloqueio ? <RankingPage/> : page==='perfil'&&responsavel ? <FotoPerfilEditor base={apiBase} titulo="Foto do aluno"/> : page==='perfil'&&!responsavel ? <><PerfilAluno onSaved={load}/><GraduacaoAluno apiBase={apiBase}/></> : page === 'avisos' ? <div ref={painelComunicados} tabIndex={-1} aria-label="Mensagens da academia"><Comunicados base={apiBase} caixa={caixaComunicados}/></div> : page === 'debitos' ? <DebitosAluno apiBase={apiBase}/> : bloqueio ? <BloqueioFinanceiro bloqueio={bloqueio} loading={loading} onRefresh={() => void load()}/> : !data ? <Empty title={loading ? 'Preparando sua área…' : 'Não foi possível carregar seus dados'} description="Confira sua conexão e tente novamente."/> : <>
+      {page==='tecnicas'?<TecnicasAluno apiBase={apiBase}/>:page==='ranking'&&!bloqueio ? <RankingPage/> : page==='perfil' ? <>
+        {responsavel ? data && <FotoPerfilEditor base={apiBase} titulo="Foto do aluno"/> : <><PerfilAluno onSaved={load}/><GraduacaoAluno apiBase={apiBase}/></>}
+        <div className="mt-5"><Button variant="secondary" onClick={onLogout}><LogOut size={16} aria-hidden="true"/>Sair da conta</Button></div>
+      </> : page === 'avisos' ? <div ref={painelComunicados} tabIndex={-1} aria-label="Mensagens da academia"><Comunicados base={apiBase} caixa={caixaComunicados}/></div> : paginaAtiva === 'financeiro' ?
+        <FinanceiroAluno resposta={response} apiBase={apiBase} secao={page === 'adicionais' ? 'adicionais' : 'mensalidades'} onSecao={secao => setPage(secao === 'adicionais' ? 'adicionais' : 'financeiro')} loading={loading} onRefresh={() => void load()}/> :
+        bloqueio ? <BloqueioFinanceiro bloqueio={bloqueio} loading={loading} onRefresh={() => void load()}/> : !data ? <Empty title={loading ? 'Preparando sua área…' : 'Não foi possível carregar seus dados'} description="Confira sua conexão e tente novamente."/> : <>
         {page === 'agenda' && <section className="portal-checkin" aria-labelledby="portal-checkin-titulo">
           <div className="portal-checkin-cabecalho">
             <h2 id="portal-checkin-titulo">Check-in</h2>
@@ -211,13 +220,11 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
           </div>
         </section>}
         {page === 'historico' && <section className="card portal-panel"><h2>Meus treinos</h2>{data.plano.limiteSemanal===null&&data.saldoMensal?.limiteMensal==null&&<p><strong>{contarAulasRealizadas(data.aulas,dia)}</strong> aulas realizadas</p>}{historico.length ? <div className="portal-history">{historico.map(aula => <div key={aula.id}><div><strong>{tituloDaAula(aula)}</strong><CidadeTreino cidade={aula.cidade}/><small>{dateLabel(aula.dataAula)} · {aula.horaInicio} – {aula.horaFim}</small></div><span className={`attendance-status ${aula.situacao === 'cancelada' ? 'is-absent' : aula.presenca ? aula.presenca.presente ? 'is-present' : 'is-absent' : 'unmarked'}`}>{aula.situacao === 'cancelada' ? 'Aula cancelada' : aula.presenca ? aula.presenca.presente ? 'Presente' : 'Ausente' : 'Aguardando confirmação'}</span></div>)}</div> : <Empty title="Seu histórico começa no próximo treino" description="Seus check-ins e confirmações aparecerão aqui."/>}{data.historicoAntigo.length > 0 && <><h3>Registros anteriores por modalidade</h3><p className="helper">Histórico preservado; esses registros não identificam uma aula da agenda.</p><div className="portal-history">{data.historicoAntigo.map(item => <div key={item.id}><div><strong>{item.tipoTreino}</strong><small>{dateLabel(item.dataTreino)}</small></div><Badge value={item.presente ? 'Presente' : 'Ausente'}/></div>)}</div></>}</section>}
-        {page === 'mensalidades' && <section className="card portal-panel"><h2>Minhas mensalidades</h2>{data.aluno.bolsista && <p className="helper">Você tem bolsa ativa e está isento da mensalidade.</p>}<p className="helper">Consulte as cobranças e pagamentos registrados pela academia. Pagamentos online ainda não estão disponíveis.</p>{data.mensalidades.length ? <div className="portal-history">{data.mensalidades.map(item => <div key={item.id}><div><strong>{money(item.valorCentavos)} · {item.competencia.split('-').reverse().join('/')}</strong><small>Vencimento: {dateLabel(item.dataVencimento)}{item.dataPagamento ? ` · Pago em ${dateLabel(item.dataPagamento)}` : ''}</small></div><Badge value={item.status}/></div>)}</div> : <Empty title="Nenhuma mensalidade registrada" description="As cobranças cadastradas pela academia aparecerão aqui."/>}</section>}
-        {page === 'perfil' && <section className="card portal-panel"><h2>Meu perfil</h2><Person name={data.aluno.nome} secondary={data.aluno.email.endsWith('@cadastro.invalid')?'Sem e-mail próprio':data.aluno.email}/><dl className="detail-grid"><div><dt>Telefone</dt><dd>{telefoneLabel(data.aluno.telefone)}</dd></div><div><dt>Nascimento</dt><dd>{dateLabel(data.aluno.dataNascimento)}</dd></div><div><dt>Matrícula</dt><dd>{dateLabel(data.aluno.dataMatricula)}</dd></div><div><dt>Faixa</dt><dd><Belt value={data.aluno.faixa}/></dd></div></dl><p className="helper">Precisa corrigir seu cadastro ou recuperar o acesso? Converse com a academia.</p></section>}
       </>}
       {adicional && data && <Modal title="Confirmar aula adicional" onClose={()=>{if(!busy)setAdicional(null);}}><p><strong>{nomeAulaPorHorario(adicional.horaInicio)}</strong> · {dateLabel(adicional.dataAula)}, às {adicional.horaInicio}</p><p>Valor: <strong>{money(data.condicoesAdicionais.valorAulaAdicionalCentavos ?? 0)}</strong>. Prazo: <strong>{data.condicoesAdicionais.prazoPagamentoDias} dia(s)</strong> a partir da confirmação.</p><p className="helper">Ao confirmar, você autoriza a geração deste débito. Depois da reserva, faça o check-in na agenda para avisar ao professor que pretende ir.</p><FormError message={error}/><div className="form-actions"><Button variant="secondary" disabled={busy} onClick={()=>setAdicional(null)}>Voltar</Button><Button disabled={busy||data.debitoVencido||data.condicoesAdicionais.valorAulaAdicionalCentavos===null} onClick={()=>void confirmarAdicional()}>Confirmar aula e gerar débito</Button></div></Modal>}
       {cancelamento && data && <Modal title="Cancelar check-in?" onClose={() => { if (!busy) setCancelamento(null); }}>
         <p>Treino de {dateLabel(cancelamento.dataAula)}, às {cancelamento.horaInicio}. Seu nome sairá da lista de check-ins desta aula.</p><CidadeTreino cidade={cancelamento.cidade}/>
-        {adicionalConfirmado(cancelamento.id) && <p className="helper">A cobrança da aula adicional continua em Débitos.</p>}
+        {adicionalConfirmado(cancelamento.id) && <p className="helper">A cobrança continua em Financeiro › Aulas adicionais.</p>}
         <FormError message={error}/>
         <div className="form-actions">
           <Button variant="secondary" disabled={busy} onClick={() => setCancelamento(null)}>Voltar</Button>
