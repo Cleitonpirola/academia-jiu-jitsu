@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## 12/12/2026 — refinamento da faixa do modelo 5
+
+O usuário pediu para melhorar o desenho da faixa que aparece ao lado do nome Tatame.
+
 ## 12/12/2026 — adoção do modelo 5
 
 O usuário escolheu o modelo 5 original, que usa o nó de uma faixa de jiu-jitsu como símbolo do Tatame.

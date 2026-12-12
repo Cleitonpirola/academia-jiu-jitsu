@@ -1,5 +1,9 @@
 # Processo
 
+## Refinamento do nó da faixa — 12/12/2026
+
+O nó do modelo 5 ganhou pontas arredondadas e um traço contínuo entre a faixa e o centro. O cabeçalho e os ícones de instalação usam a nova versão da marca.
+
 ## Marca com nó de faixa — 12/12/2026
 
 Aplicado o modelo 5 original no login, na gestão e na área do aluno. A mesma marca serve à aba do navegador e aos ícones de instalação. O desenho foi conferido no navegador com as contas fictícias e nos arquivos PNG de 180, 192 e 512 pixels.

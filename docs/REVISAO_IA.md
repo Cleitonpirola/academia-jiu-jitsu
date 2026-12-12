@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Revisão dos contornos da faixa — 12/12/2026
+
+O cruzamento foi simplificado, com separação entre as pontas para facilitar a leitura do nó em tamanho pequeno. A imagem foi conferida nas telas de login, gestão e aluno com a base fictícia.
+
 ## Revisão da marca com nó de faixa — 12/12/2026
 
 A versão em produção deriva do símbolo escolhido na apresentação de ideias. A geometria foi ajustada para manter os recortes do nó legíveis em tamanho pequeno, incluindo a versão com margem interna para o ícone adaptável.
