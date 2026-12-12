@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## 12/12/2026 — lembretes automáticos de mensalidade pelo WhatsApp
+
+O usuário pediu avisos automáticos conforme o vencimento, com o bloqueio de check-in já existente após atraso. Escolheu iniciar com a integração WAHA e manter a possibilidade de trocar para a API oficial.
+
 ## 12/12/2026 — espaçamento da agenda no celular
 
 O usuário mostrou a agenda do aluno no celular e pediu um pouco mais de espaço entre os elementos.

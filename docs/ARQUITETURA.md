@@ -1,5 +1,9 @@
 # Arquitetura — Academia de Jiu-Jitsu
 
+## Lembretes de mensalidade pelo WhatsApp
+
+O servidor Express agenda a consulta de vencimentos em São Paulo. O repositório reserva um registro privado por mensalidade em `LembreteMensalidade` no SQLite e no PostgreSQL e mantém o resultado. O módulo confere a autorização do número e revalida cadastro e pagamento antes de chamar o adaptador WAHA. O provedor recebe o telefone autorizado e o texto genérico. O histórico e a regra do bloqueio pertencem ao Tatame. O serviço WAHA usa um contêiner separado da aplicação. [Configuração do piloto](WHATSAPP_MENSALIDADES.md).
+
 ## Cadastro em lote e preferências da academia — 11/12/2026
 
 `POST /api/alunos/lote` valida até 100 cadastros antes da gravação. O repositório grava o lote e as primeiras mensalidades na mesma transação em SQLite e PostgreSQL. A cobrança inicial também é opcional no cadastro individual, usa a competência do vencimento e é omitida para bolsistas. A preferência `mensagemAniversario` é texto opcional em `PreferenciasAcademia`, com o modelo padrão quando estiver vazia. O portal recebe a mensagem personalizada no dia do aniversário.

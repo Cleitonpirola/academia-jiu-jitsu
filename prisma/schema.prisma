@@ -101,8 +101,17 @@ model Mensalidade {
   dataVencimento String @db.VarChar(10)
   dataPagamento  String? @db.VarChar(10)
   criadoEm       String
+  lembrete       LembreteMensalidade?
   @@unique([alunoId, competencia])
   @@index([dataVencimento])
+}
+model LembreteMensalidade {
+  id           String @id @db.Uuid
+  mensalidade  Mensalidade @relation(fields: [id], references: [id], onDelete: Cascade)
+  provedor     String
+  situacao     String
+  motivo       String?
+  atualizadoEm String
 }
 model Presenca {
   id         String  @id @default(uuid()) @db.Uuid

@@ -1,5 +1,9 @@
 # Processo
 
+## Piloto de lembretes de mensalidade pelo WhatsApp — 12/12/2026
+
+O lembrete automático usa WAHA na primeira etapa e elege mensalidades em aberto no dia do vencimento. A lista de teste é explícita e o agendamento fica desligado por padrão. Pareamento e entrega em aparelho físico são etapas de validação do piloto.
+
 ## Espaçamento da agenda no celular — 12/12/2026
 
 Aumentados os intervalos entre a saudação, o título da agenda, o calendário e os cartões de treino em telas de até 700 px.

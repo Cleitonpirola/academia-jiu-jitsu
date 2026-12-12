@@ -1,0 +1,27 @@
+services:
+  waha:
+    image: devlikeapro/waha:latest-2026.11.1
+    restart: unless-stopped
+    environment:
+      WAHA_API_KEY: ${WAHA_API_KEY:?Informe a chave do WAHA}
+      WAHA_DASHBOARD_USERNAME: ${WAHA_DASHBOARD_USERNAME:-admin}
+      WAHA_DASHBOARD_PASSWORD: ${WAHA_DASHBOARD_PASSWORD:?Informe a senha do painel do WAHA}
+      WHATSAPP_SWAGGER_ENABLED: "false"
+      WAHA_PRINT_QR: "false"
+      WAHA_API_DOWNLOAD_MEDIA: "false"
+    volumes:
+      - sessoes:/app/.sessions
+    ports:
+      - "127.0.0.1:3301:3000"
+    networks:
+      tatame:
+        aliases:
+          - tatame-waha
+
+volumes:
+  sessoes:
+
+networks:
+  tatame:
+    external: true
+    name: ${TATAME_REDE_APLICACAO:?Informe a rede de aplicação do Tatame}

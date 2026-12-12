@@ -35,7 +35,14 @@ import { assertSaldoMensal, camposSaldo, limparSaldoNulo, saldoMensal } from './
 import type { AceiteAulaAdicional, CondicoesAulaAdicional, ConfiguracaoAcademia, DebitoAula } from '@tatame/shared';
 import { adicionalAtivo, assertDebitosEmDia, condicoesPadrao, novoDebito, validarDataBaixa } from './modules/planos/debitos.js';
 
-export type Tables = { CategoriaGraduacao:CategoriaGraduacao; EventoMatricula: EventoMatricula; ConfiguracaoTecnicas:ConfiguracaoTecnicas; VideoTecnica:VideoTecnica; AcessoTecnicas:AcessoTecnicas; FotoPerfil:FotoPerfil; LoteComunicado:LoteComunicado; EntregaComunicado:EntregaComunicado; PreferenciasAcademia:PreferenciasAcademia; RegraGraduacao:RegraGraduacao; EstadoGraduacao:EstadoGraduacao; EventoGraduacao:EventoGraduacao; AulaProfessor:AulaProfessor; FaixaGraduacao:FaixaGraduacao; GrauFaixa:GrauFaixa; ResponsavelAluno: ResponsavelAluno; EventoAcessoAluno: EventoAcessoAluno; ComunicadoAluno: ComunicadoAluno; ConfiguracaoAcademia: ConfiguracaoAcademia; DebitoAula: DebitoAula; Aluno: Aluno; Mensalidade: Mensalidade; Presenca: Presenca; Analise: Analise; Turma: Turma; HorarioTurma: HorarioTurma; AlunoTurma: AlunoTurma; Aula: Aula; AulaAlunoPrevisto: AulaAlunoPrevisto; PresencaAula: PresencaAula; Usuario: Usuario; Sessao: Sessao; CheckinAula: CheckinAula; PlanoAluno: PlanoAluno; LiberacaoAula: LiberacaoAula };
+export type LembreteMensalidade = {
+  id: string;
+  provedor: string;
+  situacao: 'reservado' | 'aceito' | 'falhou' | 'indeterminado';
+  motivo: string | null;
+  atualizadoEm: string;
+};
+export type Tables = { LembreteMensalidade: LembreteMensalidade; CategoriaGraduacao:CategoriaGraduacao; EventoMatricula: EventoMatricula; ConfiguracaoTecnicas:ConfiguracaoTecnicas; VideoTecnica:VideoTecnica; AcessoTecnicas:AcessoTecnicas; FotoPerfil:FotoPerfil; LoteComunicado:LoteComunicado; EntregaComunicado:EntregaComunicado; PreferenciasAcademia:PreferenciasAcademia; RegraGraduacao:RegraGraduacao; EstadoGraduacao:EstadoGraduacao; EventoGraduacao:EventoGraduacao; AulaProfessor:AulaProfessor; FaixaGraduacao:FaixaGraduacao; GrauFaixa:GrauFaixa; ResponsavelAluno: ResponsavelAluno; EventoAcessoAluno: EventoAcessoAluno; ComunicadoAluno: ComunicadoAluno; ConfiguracaoAcademia: ConfiguracaoAcademia; DebitoAula: DebitoAula; Aluno: Aluno; Mensalidade: Mensalidade; Presenca: Presenca; Analise: Analise; Turma: Turma; HorarioTurma: HorarioTurma; AlunoTurma: AlunoTurma; Aula: Aula; AulaAlunoPrevisto: AulaAlunoPrevisto; PresencaAula: PresencaAula; Usuario: Usuario; Sessao: Sessao; CheckinAula: CheckinAula; PlanoAluno: PlanoAluno; LiberacaoAula: LiberacaoAula };
 export type Table = keyof Tables;
 export type NovaMatricula = {aluno: Aluno; mensalidade?: Mensalidade};
 type AlteracaoMensalidade = { tipo: 'criar'; registro: Mensalidade }
@@ -62,6 +69,8 @@ export interface Repository {
   saveCadastroAluno(aluno: Aluno, create: boolean): Promise<Aluno>;
   saveNovosAlunos(registros: NovaMatricula[]): Promise<Aluno[]>;
   salvarMensalidade(alteracao: AlteracaoMensalidade): Promise<Mensalidade>;
+  mensalidadesParaLembrete(data: string, alunoIds: string[]): Promise<Mensalidade[]>;
+  reservarLembrete(registro: LembreteMensalidade): Promise<boolean>;
   savePerfilAluno(usuarioId: string, sessaoId: string, input: PerfilBasicoAluno, senhaHashVerificada?: string): Promise<Aluno>;
   responderComunicado(id: string, usuarioId: string, resposta: NonNullable<ComunicadoAluno['resposta']>, timestamp: string): Promise<ComunicadoAluno>;
   saveFamilia(acao: AcaoFamiliar): Promise<{aluno: Aluno; usuarioId: string}>;
@@ -94,6 +103,7 @@ export interface Repository {
   close(): Promise<void>;
 }
 const columns: Record<Table, string[]> = {
+  LembreteMensalidade: ['id','provedor','situacao','motivo','atualizadoEm'],
   CategoriaGraduacao:['id','nome','chave','idadeMinima','idadeMaxima','ordem','situacao','criadoEm','atualizadoEm'],
   EventoMatricula: ['id','alunoId','referenciaAluno','tipo','dataEvento','criadoEm'],
   ConfiguracaoTecnicas:['id','ativa','valorMensalCentavos','instrucoes','atualizadoEm'],
@@ -155,6 +165,21 @@ function credencialDoPedido(pedido: RecuperacaoSenha, usuario: Usuario | null | 
 }
 export class SqliteRepository implements Repository {
   kind = 'sqlite' as const;
+  async mensalidadesParaLembrete(data: string, alunoIds: string[]) {
+    return this.db.prepare(`
+      SELECT m.* FROM Mensalidade m
+      WHERE m.dataVencimento = ? AND m.dataPagamento IS NULL
+      AND m.alunoId IN (SELECT value FROM json_each(?))
+      AND NOT EXISTS (SELECT 1 FROM LembreteMensalidade l WHERE l.id = m.id)
+      ORDER BY m.id
+    `).all(data, JSON.stringify(alunoIds)) as unknown as Mensalidade[];
+  }
+  async reservarLembrete(registro: LembreteMensalidade) {
+    return this.db.prepare(`
+      INSERT INTO LembreteMensalidade (id, provedor, situacao, motivo, atualizadoEm)
+      VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING
+    `).run(registro.id, registro.provedor, registro.situacao, registro.motivo, registro.atualizadoEm).changes === 1;
+  }
   db: DatabaseSync;
   fresh: boolean;
   migration: MigrationResult;
@@ -820,6 +845,15 @@ async function sincronizarSaldoPrisma(client: Prisma.TransactionClient, alunoId:
 }
 export class PrismaRepository implements Repository {
   kind = 'supabase' as const;
+  async mensalidadesParaLembrete(data: string, alunoIds: string[]) {
+    return this.client.mensalidade.findMany({
+      where: { dataVencimento: data, dataPagamento: null, alunoId: { in: alunoIds }, lembrete: null },
+      orderBy: { id: 'asc' },
+    });
+  }
+  async reservarLembrete(registro: LembreteMensalidade) {
+    return (await this.client.lembreteMensalidade.createMany({ data: registro, skipDuplicates: true })).count === 1;
+  }
   private client: PrismaClient;
   constructor(url: string) { this.client = new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) }); }
   async saveComunicadoEquipe(input:EnvioEquipe,autorId:string,timestamp:string){

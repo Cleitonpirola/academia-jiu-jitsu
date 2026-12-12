@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Revisão dos lembretes pelo WhatsApp — 12/12/2026
+
+A integração foi conferida com transporte simulado. Os cenários incluem pagamento durante a consulta, autorização do telefone, responsável vinculado, duas execuções para a mesma mensalidade e perda de resposta do WAHA.
+
 ## Revisão do espaçamento da agenda — 12/12/2026
 
 O ajuste foi conferido em largura de celular com duas aulas fictícias e na largura de desktop.
