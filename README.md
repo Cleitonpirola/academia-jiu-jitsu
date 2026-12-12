@@ -2,7 +2,7 @@
 
 **Gestão de alunos e interface — 11/12/2026.** A gestão oferece cadastro em lote pela planilha, primeira mensalidade opcional no cadastro e mensagem de aniversário editável. Os valores são digitados com vírgula, os filtros de período ficam nas telas e as configurações ficam no menu da foto.
 
-**Carrossel com arraste — 11/12/2026.** Os cartões acompanham o gesto e avançam um dia ao soltar. Abrir e recolher próximas aulas mantém a faixa de datas onde estava.
+**Carrossel com arraste — 11/12/2026.** Os cartões acompanham o gesto e avançam um dia ao soltar.
 
 **Atualização no mesmo endereço — 11/12/2026.** Recarregar busca a página da versão publicada. Se uma nova versão sair enquanto o Tatame estiver aberto, a tela oferece **Atualizar Tatame** para aplicar a mudança quando você quiser.
 
@@ -16,7 +16,7 @@
 
 **Graduandos e cabeçalho móvel — 11/12/2026, prévia local.** A gestão reúne os alunos aptos e as solicitações de revisão em [Graduandos](docs/GRADUACOES.md). Na área do aluno, o cabeçalho móvel mostra apenas **Menu** e **Sair**.
 
-**Próximas aulas — 11/12/2026, ajuste local.** O botão da agenda alterna entre a lista de próximas aulas e o dia selecionado. [Área do aluno](docs/ACESSO_ALUNO.md).
+**Check-in por data — 12/12/2026.** Escolha um dia no calendário ou avance pelo carrossel para ver os treinos daquele dia. [Área do aluno](docs/ACESSO_ALUNO.md).
 
 **Ajustes da agenda e da gestão — 11/12/2026, prévia local.** O carrossel do aluno exibe os treinos do dia com botão e retorno do check-in no mesmo cartão. A gestão usa uma navegação responsiva, permite renomear no cartão e oferece o ajuste de faixa a partir da edição do aluno. O catálogo preserva os desenhos conhecidos e mantém ações alinhadas.
 

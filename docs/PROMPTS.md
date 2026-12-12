@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## 12/12/2026 — simplificação da agenda do aluno
+
+O usuário pediu retirar o botão Ver próximas aulas e manter a navegação de check-ins futuros pelo calendário e pelos dias.
+
 ## 12/12/2026 — sugestões sobre o botão Sair e a área financeira
 
 O usuário pediu a implementação das sugestões dos áudios sobre o botão de sair junto do menu e a separação entre Mensalidades e Débitos na área do aluno.

@@ -72,8 +72,6 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
   }, [page]);
   const [dia, setDia] = useState(today());
   const [diaSelecionado, setDiaSelecionado] = useState(today);
-  const [mostrarProximas, setMostrarProximas] = useState(false);
-  const agendaId = useId();
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(false);
   const [adicional,setAdicional] = useState<AulaAlunoView|null>(null);
@@ -134,7 +132,7 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
     return !bloqueio || ['tecnicas', 'financeiro', 'avisos', 'perfil'].includes(item.id);
   });
   const historico = data?.aulas.filter(aula => aula.presenca || aula.checkin).sort((a, b) => (b.dataAula + b.horaInicio).localeCompare(a.dataAula + a.horaInicio)) ?? [];
-  const selected = data?.aulas.filter(aula => mostrarProximas ? aula.dataAula >= dia : aula.dataAula === diaSelecionado) ?? [];
+  const aulasDoDia = data?.aulas.filter(aula => aula.dataAula === diaSelecionado) ?? [];
   const acaoAula = (aula: AulaAlunoView) => {
     if (aula.situacao === 'cancelada') return <span className="attendance-status is-absent">Aula cancelada</span>;
     if (aula.presenca) return <span className={`attendance-status ${aula.presenca.presente ? 'is-present' : 'is-absent'}`}>{aula.presenca.presente ? 'Presença confirmada' : 'Ausência registrada'}</span>;
@@ -188,36 +186,26 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
         <FinanceiroAluno resposta={response} apiBase={apiBase} secao={page === 'adicionais' ? 'adicionais' : 'mensalidades'} onSecao={secao => setPage(secao === 'adicionais' ? 'adicionais' : 'financeiro')} loading={loading} onRefresh={() => void load()}/> :
         bloqueio ? <BloqueioFinanceiro bloqueio={bloqueio} loading={loading} onRefresh={() => void load()}/> : !data ? <Empty title={loading ? 'Preparando sua área…' : 'Não foi possível carregar seus dados'} description="Confira sua conexão e tente novamente."/> : <>
         {page === 'agenda' && <section className="portal-checkin" aria-labelledby="portal-checkin-titulo">
-          <div className="portal-checkin-cabecalho">
-            <h2 id="portal-checkin-titulo">Check-in</h2>
-            <Button variant="secondary" aria-expanded={mostrarProximas} aria-controls={agendaId} onClick={() => setMostrarProximas(aberta => !aberta)}>
-              {mostrarProximas ? 'Recolher próximas aulas' : 'Ver próximas aulas'}
-            </Button>
+          <h2 id="portal-checkin-titulo">Check-in</h2>
+          <DiasAulas dia={diaSelecionado} onChange={setDiaSelecionado} diasComAula={data.aulas.filter(aula => aula.situacao !== 'cancelada').map(aula => aula.dataAula)}/>
+          <div className="portal-aulas">
+            {aulasDoDia.map(aula => <article className={`card portal-aula ${aula.situacao === 'cancelada' ? 'is-cancelled' : ''}`} key={aula.id}>
+              <div className="portal-aula-time"><CalendarDays size={19}/><strong>{dateLabel(aula.dataAula)}</strong><span>{aula.horaInicio} – {aula.horaFim}</span></div>
+              <div className="portal-aula-info">
+                <span className="eyebrow">{aula.origem === 'extra' ? (aula.turmaNome ? 'HORÁRIO EXTRA' : 'REGISTRO ANTERIOR') : 'GRADE DA TURMA'}</span>
+                <h3>{tituloDaAula(aula)}</h3><CidadeTreino cidade={aula.cidade}/>
+                {aula.liberacaoSemanal && <span className="attendance-status is-present">Aula extra autorizada</span>}
+                <p>{aula.professor} {aula.turmaNome && aula.turmaNome !== aula.titulo ? `· ${aula.turmaNome}` : ''}</p>
+                {aula.situacao === 'cancelada' && <p className="portal-cancelled">Cancelada · {aula.motivoCancelamento}</p>}
+              </div>
+              <div className="portal-aula-action">
+                {acaoAula(aula)}
+                {notice?.aulaId === aula.id && <p className="portal-checkin-retorno" role="status">{notice.mensagem}</p>}
+              </div>
+              {aula.situacao === 'agendada' && aula.dataAula >= dia && <ParticipantesTreino participantes={aula.participantes}/>}
+            </article>)}
           </div>
-          <DiasAulas dia={diaSelecionado} destacarSelecao={!mostrarProximas} onChange={valor => {
-            setDiaSelecionado(valor);
-            setMostrarProximas(false);
-          }} diasComAula={data.aulas.filter(a => a.situacao !== 'cancelada').map(a => a.dataAula)}/>
-          <div id={agendaId}>
-            <div className="portal-aulas">
-              {selected.map(aula => <article className={`card portal-aula ${aula.situacao === 'cancelada' ? 'is-cancelled' : ''}`} key={aula.id}>
-                <div className="portal-aula-time"><CalendarDays size={19}/><strong>{dateLabel(aula.dataAula)}</strong><span>{aula.horaInicio} – {aula.horaFim}</span></div>
-                <div className="portal-aula-info">
-                  <span className="eyebrow">{aula.origem === 'extra' ? (aula.turmaNome ? 'HORÁRIO EXTRA' : 'REGISTRO ANTERIOR') : 'GRADE DA TURMA'}</span>
-                  <h3>{tituloDaAula(aula)}</h3><CidadeTreino cidade={aula.cidade}/>
-                  {aula.liberacaoSemanal && <span className="attendance-status is-present">Aula extra autorizada</span>}
-                  <p>{aula.professor} {aula.turmaNome && aula.turmaNome !== aula.titulo ? `· ${aula.turmaNome}` : ''}</p>
-                  {aula.situacao === 'cancelada' && <p className="portal-cancelled">Cancelada · {aula.motivoCancelamento}</p>}
-                </div>
-                <div className="portal-aula-action">
-                  {acaoAula(aula)}
-                  {notice?.aulaId === aula.id && <p className="portal-checkin-retorno" role="status">{notice.mensagem}</p>}
-                </div>
-                {aula.situacao === 'agendada' && aula.dataAula >= dia && <ParticipantesTreino participantes={aula.participantes}/>}
-              </article>)}
-            </div>
-            {!selected.length && <Empty title={mostrarProximas ? 'Nenhum próximo treino publicado' : 'Nenhum treino neste dia'} description=""/>}
-          </div>
+          {!aulasDoDia.length && <Empty title="Nenhum treino neste dia" description=""/>}
         </section>}
         {page === 'historico' && <section className="card portal-panel"><h2>Meus treinos</h2>{data.plano.limiteSemanal===null&&data.saldoMensal?.limiteMensal==null&&<p><strong>{contarAulasRealizadas(data.aulas,dia)}</strong> aulas realizadas</p>}{historico.length ? <div className="portal-history">{historico.map(aula => <div key={aula.id}><div><strong>{tituloDaAula(aula)}</strong><CidadeTreino cidade={aula.cidade}/><small>{dateLabel(aula.dataAula)} · {aula.horaInicio} – {aula.horaFim}</small></div><span className={`attendance-status ${aula.situacao === 'cancelada' ? 'is-absent' : aula.presenca ? aula.presenca.presente ? 'is-present' : 'is-absent' : 'unmarked'}`}>{aula.situacao === 'cancelada' ? 'Aula cancelada' : aula.presenca ? aula.presenca.presente ? 'Presente' : 'Ausente' : 'Aguardando confirmação'}</span></div>)}</div> : <Empty title="Seu histórico começa no próximo treino" description="Seus check-ins e confirmações aparecerão aqui."/>}{data.historicoAntigo.length > 0 && <><h3>Registros anteriores por modalidade</h3><p className="helper">Histórico preservado; esses registros não identificam uma aula da agenda.</p><div className="portal-history">{data.historicoAntigo.map(item => <div key={item.id}><div><strong>{item.tipoTreino}</strong><small>{dateLabel(item.dataTreino)}</small></div><Badge value={item.presente ? 'Presente' : 'Ausente'}/></div>)}</div></>}</section>}
       </>}

@@ -1,5 +1,9 @@
 # Processo
 
+## Agenda por dia na área do aluno — 12/12/2026
+
+A agenda mostra os treinos do dia selecionado. O aluno pode navegar pelas setas, arrastar o carrossel ou escolher uma data no calendário para fazer check-in antecipado.
+
 ## Financeiro e saída da conta do aluno — 12/12/2026
 
 O menu da área do aluno reúne Mensalidades e Aulas adicionais em Financeiro. Sair da conta aparece no fim de Meu perfil. O Financeiro continua acessível durante o bloqueio por mensalidade, exibindo as pendências existentes.

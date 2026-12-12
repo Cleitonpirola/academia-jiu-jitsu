@@ -4,7 +4,7 @@ Na agenda, a situação do check-in aparece no cartão da aula.
 
 Em **Meus treinos**, o histórico mostra a situação diretamente em cada aula, como **Aguardando confirmação** ou **Presente**.
 
-Ao arrastar o carrossel, os cartões acompanham o dedo ou o mouse. Soltar após um deslize avança uma data. Um movimento curto volta ao lugar e a rolagem vertical continua disponível. Abrir ou recolher **Próximas aulas** mantém o mesmo trecho do calendário.
+Ao arrastar o carrossel, os cartões acompanham o dedo ou o mouse. Soltar após um deslize avança uma data. Um movimento curto volta ao lugar e a rolagem vertical continua disponível.
 
 Escolher um dia visível muda o destaque sem mover a janela. A centralização ocorre ao abrir o carrossel ou quando o seletor de data ou **Hoje** leva a uma data fora da janela atual. As setas e o deslize movem a janela e a seleção um dia por vez. Esse comportamento vale na agenda e em **Presenças**.
 
@@ -12,7 +12,7 @@ O ajuste local do carrossel usa cartões de tamanho uniforme e destaca a data se
 
 Na prévia local, o cabeçalho da área do aluno em telas de até 700 px mostra **Menu** e **Sair**. O menu começa recolhido. A lista de confirmados usa o aviso curto “Check-in indica intenção de participar.”
 
-Na página inicial do portal, os cartões do dia aparecem imediatamente após o carrossel. Título, horário e botão de check-in têm maior destaque. Os retornos de registro e cancelamento aparecem no mesmo cartão. Na correção em validação local de 11/12/2026, **Ver próximas aulas** fica no cabeçalho de Check-in. Depois de abrir a lista, o botão passa a **Recolher próximas aulas** e retorna à última data selecionada. Escolher uma data pelo carrossel ou clicar em **Hoje** também volta à visualização de um dia.
+Na página inicial do portal, os cartões do dia aparecem imediatamente após o carrossel. Título, horário e botão de check-in têm maior destaque. Os retornos de registro e cancelamento aparecem no mesmo cartão. Na correção em validação local de 11/12/2026, Use o calendário ou as setas do carrossel para escolher outro dia.
 
 ## Fotos nos confirmados — 06/12/2026
 
@@ -170,7 +170,7 @@ Migração SQLite 005 acrescenta as três tabelas, com backup automático, sem c
 2. Entre em **Alunos → Ver ficha → Área do aluno → Gerar convite de primeiro acesso**. O aluno precisa estar ativo e ainda não ter ativado a conta. O acesso fica vinculado ao cadastro escolhido.
 3. Copie o convite privado e entregue somente ao aluno correspondente. Vence em 24 horas e funciona uma vez. Gerar outro invalida o anterior.
 4. O aluno abre o link, escolhe e confirma a própria senha. Depois, entra pelo e-mail de acesso. Pode trocar esse endereço em **Meu perfil → Editar meus dados**, confirmando a senha atual; ficha e conta são atualizadas juntas. Na gestão, a troca de e-mail de conta existente passa pela ativação/transferência na seção Responsável e acesso.
-5. Em **Aulas e check-in**, selecione a data ou **Ver próximas aulas**. Clique em **Fazer check-in antecipado** para uma aula futura ou **Fazer check-in** no dia. Repetir a solicitação mantém um único aviso.
+5. Em **Aulas e check-in**, selecione um dia no calendário ou avance pelo carrossel. Clique em **Fazer check-in antecipado** para uma aula futura ou **Fazer check-in** no dia. Repetir a solicitação mantém um único aviso.
 6. Na gestão, abra **Aulas → Chamada**. O aluno que avisou aparece mesmo sem ser habitual daquela turma. Marque presente ou ausente. O aluno vê o resultado em **Meus treinos** e na aula.
 7. **Mensalidades** mostra somente as próprias cobranças, valores, vencimentos e pagamentos registrados. É consulta; ainda não existe pagamento online. **Meu perfil** permite consultar a ficha e editar nome, telefone e e-mail de acesso pelas regras acima.
 8. **Sair** revoga a sessão no servidor. Sessão expirada exige novo login. Inativar o aluno impede novo login e uso das sessões existentes; não apaga o histórico.

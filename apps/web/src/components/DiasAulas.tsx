@@ -16,7 +16,7 @@ function passoDoTrilho(faixa: HTMLDivElement) {
 
 type Arraste = { id: number; x: number; y: number; origem: number; passo: number; ativo: boolean };
 
-export function DiasAulas({ dia, onChange, diasComAula = [], destacarSelecao = true }: { dia: string; onChange: (dia: string) => void; diasComAula?: string[]; destacarSelecao?: boolean }) {
+export function DiasAulas({ dia, onChange, diasComAula = [] }: { dia: string; onChange: (dia: string) => void; diasComAula?: string[] }) {
   const atual = dia || today();
   const [inicioJanela, setInicioJanela] = useState(() => inicioDiasAulas(atual));
   const inicio = inicioAposSelecao(inicioJanela, atual);
@@ -114,7 +114,7 @@ export function DiasAulas({ dia, onChange, diasComAula = [], destacarSelecao = t
             type="date"
             min={DATA_MINIMA_AULAS}
             max={DATA_MAXIMA_AULAS}
-            value={destacarSelecao ? dia : ''}
+            value={dia}
             onChange={e => {
               selecionar(e.target.value);
             }}
@@ -140,7 +140,7 @@ export function DiasAulas({ dia, onChange, diasComAula = [], destacarSelecao = t
         {dias.map((valor, indice) => {
           const data = new Date(valor + 'T12:00:00Z');
           const visivel = indice >= margemDeslize && indice < margemDeslize + DIAS_VISIVEIS;
-          const selecionado = destacarSelecao && visivel && dia === valor;
+          const selecionado = visivel && dia === valor;
           return (
             <button
               key={valor}

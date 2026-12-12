@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Revisão do check-in por dia — 12/12/2026
+
+No navegador com dados fictícios, conferidos a seleção pelo calendário, o avanço por um dia e o registro de check-in antecipado.
+
 ## Revisão do menu e do Financeiro do aluno — 12/12/2026
 
 Conferidos em base fictícia os caminhos do aluno ativo e do aluno com mensalidade vencida. O navegador confirmou a separação entre os tipos de cobrança e o acesso à saída pelo perfil.
