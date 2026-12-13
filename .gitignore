@@ -9,3 +9,10 @@ __pycache__/
 *.pyc
 *.log
 .test-output/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+
+# Identificação local e configuração privada da hospedagem.
+.vercel/

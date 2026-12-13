@@ -1,0 +1,74 @@
+import {afterEach,beforeEach,describe,it} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {createApp,request} from './test-auth-helper.js';
+import {SqliteRepository} from './repository.js';
+import type {Aula,TurmaInput} from '@tatame/shared';
+const grade:TurmaInput={nome:'Turma coringa',professor:'Professor de teste',situacao:'ativo',alunoIds:[],horarios:[{diaSemana:1,horaInicio:'12:00',horaFim:'13:00'},{diaSemana:1,horaInicio:'15:00',horaFim:'16:00'},{diaSemana:1,horaInicio:'18:00',horaFim:'19:00'}]};
+describe('Aulas por turma e preservação do histórico de avulsas',()=>{
+ let repo:SqliteRepository,app:ReturnType<typeof createApp>;
+ beforeEach(()=>{repo=new SqliteRepository(':memory:');app=createApp(repo,{apiKey:'',analyticsUrl:'http://127.0.0.1:1'});});afterEach(()=>repo.close());
+ const turma=async(alunoIds:string[]=[])=> (await request(app).post('/api/turmas').send({...grade,alunoIds}).expect(201)).body;
+ const student=()=>repo.insert('Aluno',{id:randomUUID(),nome:'Aluno preservado',email:randomUUID()+'@teste.invalid',telefone:'11999991234',faixa:'Branca',situacao:'ativo',dataNascimento:'2000-01-01',dataMatricula:'2026-01-01',criadoEm:new Date().toISOString()});
+ const publicar=async(id:string,dataAula='2026-10-19',code=201)=>(await request(app).post('/api/aulas/da-grade').send({horarioId:id,dataAula}).expect(code)).body;
+ const legado=async():Promise<Aula>=>{const a:Aula={id:randomUUID(),cidade:null,titulo:'Avulsa histórica',professor:'Professor antigo',dataAula:'2026-10-19',horaInicio:'15:00',horaFim:'16:00',origem:'extra',origemHorarioId:null,turmaId:null,turmaNome:null,situacao:'agendada',motivoCancelamento:null,canceladaEm:null,criadoEm:new Date().toISOString()};await repo.createAula(a,[]);return a;};
+ it('renomeia somente o encontro escolhido e preserva turma, grade e chamada',async()=>{
+  const aluno=await student(),t=await turma([aluno.id]),a=await publicar(t.horarios[0].id),outra=await publicar(t.horarios[1].id);
+  await request(app).put(`/api/aulas/${a.id}/chamada/${aluno.id}`).send({presente:true}).expect(201);
+  const antes=(await request(app).get('/api/aulas/'+a.id).expect(200)).body,horarios=await repo.list('HorarioTurma');
+  const r=await request(app).patch(`/api/aulas/${a.id}/nome`).send({titulo:'  Fundamentos de guarda  '}).expect(200);
+  assert.deepEqual(r.body,{...antes,titulo:'Fundamentos de guarda'});
+  assert.deepEqual(await repo.get('Aula',outra.id),Object.fromEntries(Object.entries(outra).filter(([k])=>!['chamada','checkins','alunosPrevistos','professores'].includes(k))));
+  assert.equal((await repo.get('Turma',t.id))!.nome,grade.nome);assert.deepEqual(await repo.list('HorarioTurma'),horarios);
+  assert.equal((await publicar(t.horarios[0].id,'2026-10-19',200)).titulo,'Fundamentos de guarda');
+  assert.equal((await publicar(t.horarios[0].id,'2026-10-26')).titulo,grade.nome);
+ });
+ it('recusa nome inválido e campos extras, sem alterar a aula',async()=>{
+  const a=await legado();for(const input of [{titulo:''},{titulo:' '},{titulo:'X'},{titulo:'X'.repeat(121)},{titulo:42},{titulo:'Teste',horaInicio:'09:00'},{}])await request(app).patch(`/api/aulas/${a.id}/nome`).send(input).expect(400);
+  assert.deepEqual(await repo.get('Aula',a.id),a);for(const id of ['invalido',randomUUID()])await request(app).patch(`/api/aulas/${id}/nome`).send({titulo:'Nome válido'}).expect(404);
+ });
+ it('renomeia aula cancelada preservando o motivo e a data do cancelamento',async()=>{
+  const a=await legado(),cancelada=(await request(app).patch(`/api/aulas/${a.id}/cancelamento`).send({motivo:'Professor indisponível'}).expect(200)).body;
+  assert.deepEqual((await request(app).patch(`/api/aulas/${a.id}/nome`).send({titulo:'Nome corrigido'}).expect(200)).body,{...cancelada,titulo:'Nome corrigido'});
+ });
+ it('turma coringa publica 12h, 15h e 18h sem fabricar cobranças ou presenças',async()=>{const t=await turma(),antes=await repo.list('HorarioTurma');for(const h of t.horarios)await publicar(h.id);const r=await request(app).get('/api/aulas').expect(200);assert.deepEqual(r.body.map((a:Aula)=>a.horaInicio),['12:00','15:00','18:00']);assert.ok(r.body.every((a:Aula)=>a.origem==='grade'&&a.turmaId===t.id));assert.deepEqual(await repo.list('HorarioTurma'),antes);assert.deepEqual(await repo.list('Mensalidade'),[]);assert.deepEqual(await repo.list('PresencaAula'),[]);});
+ it('recusa criação e exclusão de avulsas sem perder a leitura do histórico',async()=>{const a=await legado();await request(app).post('/api/aulas/extras').send({titulo:'Nova avulsa'}).expect(404);await request(app).delete('/api/aulas/'+a.id).expect(404);assert.equal((await request(app).get('/api/aulas/'+a.id).expect(200)).body.origem,'extra');assert.equal((await repo.list('Aula')).length,1);});
+ it('publica e exclui um treino na quarta quinta sem modificar a grade nem repetir a publicação', async () => {
+  const aluno = await student(), t = await turma([aluno.id]), regular = await publicar(t.horarios[0].id);
+  const horarios = await repo.list('HorarioTurma');
+  const input = { id: randomUUID(), turmaId: t.id, titulo: 'Treino da quarta quinta', dataAula: '2026-10-22', horaInicio: '19:30', horaFim: '20:45' };
+  await request(app).post('/api/aulas/personalizadas').send({ ...input, horaFim: '19:15' }).expect(400);
+  const respostas = await Promise.all([1, 2].map(() => request(app).post('/api/aulas/personalizadas').send(input)));
+  assert.deepEqual(respostas.map(r => r.status).sort(), [200, 201]);
+  assert.equal(respostas[0].body.alunosPrevistos[0].alunoId, aluno.id);
+  assert.equal(respostas[0].body.origemHorarioId, null);
+  assert.deepEqual((await request(app).get('/api/aulas?dataInicio=2026-10-23').expect(200)).body, []);
+  await request(app).post('/api/aulas/personalizadas').send({ ...input, horaFim: '21:00' }).expect(409);
+  await request(app).delete('/api/aulas/personalizadas/' + regular.id).expect(409);
+  await request(app).delete('/api/aulas/personalizadas/' + input.id).expect(204);
+  assert.deepEqual(await repo.list('HorarioTurma'), horarios);
+  assert.deepEqual((await repo.list('Aula')).map(a => a.id), [regular.id]);
+  assert.ok(!(await repo.list('AulaAlunoPrevisto')).some(registro => registro.aulaId === input.id));
+ });
+ it('protege o treino por data com registro de participação', async () => {
+  const aluno = await student(), t = await turma();
+  const input = { id: randomUUID(), turmaId: t.id, titulo: 'Treino avulso', dataAula: '2026-10-22', horaInicio: '19:00', horaFim: '20:00' };
+  await request(app).post('/api/aulas/personalizadas').send(input).expect(201);
+  await request(app).put(`/api/aulas/${input.id}/chamada/${aluno.id}`).send({ presente: true }).expect(201);
+  await request(app).delete('/api/aulas/personalizadas/' + input.id).expect(409);
+  assert.equal((await repo.list('PresencaAula'))[0].aulaId, input.id);
+ });
+ it('histórico avulso ainda permite chamada e cancelamento sem excluir dados',async()=>{const aluno=await student(),a=await legado();await request(app).put(`/api/aulas/${a.id}/chamada/${aluno.id}`).send({presente:true}).expect(201);await request(app).patch(`/api/aulas/${a.id}/cancelamento`).send({motivo:'Teste de proteção'}).expect(409);await request(app).delete(`/api/aulas/${a.id}/chamada/${aluno.id}`).expect(204);await request(app).patch(`/api/aulas/${a.id}/cancelamento`).send({motivo:'Encontro cancelado'}).expect(200);assert.equal((await repo.get('Aula',a.id))!.situacao,'cancelada');});
+ it('publicação concorrente mantém uma aula por horário e data',async()=>{const t=await turma(),id=t.horarios[0].id;const results=await Promise.all(Array.from({length:4},()=>request(app).post('/api/aulas/da-grade').send({horarioId:id,dataAula:'2026-10-19'})));assert.deepEqual(results.map(r=>r.status).sort(),[200,200,200,201]);assert.equal(new Set(results.map(r=>r.body.id)).size,1);await publicar(id,'2026-10-26');assert.equal((await repo.list('Aula')).length,2);});
+ it('exige turma ativa, horário existente e dia da semana correspondente',async()=>{const t=await turma();await request(app).post('/api/aulas/da-grade').send({horarioId:t.horarios[0].id,dataAula:'2026-10-20'}).expect(400);await request(app).post('/api/aulas/da-grade').send({horarioId:randomUUID(),dataAula:'2026-10-19'}).expect(404);await request(app).patch('/api/turmas/'+t.id+'/situacao').send({situacao:'inativo'}).expect(200);await request(app).post('/api/aulas/da-grade').send({horarioId:t.horarios[0].id,dataAula:'2026-10-19'}).expect(400);});
+ it('valida datas e campos; aceita publicação futura em data bissexta',async()=>{const t=await turma();for(const dataAula of ['2026-02-30','1899-12-31','2026-13-01'])await request(app).post('/api/aulas/da-grade').send({horarioId:t.horarios[0].id,dataAula}).expect(400);await request(app).post('/api/aulas/da-grade').send({horarioId:t.horarios[0].id,dataAula:'2026-10-19',origem:'extra'}).expect(400);const leap=(await request(app).post('/api/turmas').send({...grade,horarios:[{diaSemana:2,horaInicio:'12:00',horaFim:'13:00'}]}).expect(201)).body;const a=await publicar(leap.horarios[0].id,'2028-02-29');assert.equal(a.situacao,'agendada');assert.deepEqual(a.chamada,[]);});
+ it('guarda somente alunos vinculados ativos e conserva nomes históricos',async()=>{const aluno=await student(),inativo=await student(),t=await turma([aluno.id,inativo.id]);await repo.update('Aluno',inativo.id,{situacao:'inativo'});const a=await publicar(t.horarios[0].id);assert.equal(a.alunosPrevistos.length,1);await repo.update('Aluno',aluno.id,{nome:'Nome alterado'});assert.equal((await request(app).get('/api/aulas/'+a.id).expect(200)).body.alunosPrevistos[0].nome,aluno.nome);});
+ it('editar grade não reescreve aula publicada e novas datas refletem os ajustes',async()=>{const t=await turma(),a=await publicar(t.horarios[0].id);await request(app).put('/api/turmas/'+t.id).send({...grade,nome:'Nome novo',professor:'Outra professora',horarios:[{...grade.horarios[0],horaFim:'14:00'}]}).expect(200);assert.deepEqual(await publicar(t.horarios[0].id,'2026-10-19',200),a);const nova=await publicar(t.horarios[0].id,'2026-10-26');assert.equal(nova.horaFim,'14:00');assert.equal(nova.titulo,'Nome novo');});
+ it('excluir turma preserva aula, previsão e origem histórica',async()=>{const aluno=await student(),t=await turma([aluno.id]),a=await publicar(t.horarios[0].id);await request(app).delete('/api/turmas/'+t.id).expect(204);assert.deepEqual((await request(app).get('/api/aulas/'+a.id).expect(200)).body,{...a,turmaId:null});assert.equal((await publicar(t.horarios[0].id,'2026-10-19',200)).id,a.id);});
+ it('excluir aluno sem impedimentos mantém seu nome na previsão',async()=>{const aluno=await student(),t=await turma([aluno.id]),a=await publicar(t.horarios[0].id);await request(app).put('/api/turmas/'+t.id).send(grade).expect(200);await request(app).delete('/api/alunos/'+aluno.id).expect(204);const r=await request(app).get('/api/aulas/'+a.id).expect(200);assert.equal(r.body.alunosPrevistos[0].alunoId,null);assert.equal(r.body.alunosPrevistos[0].nome,aluno.nome);});
+ it('falha ao excluir turma reverte desvínculo de aula e grade',async()=>{const t=await turma(),a=await publicar(t.horarios[0].id),antes=await repo.list('HorarioTurma');repo.db.exec("CREATE TRIGGER FalhaTurma AFTER DELETE ON Turma BEGIN SELECT RAISE(ABORT,'Falha simulada'); END;");await assert.rejects(repo.removeTurma(t.id),/Falha simulada/);assert.deepEqual(await repo.list('HorarioTurma'),antes);assert.deepEqual((await request(app).get('/api/aulas/'+a.id).expect(200)).body,a);});
+ it('cancelamento preserva primeiro motivo/data e não recria encontro cancelado',async()=>{const t=await turma(),a=await publicar(t.horarios[0].id);await request(app).patch('/api/aulas/'+a.id+'/cancelamento').send({motivo:''}).expect(400);const r=await request(app).patch('/api/aulas/'+a.id+'/cancelamento').send({motivo:'Professor indisponível'}).expect(200);assert.deepEqual((await request(app).patch('/api/aulas/'+a.id+'/cancelamento').send({motivo:'Outro motivo'}).expect(200)).body,r.body);assert.deepEqual(await publicar(t.horarios[0].id,'2026-10-19',200),r.body);});
+ it('filtra por turma/data/situação e rejeita filtros/IDs inválidos',async()=>{const t=await turma(),a=await publicar(t.horarios[0].id);await publicar(t.horarios[0].id,'2026-10-26');assert.equal((await request(app).get('/api/aulas?dataInicio=2026-10-19&dataFim=2026-10-19&turmaId='+t.id+'&situacao=agendada').expect(200)).body[0].id,a.id);for(const q of ['dataInicio=2026-10-20&dataFim=2026-10-19','situacao=realizada','dataInicio=2026-02-30','turmaId=invalida','campo=extra'])await request(app).get('/api/aulas?'+q).expect(400);for(const id of ['invalido',randomUUID()]){await request(app).get('/api/aulas/'+id).expect(404);await request(app).patch('/api/aulas/'+id+'/cancelamento').send({motivo:'Teste'}).expect(404);}await request(app).delete('/api/aulas/'+a.id).expect(404);});
+ it('cancelamentos concorrentes conservam um único primeiro motivo',async()=>{const t=await turma(),a=await publicar(t.horarios[0].id);const r=await Promise.all(['Primeiro motivo','Segundo motivo'].map(motivo=>request(app).patch('/api/aulas/'+a.id+'/cancelamento').send({motivo}).expect(200)));assert.deepEqual(r[0].body,r[1].body);});
+ it('falha na previsão reverte a publicação inteira',async()=>{const t=await turma(),a=await publicar(t.horarios[0].id),id=randomUUID();await assert.rejects(repo.createAula({...a,id,origemHorarioId:randomUUID()},[{id:randomUUID(),aulaId:id,alunoId:randomUUID(),nome:'Inválido'}]),/FOREIGN KEY/);assert.equal((await repo.list('Aula')).length,1);assert.deepEqual(repo.db.prepare('PRAGMA foreign_key_check').all(),[]);});
+});

@@ -1,0 +1,1 @@
+ALTER TABLE Aula ADD COLUMN automatica INTEGER NOT NULL DEFAULT 0 CHECK (automatica IN (0,1));

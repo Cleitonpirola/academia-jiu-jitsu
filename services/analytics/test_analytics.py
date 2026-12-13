@@ -1,5 +1,6 @@
 import unittest
 from datetime import date
+from pydantic import ValidationError
 from app import AnalyticsRequest, calculate
 
 def student(**changes):
@@ -30,6 +31,15 @@ class AnalyticsTests(unittest.TestCase):
         self.assertEqual(result["alunosInadimplentes"], 0)
         self.assertEqual(result["riscos"][0]["pontos"], 0)
 
+    def test_multiple_classes_in_same_day_count_training_not_days(self):
+        rows = [attendance('2026-10-08'), attendance('2026-10-08'),
+                {**attendance('2026-10-08'), 'presente': False}, attendance('2026-10-01')]
+        result = metrics(presencas=rows)
+        self.assertEqual(result['presencasNoMes'], 3)
+        self.assertEqual(result['riscos'][0]['frequenciaAtual'], 3)
+        self.assertEqual(result['riscos'][0]['diasSemTreinar'], 1)
+        self.assertEqual(result['frequenciaMedia'], 3.0)
+
     def test_equal_windows_and_exact_50_percent(self):
         rows = [attendance("2026-09-01"), attendance("2026-09-03"), attendance("2026-09-20"), attendance("2026-10-02")]
         result = metrics(presencas=rows)
@@ -54,6 +64,34 @@ class AnalyticsTests(unittest.TestCase):
     def test_inactive_students_not_in_risk(self):
         result = metrics(alunos=[student(situacao="inativo")])
         self.assertEqual(result["riscos"], [])
+
+    def test_rejects_student_without_required_field(self):
+        incomplete = student()
+        del incomplete['dataMatricula']
+        with self.assertRaises(ValidationError):
+            metrics(alunos=[incomplete])
+
+    def test_rejects_invalid_calendar_date(self):
+        with self.assertRaises(ValidationError):
+            metrics(presencas=[attendance('2026-02-30')])
+
+    def test_rejects_text_in_presence_boolean(self):
+        with self.assertRaises(ValidationError):
+            metrics(presencas=[{**attendance('2026-10-08'), 'presente': 'true'}])
+
+    def test_rejects_fractional_or_negative_cents(self):
+        for value in [-100, 150.5]:
+            with self.subTest(value=value):
+                with self.assertRaises(ValidationError):
+                    metrics(mensalidades=[billing(valorCentavos=value)])
+
+    def test_accepts_custom_belt_name(self):
+        result = metrics(alunos=[student(faixa='Coral da academia')])
+        self.assertEqual(result['riscos'][0]['faixa'], 'Coral da academia')
+
+    def test_rejects_empty_belt_name(self):
+        with self.assertRaises(ValidationError):
+            metrics(alunos=[student(faixa='')])
 
 if __name__ == "__main__":
     unittest.main()

@@ -5,17 +5,92 @@ datasource db {
   provider = "postgresql"
 }
 model Aluno {
+  acessoTecnicas AcessoTecnicas?
+  foto FotoPerfil?
   id             String       @id @default(uuid()) @db.Uuid
   nome           String
   telefone       String
   email          String       @unique
   dataNascimento String       @db.VarChar(10)
   faixa          String
+  faixaId String? @db.Uuid
+  faixaCadastro FaixaGraduacao? @relation(fields: [faixaId], references: [id], onDelete: Restrict)
+  grauId String? @db.Uuid
+  grau GrauFaixa? @relation(fields: [faixaId,grauId], references: [faixaId,id], onDelete: Restrict)
   dataMatricula  String       @db.VarChar(10)
   situacao       String       @default("ativo")
   criadoEm       String
+  limiteAulasMensal Int?
+  aulasRestantesMes Int?
+  mesSaldoAulas String? @db.VarChar(7)
+  possuiCelular Boolean @default(true)
+  bolsista Boolean @default(false)
+  acessoPrincipal String @default("aluno")
+  responsabilidadeTransferidaEm String?
+  responsaveis ResponsavelAluno[]
+  eventosAcesso EventoAcessoAluno[]
+  eventosMatricula EventoMatricula[]
+  estadoGraduacao EstadoGraduacao?
+  eventosGraduacao EventoGraduacao[]
+  comunicados ComunicadoAluno[]
   mensalidades   Mensalidade[]
   presencas      Presenca[]
+  turmas         AlunoTurma[]
+  aulasPrevistas AulaAlunoPrevisto[]
+  chamadas       PresencaAula[]
+  usuario        Usuario?
+  checkins       CheckinAula[]
+  plano          PlanoAluno?
+  liberacoes     LiberacaoAula[]
+  debitos        DebitoAula[]
+}
+model CategoriaGraduacao {
+  id String @id @default(uuid()) @db.Uuid
+  nome String @unique
+  chave String @unique
+  idadeMinima Int?
+  idadeMaxima Int?
+  ordem Int
+  situacao String
+  criadoEm String
+  atualizadoEm String
+  faixas FaixaGraduacao[]
+}
+model FaixaGraduacao {
+  id String @id @default(uuid()) @db.Uuid
+  nome String @unique
+  chave String @unique
+  cor String
+  ordem Int
+  situacao String
+  criadoEm String
+  atualizadoEm String
+  categoriaId String? @db.Uuid
+  categoria CategoriaGraduacao? @relation(fields:[categoriaId],references:[id],onDelete:Restrict)
+  limiteGraus Int?
+  referenciaVisual String?
+  padraoVisual String?
+  corDetalhe String? @db.VarChar(7)
+  eventosAnteriores EventoGraduacao[] @relation("faixaAnteriorEvento")
+  eventosNovos EventoGraduacao[] @relation("faixaNovaEvento")
+  @@index([categoriaId])
+  graus GrauFaixa[]
+  regra RegraGraduacao[] @relation("faixaRegra")
+  regrasDestino RegraGraduacao[] @relation("faixaDestino")
+  estadosGraduacao EstadoGraduacao[]
+  alunos Aluno[]
+}
+model GrauFaixa {
+  id String @id @default(uuid()) @db.Uuid
+  faixaId String @db.Uuid
+  faixa FaixaGraduacao @relation(fields: [faixaId], references: [id], onDelete: Restrict)
+  numero Int
+  situacao String
+  criadoEm String
+  atualizadoEm String
+  alunos Aluno[]
+  @@unique([faixaId,numero])
+  @@unique([faixaId,id])
 }
 model Mensalidade {
   id             String @id @default(uuid()) @db.Uuid
@@ -26,8 +101,17 @@ model Mensalidade {
   dataVencimento String @db.VarChar(10)
   dataPagamento  String? @db.VarChar(10)
   criadoEm       String
+  lembrete       LembreteMensalidade?
   @@unique([alunoId, competencia])
   @@index([dataVencimento])
+}
+model LembreteMensalidade {
+  id           String @id @db.Uuid
+  mensalidade  Mensalidade @relation(fields: [id], references: [id], onDelete: Cascade)
+  provedor     String
+  situacao     String
+  motivo       String?
+  atualizadoEm String
 }
 model Presenca {
   id         String  @id @default(uuid()) @db.Uuid
@@ -46,4 +130,390 @@ model Analise {
   usuario  String
   metricas String
   criadoEm String
+}
+model Turma {
+  id           String @id @default(uuid()) @db.Uuid
+  nome         String
+  professor    String
+  situacao     String
+  criadoEm     String
+  atualizadoEm String
+  horarios     HorarioTurma[]
+  alunos       AlunoTurma[]
+  aulas        Aula[]
+}
+model HorarioTurma {
+  id         String @id @default(uuid()) @db.Uuid
+  turmaId    String @db.Uuid
+  turma      Turma @relation(fields: [turmaId], references: [id], onDelete: Restrict)
+  diaSemana  Int
+  horaInicio String @db.VarChar(5)
+  horaFim    String @db.VarChar(5)
+  cidade     String? @db.VarChar(80)
+  @@unique([turmaId, diaSemana, horaInicio])
+}
+model AlunoTurma {
+  id       String @id @default(uuid()) @db.Uuid
+  turmaId  String @db.Uuid
+  turma    Turma @relation(fields: [turmaId], references: [id], onDelete: Restrict)
+  alunoId  String @db.Uuid
+  aluno    Aluno @relation(fields: [alunoId], references: [id], onDelete: Restrict)
+  criadoEm String
+  @@unique([turmaId, alunoId])
+  @@index([alunoId])
+}
+model Aula {
+  automatica         Boolean @default(false)
+  id                 String @id @default(uuid()) @db.Uuid
+  titulo             String
+  dataAula           String
+  horaInicio         String @db.VarChar(5)
+  horaFim            String @db.VarChar(5)
+  cidade             String? @db.VarChar(80)
+  professor          String
+  origem             String
+  origemHorarioId    String? @db.Uuid
+  turmaId            String? @db.Uuid
+  turma              Turma? @relation(fields: [turmaId], references: [id], onDelete: SetNull)
+  turmaNome          String?
+  situacao           String
+  motivoCancelamento String?
+  canceladaEm        String?
+  criadoEm           String
+  alunosPrevistos    AulaAlunoPrevisto[]
+  professores        AulaProfessor[]
+  chamada            PresencaAula[]
+  checkins           CheckinAula[]
+  liberacoes         LiberacaoAula[]
+  debitos            DebitoAula[]
+  @@unique([origemHorarioId, dataAula])
+  @@index([dataAula])
+  @@index([turmaId])
+}
+model AulaProfessor {
+  id     String @id @default(uuid()) @db.Uuid
+  aulaId String @db.Uuid
+  aula   Aula @relation(fields: [aulaId], references: [id], onDelete: Cascade)
+  nome   String
+  ordem  Int
+  @@unique([aulaId, ordem])
+  @@unique([aulaId, nome])
+}
+model AulaAlunoPrevisto {
+  id      String @id @default(uuid()) @db.Uuid
+  aulaId  String @db.Uuid
+  aula    Aula @relation(fields: [aulaId], references: [id], onDelete: Restrict)
+  alunoId String? @db.Uuid
+  aluno   Aluno? @relation(fields: [alunoId], references: [id], onDelete: SetNull)
+  nome    String
+  @@unique([aulaId, alunoId])
+  @@index([alunoId])
+}
+
+model PresencaAula {
+  id           String @id @default(uuid()) @db.Uuid
+  aulaId       String @db.Uuid
+  aula         Aula @relation(fields: [aulaId], references: [id], onDelete: Restrict)
+  alunoId      String @db.Uuid
+  aluno        Aluno @relation(fields: [alunoId], references: [id], onDelete: Restrict)
+  nome         String
+  presente     Boolean
+  criadoEm     String
+  atualizadoEm String
+  @@unique([aulaId, alunoId])
+  @@index([alunoId])
+}
+
+model Usuario {
+  liberacoesTecnicas AcessoTecnicas[]
+  foto FotoPerfil?
+  id String @id @default(uuid()) @db.Uuid
+  nome String
+  email String @unique
+  perfil String
+  alunoId String? @unique @db.Uuid
+  aluno Aluno? @relation(fields: [alunoId], references: [id], onDelete: Restrict)
+  senhaHash String?
+  conviteHash String? @unique
+  conviteExpiraEm String?
+  criadoEm String
+  sessoes Sessao[]
+  recuperacaoSenha RecuperacaoSenha?
+  liberacoes LiberacaoAula[]
+  baixasDebitos DebitoAula[]
+  configuracoes ConfiguracaoAcademia[]
+  preferencias PreferenciasAcademia[]
+  dependentes ResponsavelAluno[]
+  eventosAcesso EventoAcessoAluno[]
+  comunicadosRecebidos ComunicadoAluno[] @relation("destinatario")
+  comunicadosEnviados ComunicadoAluno[] @relation("autor")
+  lotesComunicados LoteComunicado[]
+  notificacoesTecnicas NotificacaoTecnica[]
+  eventosGraduacao EventoGraduacao[]
+}
+model RecuperacaoSenha {
+  id String @id @db.Uuid
+  usuario Usuario @relation(fields: [id], references: [id], onDelete: Cascade)
+  tokenHash String @unique
+  email String
+  credencialHash String
+  solicitadoEm String
+  expiraEm String
+}
+model ResponsavelAluno {
+  id String @id @default(uuid()) @db.Uuid
+  alunoId String @db.Uuid
+  aluno Aluno @relation(fields: [alunoId], references: [id], onDelete: Restrict)
+  usuarioId String @db.Uuid
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  telefone String
+  parentesco String
+  tipoVinculo String
+  criadoEm String
+  atualizadoEm String
+  @@unique([alunoId, usuarioId])
+}
+model EventoAcessoAluno {
+  id String @id @default(uuid()) @db.Uuid
+  alunoId String @db.Uuid
+  aluno Aluno @relation(fields: [alunoId], references: [id], onDelete: Restrict)
+  usuarioId String @db.Uuid
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  tipo String
+  detalhes String
+  criadoEm String
+}
+model ComunicadoAluno {
+  entrega EntregaComunicado?
+  id String @id @default(uuid()) @db.Uuid
+  alunoId String @db.Uuid
+  aluno Aluno @relation(fields: [alunoId], references: [id], onDelete: Restrict)
+  destinatarioId String @db.Uuid
+  destinatario Usuario @relation("destinatario", fields: [destinatarioId], references: [id], onDelete: Restrict)
+  autorId String @db.Uuid
+  autor Usuario @relation("autor", fields: [autorId], references: [id], onDelete: Restrict)
+  tipo String
+  titulo String
+  mensagem String
+  resposta String?
+  respondidoEm String?
+  criadoEm String
+}
+model Sessao {
+  id String @id @default(uuid()) @db.Uuid
+  usuarioId String @db.Uuid
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  tokenHash String @unique
+  credencialHash String
+  expiraEm String
+  criadoEm String
+  @@index([usuarioId])
+}
+model CheckinAula {
+  id String @id @default(uuid()) @db.Uuid
+  aulaId String @db.Uuid
+  aula Aula @relation(fields: [aulaId], references: [id], onDelete: Restrict)
+  alunoId String @db.Uuid
+  aluno Aluno @relation(fields: [alunoId], references: [id], onDelete: Restrict)
+  nome String
+  criadoEm String
+  @@unique([aulaId, alunoId])
+  @@index([alunoId])
+}
+
+model PlanoAluno {
+  id String @id @default(uuid()) @db.Uuid
+  alunoId String @unique @db.Uuid
+  aluno Aluno @relation(fields: [alunoId], references: [id], onDelete: Restrict)
+  nome String
+  limiteSemanal Int?
+  criadoEm String
+  atualizadoEm String
+}
+model LiberacaoAula {
+  id String @id @default(uuid()) @db.Uuid
+  aulaId String @db.Uuid
+  aula Aula @relation(fields: [aulaId], references: [id], onDelete: Restrict)
+  alunoId String @db.Uuid
+  aluno Aluno @relation(fields: [alunoId], references: [id], onDelete: Restrict)
+  motivo String
+  usuarioId String @db.Uuid
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  criadoEm String
+  @@unique([aulaId, alunoId])
+  @@index([alunoId])
+}
+
+model ConfiguracaoAcademia {
+  id String @id
+  valorAulaAdicionalCentavos Int?
+  prazoPagamentoDias Int @default(3)
+  atualizadoEm String
+  atualizadoPorId String @db.Uuid
+  atualizadoPor Usuario @relation(fields: [atualizadoPorId], references: [id], onDelete: Restrict)
+}
+model DebitoAula {
+  id String @id @default(uuid()) @db.Uuid
+  alunoId String @db.Uuid
+  aluno Aluno @relation(fields: [alunoId], references: [id], onDelete: Restrict)
+  aulaId String @db.Uuid
+  aula Aula @relation(fields: [aulaId], references: [id], onDelete: Restrict)
+  motivo String
+  aulaTitulo String
+  dataAula String
+  horaInicio String
+  valorCentavos Int
+  prazoPagamentoDias Int
+  criadoEm String
+  dataVencimento String
+  statusPagamento String
+  dataPagamento String?
+  baixadoPorId String? @db.Uuid
+  baixadoPor Usuario? @relation(fields: [baixadoPorId], references: [id], onDelete: Restrict)
+  canceladoEm String?
+  motivoCancelamento String?
+  @@unique([alunoId, aulaId])
+  @@index([alunoId, dataVencimento])
+}
+model RegraGraduacao {
+  id String @id @default(uuid()) @db.Uuid
+  faixaId String @db.Uuid
+  faixa FaixaGraduacao @relation("faixaRegra",fields:[faixaId],references:[id],onDelete:Cascade)
+  idadeMinima Int?
+  idadeMaxima Int?
+  @@index([proximaFaixaId])
+  aulasPorGrau Int?
+  mesesPorGrau Int?
+  grausParaFaixa Int
+  mesesMinimosFaixa Int
+  proximaFaixaId String? @db.Uuid
+  proximaFaixa FaixaGraduacao? @relation("faixaDestino",fields:[proximaFaixaId],references:[id],onDelete:Restrict)
+  atualizadoEm String
+}
+model EstadoGraduacao {
+  id String @id @default(uuid()) @db.Uuid
+  alunoId String @unique @db.Uuid
+  aluno Aluno @relation(fields:[alunoId],references:[id],onDelete:Restrict)
+  faixaId String @db.Uuid
+  faixa FaixaGraduacao @relation(fields:[faixaId],references:[id],onDelete:Restrict)
+  dataInicioFaixa String
+  aulasAnteriores Int
+  marcoAulas String @default("[]")
+  versao Int
+  atualizadoEm String
+}
+model EventoGraduacao {
+  id String @id @default(uuid()) @db.Uuid
+  alunoId String @db.Uuid
+  aluno Aluno @relation(fields:[alunoId],references:[id],onDelete:Restrict)
+  tipo String
+  faixaAnterior String
+  faixaNova String
+  faixaAnteriorId String? @db.Uuid
+  faixaNovaId String? @db.Uuid
+  faixaAnteriorRegistro FaixaGraduacao? @relation("faixaAnteriorEvento",fields:[faixaAnteriorId],references:[id],onDelete:Restrict)
+  faixaNovaRegistro FaixaGraduacao? @relation("faixaNovaEvento",fields:[faixaNovaId],references:[id],onDelete:Restrict)
+  @@index([faixaAnteriorId])
+  @@index([faixaNovaId])
+  grauAnterior Int?
+  grauNovo Int?
+  aulasConsideradas Int
+  motivo String
+  autorId String @db.Uuid
+  autor Usuario @relation(fields:[autorId],references:[id],onDelete:Restrict)
+  versaoEstado Int
+  regraSnapshot String?
+  criadoEm String
+  @@index([alunoId,criadoEm],map:"EventoGraduacao_aluno_criado")
+}
+
+model PreferenciasAcademia {
+  id String @id
+  exibirControlePlanos Boolean @default(false)
+  mensagemAniversario String?
+  atualizadoEm String
+  atualizadoPorId String @db.Uuid
+  atualizadoPor Usuario @relation(fields:[atualizadoPorId],references:[id],onDelete:Restrict)
+}
+
+model LoteComunicado {
+ id String @id @db.Uuid
+ tipo String
+ titulo String
+ mensagem String
+ autorId String @db.Uuid
+ autor Usuario @relation(fields:[autorId],references:[id],onDelete:Restrict)
+ criadoEm String
+ pendencias String
+ entregas EntregaComunicado[]
+}
+model EntregaComunicado {
+ id String @id @db.Uuid
+ loteId String @db.Uuid
+ lote LoteComunicado @relation(fields:[loteId],references:[id],onDelete:Restrict)
+ comunicadoId String @unique @db.Uuid
+ comunicado ComunicadoAluno @relation(fields:[comunicadoId],references:[id],onDelete:Restrict)
+ nome String
+ @@index([loteId],map:"EntregaComunicado_lote")
+}
+
+model FotoPerfil {
+ id String @id @db.Uuid
+ alunoId String? @unique @db.Uuid
+ aluno Aluno? @relation(fields:[alunoId],references:[id],onDelete:Cascade)
+ usuarioId String? @unique @db.Uuid
+ usuario Usuario? @relation(fields:[usuarioId],references:[id],onDelete:Cascade)
+ imagem String
+ atualizadoEm String
+}
+
+model ConfiguracaoTecnicas {
+ id String @id
+ ativa Boolean @default(false)
+ valorMensalCentavos Int
+ instrucoes String
+ atualizadoEm String
+}
+model VideoTecnica {
+ id String @id @db.Uuid
+ titulo String
+ descricao String
+ semana String @db.VarChar(10)
+ tipoTreino String
+ url String
+ publicado Boolean @default(false)
+ criadoEm String
+ atualizadoEm String
+ notificacao NotificacaoTecnica?
+ @@index([semana])
+}
+model NotificacaoTecnica {
+ videoId String @id @db.Uuid
+ video VideoTecnica @relation(fields:[videoId],references:[id],onDelete:Cascade)
+ autorId String @db.Uuid
+ autor Usuario @relation(fields:[autorId],references:[id],onDelete:Restrict)
+ criadoEm String
+ processadoEm String?
+ @@index([autorId])
+}
+model AcessoTecnicas {
+ id String @id @db.Uuid
+ aluno Aluno @relation(fields:[id],references:[id],onDelete:Restrict)
+ validoAte String @db.VarChar(10)
+ liberadoPorId String @db.Uuid
+ liberadoPor Usuario @relation(fields:[liberadoPorId],references:[id],onDelete:Restrict)
+ atualizadoEm String
+ @@index([liberadoPorId])
+}
+
+model EventoMatricula {
+  id String @id @default(uuid()) @db.Uuid
+  alunoId String? @db.Uuid
+  aluno Aluno? @relation(fields: [alunoId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  referenciaAluno String @db.Uuid
+  tipo String
+  dataEvento String @db.VarChar(10)
+  criadoEm String
+  @@index([alunoId])
+  @@index([dataEvento,tipo])
 }
