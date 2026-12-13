@@ -75,7 +75,6 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(false);
   const [adicional,setAdicional] = useState<AulaAlunoView|null>(null);
-  const [cancelamento, setCancelamento] = useState<AulaAlunoView | null>(null);
   const sequence = useRef(0);
   const load = useCallback(async () => {
     const id = ++sequence.current;
@@ -105,8 +104,9 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
     try {
       if (cancelando) {
         await api(`${path}/${aula.checkin!.id}`, { method: 'DELETE' });
-        setCancelamento(null);
-        setNotice({aulaId:aula.id,mensagem:'Check-in cancelado.'});
+        setNotice({aulaId:aula.id,mensagem: adicionalConfirmado(aula.id)
+          ? 'Check-in cancelado. A cobrança continua em Financeiro › Aulas adicionais.'
+          : 'Check-in cancelado.'});
       } else {
         await api(path, { method: 'PUT', body: '{}' });
         setNotice({aulaId:aula.id,mensagem:'Check-in registrado. Aguarde a confirmação do professor.'});
@@ -138,7 +138,7 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
     if (aula.presenca) return <span className={`attendance-status ${aula.presenca.presente ? 'is-present' : 'is-absent'}`}>{aula.presenca.presente ? 'Presença confirmada' : 'Ausência registrada'}</span>;
     if (aula.checkin) return <div className="flex flex-col items-start gap-2">
       <span className="attendance-status unmarked"><Clock3 size={14}/>{aula.dataAula > dia ? 'Check-in antecipado registrado' : 'Aguardando confirmação'}</span>
-      {podeCheckin && aula.dataAula >= dia && <Button variant="secondary" disabled={busy || loading || Boolean(error)} onClick={() => setCancelamento(aula)}>Cancelar check-in</Button>}
+      {podeCheckin && aula.dataAula >= dia && <Button variant="secondary" disabled={busy || loading || Boolean(error)} onClick={() => void checkin(aula, 'cancelar')}>Cancelar check-in</Button>}
     </div>;
     if (aula.dataAula < dia) return <span className="attendance-status unmarked">Aula encerrada</span>;
 
@@ -212,15 +212,6 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
         {page === 'historico' && <section className="card portal-panel"><h2>Meus treinos</h2>{data.plano.limiteSemanal===null&&data.saldoMensal?.limiteMensal==null&&<p><strong>{contarAulasRealizadas(data.aulas,dia)}</strong> aulas realizadas</p>}{historico.length ? <div className="portal-history">{historico.map(aula => <div key={aula.id}><div><strong>{tituloDaAula(aula)}</strong><CidadeTreino cidade={aula.cidade}/><small>{dateLabel(aula.dataAula)} · {aula.horaInicio} – {aula.horaFim}</small></div><span className={`attendance-status ${aula.situacao === 'cancelada' ? 'is-absent' : aula.presenca ? aula.presenca.presente ? 'is-present' : 'is-absent' : 'unmarked'}`}>{aula.situacao === 'cancelada' ? 'Aula cancelada' : aula.presenca ? aula.presenca.presente ? 'Presente' : 'Ausente' : 'Aguardando confirmação'}</span></div>)}</div> : <Empty title="Seu histórico começa no próximo treino" description="Seus check-ins e confirmações aparecerão aqui."/>}{data.historicoAntigo.length > 0 && <><h3>Registros anteriores por modalidade</h3><p className="helper">Histórico preservado; esses registros não identificam uma aula da agenda.</p><div className="portal-history">{data.historicoAntigo.map(item => <div key={item.id}><div><strong>{item.tipoTreino}</strong><small>{dateLabel(item.dataTreino)}</small></div><Badge value={item.presente ? 'Presente' : 'Ausente'}/></div>)}</div></>}</section>}
       </>}
       {adicional && data && <Modal title="Confirmar aula adicional" onClose={()=>{if(!busy)setAdicional(null);}}><p><strong>{nomeAulaPorHorario(adicional.horaInicio)}</strong> · {dateLabel(adicional.dataAula)}, às {adicional.horaInicio}</p><p>Valor: <strong>{money(data.condicoesAdicionais.valorAulaAdicionalCentavos ?? 0)}</strong>. Prazo: <strong>{data.condicoesAdicionais.prazoPagamentoDias} dia(s)</strong> a partir da confirmação.</p><p className="helper">Ao confirmar, você autoriza a geração deste débito. Depois da reserva, faça o check-in na agenda para avisar ao professor que pretende ir.</p><FormError message={error}/><div className="form-actions"><Button variant="secondary" disabled={busy} onClick={()=>setAdicional(null)}>Voltar</Button><Button disabled={busy||data.debitoVencido||data.condicoesAdicionais.valorAulaAdicionalCentavos===null} onClick={()=>void confirmarAdicional()}>Confirmar aula e gerar débito</Button></div></Modal>}
-      {cancelamento && data && <Modal title="Cancelar check-in?" onClose={() => { if (!busy) setCancelamento(null); }}>
-        <p>Treino de {dateLabel(cancelamento.dataAula)}, às {cancelamento.horaInicio}. Seu nome sairá da lista de check-ins desta aula.</p><CidadeTreino cidade={cancelamento.cidade}/>
-        {adicionalConfirmado(cancelamento.id) && <p className="helper">A cobrança continua em Financeiro › Aulas adicionais.</p>}
-        <FormError message={error}/>
-        <div className="form-actions">
-          <Button variant="secondary" disabled={busy} onClick={() => setCancelamento(null)}>Voltar</Button>
-          <Button variant="danger" disabled={busy || loading} onClick={() => void checkin(cancelamento, 'cancelar')}>Confirmar cancelamento</Button>
-        </div>
-      </Modal>}
       {(loading || error) && <footer className="app-footer"><span>{loading ? 'Atualizando…' : 'Confira a conexão'}</span></footer>}
     </main></div>;
 }

@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Cancelamento direto do check-in — 13/12/2026
+
+O portal reutiliza as operações e as permissões existentes para registrar e cancelar. Validados no Chrome com dados fictícios os fluxos da aula do dia e da aula futura, incluindo a lista de confirmados. O retorno de cobrança para aula adicional foi revisado no código.
+
 ## Revisão da data e horários na agenda — 12/12/2026
 
 O teste no navegador com aluno fictício confirmou a seleção pelo calendário, as setas do carrossel, Voltar para hoje e o registro de um check-in antecipado. A apresentação com o título, a data por extenso e dois cartões coube na largura de 320 px.

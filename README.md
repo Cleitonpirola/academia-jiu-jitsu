@@ -92,7 +92,7 @@ Regras de graduação agora permite criar/editar categorias com idades opcionais
 
 **Instalação no celular.** Com o Tatame aberto em um endereço HTTPS acessível, no Android use **Instalar app** ou **Adicionar à tela inicial** no menu do Chrome. No iPhone, abra no Safari e use **Compartilhar → Adicionar à Tela de Início → Abrir como App Web**. Agenda e check-in usam conexão com a internet.
 
-**Check-in antecipado.** O aluno pode avisar que vai a uma aula futura assim que ela for publicada e cancelar o próprio check-in pendente até o dia da aula. Na gestão, o professor vê a lista em **Presenças** ao selecionar a data e a aula. [Como testar o fluxo](docs/ACESSO_ALUNO.md#check-in-antecipado).
+**Check-in antecipado.** O aluno pode avisar que vai a uma aula futura assim que ela for publicada e cancelar o próprio check-in pendente até o dia da aula. Na agenda, **Cancelar check-in** funciona com um toque. Na gestão, o professor vê a lista em **Presenças** ao selecionar a data e a aula. [Como testar o fluxo](docs/ACESSO_ALUNO.md#check-in-antecipado).
 
 O login e a ativação têm um botão para mostrar ou ocultar a senha. Ao criar uma senha, use pelo menos oito caracteres e evite combinações comuns. [Guia de acesso](docs/ACESSO_ALUNO.md).
 

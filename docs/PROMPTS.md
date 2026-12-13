@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## Cancelamento direto do check-in — 13/12/2026
+
+O usuário pediu que **Cancelar check-in** execute a ação no próprio cartão. O registro fica disponível novamente após o cancelamento.
+
 ## 12/12/2026 — ajuste da agenda e recuperação por e-mail
 
 O usuário pediu finalizar a prévia da agenda do aluno e habilitar a recuperação de senha por e-mail no endereço diário da academia.

@@ -1,5 +1,11 @@
 # Processo
 
+## Cancelamento direto do check-in — 13/12/2026
+
+O botão **Cancelar check-in** executa o cancelamento no cartão da aula. O cartão mostra o retorno e atualiza a lista de confirmados. Para uma aula adicional reservada, o retorno informa que a cobrança continua em Financeiro.
+
+O build e os 394 testes passaram. No Chrome com banco em memória, foram conferidos registro, cancelamento sem caixa, atualização de confirmados e novo registro em uma aula do dia e em uma aula futura.
+
 ## Data e horários na agenda do aluno — 12/12/2026
 
 A agenda mostra a data selecionada por extenso e destaca a hora de início em cada cartão. O campo de data, o carrossel dia a dia e a ação Voltar para hoje usam a mesma seleção.
