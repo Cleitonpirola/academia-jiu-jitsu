@@ -1,5 +1,11 @@
 # Processo
 
+## Alerta do backup da VPS
+
+Autorizado o primeiro item das pendências web. O `systemd` passou a prever dois gatilhos para o aviso administrativo pelo Resend, um na falha do backup e outro na verificação diária da cópia. O envio usa configuração privada na VPS e a mesma chave de idempotência por projeto e data. A implementação não cria um segundo destino de backup. O envio real depende do destinatário aprovado e da configuração na VPS. [Procedimento](PUBLICACAO_VPS.md#alerta-de-falha-do-backup).
+
+Validação local: três testes da rotina de alerta com provedor simulado, 394 testes da API/interface, cinco testes de configuração da VPS, 15 testes de análise em Python e build completo aprovados. Página inicial, login fictício e saúde autenticada responderam HTTP 200 na prévia local. O acesso SSH sem interação foi recusado pela VPS. A execução das unidades no host e o recebimento real do e-mail continuam pendentes.
+
 ## Login no celular — 13/12/2026
 
 O vídeo de teste no iPhone mostrou a tela ampliando e se deslocando ao tocar no campo de e-mail. O login ganhou campos com texto de pelo menos 16 px e um cabeçalho mais compacto. O formulário fica no início da área de conteúdo e a página pode rolar se faltar altura.

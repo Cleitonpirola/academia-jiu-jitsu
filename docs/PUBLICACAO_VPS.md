@@ -66,6 +66,43 @@ systemctl list-timers "tatame-backup@$projeto.timer"
 
 Habilite o timer após a primeira execução retornar sucesso. Para ensaiar uma restauração, use um PostgreSQL 17 descartável, sem rede, com um banco vazio. Remova o esquema `public` vazio criado pela inicialização **somente dentro desse banco descartável**, pois o arquivo contém a criação do esquema. Restaure com `pg_restore --exit-on-error --no-owner --no-acl` e confira as tabelas esperadas. Para interromper o agendamento, use `sudo systemctl disable --now "tatame-backup@$projeto.timer"`.
 
+### Alerta de falha do backup
+
+O `systemd` chama o serviço de alerta quando o backup termina em falha. Às 04h30 de São Paulo, um timer independente verifica se o arquivo esperado existe e pode ser lido. A verificação usa a assinatura do formato PostgreSQL e o nome publicado pelo script de backup depois que o `pg_restore` valida o arquivo. Se a verificação compensatória rodar antes das 04h30, usa a última data cujo prazo já venceu. Ela não substitui o ensaio de restauração.
+
+O envio pelo Resend é independente do processo web. O aviso não inclui dados do banco, credenciais ou trechos do journal. A chave de idempotência é a mesma para os dois gatilhos no mesmo dia de aviso e nas retentativas. Se a VPS inteira ou a rede estiver indisponível, o envio depende do retorno do servidor e da conexão. A segunda cópia fora da VPS continua adiada. [Unidades do systemd](https://www.freedesktop.org/software/systemd/man/latest/systemd.unit) · [Idempotência do Resend](https://resend.com/docs/dashboard/emails/idempotency-keys)
+
+Instale o script e as unidades na VPS a partir da raiz do repositório. Use em `projeto` a mesma instância do timer de backup existente.
+
+```bash
+sudo install -m 0755 scripts/backup-alerta-vps.py /usr/local/sbin/tatame-backup-alerta
+sudo install -m 0644 scripts/deploy/tatame-backup@.service scripts/deploy/tatame-backup-alerta@.service \
+  scripts/deploy/tatame-backup-verificacao@.service scripts/deploy/tatame-backup-verificacao@.timer /etc/systemd/system/
+sudo install -d -m 0700 /etc/tatame-backup
+sudo touch /etc/tatame-backup/alerta.env
+sudo chown root:root /etc/tatame-backup/alerta.env
+sudo chmod 0600 /etc/tatame-backup/alerta.env
+sudoedit /etc/tatame-backup/alerta.env
+```
+
+Preencha o arquivo protegido com a chave de envio do Resend, o remetente verificado e o e-mail administrativo aprovado. Guarde esses valores fora do Git.
+
+```dotenv
+TATAME_BACKUP_RESEND_KEY=
+TATAME_BACKUP_EMAIL_FROM="Tatame <conta@avisos.gestaotatame.com.br>"
+TATAME_BACKUP_EMAIL_TO=
+```
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now "tatame-backup-verificacao@$projeto.timer"
+sudo systemctl list-timers "tatame-backup*@${projeto}.timer"
+sudo journalctl -u "tatame-backup@$projeto.service" \
+  -u "tatame-backup-verificacao@$projeto.service" -u "tatame-backup-alerta@$projeto.service" -n 40 --no-pager
+```
+
+Para testar com envio real, combine o horário com o destinatário e inicie `tatame-backup-alerta@$projeto.service`. Confira a caixa de entrada e o journal. O teste usa a mesma chave do alerta daquele dia, portanto faça-o após confirmar a cópia do dia e antes de depender do agendamento regular.
+
 Em 11/12/2026, após o login no Coolify, os três arquivos foram instalados pelo terminal administrativo. SHA-256, sintaxe Bash e unidades `systemd` foram verificados. Primeira execução concluída às 05h56 de São Paulo. O arquivo `tatame-2026-12-11.dump` tem 136.039 bytes, pertence a `root` e tem modo `0600` em diretório `0700`. Timer confirmado `enabled` e `active`, com primeira execução automática prevista para 12/12/2026 às 03h30 de São Paulo.
 
 Ensaio em contêiner PostgreSQL 17 sem rede ou portas publicadas concluído com 38 tabelas e 4 registros em `Aluno`. A tentativa inicial encontrou o esquema `public` preexistente do PostgreSQL novo. A repetição começou com o esquema vazio removido apenas do banco descartável. O ensaio usou `--no-owner --no-acl` e não comprova restauração dos papéis e dos privilégios gerenciados do Supabase. O aplicativo seguiu na implantação existente.

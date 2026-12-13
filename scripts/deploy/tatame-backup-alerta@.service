@@ -1,0 +1,12 @@
+[Unit]
+Description=Enviar alerta de backup do Tatame (%i)
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/etc/tatame-backup/alerta.env
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/tatame-backup/alerta.env
+ExecStart=/usr/bin/python3 /usr/local/sbin/tatame-backup-alerta notificar %i
+TimeoutStartSec=45s
+UMask=0077
