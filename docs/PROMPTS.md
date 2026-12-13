@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## Login no celular — 13/12/2026
+
+Após enviar uma gravação do iPhone com zoom e deslocamento ao tocar no campo de e-mail, o proprietário autorizou o ajuste no tamanho dos campos e no espaçamento, com o zoom manual disponível.
+
 ## Cancelamento direto do check-in — 13/12/2026
 
 O usuário pediu que **Cancelar check-in** execute a ação no próprio cartão. O registro fica disponível novamente após o cancelamento.

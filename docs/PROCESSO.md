@@ -1,5 +1,11 @@
 # Processo
 
+## Login no celular — 13/12/2026
+
+O vídeo de teste no iPhone mostrou a tela ampliando e se deslocando ao tocar no campo de e-mail. O login ganhou campos com texto de pelo menos 16 px e um cabeçalho mais compacto. O formulário fica no início da área de conteúdo e a página pode rolar se faltar altura.
+
+O build e os 394 testes passaram. No Chrome com dados fictícios, a largura de 384 px manteve a posição do formulário ao alternar o foco. Em 320 × 400 px, o botão Entrar ficou acessível e a página coube na largura. A versão desktop preservou as duas colunas, e o login funcionou pela tecla Enter. O teclado e o zoom automático ainda precisam ser conferidos no iPhone físico.
+
 ## Cancelamento direto do check-in — 13/12/2026
 
 O botão **Cancelar check-in** executa o cancelamento no cartão da aula. O cartão mostra o retorno e atualiza a lista de confirmados. Para uma aula adicional reservada, o retorno informa que a cobrança continua em Financeiro.

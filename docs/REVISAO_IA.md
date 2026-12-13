@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Login no celular — 13/12/2026
+
+A revisão confirmou que a alteração se limita à apresentação da autenticação e que a página preserva as opções de zoom do navegador. Conferidos no Chrome o foco, a largura em telas estreitas, o acesso ao botão com pouca altura, a alternância da visibilidade da senha e o login com conta fictícia. Safari e teclado físico de iPhone ficaram fora deste teste.
+
 ## Cancelamento direto do check-in — 13/12/2026
 
 O portal reutiliza as operações e as permissões existentes para registrar e cancelar. Validados no Chrome com dados fictícios os fluxos da aula do dia e da aula futura, incluindo a lista de confirmados. O retorno de cobrança para aula adicional foi revisado no código.
