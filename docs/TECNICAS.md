@@ -35,6 +35,12 @@ O usuário pediu **para depois**: quando houver um vídeo novo publicado, o alun
 
 ## Player do Tatame com Google Drive privado
 
+Em 13/12/2026, a pasta de técnicas ficou restrita no Drive da conta dedicada, com acesso de Leitor para a conta de serviço. O Coolify reimplantou o commit `1fcdbbd` com as variáveis do Drive disponíveis no contêiner e a tela de gestão confirmou a conexão. A chave fica em variável literal de execução, indisponível durante o build.
+
+O MP4 de teste foi validado no Drive real. Em uma base descartável em memória, a API do player devolveu HTTP 206 para o aluno liberado e HTTP 403 antes da liberação e depois da revogação. Os 13 testes locais da biblioteca passaram. No site publicado, a biblioteca foi ativada com autorização para o aviso. Na sessão Aluno de teste externo, foram conferidos o comunicado, a liberação até 13/12/2026 e o avanço da reprodução do MP4 de 18 segundos pelo player interno do Tatame.
+
+O piloto usa o Google Drive. O proprietário adiou a integração com o Cloudflare Stream.
+
 1. Na conta Google exclusiva do Tatame, crie uma pasta para os vídeos. Mantenha **Acesso geral → Restrito** na pasta e em cada arquivo. Compartilhe a pasta apenas com quem administra o conteúdo e com a conta de serviço do Tatame como **Leitor**. [Permissões no Google Drive](https://support.google.com/drive/answer/7166529?hl=pt-BR).
 2. No Google Cloud, habilite a Drive API e crie uma conta de serviço para a leitura. Configure `GOOGLE_DRIVE_FOLDER_ID` e `GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON` somente na API, em variáveis privadas. A conta de serviço usa OAuth de leitura. [Conta de serviço](https://docs.cloud.google.com/iam/docs/service-accounts-create) · [Chave JSON](https://docs.cloud.google.com/iam/docs/keys-create-delete).
 3. Coloque um MP4 diretamente na pasta e, em **Técnicas da semana → Novo vídeo**, cole o link desse arquivo e publique na data desejada. Libere o acesso ao aluno após confirmar o pagamento. A liberação continua sendo registrada pela gestão.

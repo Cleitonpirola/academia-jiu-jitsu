@@ -44,6 +44,10 @@ A versão em produção deriva do símbolo escolhido na apresentação de ideias
 
 No navegador, clicar em Revisar alunos chegava a confirmar o lote no mesmo clique. O formulário agora trata cada envio como uma etapa e só grava após a confirmação final. O novo teste manual verificou a revisão separada da gravação, a isenção de bolsista, a rejeição de ponto e sinal no valor e a preservação da altura de Técnicas da semana ao selecionar o menu.
 
+## Prévia da agenda do aluno — 11/12/2026
+
+No navegador, a prévia abriu o calendário, mostrou o check-in antecipado ao selecionar outra data e manteve a data de cada cartão na lista de próximas aulas. A tela coube na largura de celular usada no teste.
+
 ## Status de check-in no cartão — 11/12/2026
 
 A prévia com uma aula fictícia confirmou o status visível na agenda e no histórico após a retirada da contagem.

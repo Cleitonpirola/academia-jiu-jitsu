@@ -1,5 +1,47 @@
 # Publicação do Tatame na VPS com Coolify
 
+## Status de check-in no cartão — 11/12/2026
+
+Coolify concluiu a implantação `oymvvjjcscocrarsjh5nyvru` do commit `ce89b3479d5618e37a90f6c4f23801b0790ac873`. A aplicação iniciou, a API de estado do login respondeu em HTTPS e os arquivos publicados coincidiram com o build validado por SHA-256. A agenda e o histórico com check-in pendente foram conferidos na prévia local.
+
+## Histórico de treinos mais compacto — 11/12/2026
+
+Coolify concluiu a implantação `zcmjzz6wxdysta6fdphh0sg3` do commit `71c103a2aa6b3a9af43c677baa559c622c9026fe`. A aplicação iniciou e a página pública serviu os arquivos do build validado, conferidos por SHA-256. A API de estado do login respondeu normalmente. O histórico com uma aula fictícia foi conferido na prévia local.
+
+## Arraste contínuo do carrossel — 11/12/2026
+
+Coolify concluiu a implantação `nejb1jwngfpaft0wjh2s5f7w` do commit `8553371cf4ec17e95cf610173ec3e06ade8bb33c`, da branch `codex/evolucao-tatame`. A página HTTPS serviu JavaScript e CSS iguais ao build local por SHA-256. O estado do login respondeu normalmente. O comportamento do carrossel foi conferido em prévia com dados fictícios, usando mouse e largura de celular. O toque físico fica para teste no aparelho.
+
+## Atualização no mesmo endereço — 11/12/2026
+
+Coolify concluiu a implantação `talkykywteizhlt5pdcib7dj` do commit `f41d04e106a67ec4922d026ad344b8db03aaaa66`. Em HTTPS, a entrada respondeu com `Cache-Control: no-store` e status 200 ao receber o ETag anterior. JavaScript e CSS coincidiram com o build local por SHA-256. A recarga da aba online trouxe os novos arquivos e o login respondeu normalmente. O aviso e a sessão foram conferidos na prévia com duas versões simuladas.
+
+## Telas compactas e resumo de mensalidades — 11/12/2026
+
+Coolify concluiu a implantação `qfi2ii05aiq0wibitmb9dag7` do commit `35259ef7fcfa8b8e708f7e49c081f328c9c0d14c`, da branch `codex/evolucao-tatame`. O Tatame ficou em execução e o serviço de análises ficou saudável. A página HTTPS serviu o JavaScript e o CSS com SHA-256 igual ao build validado, e a API de estado do login respondeu normalmente. O resumo de mensalidades e os fluxos com login foram conferidos em ambiente local, com dados fictícios.
+
+## Seleção de dia no mesmo lugar publicada em 11/12/2026
+
+O Coolify concluiu a implantação `s1lvss0hgqtdp06p5yu9o5aa` do commit `1af3bd64eb7d741110d624c2bb893a7071e2c965`. O [Tatame online](https://app.gestaotatame.com.br/) serviu os arquivos JavaScript e CSS esperados com SHA-256 igual ao build local. A API de estado do login respondeu por HTTPS. A prova de posição do cartão e do deslize foi feita antes da publicação, em largura de celular com dados fictícios.
+
+## Carrossel com deslize suave publicado em 11/12/2026
+
+O commit `8120ed9ffd666bbd9f5952e4134c301bccedbd02` foi implantado no mesmo [endereço do Tatame](https://app.gestaotatame.com.br/). Coolify registrou a implantação `kapug7xzziv8ck1gl9g5atlu` como concluída e o contêiner como Running. A página em HTTPS apontou para os arquivos JavaScript e CSS esperados, com SHA-256 igual ao build que passou na validação local. A API pública de estado do login respondeu com a configuração inicial encerrada.
+
+## Graduandos e área do aluno publicados em 11/12/2026
+
+Coolify reimplantou o commit `b604e5e6fa155f925ada4e2c91625c8e4363d37b` da branch `codex/evolucao-tatame`, implantação `xu8maijbuaryqxtj9zsqldj8`. O endereço [app.gestaotatame.com.br](https://app.gestaotatame.com.br/) atende ao teste solicitado fora do ambiente local. A versão usa o esquema já implantado.
+
+Os 382 testes e o build passaram antes do envio. O site abriu em HTTPS e os arquivos publicados foram comparados por SHA-256 com o build local. Foram conferidos login e logout dos perfis de demonstração, a consulta administrativa a Graduandos, a agenda do aluno e a saúde do banco e do serviço de análises. Os registros de graduação foram exercitados na prévia com base fictícia.
+
+## Correções publicadas em 11/12/2026
+
+Coolify reimplantou o commit `a36defd9f82d05847c220c9b70f21d54efb31c52` da branch `codex/evolucao-tatame`, com identificador `wc0mefi1lhpwnrzmufcsifws`. O endereço continua [app.gestaotatame.com.br](https://app.gestaotatame.com.br/). O serviço de análises ficou saudável e a aplicação iniciou.
+
+Antes da reimplantação, a rotina gerou e validou uma cópia atualizada de 136.039 bytes às 06h10 de São Paulo. O Supabase tinha apenas `20261211010000_aparencia_faixas` pendente. `prisma migrate deploy` aplicou os dois campos opcionais. A inspeção posterior confirmou 27 migrações concluídas, RLS na tabela e preservação dos valores anteriores das 40 faixas.
+
+O login público abriu no navegador com HTTPS. JavaScript e CSS publicados coincidiram por SHA-256 com o build local validado. Login e logout foram testados nos dois perfis de demonstração. O professor consultou o catálogo com os novos campos e o status do Supabase e das análises. O aluno abriu sua agenda. Os ensaios de escrita em check-ins, treinos e graduações foram realizados na prévia com dados fictícios. A segunda cópia externa do banco permanece adiada.
+
 ## Backup diário do PostgreSQL na VPS
 
 Rotina ativa na VPS, implementada em `scripts/backup-vps.sh` com unidades `systemd` em `scripts/deploy/`. O agendamento é diário às 03h30 de São Paulo, com execução compensatória se a VPS estiver desligada no horário. A cópia abrange o esquema `public` do PostgreSQL do Tatame, incluindo o histórico de migrações. Arquivos ficam em `/var/lib/tatame-backup`, com permissões privadas e retenção de cerca de 14 dias. Mídias em provedores externos e outros esquemas estão fora desse escopo.
@@ -44,7 +86,7 @@ Limites: recuperação por e-mail retorna recuperacaoDisponivel=false nesta VPS;
 
 ### Atualizar mantendo o mesmo link
 
-1. Validar o conjunto local, executar as verificações adequadas e aprovar commit/push conforme AGENTS.
+1. Para mudanças solicitadas na aplicação, executar os testes adequados, conferir build e execução, e então criar o commit e enviá-lo conforme o fluxo autorizado em AGENTS.
 2. Na aplicação deste projeto no Coolify, usar **Reimplantar** para buscar a branch `codex/evolucao-tatame` e acompanhar o resultado. Não fazer merge em main por causa do nome antigo do recurso.
 3. Depois de o deploy terminar e passar nas verificações, atualizar a página em `https://app.gestaotatame.com.br/`. O endereço permanece igual. Não há integração de auto-deploy por Git configurada nesta entrega; um commit sozinho não significa publicação.
 

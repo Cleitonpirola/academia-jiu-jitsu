@@ -12,7 +12,7 @@ O servidor Express agenda a consulta de vencimentos em São Paulo. O repositóri
 
 O Express serve o `index.html` com `Cache-Control: no-store` na entrada e nas rotas da interface. A página aberta compara os nomes dos arquivos JavaScript e CSS gerados pelo Vite com o HTML publicado. A consulta usa o mesmo domínio e ignora o cache. A troca ocorre quando a pessoa aciona o botão de atualização ou recarrega a página.
 
-## Listagem de graduandos — alteração local de 11/12/2026
+## Listagem de graduandos — publicada em 11/12/2026
 
 `GET /api/graduacoes/graduandos` usa a autorização administrativa e o cálculo de `progressoGraduacao`. A projeção devolve somente identificação do aluno ativo, faixa, grau, contagem desde o início na faixa, aptidão para grau ou faixa e pedido de revisão. A tela usa a rota existente de graduação individual para registrar promoções e ajustes, incluindo a checagem de versão, critérios e histórico. A listagem reutiliza o modelo de dados atual.
 
@@ -20,11 +20,11 @@ O Express serve o `index.html` com `Cache-Control: no-store` na entrada e nas ro
 
 A VPS executa um serviço `systemd` diário independente do deploy. A tarefa localiza o contêiner do Tatame pelas etiquetas do Compose e passa a conexão do PostgreSQL ao cliente temporário via entrada padrão. O cliente valida o certificado do Supabase, gera o dump do esquema `public` e confere o arquivo antes de gravar a cópia diária no disco privado da VPS. [Escopo, agendamento e restauração](PUBLICACAO_VPS.md#backup-diário-do-postgresql-na-vps).
 
-## Aparência das faixas — alteração local de 11/12/2026
+## Aparência das faixas — publicada em 11/12/2026
 
 FaixaGraduacao acrescenta `padraoVisual` opcional (lisa/listra/blocos) e `corDetalhe` opcional (hexadecimal #RRGGBB), com migrações aditivas SQLite 26/PostgreSQL e checks no banco. O contrato de escrita aceita campos opcionais; listra/blocos explícitos exigem cor de detalhe. Escritas sem os campos preservam os valores existentes. Persistência reutiliza a transação/lock do catálogo e as permissões administrativas existentes. RLS não muda.
 
-`aparenciaFaixa` no pacote compartilhado resolve desenho, detalhe e CSS de fundo para prévia e `Belt`. Campos NULL usam a referência legada, conservando listras após renomeação; desenho explícito tem precedência sobre o nome/referência. O formulário inicializa com essa aparência efetiva e grava a escolha. Nenhum vínculo de aluno, grau, critério ou snapshot é reescrito para mudar o desenho. Implementado/testado localmente, sem migração online ou implantação nesta entrega.
+`aparenciaFaixa` no pacote compartilhado resolve desenho, detalhe e CSS de fundo para prévia e `Belt`. Campos NULL usam a referência legada, conservando listras após renomeação; desenho explícito tem precedência sobre o nome/referência. O formulário inicializa com essa aparência efetiva e grava a escolha. Nenhum vínculo de aluno, grau, critério ou snapshot é reescrito para mudar o desenho. A migração foi aplicada no Supabase antes da reimplantação e os novos campos foram conferidos pela API publicada.
 
 ## VPS em execução — 10/12/2026
 

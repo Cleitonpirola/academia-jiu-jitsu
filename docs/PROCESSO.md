@@ -12,43 +12,77 @@ A agenda mostra a data selecionada por extenso e destaca a hora de início em ca
 
 Build e 394 testes passaram. Em base fictícia, o navegador confirmou o calendário, as setas, Voltar para hoje e um check-in antecipado. A tela de 320 px manteve os elementos dentro da largura disponível.
 
+O Coolify concluiu a implantação `9w3vcfydzs5czcvwu8iaozv5` do commit `1fcdbbd`. A página e o estado do login responderam em HTTPS e os arquivos publicados coincidiram com o build validado.
+
+## Remetente de recuperação por e-mail — 12/12/2026
+
+O Resend verificou `avisos.gestaotatame.com.br` para envio. A zona Hostinger recebeu somente TXT DKIM e dois CNAME relativos ao subdomínio. Os registros anteriores foram conferidos individualmente após a alteração. `RESEND_FROM` foi salvo no Coolify como `Tatame <conta@avisos.gestaotatame.com.br>`, e a origem ativa da recuperação foi conferida. O contêiner ativo ainda estava sem `RESEND_API_KEY`, e o endpoint público confirmou recuperação indisponível. Falta cadastrar uma chave com permissão de envio, reimplantar e verificar a entrega autorizada.
+
+Após o proprietário salvar a chave, o Coolify reimplantou `1fcdbbd` com configuração somente em execução na implantação `xem1dqfbllyskfrcowawpp1f`. Em sessão limpa, o login do Tatame exibiu Esqueci minha senha e abriu o formulário. O adaptador do contêiner confirmou aceite pelo endereço simulado do Resend, com o remetente verificado e a origem pública da aplicação. A entrega para uma caixa de entrada real ainda não foi testada.
+
+O proprietário mostrou duas mensagens de redefinição na Caixa de entrada, com remetente `conta@avisos.gestaotatame.com.br` e links para o endereço oficial. As capturas confirmam a entrega real. Nenhum token foi copiado para este registro.
+
 ## Piloto de lembretes de mensalidade pelo WhatsApp — 12/12/2026
 
 O lembrete automático usa WAHA na primeira etapa e elege mensalidades em aberto no dia do vencimento. A lista de teste é explícita e o agendamento fica desligado por padrão. Pareamento e entrega em aparelho físico são etapas de validação do piloto.
+
+Build, 394 testes da aplicação e cinco testes da VPS passaram. A implantação `ppfx2duf8lonnqiadjqc6b8q` publicou `c980c4d` com os disparos desligados. A página e a API responderam em HTTPS. O backup PostgreSQL foi validado na VPS, e a migração de lembretes foi confirmada com RLS e sem acesso anônimo. O WAHA ficou em execução na rede do Tatame, rejeitou consulta sem chave e respondeu à consulta autenticada. A sessão aguardava pareamento no celular.
 
 ## Espaçamento da agenda no celular — 12/12/2026
 
 Aumentados os intervalos entre a saudação, o título da agenda, o calendário e os cartões de treino em telas de até 700 px.
 
+O build e os 389 testes passaram. A agenda foi conferida no navegador em larguras de 320, 390 e 1150 px, incluindo o acesso ao check-in antecipado pelas setas. O Coolify concluiu a implantação `lcgllyaihy7avwyjpxx8dc55` do commit `135dd32`. A página e a API responderam em HTTPS, e os arquivos ativos conferiram com o build validado.
+
 ## Agenda por dia na área do aluno — 12/12/2026
 
 A agenda mostra os treinos do dia selecionado. O aluno pode navegar pelas setas, arrastar o carrossel ou escolher uma data no calendário para fazer check-in antecipado.
+
+O build e os 389 testes passaram. No navegador com dados fictícios, foram confirmados a seleção pelo calendário, o avanço pelas setas, o registro e o cancelamento de um check-in antecipado e o carrossel de Presenças. O Coolify publicou o commit `1009e9a` na implantação `qcjcaidulhzpqoewkh7kkd5h`. A página e a API de login responderam em HTTPS e os arquivos ativos conferiram com o build local.
 
 ## Financeiro e saída da conta do aluno — 12/12/2026
 
 O menu da área do aluno reúne Mensalidades e Aulas adicionais em Financeiro. Sair da conta aparece no fim de Meu perfil. O Financeiro continua acessível durante o bloqueio por mensalidade, exibindo as pendências existentes.
 
+Em base fictícia, o navegador confirmou as duas seções e o encerramento de sessão de aluno ativo e com mensalidade vencida. O build e os 389 testes passaram. O Coolify concluiu a implantação `tvbbcpwhym430zf7ehstzwoj` do commit `e7ae6e2`. O site e a API responderam em HTTPS, e os arquivos ativos conferiram com o build validado.
+
 ## Ícones a partir do PNG transparente — 12/12/2026
 
 O PNG de 2048 × 2048 enviado pelo usuário é a fonte dos ícones do Tatame. O recorte foi definido pelo canal alfa e as bordas transparentes foram preservadas nos ícones padrão. As versões Apple e adaptável usam fundo verde opaco e o manifesto conserva o identificador da instalação.
+
+O build e os 389 testes passaram. O Coolify publicou o commit `45f9124` na implantação `sahrpagz57pblmjmb23ylacn`. A página e a API de login responderam em HTTPS, e o manifesto e os arquivos publicados conferiram com o build validado. A checagem dos ícones foi feita nos arquivos e no navegador.
 
 ## Logo enviada pelo usuário — 12/12/2026
 
 A imagem fornecida passou a ser usada no login, na gestão, na área do aluno e nos ícones do navegador e da instalação. O recorte tira a margem branca e preserva o desenho e as cores.
 
+O build e os 389 testes passaram. O Coolify publicou o commit `85304ea` na implantação `gi354uq7iqzgbhnk8l9j5nep`. O site e a API de login responderam em HTTPS. O manifesto, os arquivos da aplicação e os quatro ícones online conferiram com o build validado no notebook.
+
 ## Refinamento do nó da faixa — 12/12/2026
 
 O nó do modelo 5 ganhou pontas arredondadas e um traço contínuo entre a faixa e o centro. O cabeçalho e os ícones de instalação usam a nova versão da marca.
 
+O build e os 389 testes passaram. O Coolify confirmou a publicação do commit `ef55a17`. O site e a API de login responderam em HTTPS, e o frontend e os cinco arquivos de marca online conferiram com o build validado. A instalação em aparelho físico ficou fora da verificação.
+
 ## Marca com nó de faixa — 12/12/2026
 
 Aplicado o modelo 5 original no login, na gestão e na área do aluno. A mesma marca serve à aba do navegador e aos ícones de instalação. O desenho foi conferido no navegador com as contas fictícias e nos arquivos PNG de 180, 192 e 512 pixels.
+
+O build e os 389 testes passaram. O Coolify publicou o commit `0145431` na implantação `zeo7fnasedgcmvlkisuunngs`. O site e a API de login responderam em HTTPS. Os dois arquivos do frontend e os cinco arquivos de marca responderam com o mesmo conteúdo do build validado. A instalação em aparelho físico ficou fora da verificação.
 
 ## Cadastro, valores em reais e cabeçalho da gestão — 11/12/2026
 
 Padronizados os campos de reais, o retorno visual dos botões de atualização e a navegação da gestão. Cadastro em lote aceita linhas de planilha com revisão prévia. A primeira mensalidade é opcional, pede valor e vencimento e dispensa bolsistas. Configurações permite editar a mensagem de aniversário.
 
 Em 12/12/2026, o teste no navegador confirmou a gravação somente após a confirmação da revisão, uma cobrança de R$ 300,00 apenas para a aluna pagante, o formato do campo em reais e o estado de atualização em Débitos. A mensagem personalizada apareceu na gestão e na área do aluno de teste.
+
+O build com verificação de tipos e os 389 testes passaram. O commit `1c4c013` foi enviado à branch `codex/evolucao-tatame` e publicado no Coolify. Antes da publicação, a VPS validou o backup e o Supabase aplicou a migração de mensagem de aniversário, com 28 migrações concluídas. O site e a API pública responderam com HTTP 200, e os arquivos do frontend publicado conferiram com o build local.
+
+## Prévia da agenda do aluno — 11/12/2026
+
+Montada uma prévia local com o título **Aulas e check-in**, data por extenso no seletor, acesso às próximas aulas abaixo do carrossel e horário em destaque nos cartões. A prévia usa dados fictícios e segue para revisão visual.
+
+O build isolado, a verificação de tipos e os 385 testes passaram. No navegador em largura de celular, conferidos o calendário, a seleção de uma aula futura, os modos de agenda e o retorno a Hoje.
 
 ## Status de check-in no cartão — 11/12/2026
 
@@ -92,6 +126,10 @@ A prévia anterior deslocou o cartão escolhido de x=294 para x=193 em largura d
 
 O build e 384 testes passaram, incluindo os novos casos de seleção sem deslocamento e avanço diário fora do centro. No navegador, a mesma seleção manteve x=294 e y=239 com a lista de aulas atualizada. As setas apresentaram posições intermediárias do deslize. Também foram conferidos o seletor de data, Hoje e a tela de Presenças. Testes visuais realizados com dados fictícios em largura de celular, com gesto físico pendente no aparelho.
 
+## Publicação após os testes — 11/12/2026
+
+O proprietário autorizou publicar as mudanças solicitadas assim que os testes passarem e o Tatame rodar sem erro, para poder testar no mesmo endereço. A instrução foi registrada em `AGENTS.md` e aplicada ao carrossel do commit `8120ed9`. Coolify concluiu a reimplantação `kapug7xzziv8ck1gl9g5atlu`. O site respondeu em HTTPS, com o estado de login e os arquivos JavaScript e CSS do build validado, conferidos por SHA-256.
+
 ## Deslize suave no carrossel — 11/12/2026
 
 Os sete cartões visíveis têm a mesma altura e o dia selecionado mantém o destaque por cor. O trilho permanece montado e desliza pelos cartões vizinhos com as setas, o toque e a seleção de datas próximas. A preferência de movimento reduzido desativa a animação.
@@ -109,6 +147,10 @@ A suíte passou com 382 testes. No Chrome em base fictícia, foram conferidos fi
 O controle anterior desaparecia após abrir a lista. O portal agora guarda o dia selecionado e oferece no cabeçalho um botão para abrir ou recolher a lista. Ao recolher, volta ao dia anterior à abertura. Escolher uma data ou clicar em Hoje também encerra a lista. A alteração é local, sem mudança de contrato ou banco, e segue para validação antes de Git e implantação.
 
 Build, typecheck e 381 testes passaram. No Chrome em largura de celular e com dados fictícios, conferidos abertura, retorno à data selecionada, atalho Hoje, ausência de rolagem horizontal, check-in antecipado e cancelamento com a lista aberta.
+
+## Publicação das correções no Coolify — 11/12/2026
+
+Proprietário aprovou a publicação após o envio do commit `a36defd`. Confirmada a única migração pendente e gerado novo backup na VPS antes da execução. Prisma aplicou a migração de aparência. Conferidos RLS, os dois campos opcionais e os valores anteriores de todas as 40 faixas. Coolify reimplantou o commit aprovado na branch de trabalho e a aplicação iniciou. Conferidos HTTPS, arquivos publicados, login e logout de ambos os perfis, leitura do catálogo e do portal, e status do Supabase e das análises. Evidências sem credenciais em `.test-output/deploy-correcoes-a36defd-banco.json` e `.test-output/smoke-correcoes-a36defd.json`. A nova verificação online foi somente de consulta de dados de negócio.
 
 ## Correções de check-in, navegação, graduação, treinos e backup — 11/12/2026
 

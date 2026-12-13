@@ -16,13 +16,13 @@
 
 **Seleção fixa no carrossel — 11/12/2026.** Escolher uma data visível muda o destaque no mesmo lugar. As setas e o deslize continuam avançando um dia por vez. [Área do aluno](docs/ACESSO_ALUNO.md).
 
-**Carrossel com deslize suave — 11/12/2026, prévia local.** O destaque da data selecionada agora usa cor sem mudar o tamanho do cartão. As setas e o gesto horizontal continuam navegando por dia. [Área do aluno](docs/ACESSO_ALUNO.md).
+**Carrossel com deslize suave — 11/12/2026, publicado.** O destaque da data selecionada agora usa cor sem mudar o tamanho do cartão. As setas e o gesto horizontal continuam navegando por dia. [Área do aluno](docs/ACESSO_ALUNO.md).
 
-**Graduandos e cabeçalho móvel — 11/12/2026, prévia local.** A gestão reúne os alunos aptos e as solicitações de revisão em [Graduandos](docs/GRADUACOES.md). Na área do aluno, o cabeçalho móvel mostra apenas **Menu** e **Sair**.
+**Graduandos e cabeçalho móvel — 11/12/2026, publicados.** A gestão reúne os alunos aptos e as solicitações de revisão em [Graduandos](docs/GRADUACOES.md). Na área do aluno, o cabeçalho móvel mostra apenas **Menu** e **Sair**.
 
 **Check-in por data — 12/12/2026.** Escolha um dia no calendário ou avance pelo carrossel para ver os treinos daquele dia. [Área do aluno](docs/ACESSO_ALUNO.md).
 
-**Ajustes da agenda e da gestão — 11/12/2026, prévia local.** O carrossel do aluno exibe os treinos do dia com botão e retorno do check-in no mesmo cartão. A gestão usa uma navegação responsiva, permite renomear no cartão e oferece o ajuste de faixa a partir da edição do aluno. O catálogo preserva os desenhos conhecidos e mantém ações alinhadas.
+**Ajustes da agenda e da gestão — 11/12/2026, publicados.** O carrossel do aluno exibe os treinos do dia com botão e retorno do check-in no mesmo cartão. A gestão usa uma navegação responsiva, permite renomear no cartão e oferece o ajuste de faixa a partir da edição do aluno. O catálogo preserva os desenhos conhecidos e mantém ações alinhadas. [Verificação da publicação](docs/PUBLICACAO_VPS.md#correções-publicadas-em-11122026).
 
 **Backup do PostgreSQL — 11/12/2026, ativo na VPS.** A primeira cópia foi restaurada em banco descartável. O agendamento roda às 03h30 de São Paulo, com retenção de cerca de 14 dias na VPS. [Instalação e verificação](docs/PUBLICACAO_VPS.md#backup-diário-do-postgresql-na-vps).
 

@@ -44,6 +44,10 @@ O usuário escolheu o modelo 5 original, que usa o nó de uma faixa de jiu-jitsu
 
 Foram pedidas melhorias no preenchimento de valores, cadastro de alunos em lote, primeira mensalidade, largura da seta no menu, indicação de atualização, menu de conta com foto, posição dos filtros, remoção do título repetido e personalização da mensagem de aniversário.
 
+## 11/12/2026 — prévia da agenda do aluno
+
+O proprietário pediu uma prévia das sugestões para deixar a área de check-in mais explicativa, com melhor destaque à data, aos próximos horários e à ação do aluno.
+
 ## 11/12/2026 — retirar a contagem de check-ins pendentes
 
 O proprietário perguntou se a contagem era necessária quando o cartão de check-in já informava a situação.

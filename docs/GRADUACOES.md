@@ -1,6 +1,6 @@
 # Faixas padrão e graus da academia
 
-## Graduandos — prévia local
+## Graduandos — publicado em 11/12/2026
 
 Na gestão, abra **Graduandos**. **Para graduar** mostra quem atende aos critérios do próximo grau ou faixa e quem pediu revisão. **Todos os ativos** também inclui alunos cuja graduação precisa ser informada ou ajustada. A busca filtra pelo nome, com ou sem acentos.
 
