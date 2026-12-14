@@ -1,5 +1,9 @@
 # Processo
 
+## Ajuste visual da homenagem de faixa
+
+O usuário pediu um título maior e centralizado acima do troféu e a retirada do indicador repetido dentro da janela. A placa identifica a faixa nas artes da coleção. A mensagem identifica a faixa quando o troféu é genérico. A prévia com Alice confirmou a ordem dos elementos, o título centralizado e a presença do indicador no cabeçalho do portal. O build e os 396 testes passaram.
+
 ## Troféus de graduação e indicador de faixa
 
 O proprietário forneceu o PDF com o visual aprovado e pediu para aplicar e mostrar. A coleção WebP e os trechos correspondentes foram recuperados da cópia de revisão. A integração usa o histórico existente nos dois repositórios, sem migração, e mantém a dispensa da homenagem no navegador. Alterações de ranking daquela cópia ficaram fora do conjunto desta entrega.

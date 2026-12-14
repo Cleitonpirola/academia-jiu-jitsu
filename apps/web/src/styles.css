@@ -375,6 +375,13 @@ html:has(.dias-aulas){scrollbar-gutter:stable}
 .belt-graus-total{color:#fff;font-size:11px;line-height:1;font-weight:700}
 .portal-welcome-compact .belt{color:#40595b;font-size:12px;line-height:1.2;white-space:normal}
 
+.modal-homenagem-faixa .modal-header{
+  position:relative;justify-content:center;padding:26px 56px 14px;
+  text-align:center;border-bottom:0;
+}
+.modal-homenagem-faixa .modal-header h2{font-size:clamp(24px,5vw,30px);line-height:1.15;overflow-wrap:anywhere}
+.modal-homenagem-faixa .modal-header .icon-btn{position:absolute;top:15px;right:15px}
+.modal-homenagem-faixa .modal-body{padding-top:10px}
 .homenagem-faixa{display:grid;justify-items:center;gap:16px;padding:8px 4px 4px;text-align:center}
 .homenagem-faixa-trofeu{
   display:grid;place-items:center;width:90px;height:90px;border-radius:50%;
@@ -387,8 +394,4 @@ html:has(.dias-aulas){scrollbar-gutter:stable}
   color:#37230d;font-family:Arial,sans-serif;font-size:6cqw;font-weight:800;line-height:1;
 }
 .homenagem-faixa-placa.placa-dupla{font-size:4.8cqw;line-height:1.1}
-.homenagem-faixa .belt{
-  padding:6px 10px;border:1px solid #e2eae5;border-radius:8px;background:#f7faf8;
-  color:#345246;font-size:13px;white-space:normal;text-align:left;
-}
 .homenagem-faixa p{max-width:34ch;margin:0;line-height:1.55;color:#425c50}

@@ -5,11 +5,11 @@ import { useEffect, useId, useRef, type ButtonHTMLAttributes, type ReactNode } f
 import { X, ChevronLeft, ChevronRight, Inbox, type LucideIcon } from 'lucide-react';
 import { monthOffset, today } from './lib';
 export function Button({children,variant='primary',className='',...props}:ButtonHTMLAttributes<HTMLButtonElement>&{variant?:'primary'|'secondary'|'danger'|'ghost'}) { return <button type="button" className={`btn btn-${variant} ${className}`} {...props}>{children}</button>; }
-export function Modal({title,description,children,onClose,wide=false,closeOnBackdrop=false}:{title:string;description?:string;children:ReactNode;onClose:()=>void;wide?:boolean;closeOnBackdrop?:boolean}) {
+export function Modal({title,description,children,onClose,wide=false,closeOnBackdrop=false,className=''}:{title:string;description?:string;children:ReactNode;onClose:()=>void;wide?:boolean;closeOnBackdrop?:boolean;className?:string}) {
   const ref=useRef<HTMLDialogElement>(null);
   const titleId=useId();
   useEffect(()=>{ref.current?.showModal();return()=>ref.current?.close();},[]);
-  const panelClass = wide ? 'modal modal-wide' : 'modal';
+  const panelClass = ['modal', wide && 'modal-wide', className].filter(Boolean).join(' ');
   const content = <>
     <div className="modal-header">
       <div><h2 id={titleId}>{title}</h2>{description && <p>{description}</p>}</div>

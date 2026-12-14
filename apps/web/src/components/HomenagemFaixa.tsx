@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Trophy } from 'lucide-react';
-import { Belt, Button, Modal } from '../components';
+import { Button, Modal } from '../components';
 import { useGraduacoes } from '../graduacoes';
 import { atlasTrofeus, trofeuDaFaixa } from '../trofeus-faixas';
 
@@ -21,10 +21,11 @@ export function HomenagemFaixa({ faixa, chaveVista, nome, responsavel }: {
   };
   const primeiroNome = nome.trim().split(/\s+/)[0];
   if (!aberta) return null;
+  const faixaNaMensagem = trofeu && !trofeu.reservado ? 'uma nova faixa' : `a faixa ${faixa}`;
 
-  return <Modal title={responsavel ? `Nova faixa para ${primeiroNome}!` : `Parabéns, ${primeiroNome}!`} onClose={fechar}>
+  return <Modal className="modal-homenagem-faixa" title={responsavel ? `Nova faixa para ${primeiroNome}!` : `Parabéns, ${primeiroNome}!`} onClose={fechar}>
     <div className="homenagem-faixa">
-      {trofeu && !trofeu.reservado ? <span className="homenagem-faixa-arte" aria-hidden="true"
+      {trofeu && !trofeu.reservado ? <span className="homenagem-faixa-arte" role="img" aria-label={`Troféu da faixa ${faixa}`}
         style={{aspectRatio: `${atlasTrofeus.larguraRecorte}/${atlasTrofeus.alturaRecorte}`}}>
         <img src={atlasTrofeus.url} alt="" draggable={false} style={{
           width: `${100 * atlasTrofeus.largura / atlasTrofeus.larguraRecorte}%`,
@@ -36,10 +37,9 @@ export function HomenagemFaixa({ faixa, chaveVista, nome, responsavel }: {
           {trofeu.linhasPlaca.map(linha => <span key={linha}>{linha}</span>)}
         </span>
       </span> : <span className="homenagem-faixa-trofeu" aria-hidden="true"><Trophy size={42}/></span>}
-      <Belt value={faixa}/>
       <p>{responsavel
-        ? `O professor reconheceu o esforço de ${primeiroNome} e concedeu uma nova faixa. Oss!`
-        : 'Seu professor reconheceu seu esforço e concedeu uma nova faixa. Celebre essa conquista no tatame. Oss!'}</p>
+        ? `O professor reconheceu o esforço de ${primeiroNome} e concedeu ${faixaNaMensagem}. Oss!`
+        : `Seu professor reconheceu seu esforço e concedeu ${faixaNaMensagem}. Celebre essa conquista no tatame. Oss!`}</p>
       <Button onClick={fechar}>Continuar</Button>
     </div>
   </Modal>;
