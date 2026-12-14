@@ -360,3 +360,35 @@ html:has(.dias-aulas){scrollbar-gutter:stable}
   .app-shell .sidebar-toggle{min-height:54px}
   .workspace .topbar{position:absolute;top:0;right:0;height:54px;border:0;background:transparent}
 }
+
+.belt i.belt-amostra{
+  position:relative;display:inline-flex;justify-content:flex-end;align-items:stretch;
+  width:62px;height:19px;padding-right:5px;overflow:hidden;border:1px solid #15272155;
+  border-radius:3px;box-shadow:0 1px 2px #15272130,inset 0 1px 0 #ffffff55;
+}
+.belt-tarja{
+  z-index:0;display:flex;align-items:center;justify-content:center;gap:2px;
+  width:35px;padding:0 2px;border-inline:1px solid #ffffff24;background:#15191f;
+}
+.belt-tarja-vermelha{background:#a32335}
+.belt-grau{width:3px;height:12px;flex:none;border-radius:1px;background:#fff}
+.belt-graus-total{color:#fff;font-size:11px;line-height:1;font-weight:700}
+.portal-welcome-compact .belt{color:#40595b;font-size:12px;line-height:1.2;white-space:normal}
+
+.homenagem-faixa{display:grid;justify-items:center;gap:16px;padding:8px 4px 4px;text-align:center}
+.homenagem-faixa-trofeu{
+  display:grid;place-items:center;width:90px;height:90px;border-radius:50%;
+  background:#fbf2d9;border:1px solid #eedfb8;color:#98611b;
+}
+.homenagem-faixa-arte{position:relative;display:block;width:200px;max-width:100%;overflow:hidden;border-radius:8px;container-type:inline-size}
+.homenagem-faixa-arte img{position:absolute;display:block;height:auto;max-width:none}
+.homenagem-faixa-placa{
+  position:absolute;left:49.6%;transform:translate(-50%,-50%);display:grid;text-align:center;white-space:nowrap;
+  color:#37230d;font-family:Arial,sans-serif;font-size:6cqw;font-weight:800;line-height:1;
+}
+.homenagem-faixa-placa.placa-dupla{font-size:4.8cqw;line-height:1.1}
+.homenagem-faixa .belt{
+  padding:6px 10px;border:1px solid #e2eae5;border-radius:8px;background:#f7faf8;
+  color:#345246;font-size:13px;white-space:normal;text-align:left;
+}
+.homenagem-faixa p{max-width:34ch;margin:0;line-height:1.55;color:#425c50}

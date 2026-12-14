@@ -66,6 +66,7 @@ export interface Repository {
   saveCatalogoGraduacao(acao: AcaoGraduacao): Promise<void>;
   saveRegraGraduacao(faixaId:string,body:unknown,timestamp:string):Promise<RegraGraduacao>;
   saveEvolucaoGraduacao(alunoId:string,autorId:string,input:EntradaEvolucao,timestamp:string):Promise<void>;
+  listarTrocasFaixa(alunoId: string): Promise<EventoGraduacao[]>;
   saveCadastroAluno(aluno: Aluno, create: boolean): Promise<Aluno>;
   saveNovosAlunos(registros: NovaMatricula[]): Promise<Aluno[]>;
   salvarMensalidade(alteracao: AlteracaoMensalidade): Promise<Mensalidade>;
@@ -293,6 +294,10 @@ export class SqliteRepository implements Repository {
     return limparSaldoNulo({ ...record, ...(table==='ConfiguracaoTecnicas'?{ativa:Boolean(record.ativa)}:{}), ...(table==='VideoTecnica'?{publicado:Boolean(record.publicado)}:{}), ...(table==='PreferenciasAcademia'?{exibirControlePlanos:Boolean(record.exibirControlePlanos)}:{}), ...(table === 'Aluno' ? {possuiCelular:Boolean(record.possuiCelular),bolsista:Boolean(record.bolsista)} : {}), ...(['Presenca', 'PresencaAula'].includes(table) ? { presente: Boolean(record.presente) } : {}) }) as unknown as Tables[K];
   }
   async list<K extends Table>(table: K) { return this.db.prepare(`SELECT * FROM "${table}"`).all().map(row => this.decode(table, row)); }
+  async listarTrocasFaixa(alunoId: string) {
+    return this.db.prepare(`SELECT * FROM "EventoGraduacao" WHERE "alunoId" = ? AND tipo IN ('faixa', 'ajuste')
+      ORDER BY "versaoEstado" DESC, "criadoEm" DESC, id DESC`).all(alunoId).map(row => this.decode('EventoGraduacao', row));
+  }
   async get<K extends Table>(table: K, id: string) { const row = this.db.prepare(`SELECT * FROM "${table}" WHERE id=?`).get(id); return row ? this.decode(table, row) : null; }
   private contextoPlano(alunoId: string): ContextoPlano {
     const list = <K extends Table>(table: K) => this.db.prepare(`SELECT * FROM "${table}"${table === 'Aula' ? '' : ' WHERE alunoId=?'}`).all(...(table === 'Aula' ? [] : [alunoId])).map(row => this.decode(table, row));
@@ -945,6 +950,12 @@ export class PrismaRepository implements Repository {
   async saveAcessoTecnicas(row:AcessoTecnicas){return this.client.acessoTecnicas.upsert({where:{id:row.id},create:row,update:row});}
   private delegate(table: Table): Delegate { const name = table[0].toLowerCase() + table.slice(1); return (this.client as unknown as Record<string, Delegate>)[name]; }
   async list<K extends Table>(table: K) { return (await this.delegate(table).findMany() as Tables[K][]).map(row=>limparSaldoNulo(semMarcadorAgenda(row))); }
+  async listarTrocasFaixa(alunoId: string) {
+    return await this.client.eventoGraduacao.findMany({
+      where: { alunoId, tipo: { in: ['faixa', 'ajuste'] } },
+      orderBy: [{ versaoEstado: 'desc' }, { criadoEm: 'desc' }, { id: 'desc' }],
+    }) as EventoGraduacao[];
+  }
   async get<K extends Table>(table: K, id: string) { return limparSaldoNulo(semMarcadorAgenda(await this.delegate(table).findUnique({ where: { id } }) as Tables[K] | null)); }
   async insert<K extends Table>(table: K, row: Tables[K]) { return limparSaldoNulo(semMarcadorAgenda(await this.delegate(table).create({ data: row }) as Tables[K])); }
   async update<K extends Table>(table: K, id: string, row: Partial<Tables[K]>) { return limparSaldoNulo(semMarcadorAgenda(await this.delegate(table).update({ where: { id }, data: {...row,...(table==='Aula'&&('titulo' in row||'professor' in row)?{automatica:false}:{})} }) as Tables[K])); }

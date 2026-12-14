@@ -1,5 +1,7 @@
 # Tatame — Academia de Jiu-Jitsu
 
+**Troféus de graduação e indicador de faixa.** O portal do aluno e do responsável apresenta a homenagem ao mudar de faixa após a graduação inicial. O indicador de faixa usa tarja lisa com as marcas dos graus registrados. [Como funciona](docs/GRADUACOES.md#homenagem-por-troca-de-faixa).
+
 **Login no celular.** O cabeçalho compacto e os campos com texto de pelo menos 16 px facilitam o preenchimento. Em telas baixas, a página pode rolar para manter o formulário acessível.
 
 **Agenda do aluno.** A data selecionada aparece por extenso acima do carrossel, e o horário de início ganha destaque no cartão de cada aula.

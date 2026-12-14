@@ -1,5 +1,11 @@
 # Processo
 
+## Troféus de graduação e indicador de faixa
+
+O proprietário forneceu o PDF com o visual aprovado e pediu para aplicar e mostrar. A coleção WebP e os trechos correspondentes foram recuperados da cópia de revisão. A integração usa o histórico existente nos dois repositórios, sem migração, e mantém a dispensa da homenagem no navegador. Alterações de ranking daquela cópia ficaram fora do conjunto desta entrega.
+
+O build e 396 testes passaram. Na prévia com banco em memória, Alice recebeu o troféu azul após trocar de faixa, e Bruno mostrou três marcas brancas na tarja após mudar apenas de grau. Os dois exemplos foram conferidos no navegador em largura de celular, com cadastros fictícios.
+
 ## Alerta do backup da VPS
 
 Autorizado o primeiro item das pendências web. O `systemd` passou a prever dois gatilhos para o aviso administrativo pelo Resend, um na falha do backup e outro na verificação diária da cópia. O envio usa configuração privada na VPS e a mesma chave de idempotência por projeto e data. A implementação não cria um segundo destino de backup. O envio real depende do destinatário aprovado e da configuração na VPS. [Procedimento](PUBLICACAO_VPS.md#alerta-de-falha-do-backup).

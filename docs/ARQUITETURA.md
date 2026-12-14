@@ -1,5 +1,9 @@
 # Arquitetura — Academia de Jiu-Jitsu
 
+## Homenagem por troca de faixa
+
+O portal autenticado devolve `trocaFaixa` com o identificador do evento e o nome da faixa atual. SQLite e PostgreSQL consultam os eventos de faixa e ajuste do aluno vinculado, em ordem de versão. A projeção ignora a graduação inicial, os ajustes que só mudam o grau e os eventos que já não correspondem à faixa atual. O navegador guarda a dispensa por evento e rota do portal. O atlas de artes faz parte dos arquivos estáticos da interface. Nenhuma migração é necessária.
+
 ## Lembretes de mensalidade pelo WhatsApp
 
 O servidor Express agenda a consulta de vencimentos em São Paulo. O repositório reserva um registro privado por mensalidade em `LembreteMensalidade` no SQLite e no PostgreSQL e mantém o resultado. O módulo confere a autorização do número e revalida cadastro e pagamento antes de chamar o adaptador WAHA. O provedor recebe o telefone autorizado e o texto genérico. O histórico e a regra do bloqueio pertencem ao Tatame. O serviço WAHA usa um contêiner separado da aplicação. [Configuração do piloto](WHATSAPP_MENSALIDADES.md).

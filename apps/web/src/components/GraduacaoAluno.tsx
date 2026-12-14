@@ -52,7 +52,7 @@ export function GraduacaoAluno({alunoId,apiBase='/portal',onUpdated,modo='ficha'
   if(modo==='ajuste') return <section className="student-access">
     <div className="graduacao-actions">
       <strong>Faixa atual</strong>
-      {data&&<Belt value={data.faixa}/>}
+      {data&&<Belt value={data.faixa} grauNumero={data.grauAtual}/>}
       <Button variant="secondary" disabled={!data||busy} onClick={openAjuste}>Alterar faixa ou grau</Button>
     </div>
     {loading&&!data&&<p className="helper">Carregando graduação…</p>}
@@ -80,7 +80,7 @@ export function GraduacaoAluno({alunoId,apiBase='/portal',onUpdated,modo='ficha'
   </Modal>;
   if(modo==='graduandos') return <>
     {erroConsulta ? <><FormError message={erroConsulta}/><Button variant="secondary" disabled={loading} onClick={() => void load()}>Tentar novamente</Button></> : !data ? <p role="status">Carregando graduação…</p> : <>
-      <div className="graduandos-meta"><Belt value={data.faixa}/><span>{data.grauAtual === null ? 'Grau não informado' : nomeGrau(data.grauAtual)}</span></div>
+      <div className="graduandos-meta"><Belt value={data.faixa} grauNumero={data.grauAtual} mostrarGrau={false}/><span>{data.grauAtual === null ? 'Grau não informado' : nomeGrau(data.grauAtual)}</span></div>
       <div className="graduandos-editar-acoes">
         {acoesPromocao}
         <Button variant="secondary" disabled={busy} onClick={openAjuste}>Alterar faixa ou grau</Button>
@@ -93,7 +93,7 @@ export function GraduacaoAluno({alunoId,apiBase='/portal',onUpdated,modo='ficha'
   const grausRecebidos=data?.historico.filter(e=>e.tipo==='grau')??[];
   const pronto=Boolean(data?.metaGrau?.apto||data?.metaFaixa?.apto);
   return <section className="card portal-panel graduacao-aluno"><div className="portal-section-heading"><div><h2><Award size={18}/> {admin?'Evolução da graduação':'Minha trajetória'}</h2><p className="helper">Contagem por presenças confirmadas pelo professor, sem promoção automática.</p></div><RefreshButton variant="ghost" disabled={busy||loading} onRefresh={load}>Atualizar</RefreshButton></div><FormError message={error||erroConsulta}/>{notice&&<p className="portal-notice" role="status">{notice}</p>}
-    {!data?<p className="helper">{loading?'Carregando evolução…':'Não foi possível carregar a evolução.'}</p>:<><div className="graduacao-resumo"><Belt value={data.faixa}/><strong>{data.grauAtual===null?'Grau ainda não informado':`${data.grauAtual} grau(s)`}</strong><span>{data.estado?`Nesta faixa desde ${dateLabel(data.estado.dataInicioFaixa)}`:'Data de início na faixa ainda não informada'}</span></div>
+    {!data?<p className="helper">{loading?'Carregando evolução…':'Não foi possível carregar a evolução.'}</p>:<><div className="graduacao-resumo"><Belt value={data.faixa} grauNumero={data.grauAtual} mostrarGrau={false}/><strong>{data.grauAtual===null?'Grau ainda não informado':`${data.grauAtual} grau(s)`}</strong><span>{data.estado?`Nesta faixa desde ${dateLabel(data.estado.dataInicioFaixa)}`:'Data de início na faixa ainda não informada'}</span></div>
     {!data.estado&&<p className="portal-notice">{admin?'Defina o ponto de partida com a data real de início na faixa. Cadastros antigos não foram preenchidos automaticamente.':'O professor precisa informar o ponto de partida da sua graduação para liberar o acompanhamento.'}</p>}
     {!data.regra&&<p className="helper aula-form-note">Não há regra de evolução aplicável à faixa e à idade atual do aluno. A academia pode conferir a configuração.</p>}
     {data.regra?.idadeMinima!=null&&<p className="helper">Regra aplicada: {intervaloIdades(data.regra.idadeMinima,data.regra.idadeMaxima)}.</p>}

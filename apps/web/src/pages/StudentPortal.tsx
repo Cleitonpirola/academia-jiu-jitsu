@@ -8,6 +8,7 @@ import {DiasAulas} from '../components/DiasAulas';
 import { nomeAulaPorHorario } from '../nome-aula';
 import { contarAulasRealizadas } from '../treinos-realizados';
 import { GraduacaoAluno } from '../components/GraduacaoAluno';
+import { HomenagemFaixa } from '../components/HomenagemFaixa';
 import { Comunicados } from '../components/Comunicados';
 import { useComunicados } from '../use-comunicados';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
@@ -31,6 +32,8 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
   const [response, setResponse] = useState<RespostaPortalAluno | null>(null);
   const data = response && !response.bloqueado ? response : null;
   const bloqueio = response?.bloqueado ? response : null;
+  const trocaFaixa = data?.trocaFaixa;
+  const chaveHomenagem = trocaFaixa ? `tatame:faixa-vista:${apiBase}:${trocaFaixa.id}` : '';
   const [error, setError] = useState('');
   const [notice, setNotice] = useState<{mensagem:string; aulaId?:string}|null>(null);
   const [page, setPage] = useState('agenda');
@@ -159,6 +162,8 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
       </details>
       <RefreshButton variant="ghost" className="portal-recarregar" disabled={loading} onRefresh={load} aria-label="Atualizar minha área"/></div></header>
     <main className="portal-main">
+      {data && trocaFaixa && !adicional && <HomenagemFaixa key={chaveHomenagem} faixa={trocaFaixa.faixa}
+        chaveVista={chaveHomenagem} nome={data.aluno.nome} responsavel={responsavel}/>}
       {destaque && <section className="comunicados-destaque" aria-label="Comunicados aguardando confirmação">
         <Bell size={26} aria-hidden="true"/>
         <div>

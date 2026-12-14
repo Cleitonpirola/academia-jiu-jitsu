@@ -66,18 +66,27 @@ it('ajuste manual registra graus padrão sem regra prévia e mantém a contagem 
 
 it('30 presenças por grau levam a 4 graus em 120 aulas e exigem confirmação do mestre',async()=>{
   const f=await fixture();try{
+    const portal = async () => (await supertest(f.app).get('/api/portal').set(f.auth).expect(200)).body;
+    assert.equal((await portal()).trocaFaixa, null, 'a graduação inicial não gera homenagem');
     await f.marcar(29);assert.equal((await f.get()).metaGrau!.aulasRestantes,1);await f.promover('grau',409);
     for(let grau=1;grau<=4;grau++){
       await f.marcar(grau===1?1:30);const p=await f.get();assert.equal(p.metaGrau!.apto,true);assert.equal(p.grauAtual,grau-1);
       const r=await f.promover('grau');assert.equal(r.body.grauAtual,grau);
+      assert.equal((await portal()).trocaFaixa, null, 'um grau não gera homenagem');
     }
     const p=await f.get();assert.equal(p.aulasTotal,120);assert.equal(p.metaGrau,null);assert.equal(p.proximoGrau,null);await f.promover('grau',409);assert.equal(p.metaFaixa!.apto,true);assert.equal((await f.repo.get('Aluno',f.aluno.id))!.faixa,'Branca');
     const r=await f.promover('faixa');assert.equal(r.body.faixa,'Azul');assert.equal(r.body.aulasTotal,0);assert.equal(r.body.historico.filter((e:{tipo:string})=>e.tipo==='grau').length,4);
+    const promocao = {id:r.body.historico[0].id, faixa:'Azul'};
+    assert.deepEqual((await portal()).trocaFaixa, promocao);
     const [periodo] = r.body.historicoFaixas;
     assert.equal(periodo.faixa,'Branca');assert.equal(periodo.aulasTotal,120);
     const antiga=(await f.repo.list('PresencaAula'))[0];await f.repo.removePresencaAula(antiga.aulaId,f.aluno.id);await f.repo.savePresencaAula(antiga.aulaId,f.aluno.id,true,f.now);assert.equal((await f.get()).aulasTotal,0,'recriar marcação antiga não reutiliza a aula na nova faixa');
     await f.marcar(1);assert.equal((await f.get()).aulasTotal,1,'presença nova do mesmo dia conta sem recontar as 120 usadas');
     assert.deepEqual((await f.get()).historicoFaixas[0],periodo);
+    const ajuste = await f.setup(r.body.estado.versao,{faixaId:f.azul.id,grauId:null,grauNumero:1,dataInicioFaixa:today()}).expect(200);
+    assert.deepEqual((await portal()).trocaFaixa, promocao, 'ajustar o grau conserva o evento da faixa');
+    const manual = await f.setup(ajuste.body.estado.versao,{faixaId:f.branca.id,grauId:f.zero.id,dataInicioFaixa:today()}).expect(200);
+    assert.deepEqual((await portal()).trocaFaixa,{id:manual.body.historico[0].id,faixa:'Branca'});
   }finally{await f.repo.close();}
 });
 it('check-in, ausência, aula cancelada e registros anteriores ao início não contam como presença de graduação',async()=>{

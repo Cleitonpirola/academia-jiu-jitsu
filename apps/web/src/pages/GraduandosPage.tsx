@@ -53,7 +53,7 @@ export function GraduandosPage() {
             <AvatarFoto nome={aluno.nome} src={`/api/equipe/alunos/${aluno.alunoId}/foto`}/>
             <div className="graduandos-aluno">
               <h2>{aluno.nome}</h2>
-              <div className="graduandos-meta"><Belt value={aluno.faixa}/><span>{aluno.grauAtual === null ? 'Grau não informado' : nomeGrau(aluno.grauAtual)}</span></div>
+              <div className="graduandos-meta"><Belt value={aluno.faixa} grauNumero={aluno.grauAtual} mostrarGrau={false}/><span>{aluno.grauAtual === null ? 'Grau não informado' : nomeGrau(aluno.grauAtual)}</span></div>
               <div className="graduandos-meta">
                 <span>{aluno.aulasNaFaixa === null ? 'Sem data de início' : `${aluno.aulasNaFaixa} ${aluno.aulasNaFaixa === 1 ? 'aula na faixa' : 'aulas na faixa'}`}</span>
                 {apto && <span className="graduandos-apto">{aluno.aptoFaixa ? 'Apto para faixa' : 'Apto para grau'}</span>}

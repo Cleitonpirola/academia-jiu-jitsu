@@ -133,3 +133,8 @@ Guia da trajetória, regras e defesa oral: [EVOLUCAO_GRADUACAO.md](EVOLUCAO_GRAD
 ## Apresentação atual da ficha
 
 Ajustar graduação não pede justificativa. Registros internos de autoria, data e graduação anterior/nova são automáticos. A lista **Graus recebidos** exibe só grau/faixa e data de concessão; ponto de partida e ajustes não aparecem como graus recebidos. Nenhum evento antigo foi apagado. O fluxo foi validado em navegador fictício, com 249 testes de backend/funcionalidades e build/typecheck aprovados; a lista em si foi conferida visualmente.
+## Homenagem por troca de faixa
+
+Depois da graduação inicial, uma troca de faixa registrada gera uma homenagem no portal do aluno e do responsável. Ao continuar ou fechar, a pessoa dispensa aquele evento no navegador atual. Mudanças apenas de grau atualizam as marcas brancas na tarja e mantêm a homenagem anterior dispensada.
+
+As artes usam a coleção aprovada de 20 faixas. O portal usa a arte da branca à preta, incluindo as infantis com listra. As três faixas acima da preta ficam em reserva. Faixas personalizadas sem arte equivalente usam um ícone de troféu.

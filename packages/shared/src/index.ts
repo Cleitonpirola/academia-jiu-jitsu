@@ -112,6 +112,7 @@ export interface PortalAluno {
   bloqueado: false;
   aluno: Aluno; aulas: AulaAlunoView[];
   mensagemAniversario?: string | null;
+  trocaFaixa?: { id: string; faixa: string } | null;
   mensalidades: (Mensalidade & { status: Status })[];
   historicoAntigo: Presenca[];
   plano: UsoPlano;
