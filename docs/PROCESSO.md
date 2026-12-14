@@ -1,5 +1,9 @@
 # Processo
 
+## Mensagem da homenagem de faixa
+
+O texto fornecido pelo proprietário foi aplicado à homenagem no portal do aluno e do responsável. A conferência no navegador confirmou o parágrafo completo abaixo do troféu. O build e os 396 testes passaram.
+
 ## Ajuste visual da homenagem de faixa
 
 O usuário pediu um título maior e centralizado acima do troféu e a retirada do indicador repetido dentro da janela. A placa identifica a faixa nas artes da coleção. A mensagem identifica a faixa quando o troféu é genérico. A prévia com Alice confirmou a ordem dos elementos, o título centralizado e a presença do indicador no cabeçalho do portal. O build e os 396 testes passaram.

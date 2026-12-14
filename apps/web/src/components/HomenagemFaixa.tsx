@@ -21,7 +21,6 @@ export function HomenagemFaixa({ faixa, chaveVista, nome, responsavel }: {
   };
   const primeiroNome = nome.trim().split(/\s+/)[0];
   if (!aberta) return null;
-  const faixaNaMensagem = trofeu && !trofeu.reservado ? 'uma nova faixa' : `a faixa ${faixa}`;
 
   return <Modal className="modal-homenagem-faixa" title={responsavel ? `Nova faixa para ${primeiroNome}!` : `Parabéns, ${primeiroNome}!`} onClose={fechar}>
     <div className="homenagem-faixa">
@@ -36,10 +35,11 @@ export function HomenagemFaixa({ faixa, chaveVista, nome, responsavel }: {
           style={{top: `${100 * trofeu.placaY / atlasTrofeus.alturaRecorte}%`}}>
           {trofeu.linhasPlaca.map(linha => <span key={linha}>{linha}</span>)}
         </span>
-      </span> : <span className="homenagem-faixa-trofeu" aria-hidden="true"><Trophy size={42}/></span>}
-      <p>{responsavel
-        ? `O professor reconheceu o esforço de ${primeiroNome} e concedeu ${faixaNaMensagem}. Oss!`
-        : `Seu professor reconheceu seu esforço e concedeu ${faixaNaMensagem}. Celebre essa conquista no tatame. Oss!`}</p>
+      </span> : <>
+        <span className="homenagem-faixa-trofeu" aria-hidden="true"><Trophy size={42}/></span>
+        <strong>{faixa}</strong>
+      </>}
+      <p>Uma nova faixa, um novo capítulo. Cada treino, cada desafio e cada superação fizeram parte dessa conquista. Continue evoluindo. Oss!</p>
       <Button onClick={fechar}>Continuar</Button>
     </div>
   </Modal>;

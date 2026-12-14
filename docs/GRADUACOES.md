@@ -137,6 +137,6 @@ Ajustar graduação não pede justificativa. Registros internos de autoria, data
 
 Depois da graduação inicial, uma troca de faixa registrada gera uma homenagem no portal do aluno e do responsável. Ao continuar ou fechar, a pessoa dispensa aquele evento no navegador atual. Mudanças apenas de grau atualizam as marcas brancas na tarja e mantêm a homenagem anterior dispensada.
 
-A homenagem mostra o título centralizado acima do troféu, seguido da mensagem. A placa do troféu identifica a faixa nas artes da coleção. Quando a homenagem usa o ícone genérico, o nome da faixa aparece na mensagem.
+A homenagem mostra o título centralizado acima do troféu e a mensagem “Uma nova faixa, um novo capítulo” abaixo dele. A placa identifica a faixa nas artes da coleção. Quando a homenagem usa o ícone genérico, o nome da faixa aparece abaixo do ícone.
 
 As artes usam a coleção aprovada de 20 faixas. O portal usa a arte da branca à preta, incluindo as infantis com listra. As três faixas acima da preta ficam em reserva. Faixas personalizadas sem arte equivalente usam um ícone de troféu.
