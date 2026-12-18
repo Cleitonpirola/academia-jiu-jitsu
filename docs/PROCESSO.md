@@ -1,5 +1,11 @@
 # Processo
 
+## Ativação do alerta de backup — 18/12/2026
+
+O proprietário escolheu o destinatário e abriu acesso ao console web da VPS. Foram instalados o script e as unidades de alerta/verificação, com configuração privada root (diretório 0700, arquivo 0600) e reaproveitamento do remetente/credencial do Resend já configurados no Tatame. Um drop-in liga a falha do backup existente ao alerta, preservando seu agendamento. A verificação às 04h30 de São Paulo foi habilitada e encontrou a cópia de hoje; backup e verificação mostraram resultado de sucesso.
+
+O primeiro teste real de envio retornou HTTP 403. Com `User-Agent: Tatame-Backup/1.0`, o teste identificado no assunto foi aceito com HTTP 200. O cabeçalho foi aplicado ao script local e instalado, com hashes iguais, e coberto pelo teste de transporte existente. Os três testes locais da rotina e o build completo passaram. A entrega à caixa de entrada ainda não foi confirmada pelo destinatário. Não foi provocada falha no backup real. A página pública respondeu HTTP 200. As alterações visuais pendentes foram preservadas fora deste conjunto.
+
 ## API oficial da Meta para lembretes de mensalidade
 
 O proprietário escolheu a API oficial do WhatsApp. O transporte Meta foi integrado ao agendador existente e utiliza um modelo em português com o endereço do portal. Os números continuam sujeitos à autorização do piloto e o histórico impede duplicação mesmo em troca de provedor. A API inicia com os lembretes desativados até configurar os dados privados de envio. O modelo e o número ainda precisam ser configurados e aprovados na Meta. O build, os 399 testes da aplicação e os cinco testes da VPS passaram. Os testes de envio utilizaram respostas simuladas, sem disparo real.

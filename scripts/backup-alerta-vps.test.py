@@ -41,6 +41,7 @@ class BackupAlertaTeste(unittest.TestCase):
         pedidos = [chamada.args[0] for chamada in rede.call_args_list]
         self.assertEqual(len(pedidos), 3)
         for pedido in pedidos:
+            self.assertEqual(pedido.get_header("User-agent"), "Tatame-Backup/1.0")
             self.assertEqual(pedido.get_header("Idempotency-key"), "tatame-backup/tatame/2026-12-13")
             self.assertEqual(json.loads(pedido.data)["to"], ["gestao@teste.invalid"])
             self.assertEqual(pedido.data, pedidos[0].data)

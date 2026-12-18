@@ -68,6 +68,8 @@ Habilite o timer após a primeira execução retornar sucesso. Para ensaiar uma 
 
 ### Alerta de falha do backup
 
+Ativado em 18/12/2026 no console web da VPS. A cópia diária foi encontrada, o monitor das 04h30 de São Paulo está habilitado e o backup das 03h30 conserva seu agendamento. O gatilho de falha foi acrescentado por `/etc/systemd/system/tatame-backup@.service.d/alerta.conf`. O envio de teste foi aceito pelo Resend com HTTP 200 após acrescentar `User-Agent: Tatame-Backup/1.0`; a primeira tentativa sem esse cabeçalho retornou 403. Recebimento na caixa de entrada e disparo causado por falha real não foram confirmados. Destinatário e credenciais permanecem somente na configuração privada do host.
+
 O `systemd` chama o serviço de alerta quando o backup termina em falha. Às 04h30 de São Paulo, um timer independente verifica se o arquivo esperado existe e pode ser lido. A verificação usa a assinatura do formato PostgreSQL e o nome publicado pelo script de backup depois que o `pg_restore` valida o arquivo. Se a verificação compensatória rodar antes das 04h30, usa a última data cujo prazo já venceu. Ela não substitui o ensaio de restauração.
 
 O envio pelo Resend é independente do processo web. O aviso não inclui dados do banco, credenciais ou trechos do journal. A chave de idempotência é a mesma para os dois gatilhos no mesmo dia de aviso e nas retentativas. Se a VPS inteira ou a rede estiver indisponível, o envio depende do retorno do servidor e da conexão. A segunda cópia fora da VPS continua adiada. [Unidades do systemd](https://www.freedesktop.org/software/systemd/man/latest/systemd.unit) · [Idempotência do Resend](https://resend.com/docs/dashboard/emails/idempotency-keys)

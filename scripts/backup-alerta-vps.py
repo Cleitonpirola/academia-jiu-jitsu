@@ -66,6 +66,7 @@ def notificar(projeto, data, ambiente):
         headers={
             "Authorization": f"Bearer {chave}",
             "Content-Type": "application/json",
+            "User-Agent": "Tatame-Backup/1.0",
             "Idempotency-Key": f"tatame-backup/{projeto}/{data.isoformat()}",
         },
         method="POST",

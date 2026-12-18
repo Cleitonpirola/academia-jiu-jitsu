@@ -30,7 +30,7 @@
 
 **Backup do PostgreSQL — 11/12/2026, ativo na VPS.** A primeira cópia foi restaurada em banco descartável. O agendamento roda às 03h30 de São Paulo, com retenção de cerca de 14 dias na VPS. [Instalação e verificação](docs/PUBLICACAO_VPS.md#backup-diário-do-postgresql-na-vps).
 
-**Alerta do backup.** A rotina de monitoramento prevê aviso por e-mail quando o backup falhar ou quando a cópia diária estiver ausente às 04h30 de São Paulo. O envio depende da configuração privada do destinatário e do Resend na VPS. [Configuração do alerta](docs/PUBLICACAO_VPS.md#alerta-de-falha-do-backup).
+**Alerta do backup.** Ativo na VPS: aviso por e-mail quando o backup falhar ou quando a cópia diária estiver ausente às 04h30 de São Paulo. Destinatário e credenciais ficam em configuração privada no servidor. O teste real foi aceito pelo Resend; recebimento na caixa de entrada ainda depende de confirmação. [Configuração do alerta](docs/PUBLICACAO_VPS.md#alerta-de-falha-do-backup).
 
 **Ações dos treinos mais claras — 11/12/2026, alteração local.** A agenda apresenta cartões explicativos para Treinos fixos da semana e Treino extra em uma data. Configuração passa a usar Criar turma fixa/Voltar à agenda. Mesmas regras e dados. [Fluxos](docs/TURMAS.md). Sem commit/publicação.
 
