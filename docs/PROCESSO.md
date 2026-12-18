@@ -1,5 +1,9 @@
 # Processo
 
+## API oficial da Meta para lembretes de mensalidade
+
+O proprietário escolheu a API oficial do WhatsApp. O transporte Meta foi integrado ao agendador existente e utiliza um modelo em português com o endereço do portal. Os números continuam sujeitos à autorização do piloto e o histórico impede duplicação mesmo em troca de provedor. A API inicia com os lembretes desativados até configurar os dados privados de envio. O modelo e o número ainda precisam ser configurados e aprovados na Meta. O build, os 399 testes da aplicação e os cinco testes da VPS passaram. Os testes de envio utilizaram respostas simuladas, sem disparo real.
+
 ## Mensagem da homenagem de faixa
 
 O texto fornecido pelo proprietário foi aplicado à homenagem no portal do aluno e do responsável. A conferência no navegador confirmou o parágrafo completo abaixo do troféu. O build e os 396 testes passaram.

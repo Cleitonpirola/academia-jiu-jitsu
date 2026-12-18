@@ -2,7 +2,38 @@
 
 O piloto consulta as mensalidades que vencem no dia entre 9h e 12h no horário de São Paulo. A consulta roda a cada cinco minutos. Mensalidades pagas e alunos inativos ou bolsistas são ignorados. Cada número precisa estar autorizado para o cadastro correspondente e coincidir com o telefone atual. Para menores ou alunos cujo acesso principal é o responsável, o telefone deve pertencer a um responsável vinculado.
 
-O Tatame usa WAHA para resolver o destinatário e enviar um lembrete com o endereço do portal. A mensagem orienta o aluno a consultar o Financeiro. O agendamento roda no servidor do Tatame e o bloqueio financeiro continua seguindo o vencimento registrado na mensalidade. O piloto usa a sessão de um número de teste. [Documentação do WAHA](https://waha.devlike.pro/docs/overview/introduction/)
+O Tatame oferece o provedor oficial WhatsApp Cloud API da Meta para enviar o lembrete com o endereço do portal. O agendamento roda no servidor do Tatame e o bloqueio financeiro continua seguindo o vencimento registrado na mensalidade. A conexão com a API depende da conta comercial, do número e de um modelo aprovado pela Meta.
+
+## Configurar a API oficial da Meta
+
+1. Abra o [painel de aplicativos da Meta](https://developers.facebook.com/apps/) com sua conta e crie um aplicativo Tatame com o caso de uso de conexão com clientes pelo WhatsApp. Vincule o portfólio comercial e a conta do WhatsApp Business (WABA).
+2. Use o número de teste disponibilizado pela plataforma ou registre o número exclusivo do Tatame seguindo a verificação da Meta. Se o número já estiver em uso no WhatsApp, confira as opções de migração ou coexistência antes de prosseguir.
+3. No Gerenciador do WhatsApp, crie o modelo `lembrete_mensalidade_tatame`, idioma Português (Brasil), categoria Utilidade, com uma variável posicional no corpo. Texto sugerido para aprovação:
+
+   > Olá! Uma mensalidade da academia vence hoje. Consulte o Financeiro no Tatame: {{1}}. Se já realizou o pagamento, desconsidere este lembrete.
+
+   Exemplo do parâmetro `{{1}}`: `https://app.gestaotatame.com.br/`.
+
+4. Aguarde a aprovação do modelo. Obtenha o ID do número de telefone comercial (Phone Number ID) e um token de acesso de usuário de sistema com a permissão `whatsapp_business_messaging`. Configure o token apenas no ambiente de execução do Coolify.
+5. Use as variáveis abaixo. O mapa de destinatários deve conter somente cadastros fictícios e números de teste previamente autorizados durante o piloto.
+
+```dotenv
+WHATSAPP_LEMBRETES=false
+WHATSAPP_PROVEDOR=meta
+META_WHATSAPP_VERSAO=v27.0
+META_WHATSAPP_TELEFONE_ID=
+META_WHATSAPP_TOKEN=
+META_WHATSAPP_MODELO=lembrete_mensalidade_tatame
+WHATSAPP_DESTINATARIOS=
+```
+
+6. Com a migração existente de lembretes aplicada, revise a versão selecionada da Graph API, a autorização do destinatário, a aprovação do modelo e a conta de cobrança. Habilite `WHATSAPP_LEMBRETES=true` para o piloto, reimplante e confira uma única mensagem recebida no celular com uma mensalidade fictícia vencendo no dia. A resposta de aceite do Graph API não confirma a entrega ao aparelho. A confirmação automática por webhook fica para outra etapa.
+
+[Primeiros passos da Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started) · [Preços da Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing)
+
+## Configuração legada do WAHA
+
+Instalações anteriores podem selecionar `WHATSAPP_PROVEDOR=waha` para manter o mesmo transporte. A configuração oficial não faz fallback automático para WAHA. O procedimento abaixo registra o piloto anterior.
 
 ## Preparar na VPS
 
@@ -15,6 +46,6 @@ O Tatame usa WAHA para resolver o destinatário e enviar um lembrete com o ender
 
 ## Conferir os envios
 
-O histórico privado `LembreteMensalidade` usa o ID da mensalidade como chave. `aceito` indica resposta de aceite do WAHA. `falhou` cobre uma rejeição explícita ou falha na consulta do número. `indeterminado` cobre a perda de resposta ou respostas que deixam dúvida sobre o envio. Uma reserva interrompida permanece `reservado`. Um novo disparo para um resultado ambíguo requer conferência no WhatsApp. Falhas ficam registradas no banco e nos logs da API por motivo técnico, sem telefone, chave ou conteúdo.
+O histórico privado `LembreteMensalidade` usa o ID da mensalidade como chave e guarda o provedor utilizado. `aceito` indica resposta de aceite do provedor com identificador da mensagem. `falhou` cobre uma rejeição explícita ou falha na validação do número. `indeterminado` cobre a perda de resposta ou respostas que deixam dúvida sobre o envio. Uma reserva interrompida permanece `reservado`. Um novo disparo para um resultado ambíguo requer conferência no WhatsApp. Falhas ficam registradas no banco e nos logs da API por motivo técnico, sem telefone, chave ou conteúdo.
 
 O cadastro de autorização neste piloto é a variável `WHATSAPP_DESTINATARIOS` do servidor. Para revogar, retirar a entrada e reimplantar. Se a integração for trocada, a seleção das mensalidades e o histórico continuam no Tatame. O próximo provedor entra pelo mesmo contrato de envio.

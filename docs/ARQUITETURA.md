@@ -6,7 +6,7 @@ O portal autenticado devolve `trocaFaixa` com o identificador do evento e o nome
 
 ## Lembretes de mensalidade pelo WhatsApp
 
-O servidor Express agenda a consulta de vencimentos em São Paulo. O repositório reserva um registro privado por mensalidade em `LembreteMensalidade` no SQLite e no PostgreSQL e mantém o resultado. O módulo confere a autorização do número e revalida cadastro e pagamento antes de chamar o adaptador WAHA. O provedor recebe o telefone autorizado e o texto genérico. O histórico e a regra do bloqueio pertencem ao Tatame. O serviço WAHA usa um contêiner separado da aplicação. [Configuração do piloto](WHATSAPP_MENSALIDADES.md).
+O servidor Express agenda a consulta de vencimentos em São Paulo. O repositório reserva um registro privado por mensalidade em `LembreteMensalidade` no SQLite e no PostgreSQL e mantém o resultado. O módulo confere a autorização do número e revalida cadastro e pagamento antes de chamar o adaptador selecionado. O provedor Meta recebe o telefone autorizado, o modelo oficial em português e o endereço do portal. O transporte WAHA continua disponível para instalações anteriores. O histórico e a regra do bloqueio pertencem ao Tatame. [Configuração do piloto](WHATSAPP_MENSALIDADES.md).
 
 ## Cadastro em lote e preferências da academia — 11/12/2026
 
