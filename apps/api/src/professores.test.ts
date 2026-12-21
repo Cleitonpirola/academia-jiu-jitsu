@@ -5,13 +5,54 @@ import {randomUUID} from 'node:crypto';
 import {SqliteRepository} from './repository.js';
 import {createApp,request} from './test-auth-helper.js';
 import {today} from './domain.js';
+import {newToken,tokenHash} from './modules/auth/password.js';
+import {destinatariosEquipe} from './modules/comunicados/equipe.js';
 import {COOKIE} from './modules/auth/routes.js';
 
 const senha='senha exclusiva para o professor de teste';
 const cadastro={nome:'Aluno do professor',email:'aluno.professor@teste.invalid',telefone:'11900000000',dataNascimento:'2000-01-01',dataMatricula:'2020-01-01',situacao:'ativo'};
+it('liberar e retirar professor preserva login, senha, sessão e acesso próprio; somente administrador concede',async()=>{
+  const repo=new SqliteRepository(':memory:'),app=createApp(repo);
+  try{
+    const aluno=(await request(app).post('/api/alunos').send(cadastro).expect(201)).body;
+    await request(app).post('/api/professores').send({alunoId:aluno.id}).expect(409);
+    const convite=(await request(app).post(`/api/auth/alunos/${aluno.id}/convite`).send({}).expect(201)).body;
+    const ativacao=await http(app).post('/api/auth/ativar').set('X-Tatame-Request','1').send({token:convite.token,senha}).expect(200);
+    const cookie=(ativacao.headers['set-cookie'] as unknown as string[])[0].split(';')[0];
+    const id=ativacao.body.usuario.id,antes=await repo.get('Usuario',id),sessoes=await repo.list('Sessao');
+    const get=(p:string)=>http(app).get(p).set('Cookie',cookie);
+    await get('/api/alunos').expect(403);
+    await http(app).put(`/api/professores/alunos/${aluno.id}`).set('Cookie',cookie).set('X-Tatame-Request','1').send({professor:true}).expect(403);
+    assert.ok((await request(app).get('/api/professores/candidatos').expect(200)).body.some((a:{id:string})=>a.id===aluno.id));
+    await request(app).post('/api/professores').send({alunoId:aluno.id,perfil:'admin'}).expect(400);
+    await request(app).post('/api/professores').send({alunoId:aluno.id}).expect(200);
+    assert.deepEqual(await repo.get('Usuario',id),{...antes,perfil:'professor',desativadoEm:null});
+    assert.deepEqual(await repo.list('Sessao'),sessoes);
+    assert.equal((await get('/api/auth/estado').expect(200)).body.usuario.perfil,'professor');
+    await get('/api/alunos').expect(200);await get('/api/turmas').expect(200);
+    const portal=(await get('/api/portal').expect(200)).body;
+    assert.equal(portal.aluno.id,aluno.id);
+    assert.equal(destinatariosEquipe({alunos:await repo.list('Aluno'),usuarios:await repo.list('Usuario'),vinculos:[]}).destinatarios[0].destinatarioId,id);
+    const aulaId=randomUUID();await repo.createAula({id:aulaId,titulo:'Treino próprio',dataAula:'2090-01-01',horaInicio:'12:00',horaFim:'13:00',professor:'Equipe',origem:'extra',origemHorarioId:null,turmaId:null,turmaNome:null,situacao:'agendada',motivoCancelamento:null,canceladaEm:null,criadoEm:new Date().toISOString()},[]);
+    await http(app).put(`/api/portal/aulas/${aulaId}/checkin`).set('Cookie',cookie).set('X-Tatame-Request','1').send({}).expect(200);
+    assert.equal((await repo.list('CheckinAula'))[0].alunoId,aluno.id);
+    await get('/api/mensalidades').expect(403);await get('/api/professores').expect(403);
+    await repo.update('Aluno',aluno.id,{acessoPrincipal:'responsavel'});
+    await get('/api/portal').expect(403);
+    await repo.update('Aluno',aluno.id,{acessoPrincipal:'aluno'});
+    await request(app).put(`/api/professores/alunos/${aluno.id}`).send({professor:false}).expect(200);
+    await get('/api/alunos').expect(403);await get('/api/portal').expect(200);
+    assert.equal((await repo.list('CheckinAula'))[0].alunoId,aluno.id);
+    assert.equal((await repo.get('Usuario',id))!.senhaHash,antes!.senhaHash);
+    await http(app).post('/api/auth/entrar').set('X-Tatame-Request','1').send({email:cadastro.email,senha}).expect(200);
+    assert.equal((await repo.list('Usuario')).length,2);
+  }finally{await repo.close();}
+});
 async function preparar(){
   const repo=new SqliteRepository(':memory:'),app=createApp(repo);
-  const criado=await request(app).post('/api/professores').send({nome:'Professor de teste',email:'professor@teste.invalid'}).expect(201);
+  const token=newToken(),id=randomUUID();
+  await repo.insert('Usuario',{id,nome:'Professor de teste',email:'professor@teste.invalid',perfil:'professor',alunoId:null,senhaHash:null,conviteHash:tokenHash(token),conviteExpiraEm:new Date(Date.now()+86400000).toISOString(),criadoEm:new Date().toISOString(),desativadoEm:null});
+  const criado={body:{token,professor:{id}}};
   const ativado=await http(app).post('/api/auth/ativar').set('X-Tatame-Request','1').send({token:criado.body.token,senha}).expect(200);
   assert.equal(ativado.body.usuario.perfil,'professor');
   const cookie=(ativado.headers['set-cookie'] as unknown as string[])[0].split(';')[0];
@@ -26,14 +67,14 @@ async function preparar(){
   return{repo,app,client,id:criado.body.professor.id,cookie};
 }
 
-it('administrador cadastra professor e gera convite próprio de uso único sem promover contas existentes',async()=>{
+it('contas antigas de professor permanecem válidas; novo acesso exige matrícula existente',async()=>{
   const {repo,app,id}=await preparar();try{
     const lista=(await request(app).get('/api/professores').expect(200)).body;
-    assert.deepEqual(Object.keys(lista[0]).sort(),['acessoAtivado','ativo','email','id','nome']);
+    assert.deepEqual(Object.keys(lista[0]).sort(),['acessoAtivado','alunoId','ativo','email','id','nome']);
     assert.equal(lista[0].acessoAtivado,true);
     await request(app).post('/api/professores').send({nome:'Outro',email:'outro@teste.invalid',perfil:'admin'}).expect(400);
-    await request(app).post('/api/professores').send({nome:'Duplicado',email:'PROFESSOR@teste.invalid'}).expect(409);
-    await request(app).post(`/api/professores/${id}/convite`).send({}).expect(409);
+    await request(app).post('/api/professores').send({nome:'Duplicado',email:'PROFESSOR@teste.invalid'}).expect(400);
+    await request(app).post(`/api/professores/${id}/convite`).send({}).expect(404);
     await request(app).patch(`/api/professores/${(await repo.list('Usuario')).find(u=>u.perfil==='admin')!.id}/situacao`).send({ativo:false}).expect(404);
     assert.equal((await repo.list('Usuario')).filter(u=>u.perfil==='admin').length,1);
   }finally{await repo.close();}
@@ -96,7 +137,9 @@ it('desativar professor revoga sessão e convite; reativar exige novo login e n�
     await http(app).get('/api/alunos').set('Cookie',cookie).expect(401);
     const entrada=await http(app).post('/api/auth/entrar').set('X-Tatame-Request','1').send({email:'professor@teste.invalid',senha}).expect(200);
     assert.equal(entrada.body.usuario.perfil,'professor');
-    const novo=await request(app).post('/api/professores').send({nome:'Segundo professor',email:'segundo@teste.invalid'}).expect(201);
+    const token=newToken(),segundo=randomUUID();
+    await repo.insert('Usuario',{id:segundo,nome:'Segundo professor',email:'segundo@teste.invalid',perfil:'professor',alunoId:null,senhaHash:null,conviteHash:tokenHash(token),conviteExpiraEm:new Date(Date.now()+86400000).toISOString(),criadoEm:new Date().toISOString(),desativadoEm:null});
+    const novo={body:{token,professor:{id:segundo}}};
     await request(app).patch(`/api/professores/${novo.body.professor.id}/situacao`).send({ativo:false}).expect(200);
     await http(app).post('/api/auth/ativar').set('X-Tatame-Request','1').send({token:novo.body.token,senha}).expect(400);
     await http(app).get('/api/professores').expect(401);

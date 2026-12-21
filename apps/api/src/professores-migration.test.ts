@@ -6,7 +6,8 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {PGlite} from '@electric-sql/pglite';
 import {PGLiteSocketServer} from '@electric-sql/pglite-socket';
 import {migrateSqlite,sqliteMigrations} from './database/sqlite/migrate.js';
-import {PrismaRepository} from './repository.js';
+import {PrismaRepository,SqliteRepository} from './repository.js';
+import {createApp,request} from './test-auth-helper.js';
 
 it('migração de professores preserva tabelas, contas, sessões e chaves estrangeiras do SQLite',()=>{
   const db=new DatabaseSync(':memory:');try{
@@ -17,7 +18,7 @@ it('migração de professores preserva tabelas, contas, sessões e chaves estran
     const tabelas=db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name<>'_tatame_migrations' ORDER BY name").all().map(r=>String(r.name));
     const colunas=tabelas.map(t=>db.prepare(`PRAGMA table_info("${t}")`).all().map(r=>`"${r.name}"`).join(','));
     const snapshot=()=>tabelas.map((t,i)=>db.prepare(`SELECT ${colunas[i]} FROM "${t}" ORDER BY 1`).all());
-    const antes=snapshot();assert.deepEqual(migrateSqlite(db).applied,[29]);assert.deepEqual(snapshot(),antes);
+    const antes=snapshot();assert.deepEqual(migrateSqlite(db).applied,[29,30]);assert.deepEqual(snapshot(),antes);
     assert.equal(db.prepare('SELECT desativadoEm FROM Usuario WHERE id=?').get(usuario)!.desativadoEm,null);
     assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);assert.equal(db.prepare('PRAGMA foreign_keys').get()!.foreign_keys,1);
     db.prepare('INSERT INTO Usuario(id,nome,email,perfil,criadoEm) VALUES(?,?,?,?,?)').run(randomUUID(),'Professor','professor@teste.invalid','professor','2026-01-01');
@@ -45,4 +46,19 @@ it('PostgreSQL preserva a conta e a sessão existentes e persiste o estado do pr
   assert.equal(p.perfil,'professor');await repo.update('Usuario',p.id,{desativadoEm:'2026-12-21'});
   assert.equal((await repo.get('Usuario',p.id))!.desativadoEm,'2026-12-21');
   await assert.rejects(db.query('UPDATE "Usuario" SET perfil=$1 WHERE id=$2',['perfil-invalido',p.id]));
+  const local=new SqliteRepository(':memory:');
+  try{
+    const aluno=(await request(createApp(local)).post('/api/alunos').send({nome:'Aluno existente',email:'aluno@teste.invalid',telefone:'11900000000',dataNascimento:'2000-01-01',dataMatricula:'2020-01-01',situacao:'ativo'}).expect(201)).body;
+    await repo.insert('Aluno',(await local.get('Aluno',aluno.id))!);
+    const u=await repo.insert('Usuario',{id:randomUUID(),nome:aluno.nome,email:aluno.email,perfil:'aluno',alunoId:aluno.id,senhaHash:'senha-preservada',conviteHash:null,conviteExpiraEm:null,criadoEm:'2026-01-01',desativadoEm:null});
+    const contas=await repo.list('Usuario'),sessoesAntes=await repo.list('Sessao');
+    await db.exec(readFileSync(new URL('20261221120000_professor_aluno/migration.sql',base),'utf8'));
+    assert.deepEqual(await repo.list('Usuario'),contas);assert.deepEqual(await repo.list('Sessao'),sessoesAntes);
+    await repo.update('Usuario',u.id,{perfil:'professor'});
+    assert.deepEqual(await repo.get('Usuario',u.id),{...u,perfil:'professor'});
+    await assert.rejects(db.query('UPDATE "Usuario" SET perfil=$1 WHERE id=$2',['admin',u.id]));
+    await repo.update('Usuario',u.id,{perfil:'aluno'});
+    assert.deepEqual(await repo.get('Usuario',u.id),u);
+    assert.equal((await repo.get('Usuario',p.id))!.desativadoEm,'2026-12-21');
+  }finally{await local.close();}
 });

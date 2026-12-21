@@ -119,5 +119,5 @@ export function assertAcessoPortal(aluno: Aluno, vinculos: ResponsavelAluno[], a
   if(ator.perfil==='responsavel'){
     if(!responsavelPodeAcessar(aluno,vinculos,ator.id))throw new HttpError(403,'Este dependente não está disponível para seu acesso.');
     if(checkin&&aluno.acessoPrincipal!=='responsavel')throw new HttpError(403,'Este aluno possui acesso próprio e deve fazer o próprio check-in.');
-  } else if(ator.perfil==='aluno'&&aluno.acessoPrincipal==='responsavel')throw new HttpError(403,'O acesso principal deste aluno está com o responsável.');
+  } else if(['aluno','professor'].includes(ator.perfil)&&aluno.acessoPrincipal==='responsavel')throw new HttpError(403,'O acesso principal deste aluno está com o responsável.');
 }

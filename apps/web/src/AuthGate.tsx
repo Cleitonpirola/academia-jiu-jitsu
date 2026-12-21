@@ -26,6 +26,7 @@ function CampoSenha({ label, ...props }: InputHTMLAttributes<HTMLInputElement> &
 
 export default function AuthGate() {
   const [state, setState] = useState<AuthState | null>(null);
+  const [areaAluno,setAreaAluno] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [nome, setNome] = useState('');
@@ -56,9 +57,13 @@ export default function AuthGate() {
     void load();
     const expired = () => { setState(current => ({ ...current, configuracaoInicial: false, usuario: null })); setSenha(''); setError('Sua sessão terminou. Entre novamente.'); };
     window.addEventListener('tatame:session-expired', expired);
-    return () => window.removeEventListener('tatame:session-expired', expired);
+    const atualizar = () => { void api<AuthState>('/auth/estado').then(estado=>setState(atual=>atual?.usuario&&(!estado.usuario||estado.usuario.id===atual.usuario.id)?estado:atual)).catch(() => {}); };
+    window.addEventListener('focus',atualizar);
+    const intervalo=window.setInterval(()=>{if(document.visibilityState==='visible')atualizar();},30000);
+    return () => {window.removeEventListener('tatame:session-expired', expired);window.removeEventListener('focus',atualizar);window.clearInterval(intervalo);};
   }, []);
   const logout = async () => {
+    setAreaAluno(false);
     setError('');
     try { await api('/auth/sair', { method: 'POST' }); setState(current => ({ ...current, configuracaoInicial: false, usuario: null })); setSenha(''); setConfirmacao(''); }
     catch (error) { setError((error as Error).message); }
@@ -92,7 +97,7 @@ export default function AuthGate() {
   const recuperando = solicitando || Boolean(tokenRecuperacao);
   const voltar = () => { setSolicitando(false); setTokenRecuperacao(''); setRecuperacaoInvalida(false); setToken(''); setSenha(''); setConfirmacao(''); setError(''); setAviso(''); };
   const solicitarLink = () => { voltar(); setSolicitando(true); };
-  if (state?.usuario && !token && !recuperando) return <GraduacoesProvider key={state.usuario.id}>{error && <div className="auth-session-error"><FormError message={error}/></div>}{['admin','professor'].includes(state.usuario.perfil) ? <App key={state.usuario.id} usuario={state.usuario} onLogout={() => void logout()}/> : state.usuario.perfil === 'responsavel' ? <ResponsavelPortal key={state.usuario.id} onLogout={() => void logout()}/> : <StudentPortal key={state.usuario.id} onLogout={() => void logout()}/>}</GraduacoesProvider>;
+  if (state?.usuario && !token && !recuperando) return <GraduacoesProvider key={state.usuario.id}>{error && <div className="auth-session-error"><FormError message={error}/></div>}{['admin','professor'].includes(state.usuario.perfil)&&!(state.usuario.perfil==='professor'&&state.usuario.alunoId&&areaAluno) ? <App key={state.usuario.id} usuario={state.usuario} onStudentArea={state.usuario.perfil==='professor'&&state.usuario.alunoId?()=>setAreaAluno(true):undefined} onLogout={() => void logout()}/> : state.usuario.perfil === 'responsavel' ? <ResponsavelPortal key={state.usuario.id} onLogout={() => void logout()}/> : <StudentPortal key={state.usuario.id} onProfessorArea={state.usuario.perfil==='professor'?()=>setAreaAluno(false):undefined} onLogout={() => void logout()}/>}</GraduacoesProvider>;
   const titulo = solicitando ? 'Recupere seu acesso' : recuperacaoInvalida ? 'Link inválido ou expirado' : tokenRecuperacao ? 'Escolha uma nova senha' : token ? 'Ative seu acesso' : setup ? 'Vamos preparar sua academia' : 'Bom ter você por aqui.';
   const descricao = solicitando ? 'Informe o e-mail que você usa no Tatame.' : recuperacaoInvalida ? 'Solicite um novo e-mail para redefinir sua senha.' : tokenRecuperacao ? 'Depois de salvar, entre com sua nova senha.' : token ? 'Escolha sua senha para entrar na sua área. O link vale por 24 horas e pode ser usado uma vez.' : setup ? 'Crie a conta do administrador. Essa configuração acontece uma única vez, neste computador.' : '';
   const acao = solicitando ? 'Enviar link' : tokenRecuperacao ? 'Salvar nova senha' : token ? 'Ativar minha conta' : setup ? 'Criar minha conta' : 'Entrar';

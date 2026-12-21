@@ -1,6 +1,8 @@
 # Professores
 
-O administrador usa **Professores → Cadastrar professor**, informa nome e e-mail e copia o convite de primeiro acesso. O link pode ser enviado individualmente pelo WhatsApp. O professor escolhe a própria senha; o convite vence em 24 horas e só funciona uma vez. Não há envio automático de e-mail no cadastro. Para contas já ativadas, a recuperação é pelo login.
+O administrador abre **Alunos → Ver ficha → Acesso de professor → Liberar acesso de professor**. Também pode usar **Professores → Liberar professor** e selecionar um aluno da equipe. O aluno precisa estar ativo e já ter ativado seu acesso próprio. Não há novo cadastro, convite ou envio de e-mail. Não exige faixa preta.
+
+A conta continua com a mesma senha, foto, matrícula e histórico. No menu da conta do professor, **Área do aluno** abre seu próprio check-in e perfil; no menu do aluno, **Área do professor** retorna aos treinos e cadastros. O perfil exibido se atualiza ao retornar à aba ou em até 30 segundos com a página visível; recarregar também atualiza. As permissões da API mudam já na próxima requisição.
 
 | Função | Professor | Administrador |
 | --- | --- | --- |
@@ -16,9 +18,13 @@ O administrador usa **Professores → Cadastrar professor**, informa nome e e-ma
 
 O professor recebe os dados cadastrais dos alunos sem campos de bolsa/saldo/limite financeiro. O cadastro pelo professor não cria uma mensalidade. As restrições de exclusão por histórico financeiro, graduação, família, chamadas ou outros vínculos continuam valendo. As autorizações são conferidas pela API e pelo menu; rotas novas permanecem administrativas por padrão.
 
-O administrador pode desativar ou reativar o professor. A desativação invalida convites e impede uso das sessões; contas, autoria e históricos são preservados. Reativar exige novo login. Nenhum administrador existente é convertido automaticamente. Não existe criação pública de professor nem seleção de perfil no formulário.
+O administrador pode **Retirar acesso de professor**. A conta volta a aluno e mantém sua senha e acesso à própria área; a API imediatamente recusa as operações de professor. Professores antigos sem vínculo com aluno mantêm a desativação/reativação original, com revogação de sessões. Nenhum administrador existente é convertido automaticamente. Não existe criação pública de professor nem seleção de perfil no formulário.
 
 ## Banco e validação
+
+O fluxo atual usa SQLite 30 e PostgreSQL `20261221120000_professor_aluno` para permitir professor com alunoId, mantendo FK e unicidade. Não cria contas nem altera senhas na migração. Validação atual: 409 testes da aplicação e build/typecheck aprovados; teste integrado de conceder/retirar na mesma sessão, impedimento de autopromoção, acesso somente ao próprio portal e restrições administrativas. PostgreSQL WASM e SQLite verificam preservação e vínculo. Navegador em base descartável confirmou seleção de aluno, botão na ficha e alternância professor → aluno. Nenhuma pessoa real recebeu permissões durante esses testes.
+
+### Registro da entrega anterior (superado pelo fluxo acima)
 
 A migração SQLite 29 reconstrói `Usuario` preservando as colunas e vínculos antigos. A migração PostgreSQL `20261221090000_professores` acrescenta `desativadoEm` anulável e inclui `professor` nas restrições existentes de perfil e vínculo. Não cria tabela nem altera nomes, senhas, sessões ou graduações existentes. Aplicar com backup conferido antes de publicar a imagem cujo cliente Prisma inclui o novo campo.
 

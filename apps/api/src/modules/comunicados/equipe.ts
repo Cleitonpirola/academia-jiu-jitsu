@@ -17,7 +17,7 @@ export function destinatariosEquipe(ctx:ContextoEquipe){
    if(!menorDeIdade(aluno)){naoEnviados.push({alunoId:aluno.id,nome:aluno.nome,motivo:'Atualize o acesso principal após a maioridade.'});continue;}
    const vinculo=ctx.vinculos.find(v=>v.alunoId===aluno.id&&v.tipoVinculo==='responsavel');
    usuario=ctx.usuarios.find(u=>u.id===vinculo?.usuarioId&&u.perfil==='responsavel');
-  }else usuario=ctx.usuarios.find(u=>u.alunoId===aluno.id&&u.perfil==='aluno');
+  }else usuario=ctx.usuarios.find(u=>u.alunoId===aluno.id&&['aluno','professor'].includes(u.perfil));
   if(usuario)destinatarios.push({alunoId:aluno.id,nome:aluno.nome,destinatarioId:usuario.id});
   else naoEnviados.push({alunoId:aluno.id,nome:aluno.nome,motivo:'Prepare o acesso do aluno ou responsável na ficha.'});
  }

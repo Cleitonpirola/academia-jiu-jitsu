@@ -8,6 +8,7 @@ import { gruposGraduacao, type Aluno, type AlunoInput } from '@tatame/shared';
 import { useAcademia } from '../store';
 import { Badge, Belt, Button, Empty, Field, FormError, Modal, Pagination, Person } from '../components';
 import { dateLabel, fold, money, today } from '../lib';
+import {AcessoProfessorAluno} from '../components/AcessoProfessorAluno';
 import { AcessoAluno } from '../components/AcessoAluno';
 import { PlanosAlunoOpcional } from '../components/PlanosAlunoOpcional';
 import { usePreferenciasAcademia } from '../preferencias-academia';
@@ -42,6 +43,7 @@ export function StudentsPage({onPayments}:{onPayments:(id:string)=>void}) {
     {administrador&&(resourceStatus.mensalidades.error?<FormError message="Não foi possível consultar as mensalidades. Os dados financeiros não estão disponíveis."/>:
       !resourceStatus.mensalidades.loaded?<p className="helper">Carregando informações financeiras…</p>:
       <div className="detail-billing"><Users size={19}/><div><strong>{detailBills.length} mensalidades registradas</strong><span>{money(detailBills.filter(m=>m.status==='pendente'||m.status==='atrasado').reduce((sum,bill)=>sum+bill.valorCentavos,0))} em aberto</span></div></div>)}
+    {administrador&&<AcessoProfessorAluno key={details.id} alunoId={details.id}/>}
     <AcessoAluno key={details.acessoPrincipal} aluno={details}/>
     {administrador&&<Comunicados key={details.id} base={'/alunos/'+details.id} admin somenteConsulta/>}
     <GraduacaoAluno alunoId={details.id} onUpdated={setDetails}/>

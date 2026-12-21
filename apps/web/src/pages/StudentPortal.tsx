@@ -28,7 +28,7 @@ function tituloDaAula(aula: AulaAlunoView) {
   return aula.origem === 'extra' ? aula.titulo : nomeAulaPorHorario(aula.horaInicio);
 }
 
-export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, podeCheckin=true }: { onLogout: () => void; apiBase?:string; responsavel?:boolean; podeCheckin?:boolean }) {
+export function StudentPortal({ onLogout, onProfessorArea, apiBase='/portal', responsavel=false, podeCheckin=true }: { onLogout: () => void; onProfessorArea?: () => void; apiBase?:string; responsavel?:boolean; podeCheckin?:boolean }) {
   const [response, setResponse] = useState<RespostaPortalAluno | null>(null);
   const data = response && !response.bloqueado ? response : null;
   const bloqueio = response?.bloqueado ? response : null;
@@ -158,7 +158,7 @@ export function StudentPortal({ onLogout, apiBase='/portal', responsavel=false, 
   return <div className="portal-shell portal-aluno"><header className="portal-header"><a className="brand" href="#" onClick={event => { event.preventDefault(); navegar('agenda'); }}><TatameMark/><div>tatame<small>{responsavel?'ALUNO ACOMPANHADO':'ÁREA DO ALUNO'}</small></div></a><div>
       <details className="portal-menu" ref={menuPortal}>
         <summary className="btn btn-secondary" aria-controls={menuId}><Menu size={18} aria-hidden="true"/><span className="portal-menu-label">Menu</span>{comunicadosPendentes.length > 0 && <span className="comunicados-contador" aria-label={`${comunicadosPendentes.length} comunicados aguardando confirmação`}>{comunicadosPendentes.length}</span>}</summary>
-        <nav id={menuId} className="portal-nav portal-menu-nav" aria-label="Minha área">{itensMenu.map(({ id, label, icon: Icon }) => <button key={id} type="button" onClick={() => navegar(id)} aria-current={paginaAtiva === id ? 'page' : undefined} className={paginaAtiva === id ? 'active' : ''}><Icon size={18} aria-hidden="true"/>{label}{id==='avisos' && comunicadosPendentes.length > 0 && <span className="comunicados-contador" aria-label={`${comunicadosPendentes.length} aguardando confirmação`}>{comunicadosPendentes.length}</span>}</button>)}</nav>
+        <nav id={menuId} className="portal-nav portal-menu-nav" aria-label="Minha área">{itensMenu.map(({ id, label, icon: Icon }) => <button key={id} type="button" onClick={() => navegar(id)} aria-current={paginaAtiva === id ? 'page' : undefined} className={paginaAtiva === id ? 'active' : ''}><Icon size={18} aria-hidden="true"/>{label}{id==='avisos' && comunicadosPendentes.length > 0 && <span className="comunicados-contador" aria-label={`${comunicadosPendentes.length} aguardando confirmação`}>{comunicadosPendentes.length}</span>}</button>)}{onProfessorArea&&<button type="button" onClick={onProfessorArea}>Área do professor</button>}</nav>
       </details>
       <RefreshButton variant="ghost" className="portal-recarregar" disabled={loading} onRefresh={load} aria-label="Atualizar minha área"/></div></header>
     <main className="portal-main">

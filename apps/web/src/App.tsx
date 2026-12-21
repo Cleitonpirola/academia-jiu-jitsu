@@ -30,7 +30,7 @@ const requiredResources: Record<string, Resource[]> = {
   dashboard: ['dashboard', 'alunos', 'mensalidades'], alunos: ['alunos'], graduandos: [],
   tecnicas: [], ranking: [], graduacoes: [], configuracoes: [], comunicados: ['alunos'], debitos: [], mensalidades: ['mensalidades', 'alunos'], presencas: ['alunos','aulas'], inteligencia: [], turmas: ['turmas', 'alunos'], aulas: ['aulas', 'turmas'],
 };
-export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLogout: () => void }) {
+export default function App({ usuario, onLogout, onStudentArea }: { usuario: UsuarioView; onLogout: () => void; onStudentArea?: () => void }) {
   const administrador=usuario.perfil==='admin';
   const [page,setPage]=useState(administrador?'dashboard':'aulas');const [month,setMonth]=useState(today().slice(0,7));
   const navigationPage=page==='turmas'?'aulas':page;
@@ -103,7 +103,7 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
       </aside>
       <div className="workspace">
         <header className="topbar">
-          <MenuConta nome={usuario.nome} onSettings={administrador?()=>goto('configuracoes'):undefined} onLogout={onLogout}/>
+          <MenuConta onStudentArea={onStudentArea} nome={usuario.nome} onSettings={administrador?()=>goto('configuracoes'):undefined} onLogout={onLogout}/>
         </header>
         <main>
           {data.health?.database==='sqlite'&&<div className="demo-label"><span className="demo-dot"/>Ambiente local para validação · dados iniciais fictícios · alterações salvas neste computador</div>}

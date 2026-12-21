@@ -1,5 +1,11 @@
 # Processo
 
+## Professor liberado na conta do aluno
+
+O proprietário esclareceu que professores já treinam na equipe e pediu acesso direto dentro do sistema, sem novo cadastro/e-mail/convite. A IA substituiu a criação independente por seleção de aluno com acesso próprio ativado e botão administrativo na ficha. A mesma conta mantém senha e matrícula e alterna entre áreas; retirar a função retorna ao perfil aluno. Contas antigas sem matrícula continuam preservadas. A nova migração amplia somente a restrição de vínculo; administrador/responsável continuam sem alunoId e aluno continua exigindo vínculo.
+
+Validação local atual: 409 testes passaram, build/typecheck aprovados. A primeira execução da suíte encontrou texto de erro com codificação alterada no registro de migrações; o arquivo foi corrigido e a suíte inteira foi executada novamente com zero falhas. Provas de API conferiram concessão/retirada na mesma sessão, senha preservada, bloqueio de autopromoção/financeiro/administração, portal próprio e acesso principal. PostgreSQL WASM verificou a migração nova, preservação e alteração de perfil pelo Prisma. Navegador em base fictícia conferiu seleção sem e-mail/convite, opção na ficha e alternância para o portal do mesmo aluno. Não foi alterada a permissão de uma pessoa no banco online durante a validação. Publicação externa ainda pendente neste registro.
+
 ## Cadastro de professores e permissões próprias
 
 Publicação concluída: o Coolify terminou a implantação `0nduxfk1zacekkngyiyx8aiw` do commit `42de88369732d4bb4e73149c6721e1e8769d7d03`, na branch de trabalho. Antes da migração, o serviço de backup existente gerou e validou uma cópia na própria VPS. A conferência somente de metadados encontrou uma única migração pendente. `prisma migrate deploy` aplicou `20261221090000_professores`; resumos calculados no banco confirmaram a preservação dos registros anteriores, sem exportar cadastros para o notebook e sem converter contas.

@@ -23,7 +23,7 @@ export function portalRouter(repo: Repository, responsavel=false, sincronizarAge
   const alunoId=(res: import('express').Response):string=>res.locals.portalAlunoId;
   router.use(async(req, res, next) => {
     const usuario=usuarioAtual(res);
-    if (usuario.perfil !== (responsavel?'responsavel':'aluno')) throw new HttpError(403, 'Entre com a conta adequada para acessar esta área.');
+    if (responsavel ? usuario.perfil!=='responsavel' : !(usuario.perfil==='aluno'||(usuario.perfil==='professor'&&usuario.alunoId))) throw new HttpError(403, 'Entre com a conta adequada para acessar esta área.');
     const id=responsavel?z.string().uuid().parse(req.params.alunoId):usuario.alunoId!;
     const aluno=await repo.get('Aluno',id);
     if(!aluno||aluno.situacao!=='ativo')throw new HttpError(403,'Cadastro indisponível.');
