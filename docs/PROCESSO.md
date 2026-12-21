@@ -2,11 +2,15 @@
 
 ## Cadastro de professores e permissões próprias
 
+Publicação concluída: o Coolify terminou a implantação `0nduxfk1zacekkngyiyx8aiw` do commit `42de88369732d4bb4e73149c6721e1e8769d7d03`, na branch de trabalho. Antes da migração, o serviço de backup existente gerou e validou uma cópia na própria VPS. A conferência somente de metadados encontrou uma única migração pendente. `prisma migrate deploy` aplicou `20261221090000_professores`; resumos calculados no banco confirmaram a preservação dos registros anteriores, sem exportar cadastros para o notebook e sem converter contas.
+
+Depois da publicação, JS/CSS online corresponderam ao build validado. A prova externa com contas sintéticas existentes confirmou login administrativo, listagem de professores, saúde PostgreSQL/analytics, login/portal do aluno e recusa de administração/professores ao aluno. As sessões dessa prova foram encerradas. Nenhum novo professor foi criado no banco online; ativação/desativação e permissões completas do professor foram validadas nas bases fictícias. Os parágrafos abaixo registram a preparação anterior à implantação. Este registro documenta a validação externa posterior ao commit funcional.
+
 O proprietário pediu cadastro separado de professor e confirmou que deve permitir agenda/treinos, chamada/presenças, graduandos e alteração de graus/faixas, além de cadastrar/editar/excluir alunos. Regras de graduação, financeiro, técnicas, comunicados e configurações continuam administrativas. Foram implementados cadastro administrativo, convite de 24 horas para senha própria e desativação/reativação, sem converter contas existentes.
 
 A API valida as permissões e preserva bolsas/planos do aluno durante edição pelo professor. Campos financeiros não são retornados nas consultas cadastrais do professor. O menu e o carregamento seguem o mesmo conjunto. Migrações SQLite/PostgreSQL incluem o perfil e a data de desativação. Os 408 testes da aplicação, cinco da VPS e build passaram, incluindo preservação das contas/sessões em bancos descartáveis e bloqueios por chamadas diretas. A prévia fictícia no navegador confirmou o menu do professor, cadastro de aluno sem financeiro e geração do convite pela administração. A primeira prévia recusou a origem local incorreta; corrigido somente o auxiliar e repetida a conferência. [Uso e limites](PROFESSORES.md).
 
-A revisão automática de aprovação recusou exportar o banco completo para o notebook por envolver dados pessoais/financeiros; essa exportação não foi executada. A preparação externa deve usar o backup já autorizado na VPS e metadados sem conteúdo de cadastros. Publicação e migração online ainda não são afirmadas neste registro.
+A revisão automática de aprovação recusou exportar o banco completo para o notebook por envolver dados pessoais/financeiros; essa exportação não foi executada. A preparação externa usou o backup já autorizado na VPS e metadados sem conteúdo de cadastros. A migração e a publicação foram concluídas depois, conforme a conferência registrada acima.
 
 ## Centralização das placas dos troféus
 
