@@ -97,7 +97,8 @@ export interface UsoPlano {
 export interface GestaoPlano { plano: PlanoAluno | null; uso: UsoPlano; aulasHoje: Aula[]; liberacoes: (LiberacaoAula & { aula: Aula; utilizada: boolean })[] }
 export interface AulaProfessor { id: string; aulaId: string; nome: string; ordem: number }
 export interface AulaView extends Aula { professores: string[]; alunosPrevistos: AulaAlunoPrevisto[]; chamada: PresencaAula[]; checkins: CheckinAula[] }
-export interface UsuarioView { id: string; nome: string; email: string; perfil: 'admin' | 'aluno' | 'responsavel'; alunoId: string | null }
+export interface UsuarioView { id: string; nome: string; email: string; perfil: 'admin' | 'professor' | 'aluno' | 'responsavel'; alunoId: string | null }
+export interface ProfessorView { id: string; nome: string; email: string; ativo: boolean; acessoAtivado: boolean }
 export interface AuthState { configuracaoInicial: boolean; usuario: UsuarioView | null; recuperacaoDisponivel?: boolean }
 export interface ParticipanteTreino { nome: string; fotoUrl?: string | null }
 export interface AulaAlunoView extends Aula {

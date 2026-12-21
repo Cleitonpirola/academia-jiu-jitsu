@@ -3,7 +3,7 @@ import {LogOut, Settings, UserRound} from 'lucide-react';
 import {api} from '../lib';
 import {Button} from '../components';
 
-export function MenuConta({nome, onSettings, onLogout}: {nome: string; onSettings: () => void; onLogout: () => void}) {
+export function MenuConta({nome, onSettings, onLogout}: {nome: string; onSettings?: () => void; onLogout: () => void}) {
   const menu = useRef<HTMLDetailsElement>(null);
   const [imagem, setImagem] = useState<string | null>(null);
   useEffect(() => {
@@ -40,7 +40,7 @@ export function MenuConta({nome, onSettings, onLogout}: {nome: string; onSetting
       {imagem ? <img src={imagem} alt="" onError={() => setImagem(null)}/> : <UserRound size={22} aria-hidden="true"/>}
     </summary>
     <div className="menu-conta-opcoes">
-      <Button variant="ghost" onClick={() => escolherOpcao(onSettings)}><Settings size={16} aria-hidden="true"/>Configurações</Button>
+      {onSettings&&<Button variant="ghost" onClick={() => escolherOpcao(onSettings)}><Settings size={16} aria-hidden="true"/>Configurações</Button>}
       <Button variant="ghost" onClick={() => escolherOpcao(onLogout)}><LogOut size={16} aria-hidden="true"/>Sair</Button>
     </div>
   </details>;

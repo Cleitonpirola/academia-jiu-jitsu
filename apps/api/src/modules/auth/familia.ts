@@ -109,6 +109,7 @@ export function responsavelPodeAcessar(aluno: Aluno, vinculos: ResponsavelAluno[
   return aluno.situacao==='ativo'&&menorDeIdade(aluno)&&!Boolean(aluno.possuiCelular)&&aluno.acessoPrincipal==='responsavel'&&vinculos.some(v=>v.alunoId===aluno.id&&v.usuarioId===usuarioId&&v.tipoVinculo==='responsavel');
 }
 export function usuarioHabilitado(usuario: Usuario, alunos: Aluno[], vinculos: ResponsavelAluno[]) {
+  if(usuario.perfil==='professor')return !usuario.desativadoEm;
   if(usuario.perfil==='admin')return true;
   if(usuario.perfil==='responsavel')return alunos.some(a=>responsavelPodeAcessar(a,vinculos,usuario.id));
   return alunos.some(a=>a.id===usuario.alunoId&&a.situacao==='ativo'&&a.acessoPrincipal!=='responsavel');

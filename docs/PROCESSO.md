@@ -1,5 +1,13 @@
 # Processo
 
+## Cadastro de professores e permissões próprias
+
+O proprietário pediu cadastro separado de professor e confirmou que deve permitir agenda/treinos, chamada/presenças, graduandos e alteração de graus/faixas, além de cadastrar/editar/excluir alunos. Regras de graduação, financeiro, técnicas, comunicados e configurações continuam administrativas. Foram implementados cadastro administrativo, convite de 24 horas para senha própria e desativação/reativação, sem converter contas existentes.
+
+A API valida as permissões e preserva bolsas/planos do aluno durante edição pelo professor. Campos financeiros não são retornados nas consultas cadastrais do professor. O menu e o carregamento seguem o mesmo conjunto. Migrações SQLite/PostgreSQL incluem o perfil e a data de desativação. Os 408 testes da aplicação, cinco da VPS e build passaram, incluindo preservação das contas/sessões em bancos descartáveis e bloqueios por chamadas diretas. A prévia fictícia no navegador confirmou o menu do professor, cadastro de aluno sem financeiro e geração do convite pela administração. A primeira prévia recusou a origem local incorreta; corrigido somente o auxiliar e repetida a conferência. [Uso e limites](PROFESSORES.md).
+
+A revisão automática de aprovação recusou exportar o banco completo para o notebook por envolver dados pessoais/financeiros; essa exportação não foi executada. A preparação externa deve usar o backup já autorizado na VPS e metadados sem conteúdo de cadastros. Publicação e migração online ainda não são afirmadas neste registro.
+
 ## Centralização das placas dos troféus
 
 Após aprovar a prévia, o proprietário autorizou o commit do ajuste de alinhamento. A legenda ganhou uma área de largura fixa centralizada na placa, com correção específica para nomes em duas linhas e ajuste vertical de três pixels no recorte. Nenhuma regra de graduação ou arte foi substituída. Nesta validação, o build e os 399 testes passaram. O teste integrado com banco em memória confirmou HTTP 200 da aplicação e do CSS do build. A tentativa de acessar a prévia por outro processo expirou; não houve nova conferência visual no navegador. A conferência visual anterior permanece a da prévia aprovada pelo proprietário.

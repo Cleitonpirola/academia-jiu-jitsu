@@ -231,6 +231,7 @@ model Usuario {
   nome String
   email String @unique
   perfil String
+  desativadoEm String?
   alunoId String? @unique @db.Uuid
   aluno Aluno? @relation(fields: [alunoId], references: [id], onDelete: Restrict)
   senhaHash String?

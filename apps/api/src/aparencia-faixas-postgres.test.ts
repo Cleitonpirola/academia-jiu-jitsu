@@ -22,6 +22,8 @@ it('Prisma preserva faixas anteriores e grava aparência explícita na mesma tra
   assert.deepEqual(atuais.map(({padraoVisual,corDetalhe,...row})=>row),anteriores);
   assert.ok(atuais.every(f=>f.padraoVisual===null&&f.corDetalhe===null));
   assert.equal((await db.query<{relrowsecurity:boolean}>(`SELECT relrowsecurity FROM pg_class WHERE relname='FaixaGraduacao'`)).rows[0].relrowsecurity,true);
+  // O cliente gerado inclui o estado de professores; manter a fixture de Usuario compatível.
+  await db.exec(readFileSync(new URL('20261221090000_professores/migration.sql',base),'utf8'));
   const server=new PGLiteSocketServer({db,host:'127.0.0.1',port:0,maxConnections:1});await server.start();
   const repo=new PrismaRepository(`postgresql://postgres@${server.getServerConn()}/postgres`);
   cleanup=async()=>{await repo.close();await server.stop();await db.close();};

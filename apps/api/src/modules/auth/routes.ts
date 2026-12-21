@@ -70,6 +70,10 @@ export function authModule(repo: Repository, options: { localAdmin?: boolean; em
     if (usuarioAtual(res)?.perfil !== 'admin') throw new HttpError(403, 'Esta área é exclusiva da administração.');
     next();
   };
+  const requireProfessor: RequestHandler = (_req, res, next) => {
+    if (!['admin','professor'].includes(usuarioAtual(res)?.perfil)) throw new HttpError(403, 'Esta área é exclusiva dos professores.');
+    next();
+  };
   async function createSession(req: Request, res: Response, user: Usuario) {
     const now = new Date().toISOString();
     // Expiração é verificada em toda requisição; limpeza também evita acumular sessões antigas.
@@ -103,7 +107,7 @@ export function authModule(repo: Repository, options: { localAdmin?: boolean; em
     const hash = tokenHash(token);
     const user = (await repo.list('Usuario')).find(item => item.conviteHash === hash);
     const now = new Date().toISOString();
-    if (!user || user.senhaHash || !user.conviteExpiraEm || user.conviteExpiraEm <= now) throw new HttpError(400, 'Link inválido ou expirado. Para uma conta já ativa, use Esqueci minha senha.');
+    if (!user || user.senhaHash || user.desativadoEm || !user.conviteExpiraEm || user.conviteExpiraEm <= now) throw new HttpError(400, 'Link inválido ou expirado. Para uma conta já ativa, use Esqueci minha senha.');
     const password = await hashPassword(senha);
     if (!await repo.activateUsuario(user.id, hash, password, new Date().toISOString())) throw new HttpError(400, 'Link inválido ou cadastro inativo. Solicite ajuda à academia.');
     res.json(await createSession(req, res, { ...user, senhaHash: password }));
@@ -152,11 +156,11 @@ export function authModule(repo: Repository, options: { localAdmin?: boolean; em
     const usuario = (await repo.list('Usuario')).find(item => item.alunoId === id);
     return { aluno, usuario };
   };
-  router.get('/alunos/:id/convite', requireLogin, requireAdmin, async (req, res) => {
+  router.get('/alunos/:id/convite', requireLogin, requireProfessor, async (req, res) => {
     const { usuario } = await obterAcessoAluno(req.params.id);
     res.json({ acessoAtivado: Boolean(usuario?.senhaHash) });
   });
-  router.post('/alunos/:id/convite', requireLogin, requireAdmin, async (req, res) => {
+  router.post('/alunos/:id/convite', requireLogin, requireProfessor, async (req, res) => {
     const { aluno, usuario: existing } = await obterAcessoAluno(req.params.id);
     if (aluno.situacao !== 'ativo') throw new HttpError(400, 'Selecione um aluno ativo e cadastrado.');
     if(aluno.acessoPrincipal==='responsavel'||!emailProprio(aluno.email))throw new HttpError(409,'O acesso está com o responsável. Use a seção Responsável e acesso na ficha do aluno.');
@@ -168,7 +172,7 @@ export function authModule(repo: Repository, options: { localAdmin?: boolean; em
     else await repo.insert('Usuario', { id: randomUUID(), alunoId: aluno.id, nome: aluno.nome, email: aluno.email, perfil: 'aluno', senhaHash: null, ...fields, criadoEm: new Date().toISOString() });
     res.status(201).json({ token, expiraEm: conviteExpiraEm, email: existing?.email ?? aluno.email });
   });
-  return { router, identify, requireLogin, requireAdmin };
+  return { router, identify, requireLogin, requireAdmin, requireProfessor };
 }
 
 export const protectWrites: RequestHandler = (req, _res, next) => {

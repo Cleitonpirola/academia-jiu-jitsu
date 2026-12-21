@@ -23,13 +23,16 @@ import { TurmasPage } from './pages/TurmasPage';
 import { AulasPage } from './pages/AulasPage';
 import { DebitosPage } from './pages/DebitosPage';
 import type { UsuarioView } from '@tatame/shared';
+import {ProfessoresPage} from './pages/ProfessoresPage';
+import {paginaPermitida,recursosProfessor} from './permissoes-professor';
 const navigation=[{id:'dashboard',label:'Visão geral',icon:LayoutDashboard},{id:'alunos',label:'Alunos',icon:Users},{id:'graduandos',label:'Graduandos',icon:GraduationCap},{id:'graduacoes',label:'Regras de graduação',icon:Award},{id:'aulas',label:'Treinos',icon:CalendarDays},{id:'tecnicas',label:'Técnicas da semana',icon:Video},{id:'mensalidades',label:'Mensalidades',icon:DollarSign},{id:'debitos',label:'Débitos',icon:CreditCard},{id:'comunicados',label:'Comunicados',icon:Megaphone},{id:'ranking',label:'Ranking',icon:Award},{id:'presencas',label:'Presenças',icon:CalendarCheck},{id:'inteligencia',label:'Inteligência',icon:Sparkles}];
 const requiredResources: Record<string, Resource[]> = {
   dashboard: ['dashboard', 'alunos', 'mensalidades'], alunos: ['alunos'], graduandos: [],
   tecnicas: [], ranking: [], graduacoes: [], configuracoes: [], comunicados: ['alunos'], debitos: [], mensalidades: ['mensalidades', 'alunos'], presencas: ['alunos','aulas'], inteligencia: [], turmas: ['turmas', 'alunos'], aulas: ['aulas', 'turmas'],
 };
 export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLogout: () => void }) {
-  const [page,setPage]=useState('dashboard');const [month,setMonth]=useState(today().slice(0,7));
+  const administrador=usuario.perfil==='admin';
+  const [page,setPage]=useState(administrador?'dashboard':'aulas');const [month,setMonth]=useState(today().slice(0,7));
   const navigationPage=page==='turmas'?'aulas':page;
   const [data,setData]=useState(initialData);const [resourceStatus,setResourceStatus]=useState(initialResourceStatus);
   const [toast,setToast]=useState('');const [revision,setRevision]=useState(0);const [studentForm,setStudentForm]=useState(false);const [paymentStudent,setPaymentStudent]=useState('');
@@ -39,7 +42,11 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
     const version=++loadId.current;
     const periodChanged=requestedMonth.current!==month;
     requestedMonth.current=month;
-    setResourceStatus(previous=>startLoading(previous,periodChanged?['dashboard']:[]));
+    setResourceStatus(previous=>{
+      const next=startLoading(previous,periodChanged?['dashboard']:[]);
+      if(!administrador)for(const key of Object.keys(next) as Resource[])if(!recursosProfessor.includes(key))next[key]={loading:false,loaded:true,error:null};
+      return next;
+    });
     if(periodChanged)setData(previous=>({...previous,dashboard:null}));
     await loadResources(month, api, {
       onSuccess: (resource, value) => {
@@ -52,9 +59,9 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
         setData(previous=>({...previous,[resource]:initialData()[resource]}));
         setResourceStatus(previous=>({...previous,[resource]:{loading:false,loaded:false,error:message}}));
       },
-    });
+    },administrador?undefined:recursosProfessor);
     if(version===loadId.current)setRevision(value=>value+1);
-  },[month]);
+  },[month,administrador]);
   useEffect(()=>{void reload();},[reload]);
   useEffect(()=>{
     const refresh=()=>{if(!document.hidden)void reload();};
@@ -66,15 +73,15 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
   useEffect(()=>{if(!toast)return;const timer=setTimeout(()=>setToast(''),5000);return()=>clearTimeout(timer);},[toast]);
   const mutate=async(path:string,method:string,body:unknown,message:string)=>{const result=await api(path,{method,...(body!==undefined?{body:JSON.stringify(body)}:{})});setToast(message);void reload();return result;};
   const [menuAberto, setMenuAberto] = useState(false);
-  const goto=(id:string)=>{setMenuAberto(false);setPage(id);if(id==='mensalidades')setPaymentStudent('');};
+  const goto=(id:string)=>{if(!paginaPermitida(usuario.perfil,id))return;setMenuAberto(false);setPage(id);if(id==='mensalidades')setPaymentStudent('');};
   const viewPayments=(id:string)=>{setPaymentStudent(id);setPage('mensalidades');};
   const required=requiredResources[page] || [];
   const pageLoading=required.some(resource=>resourceStatus[resource].loading);
   const pageHasData=required.every(resource=>resourceStatus[resource].loaded);
   const pageError=required.filter(resource=>resourceStatus[resource].error).map(resource=>`${resourceLabels[resource]}: ${resourceStatus[resource].error}`).join(' ');
   const partialUpdate=Object.values(resourceStatus).some(state=>state.error);
-  return <StoreContext.Provider value={{...data,resourceStatus,month,revision,mutate,reload}}>
-    <PreferenciasAcademiaProvider><div className="app-shell">
+  return <StoreContext.Provider value={{...data,administrador,resourceStatus,month,revision,mutate,reload}}>
+    <PreferenciasAcademiaProvider habilitado={administrador}><div className="app-shell">
       <aside className="sidebar" onKeyDown={event => {
         if (event.key === 'Escape' && menuAberto) {
           setMenuAberto(false);
@@ -85,10 +92,10 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
           <Menu size={20} aria-hidden="true"/> Menu
         </button>
         <a className="brand" href="#" onClick={event=>{event.preventDefault();goto('dashboard');}}>
-          <TatameMark/><div>tatame<small>GESTÃO DE ACADEMIA</small></div>
+          <TatameMark/><div>tatame<small>{administrador?'GESTÃO DE ACADEMIA':'ÁREA DO PROFESSOR'}</small></div>
         </a>
         <nav id="navegacao-principal" className={menuAberto ? 'is-open' : undefined} aria-label="Navegação principal">
-          {navigation.map(({id,label,icon:Icon})=><button key={id} className={navigationPage===id?'nav-item active':'nav-item'} onClick={()=>goto(id)} aria-current={navigationPage===id?'page':undefined}>
+          {[...navigation,{id:'professores',label:'Professores',icon:GraduationCap}].filter(({id})=>paginaPermitida(usuario.perfil,id)).map(({id,label,icon:Icon})=><button key={id} className={navigationPage===id?'nav-item active':'nav-item'} onClick={()=>goto(id)} aria-current={navigationPage===id?'page':undefined}>
             <Icon size={20}/><span>{label}</span>
             {id==='inteligencia'?<span className="new-tag">IA</span>:<ChevronRight size={12} className="nav-seta" aria-hidden="true"/>}
           </button>)}
@@ -96,7 +103,7 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
       </aside>
       <div className="workspace">
         <header className="topbar">
-          <MenuConta nome={usuario.nome} onSettings={()=>goto('configuracoes')} onLogout={onLogout}/>
+          <MenuConta nome={usuario.nome} onSettings={administrador?()=>goto('configuracoes'):undefined} onLogout={onLogout}/>
         </header>
         <main>
           {data.health?.database==='sqlite'&&<div className="demo-label"><span className="demo-dot"/>Ambiente local para validação · dados iniciais fictícios · alterações salvas neste computador</div>}
@@ -104,6 +111,7 @@ export default function App({ usuario, onLogout }: { usuario: UsuarioView; onLog
           {!pageError&&pageLoading&&!pageHasData?<div className="loading-screen"><div className="spinner"/><h2>Preparando sua academia</h2><p>Carregando os dados desta área…</p></div>:pageError?null:<>
             {page==='dashboard'&&<DashboardPage onMonthChange={setMonth} onNewStudent={()=>setStudentForm(true)} onPayments={()=>goto('mensalidades')} onStudents={()=>goto('alunos')}/>}
             {page==='alunos'&&<StudentsPage onPayments={viewPayments}/>}
+            {page==='professores'&&administrador&&<ProfessoresPage/>}
             {page==='graduandos'&&<GraduandosPage/>}
             {page==='graduacoes'&&<GraduacoesPage/>}
             {page==='comunicados'&&<ComunicadosPage/>}

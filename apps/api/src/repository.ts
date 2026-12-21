@@ -133,7 +133,7 @@ const columns: Record<Table, string[]> = {
   Aula: ['id','titulo','dataAula','horaInicio','horaFim','cidade','professor','origem','origemHorarioId','turmaId','turmaNome','situacao','motivoCancelamento','canceladaEm','criadoEm'],
   AulaAlunoPrevisto: ['id','aulaId','alunoId','nome'],
   PresencaAula: ['id','aulaId','alunoId','nome','presente','criadoEm','atualizadoEm'],
-  Usuario: ['id','nome','email','perfil','alunoId','senhaHash','conviteHash','conviteExpiraEm','criadoEm'],
+  Usuario: ['id','nome','email','perfil','alunoId','senhaHash','conviteHash','conviteExpiraEm','criadoEm','desativadoEm'],
   Sessao: ['id','usuarioId','tokenHash','credencialHash','expiraEm','criadoEm'],
   CheckinAula: ['id','aulaId','alunoId','nome','criadoEm'],
   PlanoAluno: ['id','alunoId','nome','limiteSemanal','criadoEm','atualizadoEm'],

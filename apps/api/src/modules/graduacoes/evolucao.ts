@@ -145,7 +145,7 @@ export function planejarEvolucao(ctx:ContextoEvolucao,alunoId:string,autorId:str
   if(!autor)throw new HttpError(403,'Acesso indisponível.');
   if(!aluno)throw new HttpError(404,'Aluno não encontrado.');
   if(aluno.situacao!=='ativo')throw new HttpError(409,'Ative o aluno antes de registrar a evolução.');
-  if(input.tipo!=='solicitacao'&&autor.perfil!=='admin')throw new HttpError(403,'Somente o mestre/administrador pode alterar a graduação.');
+  if(input.tipo!=='solicitacao'&&!['admin','professor'].includes(autor.perfil))throw new HttpError(403,'Somente professores e administradores podem alterar a graduação.');
   if(input.tipo==='solicitacao'){if(autor.perfil==='aluno'&&autor.alunoId!==alunoId)throw new HttpError(403,'Esta trajetória pertence a outro aluno.');if(!['aluno','responsavel'].includes(autor.perfil))throw new HttpError(403,'Use o perfil do aluno para sinalizar.');assertAcessoPortal(aluno,ctx.vinculos,autor);}
   const antes=progressoGraduacao(ctx,alunoId),old=antes.estado;
   if(input.versao!==(old?.versao??0))throw new HttpError(409,'A graduação foi atualizada. Recarregue a ficha antes de continuar.');

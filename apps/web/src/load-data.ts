@@ -7,14 +7,14 @@ interface LoadHandlers {
 }
 
 /** Publica cada resultado assim que chega; uma falha não descarta as outras consultas. */
-export async function loadResources(month: string, read: ReadApi, handlers: LoadHandlers): Promise<void> {
+export async function loadResources(month: string, read: ReadApi, handlers: LoadHandlers, selecionados:readonly Resource[]=resources): Promise<void> {
   const paths: Record<Resource, string> = {
     alunos: '/alunos', mensalidades: '/mensalidades', presencas: '/presencas',
     dashboard: '/dashboard?mes=' + month, health: '/health', analises: '/analises',
     turmas: '/turmas',
     aulas: '/aulas',
   };
-  await Promise.allSettled(resources.map(async resource => {
+  await Promise.allSettled(selecionados.map(async resource => {
     try {
       const value = await read<Data[typeof resource]>(paths[resource]);
       handlers.onSuccess(resource, value);

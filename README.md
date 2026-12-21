@@ -1,5 +1,7 @@
 # Tatame — Academia de Jiu-Jitsu
 
+**Professores com acesso próprio.** Cadastro administrativo com convite de primeiro acesso e desativação, separado de financeiro, configurações, regras de graduação, técnicas e comunicados. O professor cuida de alunos, treinos, chamada e graduações. [Permissões e uso](docs/PROFESSORES.md).
+
 **Troféus de graduação e indicador de faixa.** O portal do aluno e do responsável apresenta a homenagem ao mudar de faixa após a graduação inicial. O indicador de faixa usa tarja lisa com as marcas dos graus registrados. [Como funciona](docs/GRADUACOES.md#homenagem-por-troca-de-faixa).
 
 **Login no celular.** O cabeçalho compacto e os campos com texto de pelo menos 16 px facilitam o preenchimento. Em telas baixas, a página pode rolar para manter o formulário acessível.

@@ -20,6 +20,7 @@ it('repositório Prisma de técnicas: migração, atomicidade e processamento se
   const ultima = '20261210174448_notificacoes_tecnicas';
   const nomes = readdirSync(migrations).filter(nome => /^\d/.test(nome) && nome < ultima).sort();
   for (const nome of nomes) await db.exec(readFileSync(new URL(`${nome}/migration.sql`, migrations), 'utf8'));
+  await db.exec(readFileSync(new URL('20261221090000_professores/migration.sql',migrations),'utf8'));
   const server = new PGLiteSocketServer({ db, host: '127.0.0.1', port: 0, maxConnections: 1 });
   await server.start();
   const repo = new PrismaRepository(`postgresql://postgres@${server.getServerConn()}/postgres`);

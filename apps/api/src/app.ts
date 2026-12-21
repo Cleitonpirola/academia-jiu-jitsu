@@ -1,5 +1,7 @@
 import { matriculasRouter } from './modules/matriculas/routes.js';
 import {equipeRouter,fotoPropriaRouter} from './modules/equipe/routes.js';
+import {professoresRouter} from './modules/equipe/professores.js';
+import {acessoProfessor} from './modules/equipe/permissoes.js';
 import {tecnicasAdminRouter} from './modules/tecnicas/routes.js';
 import { configurarVideosDrive, type VideosDrive } from './modules/tecnicas/drive.js';
 import { configurarBibliotecaVideos, type BibliotecaVideos } from './modules/tecnicas/fontes.js';
@@ -54,10 +56,14 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
   app.use('/api', auth.requireLogin);
   app.use('/api/equipe',equipeRouter(repo));
   app.use('/api/perfil',fotoPropriaRouter(repo));
-  app.use('/api/graduacoes',graduacoesRouter(repo,auth.requireAdmin));
+  app.use('/api/graduacoes',graduacoesRouter(repo,auth.requireAdmin,auth.requireProfessor));
   app.use('/api/portal', portalRouter(repo,false,sincronizarAgenda));
   app.use('/api/responsavel', responsavelRouter(repo,sincronizarAgenda));
-  app.use('/api', auth.requireAdmin);
+  app.use('/api/alunos/:alunoId/graduacao',auth.requireProfessor,evolucaoRouter(repo));
+  app.use('/api/turmas',auth.requireProfessor,turmasRouter(repo,sincronizarAgenda));
+  app.use('/api/aulas',auth.requireProfessor,aulasRouter(repo,sincronizarAgenda));
+  app.use('/api',acessoProfessor(auth.requireAdmin));
+  app.use('/api/professores',professoresRouter(repo));
   app.use('/api/matriculas', matriculasRouter(repo));
   app.use('/api/armazenamento',arquivosRouter(arquivos));
   app.use('/api/tecnicas',tecnicasAdminRouter(repo));
@@ -68,7 +74,6 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
     res.json(await repo.savePreferenciasAcademia(exibirControlePlanos,usuarioAtual(res).id,new Date().toISOString(),mensagemAniversario));
   });
   app.use('/api/alunos', familiaAdminRouter(repo));
-  app.use('/api/alunos/:alunoId/graduacao',evolucaoRouter(repo));
   app.use('/api/alunos', planosRouter(repo));
   app.use('/api/debitos', debitosRouter(repo));
   const analyticsUrl = options.analyticsUrl || process.env.ANALYTICS_URL || 'http://127.0.0.1:8000';
@@ -128,7 +133,7 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
     const aluno=await repo.get('Aluno',z.string().uuid().parse(req.params.id));if(!aluno)throw new HttpError(404,'Aluno não encontrado.');
     const parsed=alunoSchema.parse({faixa:aluno.faixa,faixaId:aluno.faixaId,grauId:aluno.grauId,...req.body,possuiCelular:req.body.possuiCelular??aluno.possuiCelular??true});
     if(parsed.faixa!==aluno.faixa||(parsed.faixaId??aluno.faixaId)!==aluno.faixaId||(parsed.grauId??null)!==(aluno.grauId??null))throw new HttpError(409,'Altere a graduação pela seção Evolução da graduação na ficha do aluno.');
-    const input={...parsed,...graduacaoValida(parsed,await repo.list('FaixaGraduacao'),await repo.list('GrauFaixa'),aluno,await repo.list('CategoriaGraduacao'))};
+    const input={...parsed,...(usuarioAtual(res).perfil==='professor'?{bolsista:aluno.bolsista}:{}),...graduacaoValida(parsed,await repo.list('FaixaGraduacao'),await repo.list('GrauFaixa'),aluno,await repo.list('CategoriaGraduacao'))};
     if(input.possuiCelular!==(aluno.possuiCelular??true))throw new HttpError(409,'Altere o acesso pela seção Responsável e acesso.');
     // Mudanças de identidade de uma conta existente passam pela transferência auditada.
     if(input.email!==aluno.email&&(await repo.list('Usuario')).some(u=>u.alunoId===aluno.id))throw new HttpError(409,'Para trocar o e-mail de acesso, use Ativar acesso próprio na ficha.');
@@ -187,8 +192,6 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
     const row=await repo.insert('Analise',{id:randomUUID(),pergunta,resposta:answer,modelo:model,usuario:'Administrador local',metricas:JSON.stringify(snapshot),criadoEm:new Date().toISOString()});
     res.status(201).json(row);
   });
-  app.use('/api/turmas',turmasRouter(repo,sincronizarAgenda));
-  app.use('/api/aulas',aulasRouter(repo,sincronizarAgenda));
   app.use('/api',(_req,_res,next)=>next(new HttpError(404,'Rota não encontrada.')));
   const dist=resolve('apps/web/dist');
   if(options.serveFrontend!==false && existsSync(dist)) servirFrontend(app, dist);

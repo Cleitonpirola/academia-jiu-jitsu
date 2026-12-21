@@ -1,5 +1,11 @@
 # Arquitetura — Academia de Jiu-Jitsu
 
+## Perfil de professor
+
+`Usuario.perfil` admite `professor` sem vínculo com Aluno. `desativadoEm` impede identificação, login e recuperação da conta desativada; a desativação também invalida convites e remove sessões. O administrador gerencia esses cadastros em `/api/professores`, sem poder editar administradores por essa rota. A ativação reutiliza o convite de uso único existente. SQLite 29 e PostgreSQL `20261221090000_professores` preservam contas e relações anteriores.
+
+`requireProfessor` admite professor e administrador nas rotas de agenda/chamada e evolução de graduação. Uma lista fechada libera ao professor somente os cadastros individuais e acessos familiares de alunos; bolsas e mensalidades são recusadas no corpo e campos financeiros não entram nas respostas cadastrais. As demais rotas continuam administrativas. O frontend abre Treinos e carrega somente alunos, aulas e turmas; o menu esconde os módulos restritos e o cadastro administrativo de professores. [Contrato e validação](PROFESSORES.md).
+
 ## Homenagem por troca de faixa
 
 O portal autenticado devolve `trocaFaixa` com o identificador do evento e o nome da faixa atual. SQLite e PostgreSQL consultam os eventos de faixa e ajuste do aluno vinculado, em ordem de versão. A projeção ignora a graduação inicial, os ajustes que só mudam o grau e os eventos que já não correspondem à faixa atual. O navegador guarda a dispensa por evento e rota do portal. O atlas de artes faz parte dos arquivos estáticos da interface. Nenhuma migração é necessária.

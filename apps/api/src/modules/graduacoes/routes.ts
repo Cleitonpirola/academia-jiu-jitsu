@@ -6,13 +6,16 @@ import { HttpError } from '../../http-error.js';
 import { grauSchema, faixaSchema, categoriaSchema, chaveFaixa } from './rules.js';
 import { contextoEvolucao, listarGraduandos } from './evolucao.js';
 
-export function graduacoesRouter(repo:Repository,requireAdmin:import('express').RequestHandler){
+export function graduacoesRouter(repo:Repository,requireAdmin:import('express').RequestHandler,requireProfessor=requireAdmin){
   const router=Router();
   router.get('/',async(_req,res)=>{
     const [faixas,graus]=await Promise.all([repo.list('FaixaGraduacao'),repo.list('GrauFaixa')]);
     res.json(faixas.sort((a,b)=>a.ordem-b.ordem||a.nome.localeCompare(b.nome,'pt-BR')).map(f=>({...f,graus:graus.filter(g=>g.faixaId===f.id).sort((a,b)=>a.numero-b.numero)})));
   });
   router.get('/categorias',async(_req,res)=>res.json((await repo.list('CategoriaGraduacao')).sort((a,b)=>a.ordem-b.ordem||a.nome.localeCompare(b.nome,'pt-BR'))));
+  router.get('/graduandos',requireProfessor,async(_req,res)=>res.json(listarGraduandos(await contextoEvolucao(repo))));
+  router.get('/pendencias',requireProfessor,async(_req,res)=>res.json(listarGraduandos(await contextoEvolucao(repo)).filter(row=>row.solicitacaoPendente||row.aptoGrau||row.aptoFaixa).map(({alunoId,nome,faixa,solicitacaoPendente})=>({alunoId,nome,faixa,solicitacaoPendente}))));
+  router.get('/regras',requireAdmin,async(_req,res)=>res.json(await repo.list('RegraGraduacao')));
   router.use(requireAdmin);
   router.post('/categorias',async(req,res)=>{
     const input=categoriaSchema.parse(req.body),now=new Date().toISOString(),row={...input,ordem:0,id:randomUUID(),chave:chaveFaixa(input.nome),criadoEm:now,atualizadoEm:now};
@@ -25,13 +28,6 @@ export function graduacoesRouter(repo:Repository,requireAdmin:import('express').
     await repo.saveCatalogoGraduacao({tipo:'categoria',row,create:false});res.json(await repo.get('CategoriaGraduacao',row.id));
   });
   router.delete('/categorias/:id',async(req,res)=>{await repo.saveCatalogoGraduacao({tipo:'excluir',tabela:'CategoriaGraduacao',id:z.string().uuid().parse(req.params.id)});res.status(204).end();});
-  router.get('/regras',async(_req,res)=>res.json(await repo.list('RegraGraduacao')));
-  router.get('/graduandos', async (_req, res) => res.json(listarGraduandos(await contextoEvolucao(repo))));
-  router.get('/pendencias',async(_req,res)=>{
-    const rows = listarGraduandos(await contextoEvolucao(repo));
-    res.json(rows.filter(row => row.solicitacaoPendente || row.aptoGrau || row.aptoFaixa)
-      .map(({ alunoId, nome, faixa, solicitacaoPendente }) => ({ alunoId, nome, faixa, solicitacaoPendente })));
-  });
   router.put('/faixas/:id/regra',async(req,res)=>res.json(await repo.saveRegraGraduacao(z.string().uuid().parse(req.params.id),req.body,new Date().toISOString())));
   router.delete('/regras/:id',async(req,res)=>{await repo.saveCatalogoGraduacao({tipo:'excluir',tabela:'RegraGraduacao',id:z.string().uuid().parse(req.params.id)});res.status(204).end();});
   router.post('/faixas',async(req,res)=>{
