@@ -34,6 +34,6 @@ export function trofeuDaFaixa(nome: string, referenciaVisual?: string | null) {
     reservado: reservas.has(faixa),
     x: coluna * larguraRecorte,
     y: linha * alturaRecorte,
-    placaY: 416,
+    placaY: 419,
   };
 }

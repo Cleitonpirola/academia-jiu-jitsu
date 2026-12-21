@@ -1,5 +1,9 @@
 # Processo
 
+## Centralização das placas dos troféus
+
+Após aprovar a prévia, o proprietário autorizou o commit do ajuste de alinhamento. A legenda ganhou uma área de largura fixa centralizada na placa, com correção específica para nomes em duas linhas e ajuste vertical de três pixels no recorte. Nenhuma regra de graduação ou arte foi substituída. Nesta validação, o build e os 399 testes passaram. O teste integrado com banco em memória confirmou HTTP 200 da aplicação e do CSS do build. A tentativa de acessar a prévia por outro processo expirou; não houve nova conferência visual no navegador. A conferência visual anterior permanece a da prévia aprovada pelo proprietário.
+
 ## Ativação do alerta de backup — 18/12/2026
 
 O proprietário escolheu o destinatário e abriu acesso ao console web da VPS. Foram instalados o script e as unidades de alerta/verificação, com configuração privada root (diretório 0700, arquivo 0600) e reaproveitamento do remetente/credencial do Resend já configurados no Tatame. Um drop-in liga a falha do backup existente ao alerta, preservando seu agendamento. A verificação às 04h30 de São Paulo foi habilitada e encontrou a cópia de hoje; backup e verificação mostraram resultado de sucesso.

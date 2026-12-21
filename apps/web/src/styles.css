@@ -390,8 +390,9 @@ html:has(.dias-aulas){scrollbar-gutter:stable}
 .homenagem-faixa-arte{position:relative;display:block;width:200px;max-width:100%;overflow:hidden;border-radius:8px;container-type:inline-size}
 .homenagem-faixa-arte img{position:absolute;display:block;height:auto;max-width:none}
 .homenagem-faixa-placa{
-  position:absolute;left:49.6%;transform:translate(-50%,-50%);display:grid;text-align:center;white-space:nowrap;
+  position:absolute;left:50%;width:34%;transform:translate(-50%,-50%);
+  display:grid;justify-items:center;text-align:center;white-space:nowrap;
   color:#37230d;font-family:Arial,sans-serif;font-size:6cqw;font-weight:800;line-height:1;
 }
-.homenagem-faixa-placa.placa-dupla{font-size:4.8cqw;line-height:1.1}
+.homenagem-faixa-placa.placa-dupla{left:51%;font-size:4.8cqw;line-height:1.1}
 .homenagem-faixa p{max-width:34ch;margin:0;line-height:1.55;color:#425c50}
