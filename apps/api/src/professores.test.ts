@@ -14,7 +14,7 @@ const cadastro={nome:'Aluno do professor',email:'aluno.professor@teste.invalid',
 it('liberar e retirar professor preserva login, senha, sessão e acesso próprio; somente administrador concede',async()=>{
   const repo=new SqliteRepository(':memory:'),app=createApp(repo);
   try{
-    const aluno=(await request(app).post('/api/alunos').send(cadastro).expect(201)).body;
+    const aluno=(await request(app).post('/api/alunos').send({...cadastro,faixa:'Adulto Faixa Roxa'}).expect(201)).body;
     await request(app).post('/api/professores').send({alunoId:aluno.id}).expect(409);
     const convite=(await request(app).post(`/api/auth/alunos/${aluno.id}/convite`).send({}).expect(201)).body;
     const ativacao=await http(app).post('/api/auth/ativar').set('X-Tatame-Request','1').send({token:convite.token,senha}).expect(200);
@@ -28,7 +28,8 @@ it('liberar e retirar professor preserva login, senha, sessão e acesso próprio
     await request(app).post('/api/professores').send({alunoId:aluno.id}).expect(200);
     assert.deepEqual(await repo.get('Usuario',id),{...antes,perfil:'professor',desativadoEm:null});
     assert.deepEqual(await repo.list('Sessao'),sessoes);
-    assert.equal((await get('/api/auth/estado').expect(200)).body.usuario.perfil,'professor');
+    const estado=(await get('/api/auth/estado').expect(200)).body.usuario;
+    assert.equal(estado.perfil,'professor');assert.equal(estado.funcaoDocente,'instrutor');
     await get('/api/alunos').expect(200);await get('/api/turmas').expect(200);
     const portal=(await get('/api/portal').expect(200)).body;
     assert.equal(portal.aluno.id,aluno.id);
@@ -70,7 +71,7 @@ async function preparar(){
 it('contas antigas de professor permanecem válidas; novo acesso exige matrícula existente',async()=>{
   const {repo,app,id}=await preparar();try{
     const lista=(await request(app).get('/api/professores').expect(200)).body;
-    assert.deepEqual(Object.keys(lista[0]).sort(),['acessoAtivado','alunoId','ativo','email','id','nome']);
+    assert.deepEqual(Object.keys(lista[0]).sort(),['acessoAtivado','alunoId','ativo','email','funcao','id','nome']);
     assert.equal(lista[0].acessoAtivado,true);
     await request(app).post('/api/professores').send({nome:'Outro',email:'outro@teste.invalid',perfil:'admin'}).expect(400);
     await request(app).post('/api/professores').send({nome:'Duplicado',email:'PROFESSOR@teste.invalid'}).expect(400);

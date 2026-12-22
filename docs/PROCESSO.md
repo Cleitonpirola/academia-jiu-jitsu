@@ -1,5 +1,11 @@
 # Processo
 
+## Instrutor e professor conforme a faixa
+
+O proprietário pediu mostrar a liberação somente para roxa, marrom e preta, usando instrutor para roxa/marrom e professor para preta. A IA centralizou a classificação da faixa padrão (nome completo ou legado), ocultou a seção nas demais fichas, filtrou a seleção e acrescentou validação no servidor. Faixas infantis com detalhe preto não são confundidas com preta. A nomenclatura acompanha a faixa atual nos botões, lista e áreas; as permissões e a aprovação manual do administrador permanecem. Sem migração nem alteração automática de contas existentes. Remoção de acessos anteriores continua disponível na equipe técnica.
+
+Validação atual: 411 testes passaram; build/typecheck aprovados. Testes cobrem onze nomes completos/legados, distinção de detalhes pretos, POST/PUT recusados nas demais faixas, título dinâmico e retirada de acesso anterior. A primeira fixture tentou alterar apenas o vínculo de faixa e foi recusada pela integridade de graduação; corrigida para atualizar nome/vínculo/grau juntos e a suíte completa passou. Navegador em base fictícia confirmou Área do instrutor, ficha marrom como instrutor e seleção de preta como professor. Nenhuma função foi concedida a uma conta real durante a implementação. Publicação externa pendente neste registro.
+
 ## Professor liberado na conta do aluno
 
 O proprietário esclareceu que professores já treinam na equipe e pediu acesso direto dentro do sistema, sem novo cadastro/e-mail/convite. A IA substituiu a criação independente por seleção de aluno com acesso próprio ativado e botão administrativo na ficha. A mesma conta mantém senha e matrícula e alterna entre áreas; retirar a função retorna ao perfil aluno. Contas antigas sem matrícula continuam preservadas. A nova migração amplia somente a restrição de vínculo; administrador/responsável continuam sem alunoId e aluno continua exigindo vínculo.

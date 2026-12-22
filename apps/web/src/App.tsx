@@ -92,10 +92,10 @@ export default function App({ usuario, onLogout, onStudentArea }: { usuario: Usu
           <Menu size={20} aria-hidden="true"/> Menu
         </button>
         <a className="brand" href="#" onClick={event=>{event.preventDefault();goto('dashboard');}}>
-          <TatameMark/><div>tatame<small>{administrador?'GESTÃO DE ACADEMIA':'ÁREA DO PROFESSOR'}</small></div>
+          <TatameMark/><div>tatame<small>{administrador?'GESTÃO DE ACADEMIA':usuario.funcaoDocente==='instrutor'?'ÁREA DO INSTRUTOR':'ÁREA DO PROFESSOR'}</small></div>
         </a>
         <nav id="navegacao-principal" className={menuAberto ? 'is-open' : undefined} aria-label="Navegação principal">
-          {[...navigation,{id:'professores',label:'Professores',icon:GraduationCap}].filter(({id})=>paginaPermitida(usuario.perfil,id)).map(({id,label,icon:Icon})=><button key={id} className={navigationPage===id?'nav-item active':'nav-item'} onClick={()=>goto(id)} aria-current={navigationPage===id?'page':undefined}>
+          {[...navigation,{id:'professores',label:'Equipe técnica',icon:GraduationCap}].filter(({id})=>paginaPermitida(usuario.perfil,id)).map(({id,label,icon:Icon})=><button key={id} className={navigationPage===id?'nav-item active':'nav-item'} onClick={()=>goto(id)} aria-current={navigationPage===id?'page':undefined}>
             <Icon size={20}/><span>{label}</span>
             {id==='inteligencia'?<span className="new-tag">IA</span>:<ChevronRight size={12} className="nav-seta" aria-hidden="true"/>}
           </button>)}

@@ -1,4 +1,6 @@
 export type { EventoMatricula, MovimentoMensal, ResumoMatriculas } from './matriculas.js';
+export {funcaoDocenteFaixa} from './funcao-docente.js';
+export type {FuncaoDocente} from './funcao-docente.js';
 export { limiteGrausFaixa, intervaloIdades, dentroIdades, gruposGraduacao } from './graduacao-config.js';
 export { confirmadosAula } from './participantes-aula.js';
 export const FAIXAS = ['Branca', 'Cinza', 'Amarela', 'Laranja', 'Verde', 'Azul', 'Roxa', 'Marrom', 'Preta'] as const;
@@ -97,8 +99,8 @@ export interface UsoPlano {
 export interface GestaoPlano { plano: PlanoAluno | null; uso: UsoPlano; aulasHoje: Aula[]; liberacoes: (LiberacaoAula & { aula: Aula; utilizada: boolean })[] }
 export interface AulaProfessor { id: string; aulaId: string; nome: string; ordem: number }
 export interface AulaView extends Aula { professores: string[]; alunosPrevistos: AulaAlunoPrevisto[]; chamada: PresencaAula[]; checkins: CheckinAula[] }
-export interface UsuarioView { id: string; nome: string; email: string; perfil: 'admin' | 'professor' | 'aluno' | 'responsavel'; alunoId: string | null }
-export interface ProfessorView { alunoId: string | null; id: string; nome: string; email: string; ativo: boolean; acessoAtivado: boolean }
+export interface UsuarioView { id: string; nome: string; email: string; perfil: 'admin' | 'professor' | 'aluno' | 'responsavel'; alunoId: string | null; funcaoDocente?:import('./funcao-docente.js').FuncaoDocente }
+export interface ProfessorView { alunoId: string | null; id: string; nome: string; email: string; ativo: boolean; acessoAtivado: boolean; funcao:import('./funcao-docente.js').FuncaoDocente }
 export interface AuthState { configuracaoInicial: boolean; usuario: UsuarioView | null; recuperacaoDisponivel?: boolean }
 export interface ParticipanteTreino { nome: string; fotoUrl?: string | null }
 export interface AulaAlunoView extends Aula {

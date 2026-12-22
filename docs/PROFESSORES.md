@@ -1,8 +1,8 @@
 # Professores
 
-O administrador abre **Alunos → Ver ficha → Acesso de professor → Liberar acesso de professor**. Também pode usar **Professores → Liberar professor** e selecionar um aluno da equipe. O aluno precisa estar ativo e já ter ativado seu acesso próprio. Não há novo cadastro, convite ou envio de e-mail. Não exige faixa preta.
+O administrador abre **Alunos → Ver ficha → Acesso de professor → Liberar acesso de professor**. Também pode usar **Equipe técnica → Liberar acesso** e selecionar um aluno da equipe. O aluno precisa estar ativo e já ter ativado seu acesso próprio. Não há novo cadastro, convite ou envio de e-mail. Faixas **roxa e marrom** mostram **instrutor**; faixa **preta** mostra **professor**. Nas demais faixas a opção não aparece e a API recusa a liberação. A concessão é sempre manual. As permissões de instrutor e professor são as mesmas da tabela abaixo.
 
-A conta continua com a mesma senha, foto, matrícula e histórico. No menu da conta do professor, **Área do aluno** abre seu próprio check-in e perfil; no menu do aluno, **Área do professor** retorna aos treinos e cadastros. O perfil exibido se atualiza ao retornar à aba ou em até 30 segundos com a página visível; recarregar também atualiza. As permissões da API mudam já na próxima requisição.
+A conta continua com a mesma senha, foto, matrícula e histórico. No menu da conta do professor, **Área do aluno** abre seu próprio check-in e perfil; no menu do aluno, **Área do instrutor** ou **Área do professor** retorna aos treinos e cadastros, conforme a faixa atual. Receber a preta atualiza o título de quem já foi liberado, sem criar outra conta. Acessos antigos fora dessas faixas não são removidos automaticamente; podem ser retirados em Equipe técnica. O perfil exibido se atualiza ao retornar à aba ou em até 30 segundos com a página visível; recarregar também atualiza. As permissões da API mudam já na próxima requisição.
 
 | Função | Professor | Administrador |
 | --- | --- | --- |
@@ -21,6 +21,8 @@ O professor recebe os dados cadastrais dos alunos sem campos de bolsa/saldo/limi
 O administrador pode **Retirar acesso de professor**. A conta volta a aluno e mantém sua senha e acesso à própria área; a API imediatamente recusa as operações de professor. Professores antigos sem vínculo com aluno mantêm a desativação/reativação original, com revogação de sessões. Nenhum administrador existente é convertido automaticamente. Não existe criação pública de professor nem seleção de perfil no formulário.
 
 ## Banco e validação
+
+O ajuste de rótulos e elegibilidade por faixa passou em 411 testes e build/typecheck. Inclui chamadas diretas recusadas fora de roxa/marrom/preta e conferência da interface com dados fictícios. Sem migração adicional.
 
 O fluxo atual usa SQLite 30 e PostgreSQL `20261221120000_professor_aluno` para permitir professor com alunoId, mantendo FK e unicidade. Não cria contas nem altera senhas na migração. Validação atual: 409 testes da aplicação e build/typecheck aprovados; teste integrado de conceder/retirar na mesma sessão, impedimento de autopromoção, acesso somente ao próprio portal e restrições administrativas. PostgreSQL WASM e SQLite verificam preservação e vínculo. Navegador em base descartável confirmou seleção de aluno, botão na ficha e alternância professor → aluno. Nenhuma pessoa real recebeu permissões durante esses testes.
 
