@@ -1,5 +1,11 @@
 # Processo
 
+## Busca integrada à seleção do aluno
+
+O proprietário aprovou digitar e escolher no mesmo campo de liberação da equipe técnica. A IA substituiu o seletor nativo por combobox de nome com resultados filtrados, preservando os candidatos elegíveis e o envio exclusivo do alunoId selecionado. Editar/limpar o texto desfaz a escolha; texto livre sem seleção mantém a liberação indisponível. Setas/Enter selecionam e Escape/toque externo/foco fora recolhem a lista. A lista tem rolagem limitada e suporte a rótulo/acessibilidade. Nenhuma mudança de API, banco ou permissões.
+
+Validação desta tarefa: 411 testes da aplicação passaram, build/typecheck aprovado. Após ajustes de foco e ponteiro, o build foi repetido com sucesso. Navegador em base fictícia conferiu busca andre → André, seleção por Enter e toque, mudança de texto invalidando a escolha, nenhum resultado, Escape sem fechar a janela, limpeza mostrando a lista completa, setas e rótulos de instrutor/professor. Conferência visual também em 390×844, com viewport restaurado. Nenhuma função foi concedida na prova. Publicação externa pendente neste registro.
+
 ## Menu móvel e seleção simplificada na equipe técnica
 
 O proprietário pediu recolher o menu ao tocar fora e retirar a duplicação entre Buscar aluno e Selecionar aluno. A IA acrescentou fechamento externo por pointerdown/foco no menu administrativo e de professor/instrutor, preservando fechamento por seleção, barrinhas e Escape. O formulário de liberação mantém somente o seletor de alunos elegíveis, sem mudar permissões ou API.

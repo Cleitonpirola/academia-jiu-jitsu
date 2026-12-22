@@ -1,6 +1,6 @@
 # Tatame — Academia de Jiu-Jitsu
 
-**Navegação móvel.** O menu recolhe ao tocar fora, escolher uma página ou usar Escape. A liberação na equipe técnica usa apenas a seleção do aluno, sem campo de busca separado.
+**Navegação móvel.** O menu recolhe ao tocar fora, escolher uma página ou usar Escape. A liberação na equipe técnica usa um único campo para digitar o nome e selecionar o aluno, sem busca separada.
 
 **Professores com o login do aluno.** O administrador libera ou retira a função em **Alunos → Ver ficha → Acesso de professor**, ou seleciona o aluno em **Equipe técnica → Liberar acesso**. A opção aparece para roxa/marrom como **instrutor** e preta como **professor**; demais faixas não podem receber nova liberação. Sem novo e-mail, senha ou convite. A mesma conta alterna entre as áreas de aluno e professor, sem acesso à administração financeira, configurações, regras de graduação, técnicas ou comunicados da equipe. O professor cuida de alunos, treinos, chamada e graduações. [Permissões e uso](docs/PROFESSORES.md).
 
