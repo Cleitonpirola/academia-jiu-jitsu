@@ -73,6 +73,16 @@ export default function App({ usuario, onLogout, onStudentArea }: { usuario: Usu
   useEffect(()=>{if(!toast)return;const timer=setTimeout(()=>setToast(''),5000);return()=>clearTimeout(timer);},[toast]);
   const mutate=async(path:string,method:string,body:unknown,message:string)=>{const result=await api(path,{method,...(body!==undefined?{body:JSON.stringify(body)}:{})});setToast(message);void reload();return result;};
   const [menuAberto, setMenuAberto] = useState(false);
+  const sidebar=useRef<HTMLElement>(null);
+  useEffect(()=>{
+    if(!menuAberto)return;
+    const fecharFora=(event:PointerEvent|FocusEvent)=>{
+      if(event.target instanceof Node&&!sidebar.current?.contains(event.target))setMenuAberto(false);
+    };
+    document.addEventListener('pointerdown',fecharFora);
+    document.addEventListener('focusin',fecharFora);
+    return()=>{document.removeEventListener('pointerdown',fecharFora);document.removeEventListener('focusin',fecharFora);};
+  },[menuAberto]);
   const goto=(id:string)=>{if(!paginaPermitida(usuario.perfil,id))return;setMenuAberto(false);setPage(id);if(id==='mensalidades')setPaymentStudent('');};
   const viewPayments=(id:string)=>{setPaymentStudent(id);setPage('mensalidades');};
   const required=requiredResources[page] || [];
@@ -82,7 +92,7 @@ export default function App({ usuario, onLogout, onStudentArea }: { usuario: Usu
   const partialUpdate=Object.values(resourceStatus).some(state=>state.error);
   return <StoreContext.Provider value={{...data,administrador,resourceStatus,month,revision,mutate,reload}}>
     <PreferenciasAcademiaProvider habilitado={administrador}><div className="app-shell">
-      <aside className="sidebar" onKeyDown={event => {
+      <aside className="sidebar" ref={sidebar} onKeyDown={event => {
         if (event.key === 'Escape' && menuAberto) {
           setMenuAberto(false);
           event.currentTarget.querySelector<HTMLButtonElement>('.sidebar-toggle')?.focus();

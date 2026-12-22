@@ -1,5 +1,11 @@
 # Processo
 
+## Menu móvel e seleção simplificada na equipe técnica
+
+O proprietário pediu recolher o menu ao tocar fora e retirar a duplicação entre Buscar aluno e Selecionar aluno. A IA acrescentou fechamento externo por pointerdown/foco no menu administrativo e de professor/instrutor, preservando fechamento por seleção, barrinhas e Escape. O formulário de liberação mantém somente o seletor de alunos elegíveis, sem mudar permissões ou API.
+
+Validação atual: 411 testes passaram e build/typecheck aprovado. Navegador em base fictícia a 390×844 confirmou abertura do menu, fechamento ao tocar no título fora da navegação, reabertura, navegação para Equipe técnica com recolhimento e janela com um único seletor. A escolha habilitou Liberar professor; nenhuma função foi concedida durante a prova. Viewport restaurado. Publicação externa pendente neste registro.
+
 ## Instrutor e professor conforme a faixa
 
 O proprietário pediu mostrar a liberação somente para roxa, marrom e preta, usando instrutor para roxa/marrom e professor para preta. A IA centralizou a classificação da faixa padrão (nome completo ou legado), ocultou a seção nas demais fichas, filtrou a seleção e acrescentou validação no servidor. Faixas infantis com detalhe preto não são confundidas com preta. A nomenclatura acompanha a faixa atual nos botões, lista e áreas; as permissões e a aprovação manual do administrador permanecem. Sem migração nem alteração automática de contas existentes. Remoção de acessos anteriores continua disponível na equipe técnica.
