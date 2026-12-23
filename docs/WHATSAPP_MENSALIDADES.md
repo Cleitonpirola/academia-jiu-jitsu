@@ -27,7 +27,33 @@ META_WHATSAPP_MODELO=lembrete_mensalidade_tatame
 WHATSAPP_DESTINATARIOS=
 ```
 
-6. Com a migração existente de lembretes aplicada, revise a versão selecionada da Graph API, a autorização do destinatário, a aprovação do modelo e a conta de cobrança. Habilite `WHATSAPP_LEMBRETES=true` para o piloto, reimplante e confira uma única mensagem recebida no celular com uma mensalidade fictícia vencendo no dia. A resposta de aceite do Graph API não confirma a entrega ao aparelho. A confirmação automática por webhook fica para outra etapa.
+6. Com a migração existente de lembretes aplicada, revise a versão selecionada da Graph API, a autorização do destinatário, a aprovação do modelo e a conta de cobrança. Habilite `WHATSAPP_LEMBRETES=true` para o piloto, reimplante e confira uma única mensagem recebida no celular com uma mensalidade fictícia vencendo no dia. A resposta de aceite do Graph API não confirma a entrega ao aparelho. Configure o webhook abaixo para conferir os retornos nos logs privados.
+
+## Webhook oficial: confirmação e falhas
+
+O callback é `https://app.gestaotatame.com.br/api/whatsapp/webhook`. Antes de verificar o callback na Meta, configure **somente no ambiente de execução privado** do Tatame:
+
+```dotenv
+META_WHATSAPP_WEBHOOK_TOKEN=
+META_APP_SECRET=
+META_WHATSAPP_TELEFONE_ID=
+```
+
+- `META_WHATSAPP_WEBHOOK_TOKEN`: gere um valor aleatório de 32 a 128 caracteres (letras, números, `_` ou `-`). É o mesmo valor do campo **Verificar token** na Meta.
+- `META_APP_SECRET`: a **Chave secreta do aplicativo**, em Configurações do app → Básico na Meta (32 caracteres hexadecimais). É diferente do token de acesso usado para enviar mensagens. Não cole no chat, não versione e não compartilhe com alunos.
+- `META_WHATSAPP_TELEFONE_ID`: o Phone Number ID do número comercial que deve ser acompanhado. Não é o número com DDD. O webhook só registra retornos desse ID.
+
+Reimplante o Tatame. A falta ou invalidade de qualquer um desses valores mantém o endpoint desativado com HTTP 503. O webhook funciona independentemente de `WHATSAPP_LEMBRETES`, permitindo receber retornos mesmo com o agendamento pausado.
+
+Na Etapa 2 da Meta, preencha a URL e o token, clique em **Verificar e salvar** e assine o campo **messages**. O GET devolve somente o desafio após validar o token. O POST confere `X-Hub-Signature-256` sobre o corpo original, usando a chave secreta do app, antes de interpretar qualquer evento. O campo de certificado de cliente é outra opção (mTLS) e não substitui essa assinatura.
+
+Nos logs privados do Coolify, `WhatsApp retorno Meta` registra `sent`, `delivered`, `read` ou `failed`, data do evento e códigos de erro. `WhatsApp aceite Meta` associa a mensalidade ao mesmo identificador SHA-256 da mensagem. Telefones, texto da mensagem, identificador original e segredos não são impressos. Eventos fora de ordem são registrados com sua data original, sem substituir outro evento. Mensagens recebidas são ignoradas; não há chatbot nem resposta automática.
+
+Limites desta etapa: os recibos ficam nos **logs do contêiner**, sujeitos à retenção/rotação da infraestrutura; ainda não há histórico persistente de entrega no banco nem painel de recibos. O registro `LembreteMensalidade` continua descrevendo o resultado da tentativa de envio, não a entrega. A deduplicação de logs é limitada a 10 mil eventos por processo por até sete dias; após reinício pode haver repetição, sem efeito financeiro ou reenvio de lembrete. O webhook não registra pagamentos nem libera check-in.
+
+A validação local usa eventos assinados fictícios. A validação externa depende das credenciais privadas e do evento enviado pela Meta. O erro `130497` indica restrição da conta para enviar ao país do destinatário; criar o webhook não remove essa restrição. Aceite do envio, verificação do callback e entrega ao celular são verificações distintas. Confira também os requisitos de publicação do app no painel da Meta.
+
+[Contrato oficial do webhook](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/create-webhook-endpoint) · [Códigos de erro](https://developers.facebook.com/documentation/business-messaging/whatsapp/support/error-codes)
 
 [Primeiros passos da Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started) · [Preços da Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing)
 

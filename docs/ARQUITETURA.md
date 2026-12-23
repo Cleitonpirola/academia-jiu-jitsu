@@ -12,6 +12,8 @@ O portal autenticado devolve `trocaFaixa` com o identificador do evento e o nome
 
 ## Lembretes de mensalidade pelo WhatsApp
 
+`GET/POST /api/whatsapp/webhook` é montado antes do parser JSON e dos middlewares de sessão/CSRF. O GET valida um token próprio e devolve o desafio; o POST exige assinatura HMAC-SHA256 da Meta com a chave secreta do aplicativo sobre bytes originais, sem descompressão intermediária. Há limite de 1 MiB, validação do envelope, seleção do Phone Number ID configurado e omissão de mensagens recebidas. Registra somente referência SHA-256 da mensagem, estado, instante e códigos numéricos nos logs privados. O aceite do envio imprime a mesma referência com o ID da mensalidade. Não grava conteúdo/telefone nem altera pagamentos, bloqueios ou reservas. Deduplicação limitada em memória reduz repetição nos logs, sem pretender ser histórico durável. Sem migração nesta etapa; ausência de configuração responde 503 e mantém o envio independente. [Contrato, limites e ativação](WHATSAPP_MENSALIDADES.md#webhook-oficial-confirmação-e-falhas).
+
 O servidor Express agenda a consulta de vencimentos em São Paulo. O repositório reserva um registro privado por mensalidade em `LembreteMensalidade` no SQLite e no PostgreSQL e mantém o resultado. O módulo confere a autorização do número e revalida cadastro e pagamento antes de chamar o adaptador selecionado. O provedor Meta recebe o telefone autorizado, o modelo oficial em português e o endereço do portal. O transporte WAHA continua disponível para instalações anteriores. O histórico e a regra do bloqueio pertencem ao Tatame. [Configuração do piloto](WHATSAPP_MENSALIDADES.md).
 
 ## Cadastro em lote e preferências da academia — 11/12/2026

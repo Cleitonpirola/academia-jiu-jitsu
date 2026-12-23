@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## Webhook oficial do WhatsApp
+
+Após cadastrar o número no painel da Meta, o proprietário pediu que a IA preparasse a integração do callback no Tatame. O escopo implementado é verificação do endpoint e recebimento autenticado dos retornos de entrega/leitura/falha nos logs privados. Configuração privada e validação externa não são presumidas pelo teste local; cobrança, aprovação do modelo e restrições da conta continuam dependendo da Meta.
+
 ## Login no celular — 13/12/2026
 
 Após enviar uma gravação do iPhone com zoom e deslocamento ao tocar no campo de e-mail, o proprietário autorizou o ajuste no tamanho dos campos e no espaçamento, com o zoom manual disponível.

@@ -2,8 +2,9 @@ import { z } from 'zod';
 import { today } from '../../domain.js';
 import type { LembreteMensalidade, Repository } from '../../repository.js';
 import { menorDeIdade } from '../auth/familia.js';
+import { referenciaMensagemMeta } from './webhook.js';
 
-type Resultado = Pick<LembreteMensalidade, 'situacao' | 'motivo'> & { situacao: 'aceito' | 'falhou' | 'indeterminado' };
+type Resultado = Pick<LembreteMensalidade, 'situacao' | 'motivo'> & { situacao: 'aceito' | 'falhou' | 'indeterminado'; referenciaMeta?: string };
 type NumeroResolvido = { destino: string } | { motivo: string };
 export type TransporteLembrete = {
   nome: string;
@@ -89,7 +90,7 @@ export function transporteMeta(config: { versao: string; telefoneId: string; tok
         const dados = await response.json() as { messages?: { id?: unknown }[] };
         const id = dados.messages?.[0]?.id;
         return typeof id === 'string' && id.startsWith('wamid.') && id.length > 6
-          ? { situacao: 'aceito', motivo: null }
+          ? { situacao: 'aceito', motivo: null, referenciaMeta: referenciaMensagemMeta(id) }
           : { situacao: 'indeterminado', motivo: 'envio_sem_identificador' };
       } catch {
         return { situacao: 'indeterminado', motivo: 'envio_sem_resposta' };
@@ -160,7 +161,9 @@ export async function processarLembretes(
     const resultado: Resultado = 'destino' in destino
       ? await transporte.enviar(destino.destino, `Olá! Uma mensalidade da academia vence hoje. Consulte o Financeiro no Tatame: ${origemApp}`)
       : { situacao: 'falhou', motivo: destino.motivo };
-    await repo.update('LembreteMensalidade', id, { ...resultado, atualizadoEm: new Date().toISOString() });
+    const { referenciaMeta, ...dados } = resultado;
+    await repo.update('LembreteMensalidade', id, { ...dados, atualizadoEm: new Date().toISOString() });
+    if (referenciaMeta) console.info('WhatsApp aceite Meta', JSON.stringify({ mensalidade: id, mensagem: referenciaMeta }));
     if (resultado.motivo) console.warn('WhatsApp mensalidades', id, resultado.situacao, resultado.motivo);
   }
 }

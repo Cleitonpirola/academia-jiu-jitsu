@@ -1,5 +1,11 @@
 # Processo
 
+## Callback oficial do WhatsApp
+
+O proprietário pediu que a IA preparasse no Tatame o webhook exigido pela Etapa 2 da Meta. Implementados GET com desafio e token próprio, POST com assinatura HMAC-SHA256 do corpo original, limite do corpo, filtro do número comercial e logs técnicos de envio/entrega/leitura/falha. O aceite associa a mensalidade à referência SHA-256 da mensagem; não há alteração de pagamento ou bloqueio. A retenção é a dos logs privados e a deduplicação limitada é em memória; não se afirma histórico persistente. Configuração privada com segredo do aplicativo é necessária e o erro de restrição 130497 permanece uma pendência externa. Sem migração de banco.
+
+Validação desta tarefa: seis testes específicos passaram; 417 testes da aplicação passaram, build/typecheck e cinco testes do inicializador VPS aprovados. Nenhuma mensagem real foi enviada pelo Tatame durante estes testes. Publicação e validação do callback pela Meta devem ser conferidas separadamente.
+
 ## Busca integrada à seleção do aluno
 
 O proprietário aprovou digitar e escolher no mesmo campo de liberação da equipe técnica. A IA substituiu o seletor nativo por combobox de nome com resultados filtrados, preservando os candidatos elegíveis e o envio exclusivo do alunoId selecionado. Editar/limpar o texto desfaz a escolha; texto livre sem seleção mantém a liberação indisponível. Setas/Enter selecionam e Escape/toque externo/foco fora recolhem a lista. A lista tem rolagem limitada e suporte a rótulo/acessibilidade. Nenhuma mudança de API, banco ou permissões.

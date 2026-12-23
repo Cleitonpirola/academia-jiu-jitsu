@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Webhook oficial do WhatsApp
+
+A IA conferiu o contrato oficial de GET/POST da Meta e implementou validação sobre bytes originais antes do JSON, sem compartilhar o token de envio com a verificação. Apenas o Phone Number ID configurado gera recibos técnicos; telefone, conteúdo, identificador original e textos arbitrários dos erros não entram nos logs. Revisados lote, falha no registro e repetição: recibos não alteram financeiro nem provocam novos envios, e duplicação após reinício é uma limitação documentada dos logs. Sem migração nem histórico durável de recibos nesta etapa. Seis testes específicos passaram, incluindo integração com a autorização da API. Suíte completa: 417 testes passaram; build/typecheck e cinco testes do inicializador VPS aprovados. Credenciais reais e validação pela Meta são verificações externas separadas.
+
 ## Login no celular — 13/12/2026
 
 A revisão confirmou que a alteração se limita à apresentação da autenticação e que a página preserva as opções de zoom do navegador. Conferidos no Chrome o foco, a largura em telas estreitas, o acesso ao botão com pouca altura, a alternância da visibilidade da senha e o login com conta fictícia. Safari e teclado físico de iPhone ficaram fora deste teste.

@@ -10,7 +10,7 @@
 
 **Agenda do aluno.** A data selecionada aparece por extenso acima do carrossel, e o horário de início ganha destaque no cartão de cada aula.
 
-**Piloto de lembretes de mensalidade pelo WhatsApp.** O Tatame pode checar vencimentos do dia e enviar um lembrete por mensalidade pela API oficial da Meta para números autorizados. A ativação depende da configuração privada, do registro do número e da aprovação do modelo. [Configuração do piloto](docs/WHATSAPP_MENSALIDADES.md).
+**Piloto de lembretes de mensalidade pelo WhatsApp.** O Tatame pode checar vencimentos do dia e enviar um lembrete por mensalidade pela API oficial da Meta para números autorizados. A ativação depende da configuração privada, do registro do número e da aprovação do modelo. O webhook oficial valida a assinatura da Meta e registra entrega/leitura/falha nos logs privados; a configuração e o teste real da Meta são etapas separadas. [Configuração do piloto e webhook](docs/WHATSAPP_MENSALIDADES.md).
 
 **Gestão de alunos e interface — 11/12/2026.** A gestão oferece cadastro em lote pela planilha, primeira mensalidade opcional no cadastro e mensagem de aniversário editável. Os valores são digitados com vírgula, os filtros de período ficam nas telas e as configurações ficam no menu da foto.
 

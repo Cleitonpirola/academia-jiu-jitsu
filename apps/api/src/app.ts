@@ -35,8 +35,9 @@ import type { EmailRecuperacao } from './modules/auth/recuperacao.js';
 import { portalRouter } from './modules/auth/portal.js';
 import { planosRouter } from './modules/planos/routes.js';
 import { debitosRouter } from './modules/planos/debitos-routes.js';
+import { configurarWebhook, webhookRouter, type ConfiguracaoWebhook } from './modules/whatsapp/webhook.js';
 const fold = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-export function createApp(repo: Repository, options: { apiKey?: string; analyticsUrl?: string; localAdmin?: boolean; serveFrontend?:boolean;arquivos?:Arquivos; emailRecuperacao?:EmailRecuperacao; videosDrive?:VideosDrive; bibliotecaVideos?:BibliotecaVideos; agendaAutomatica?:boolean } = {}) {
+export function createApp(repo: Repository, options: { apiKey?: string; analyticsUrl?: string; localAdmin?: boolean; serveFrontend?:boolean;arquivos?:Arquivos; emailRecuperacao?:EmailRecuperacao; videosDrive?:VideosDrive; bibliotecaVideos?:BibliotecaVideos; agendaAutomatica?:boolean; whatsappWebhook?:ConfiguracaoWebhook|null } = {}) {
   const app = express();
   const sincronizarAgenda=options.agendaAutomatica===false?undefined:sincronizadorAgenda(repo);
   const arquivos=options.arquivos??configurarArquivos(process.env);
@@ -44,6 +45,7 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
   app.locals.videosDrive = options.videosDrive ?? configurarVideosDrive(process.env);
   app.locals.bibliotecaVideos = options.bibliotecaVideos ?? configurarBibliotecaVideos(arquivos, app.locals.videosDrive);
   app.disable('x-powered-by'); app.use(helmet());
+  app.use('/api/whatsapp/webhook', webhookRouter(options.whatsappWebhook === undefined ? configurarWebhook(process.env) : options.whatsappWebhook));
   const jsonNormal=express.json({limit:'32kb'}),jsonFoto=express.json({limit:'200kb'}),jsonLote=express.json({limit:'128kb'});
   app.use((req,res,next)=>{
     if (/^\/api\/alunos\/lote\/?$/i.test(req.path)) return jsonLote(req,res,next);
