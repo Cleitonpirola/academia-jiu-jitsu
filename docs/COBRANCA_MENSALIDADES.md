@@ -12,7 +12,7 @@ O aviso vermelho não pode ser dispensado. A janela pode ser fechada por Entendi
 
 Cada texto do WhatsApp precisa conter **{link}** uma única vez. O endereço do Tatame substitui esse marcador; nenhum dado de pagamento, telefone ou valor é incorporado pelo editor. Salvar o aviso interno tem efeito imediato. Salvar textos do WhatsApp cria um rascunho local, sem envio externo.
 
-Após salvar, **Enviar textos para análise da Meta** consulta os modelos correspondentes e submete somente os que ainda não existem. O nome é determinístico pelo texto. **Consultar aprovação** mostra o estado retornado. Editar o texto produz outro nome/modelo; os modelos anteriores são preservados, mas não são usados como alternativa para o novo texto.
+Após salvar, **Enviar para análise** consulta os modelos correspondentes e submete somente os que ainda não existem. O nome é determinístico pelo texto. **Consultar aprovação** mostra o estado retornado. Editar o texto produz outro nome/modelo; os modelos anteriores são preservados, mas não são usados como alternativa para o novo texto.
 
 O servidor só usa o novo texto se o modelo em pt_BR tiver o corpo exato, somente o componente BODY, status APPROVED e categoria UTILITY. PENDING, rejeitado, pausado ou reclassificado para MARKETING não liberam o envio. A conta comercial e as permissões devem ser configuradas no servidor; análise/aprovação, cobrança da Meta e entrega real não são comprovadas pelos testes locais. [Contrato oficial de modelos](https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/message_templates).
 

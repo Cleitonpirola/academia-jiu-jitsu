@@ -1,5 +1,10 @@
 # Revisão de IA
 
+## Textos diretos nas Configurações
+
+Alteração restrita a textos de apresentação e guias com os novos rótulos. Conferidos o aviso de que marcar só mostra controles, a necessidade de salvar quantidade por aluno, a manutenção dos limites ocultos e a aprovação das mensagens. A frase sobre administradores saiu da tela, sem mudar as permissões da API. Build/typecheck aprovados nesta tarefa. No Chrome com base fictícia, Configurações abriu com os textos curtos; marcar/salvar mostrou a busca com a nova orientação. Nenhum aluno real foi alterado. A suíte completa não foi repetida neste ajuste exclusivamente textual; os testes anteriores não são apresentados como uma execução nova.
+
+
 ## Exibição e edição de limites por aluno
 
 425 testes da aplicação passaram e build/typecheck aprovado nesta tarefa. No Chrome, prévia com banco em memória confirmou: opção desmarcada sem busca; marcação antes de salvar apenas com explicação; após salvar, busca alvaro encontrou Álvaro; Enter selecionou sem aplicar limite; gravação explícita de 2 aulas semanais e 8 mensais; outro aluno continuou sem limites; texto sem resultado desfez a seleção; reabrir Álvaro manteve suas cotas. Em 390×844, a busca e os resultados ficaram legíveis. Após desmarcar/salvar a exibição, o portal fictício manteve as cotas de 2/8. A busca da equipe técnica preservou o rótulo Instrutor. A alteração não muda backend nem banco, e não houve aplicação de limite a aluno real.

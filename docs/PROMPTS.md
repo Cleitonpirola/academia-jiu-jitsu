@@ -1,5 +1,10 @@
 # Registro de prompts
 
+## Textos diretos nas Configurações
+
+O proprietário pediu textos mais curtos e a retirada da frase sobre apenas administradores poderem alterar configurações. A IA reduziu rótulos e explicações de limites, lembretes, bloqueio e análise da Meta, mantendo as informações necessárias para salvar limites individuais e distinguir análise de envio.
+
+
 ## Controles de planos explicativos e busca por aluno
 
 O proprietário pediu explicitar que a opção apenas mostra os controles na ficha e não limita aulas automaticamente, e acrescentar busca por nomes para selecionar quem terá limite. A IA esclareceu que a seleção abre os campos e o limite só se aplica depois de escolher quantidade e salvar. Implementados texto, busca e reaproveitamento dos editores individuais em Configurações, sem impor quantidades ou alterar permissões.

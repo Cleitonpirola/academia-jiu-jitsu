@@ -8,7 +8,7 @@ O Tatame oferece o provedor oficial WhatsApp Cloud API da Meta para enviar o lem
 
 1. Abra o [painel de aplicativos da Meta](https://developers.facebook.com/apps/) com sua conta e crie um aplicativo Tatame com o caso de uso de conexão com clientes pelo WhatsApp. Vincule o portfólio comercial e a conta do WhatsApp Business (WABA).
 2. Use o número de teste disponibilizado pela plataforma ou registre o número exclusivo do Tatame seguindo a verificação da Meta. Se o número já estiver em uso no WhatsApp, confira as opções de migração ou coexistência antes de prosseguir.
-3. Para o agendamento atual, salve os textos em Configurações e use **Enviar textos para análise da Meta** e **Consultar aprovação**. O token precisa de `whatsapp_business_management` para gerir/consultar modelos, além de `whatsapp_business_messaging` para enviar. A implementação anterior usava o modelo fixo `lembrete_mensalidade_tatame`, idioma Português (Brasil), categoria Utilidade, com uma variável posicional no corpo. Texto sugerido para aprovação:
+3. Para o agendamento atual, salve os textos em Configurações e use **Enviar para análise** e **Consultar aprovação**. O token precisa de `whatsapp_business_management` para gerir/consultar modelos, além de `whatsapp_business_messaging` para enviar. A implementação anterior usava o modelo fixo `lembrete_mensalidade_tatame`, idioma Português (Brasil), categoria Utilidade, com uma variável posicional no corpo. Texto sugerido para aprovação:
 
    > Olá! Uma mensalidade da academia vence hoje. Consulte o Financeiro no Tatame: {{1}}. Se já realizou o pagamento, desconsidere este lembrete.
 

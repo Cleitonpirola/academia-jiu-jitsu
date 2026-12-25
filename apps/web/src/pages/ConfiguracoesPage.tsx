@@ -33,14 +33,14 @@ export function ConfiguracoesPage() {
       <form onSubmit={save}>
         <fieldset className="configuracoes-preferencias" disabled={busy||!preferencias}>
           <h2>Controle de aulas por aluno</h2>
-          <label className="checkbox-label"><input type="checkbox" aria-describedby="explicacao-controles-planos" checked={ativo} onChange={e=>{setAtivo(e.target.checked);editar();}}/>Mostrar controles de limite de aulas na ficha dos alunos</label>
-          <p className="helper" id="explicacao-controles-planos">Marcar e salvar esta opção apenas mostra os controles na ficha dos alunos. Ninguém terá as aulas limitadas automaticamente: é preciso escolher o aluno, definir a quantidade de aulas e salvar o limite.</p>
-          <p className="helper">Desmarcar apenas esconde os controles. Os limites já salvos para os alunos continuam valendo.</p>
-          {ativo&&!preferencias?.exibirControlePlanos&&<p className="helper">Salve as configurações para liberar a busca de alunos e definir os limites aqui.</p>}
+          <label className="checkbox-label"><input type="checkbox" aria-describedby="explicacao-controles-planos" checked={ativo} onChange={e=>{setAtivo(e.target.checked);editar();}}/>Mostrar limites de aulas na ficha do aluno</label>
+          <p className="helper" id="explicacao-controles-planos">Marcar só exibe os controles. Para limitar as aulas, escolha o aluno e salve a quantidade.</p>
+          <p className="helper">Ocultar os controles não remove os limites já salvos.</p>
+          {ativo&&!preferencias?.exibirControlePlanos&&<p className="helper">Salve para buscar alunos e definir os limites.</p>}
           <Field label="Mensagem de aniversário" full>
             <textarea rows={3} maxLength={400} value={mensagem} placeholder={mensagemAniversarioPadrao} onChange={e=>{setMensagem(e.target.value);editar();}}/>
           </Field>
-          <p className="helper">Use {'{nome}'} para incluir o primeiro nome. O campo em branco usa a mensagem padrão.</p>
+          <p className="helper">Use {'{nome}'} para incluir o primeiro nome. Em branco, usa o texto padrão.</p>
           <p className="helper"><strong>Prévia</strong> {mensagemAniversario('Ana',mensagem)}</p>
         </fieldset>
         <div className="form-actions"><Button type="submit" disabled={busy||!preferencias}>{busy?'Salvando…':'Salvar configurações'}</Button></div>

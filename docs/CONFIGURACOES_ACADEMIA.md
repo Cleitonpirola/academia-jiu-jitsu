@@ -9,7 +9,7 @@ Entrega local de 27/10/2026, aguardando validação humana antes de commit/push.
 
 ## Como usar
 
-Abra **Configurações → Mostrar controles de limite de aulas na ficha dos alunos → Salvar configurações**. A opção começa desativada. Marcar e salvar apenas mostra os controles; nenhum aluno recebe um limite automaticamente.
+Abra **Configurações → Mostrar limites de aulas na ficha do aluno → Salvar configurações**. A opção começa desativada. Marcar e salvar apenas mostra os controles; nenhum aluno recebe um limite automaticamente.
 
 Com a opção ativada, a ficha mostra os controles dos alunos que já têm limite semanal ou mensal. Para um aluno sem limite, aparece somente **Definir plano com limite de aulas**, que abre a configuração quando o professor precisar. A coluna de saldo mensal na lista e as condições de aulas adicionais no menu Débitos também acompanham essa preferência.
 

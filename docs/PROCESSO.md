@@ -1,5 +1,11 @@
 # Processo
 
+## Textos diretos nas Configurações
+
+Alteração restrita a textos de apresentação e guias com os novos rótulos. Conferidos o aviso de que marcar só mostra controles, a necessidade de salvar quantidade por aluno, a manutenção dos limites ocultos e a aprovação das mensagens. A frase sobre administradores saiu da tela, sem mudar as permissões da API. Build/typecheck aprovados nesta tarefa. No Chrome com base fictícia, Configurações abriu com os textos curtos; marcar/salvar mostrou a busca com a nova orientação. Nenhum aluno real foi alterado. A suíte completa não foi repetida neste ajuste exclusivamente textual; os testes anteriores não são apresentados como uma execução nova.
+
+Publicação funcional autorizada no fluxo do projeto; commit e implantação serão conferidos separadamente.
+
 ## Exibição e edição de limites por aluno
 
 Pedido do proprietário: explicar a opção e adicionar pesquisa de nomes nas Configurações. A IA reutilizou os editores existentes, separou seleção de aplicação e preservou a ocultação como preferência visual. Sem nova API, migração ou regra de acesso.
