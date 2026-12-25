@@ -1,5 +1,10 @@
 # Revisão de IA
 
+## Exibição e edição de limites por aluno
+
+425 testes da aplicação passaram e build/typecheck aprovado nesta tarefa. No Chrome, prévia com banco em memória confirmou: opção desmarcada sem busca; marcação antes de salvar apenas com explicação; após salvar, busca alvaro encontrou Álvaro; Enter selecionou sem aplicar limite; gravação explícita de 2 aulas semanais e 8 mensais; outro aluno continuou sem limites; texto sem resultado desfez a seleção; reabrir Álvaro manteve suas cotas. Em 390×844, a busca e os resultados ficaram legíveis. Após desmarcar/salvar a exibição, o portal fictício manteve as cotas de 2/8. A busca da equipe técnica preservou o rótulo Instrutor. A alteração não muda backend nem banco, e não houve aplicação de limite a aluno real.
+
+
 ## Cobrança e lembretes configuráveis
 
 Revisados prazo em dias corridos/virada de mês, transação de check-in e reserva adicional, perfis sem permissão administrativa, agrupamento de várias mensalidades e duplicação entre processos/reinícios. Mensagens são texto, sem HTML. O novo modelo oficial é consultado por nome derivado do conteúdo e só pode enviar com corpo exato, idioma pt_BR, categoria UTILITY e status APPROVED. Textos antigos e mensagens "vence hoje" não são usados para o novo rascunho de atraso. Pagamento e autorização do contato são conferidos antes do transporte; o webhook não dá baixa.

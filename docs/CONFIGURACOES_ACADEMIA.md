@@ -9,11 +9,19 @@ Entrega local de 27/10/2026, aguardando validação humana antes de commit/push.
 
 ## Como usar
 
-Abra **Configurações → Exibir controles de planos limitados → Salvar configurações**. A opção começa desativada. Serve para academias que trabalham com uma quantidade de aulas por plano.
+Abra **Configurações → Mostrar controles de limite de aulas na ficha dos alunos → Salvar configurações**. A opção começa desativada. Marcar e salvar apenas mostra os controles; nenhum aluno recebe um limite automaticamente.
 
 Com a opção ativada, a ficha mostra os controles dos alunos que já têm limite semanal ou mensal. Para um aluno sem limite, aparece somente **Definir plano com limite de aulas**, que abre a configuração quando o professor precisar. A coluna de saldo mensal na lista e as condições de aulas adicionais no menu Débitos também acompanham essa preferência.
 
 **Decisão explícita do usuário:** desativar apenas esconde controles administrativos. Não remove, suspende, zera nem renegocia limites já configurados; não apaga planos, check-ins, saldos, débitos ou pagamentos. Alunos que continuam limitados ainda precisam ver e respeitar suas cotas. O painel de débitos e os bloqueios financeiros permanecem disponíveis.
+
+## Buscar o aluno e definir o limite nas Configurações
+
+Depois de marcar e salvar a opção, o bloco **Definir limite para um aluno** aparece nessa mesma página. Digite o nome e selecione o aluno da lista (a busca ignora acentos/maiúsculas; o e-mail e a situação ajudam a distinguir nomes iguais). Texto livre não seleciona nem altera cadastro.
+
+A seleção abre os controles atuais daquele aluno e não salva nada. Para aplicar uma cota, escolha **Limite semanal**, informe o nome do plano e a quantidade, e clique **Salvar plano**; ou escolha **Limite de aulas por mês**, informe a quantidade e clique **Salvar limite mensal**. Sem limite é mantido até uma gravação explícita. Os dois limites são independentes; se ambos forem configurados, os dois serão respeitados.
+
+Trocar de aluno carrega os controles do novo cadastro sem reaproveitar valores de formulário do anterior. Desmarcar e salvar apenas esconde a busca e os controles da ficha; os limites já gravados continuam valendo no portal/check-in. A ficha segue disponível para o mesmo ajuste. Não há nova cobrança, mudança de mensalidade, atribuição de função ou novo limite padrão aplicado aos alunos.
 
 ## Área do aluno
 

@@ -1,3 +1,4 @@
+import {LimitesAlunosConfiguracao} from '../components/LimitesAlunosConfiguracao';
 import {ConfiguracaoCobranca} from '../components/ConfiguracaoCobranca';
 import {useEffect,useState,type FormEvent} from 'react';
 import {Button,Field,FormError} from '../components';
@@ -31,8 +32,11 @@ export function ConfiguracoesPage() {
       <FormError message={loadError||error}/>{notice&&<p className="portal-notice" role="status">{notice}</p>}
       <form onSubmit={save}>
         <fieldset className="configuracoes-preferencias" disabled={busy||!preferencias}>
-          <h2>Planos com limite de aulas</h2>
-          <label className="checkbox-label"><input type="checkbox" checked={ativo} onChange={e=>{setAtivo(e.target.checked);editar();}}/>Exibir controles de planos limitados</label>
+          <h2>Controle de aulas por aluno</h2>
+          <label className="checkbox-label"><input type="checkbox" aria-describedby="explicacao-controles-planos" checked={ativo} onChange={e=>{setAtivo(e.target.checked);editar();}}/>Mostrar controles de limite de aulas na ficha dos alunos</label>
+          <p className="helper" id="explicacao-controles-planos">Marcar e salvar esta opção apenas mostra os controles na ficha dos alunos. Ninguém terá as aulas limitadas automaticamente: é preciso escolher o aluno, definir a quantidade de aulas e salvar o limite.</p>
+          <p className="helper">Desmarcar apenas esconde os controles. Os limites já salvos para os alunos continuam valendo.</p>
+          {ativo&&!preferencias?.exibirControlePlanos&&<p className="helper">Salve as configurações para liberar a busca de alunos e definir os limites aqui.</p>}
           <Field label="Mensagem de aniversário" full>
             <textarea rows={3} maxLength={400} value={mensagem} placeholder={mensagemAniversarioPadrao} onChange={e=>{setMensagem(e.target.value);editar();}}/>
           </Field>
@@ -41,6 +45,7 @@ export function ConfiguracoesPage() {
         </fieldset>
         <div className="form-actions"><Button type="submit" disabled={busy||!preferencias}>{busy?'Salvando…':'Salvar configurações'}</Button></div>
       </form>
+      {ativo&&preferencias?.exibirControlePlanos&&<LimitesAlunosConfiguracao/>}
       {loadError&&<RefreshButton variant="secondary" onRefresh={reload}>Tentar novamente</RefreshButton>}
     </section>
     <ConfiguracaoCobranca/>

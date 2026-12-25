@@ -1,5 +1,10 @@
 # Arquitetura — Academia de Jiu-Jitsu
 
+## Busca de limites nas Configurações
+
+A página administrativa reutiliza a coleção de alunos já autorizada do Store e os editores PlanoAlunoEditor/SaldoMensalAlunoEditor, com chave por aluno para reiniciar o estado ao trocar de cadastro. Busca não grava; os PUT existentes de plano/saldo continuam sendo a única aplicação de limite. O combobox genérico SelecionarAluno atende a nova tela e a liberação da equipe técnica por um wrapper que preserva os rótulos de instrutor/professor. Estado de leitura/erro da coleção impede editar um cadastro a partir de lista indisponível. Sem novos endpoints, permissões ou migrações.
+
+
 ## Cobrança configurável e modelos por versão do texto
 
 Tabelas aditivas ConfiguracaoCobranca (singleton auditado) e DisparoMensalidade (reserva por aluno/data/horário, FK/índice da mensalidade). As migrações preservam preferências e reservas legadas. Rotas administrativas GET/PUT /api/configuracoes/cobranca e GET/POST /api/configuracoes/cobranca/modelos. O prazo é lido também dentro das transações de check-in/reserva adicional nos dois repositórios. O portal retorna somente pendências próprias que atingiram o prazo e texto configurado.

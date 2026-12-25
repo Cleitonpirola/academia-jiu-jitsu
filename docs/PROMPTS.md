@@ -1,5 +1,10 @@
 # Registro de prompts
 
+## Controles de planos explicativos e busca por aluno
+
+O proprietário pediu explicitar que a opção apenas mostra os controles na ficha e não limita aulas automaticamente, e acrescentar busca por nomes para selecionar quem terá limite. A IA esclareceu que a seleção abre os campos e o limite só se aplica depois de escolher quantidade e salvar. Implementados texto, busca e reaproveitamento dos editores individuais em Configurações, sem impor quantidades ou alterar permissões.
+
+
 ## Lembretes, prazo e avisos editáveis
 
 O proprietário pediu escolher quantas vezes por dia e os horários dos lembretes de pendência, configurar após quantos dias de atraso bloquear check-in e manter aviso vermelho. Depois pediu editar também as mensagens. A imagem de referência sugeriu uma janela dispensável ao entrar no app; a orientação posterior ampliou o reaparecimento para toda troca de seção, incluindo check-in, Ranking e Mensalidades. A IA implementou os controles administrativos, textos versionados para análise de modelos oficiais, reservas duráveis e janela + banner, sem ativar envios reais.
