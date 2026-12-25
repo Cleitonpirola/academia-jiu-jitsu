@@ -1,3 +1,5 @@
+import {credenciaisModelos,consultarModeloCobranca,submeterModeloCobranca} from './modules/whatsapp/modelos.js';
+import { cobrancaSchema, lerCobranca } from './modules/whatsapp/cobranca.js';
 import { matriculasRouter } from './modules/matriculas/routes.js';
 import {equipeRouter,fotoPropriaRouter} from './modules/equipe/routes.js';
 import {professoresRouter} from './modules/equipe/professores.js';
@@ -70,6 +72,22 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
   app.use('/api/armazenamento',arquivosRouter(arquivos));
   app.use('/api/tecnicas',tecnicasAdminRouter(repo));
   app.use('/api/comunicados',comunicadosEquipeRouter(repo));
+  app.get('/api/configuracoes/cobranca/modelos',async(_req,res)=>{
+    const regras=await lerCobranca(repo),config=credenciaisModelos(process.env);
+    res.json({vencimento:await consultarModeloCobranca(config,regras.mensagemVencimento),pendencia:await consultarModeloCobranca(config,regras.mensagemPendencia)});
+  });
+  app.post('/api/configuracoes/cobranca/modelos',async(req,res)=>{
+    z.object({}).strict().parse(req.body);
+    const regras=await lerCobranca(repo),config=credenciaisModelos(process.env);
+    const origemApp=z.url({protocol:/^https$/}).parse(process.env.APP_ORIGIN);
+    res.json({vencimento:await submeterModeloCobranca(config,regras.mensagemVencimento,origemApp),pendencia:await submeterModeloCobranca(config,regras.mensagemPendencia,origemApp)});
+  });
+  app.get('/api/configuracoes/cobranca',async(_req,res)=>res.json(await lerCobranca(repo)));
+  app.put('/api/configuracoes/cobranca',async(req,res)=>{
+    const {diasBloqueio,horarios,...textos}=cobrancaSchema.parse(req.body);
+    await repo.saveCobranca({id:'principal',diasBloqueio,...textos,horarios:JSON.stringify(horarios.sort()),atualizadoPorId:usuarioAtual(res).id,atualizadoEm:new Date().toISOString()});
+    res.json(await lerCobranca(repo));
+  });
   app.get('/api/configuracoes/academia',async(_req,res)=>res.json(await repo.get('PreferenciasAcademia','principal')??{exibirControlePlanos:false,mensagemAniversario:null}));
   app.put('/api/configuracoes/academia',async(req,res)=>{
     const {exibirControlePlanos,mensagemAniversario}=z.object({exibirControlePlanos:z.boolean(),mensagemAniversario:z.string().trim().min(1).max(400).nullable().optional()}).strict().parse(req.body);

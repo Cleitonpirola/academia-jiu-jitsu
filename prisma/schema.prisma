@@ -102,6 +102,7 @@ model Mensalidade {
   dataPagamento  String? @db.VarChar(10)
   criadoEm       String
   lembrete       LembreteMensalidade?
+  disparos DisparoMensalidade[]
   @@unique([alunoId, competencia])
   @@index([dataVencimento])
 }
@@ -244,6 +245,7 @@ model Usuario {
   baixasDebitos DebitoAula[]
   configuracoes ConfiguracaoAcademia[]
   preferencias PreferenciasAcademia[]
+  cobranca ConfiguracaoCobranca[]
   dependentes ResponsavelAluno[]
   eventosAcesso EventoAcessoAluno[]
   comunicadosRecebidos ComunicadoAluno[] @relation("destinatario")
@@ -517,4 +519,26 @@ model EventoMatricula {
   criadoEm String
   @@index([alunoId])
   @@index([dataEvento,tipo])
+}
+
+model ConfiguracaoCobranca {
+  mensagemBloqueio String
+  mensagemVencimento String
+  mensagemPendencia String
+  id String @id
+  diasBloqueio Int @default(1)
+  horarios String @default("[\"09:00\"]")
+  atualizadoEm String
+  atualizadoPorId String @db.Uuid
+  atualizadoPor Usuario @relation(fields:[atualizadoPorId],references:[id],onDelete:Restrict)
+}
+model DisparoMensalidade {
+  id String @id
+  mensalidadeId String @db.Uuid
+  mensalidade Mensalidade @relation(fields:[mensalidadeId],references:[id],onDelete:Cascade)
+  provedor String
+  situacao String
+  motivo String?
+  atualizadoEm String
+  @@index([mensalidadeId],map:"DisparoMensalidade_mensalidade")
 }

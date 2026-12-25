@@ -1,3 +1,4 @@
+import {ConfiguracaoCobranca} from '../components/ConfiguracaoCobranca';
 import {useEffect,useState,type FormEvent} from 'react';
 import {Button,Field,FormError} from '../components';
 import {FotoPerfilEditor} from '../components/FotoPerfil';
@@ -42,6 +43,7 @@ export function ConfiguracoesPage() {
       </form>
       {loadError&&<RefreshButton variant="secondary" onRefresh={reload}>Tentar novamente</RefreshButton>}
     </section>
+    <ConfiguracaoCobranca/>
     <FotoPerfilEditor/>
   </>;
 }

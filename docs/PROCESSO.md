@@ -1,5 +1,15 @@
 # Processo
 
+## Cobrança e lembretes configuráveis
+
+Revisados prazo em dias corridos/virada de mês, transação de check-in e reserva adicional, perfis sem permissão administrativa, agrupamento de várias mensalidades e duplicação entre processos/reinícios. Mensagens são texto, sem HTML. O novo modelo oficial é consultado por nome derivado do conteúdo e só pode enviar com corpo exato, idioma pt_BR, categoria UTILITY e status APPROVED. Textos antigos e mensagens "vence hoje" não são usados para o novo rascunho de atraso. Pagamento e autorização do contato são conferidos antes do transporte; o webhook não dá baixa.
+
+Validação desta tarefa: 425 testes da aplicação passaram, build/typecheck e cinco testes VPS aprovados. Integração sintética SQLite/PostgreSQL e transporte Meta simulado; nenhuma mensagem real. No Chrome com banco em memória, tela 390×844 confirmou gravação de texto/horário, texto personalizado no aluno, fechar a janela mantendo o banner, reaparecimento em Ranking, Financeiro e retorno ao check-in. Backup real da VPS executado e validado em 25/12 antes da migração externa. Análise dos novos modelos pela Meta, pagamento e entrega real seguem externos.
+
+O proprietário autorizou publicação de mudanças funcionais após validação conforme AGENTS.md. A documentação anterior pendente permanece fora do conjunto de commit. A migração PostgreSQL 20261224090000_configuracao_cobranca foi aplicada após os testes e backup da VPS. Comparação por hashes calculados no banco preservou os registros das 38 tabelas anteriores; as duas novas tabelas têm RLS e acesso público revogado. Nenhum cadastro foi exportado para o computador. Commit e publicação ainda serão conferidos separadamente.
+
+
+
 ## Callback oficial do WhatsApp
 
 O proprietário pediu que a IA preparasse no Tatame o webhook exigido pela Etapa 2 da Meta. Implementados GET com desafio e token próprio, POST com assinatura HMAC-SHA256 do corpo original, limite do corpo, filtro do número comercial e logs técnicos de envio/entrega/leitura/falha. O aceite associa a mensalidade à referência SHA-256 da mensagem; não há alteração de pagamento ou bloqueio. A retenção é a dos logs privados e a deduplicação limitada é em memória; não se afirma histórico persistente. Configuração privada com segredo do aplicativo é necessária e o erro de restrição 130497 permanece uma pendência externa. Sem migração de banco.

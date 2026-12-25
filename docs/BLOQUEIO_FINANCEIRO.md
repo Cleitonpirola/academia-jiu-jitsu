@@ -1,5 +1,10 @@
 # Bloqueio de acesso por mensalidade vencida
 
+## Prazo e avisos configuráveis
+
+O dia de atraso que bloqueia o check-in agora é configurável em Configurações (1 a 365; padrão 1). O exemplo histórico abaixo usa o padrão. O texto interno também é editável; o aviso vermelho permanece e a janela pode ser fechada, reaparecendo ao retornar ao app e ao trocar de seção. Ranking, comunicados, perfil e financeiro podem ser acessados; aulas/check-in continuam sujeitos ao bloqueio. A baixa das pendências que atingiram o prazo libera na próxima consulta, sem exigir pagamento antecipado de outra cobrança ainda em tolerância. [Guia atual](COBRANCA_MENSALIDADES.md).
+
+
 ## Aluno bolsista
 
 Em **Alunos → Editar aluno**, marque **Aluno bolsista**. A opção também está disponível no cadastro inicial. A mensalidade fica isenta enquanto a bolsa estiver ativa. Em **Mensalidades → Não pagantes**, a gestão vê os bolsistas e se cada cadastro está ativo. O indicador da **Visão geral** usa a situação atual dos alunos ativos.

@@ -1,5 +1,10 @@
 # Registro de prompts
 
+## Lembretes, prazo e avisos editáveis
+
+O proprietário pediu escolher quantas vezes por dia e os horários dos lembretes de pendência, configurar após quantos dias de atraso bloquear check-in e manter aviso vermelho. Depois pediu editar também as mensagens. A imagem de referência sugeriu uma janela dispensável ao entrar no app; a orientação posterior ampliou o reaparecimento para toda troca de seção, incluindo check-in, Ranking e Mensalidades. A IA implementou os controles administrativos, textos versionados para análise de modelos oficiais, reservas duráveis e janela + banner, sem ativar envios reais.
+
+
 ## Webhook oficial do WhatsApp
 
 Após cadastrar o número no painel da Meta, o proprietário pediu que a IA preparasse a integração do callback no Tatame. O escopo implementado é verificação do endpoint e recebimento autenticado dos retornos de entrega/leitura/falha nos logs privados. Configuração privada e validação externa não são presumidas pelo teste local; cobrança, aprovação do modelo e restrições da conta continuam dependendo da Meta.

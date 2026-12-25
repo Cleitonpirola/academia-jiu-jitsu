@@ -1,5 +1,12 @@
 # Revisão de IA
 
+## Cobrança e lembretes configuráveis
+
+Revisados prazo em dias corridos/virada de mês, transação de check-in e reserva adicional, perfis sem permissão administrativa, agrupamento de várias mensalidades e duplicação entre processos/reinícios. Mensagens são texto, sem HTML. O novo modelo oficial é consultado por nome derivado do conteúdo e só pode enviar com corpo exato, idioma pt_BR, categoria UTILITY e status APPROVED. Textos antigos e mensagens "vence hoje" não são usados para o novo rascunho de atraso. Pagamento e autorização do contato são conferidos antes do transporte; o webhook não dá baixa.
+
+Validação desta tarefa: 425 testes da aplicação passaram, build/typecheck e cinco testes VPS aprovados. Integração sintética SQLite/PostgreSQL e transporte Meta simulado; nenhuma mensagem real. No Chrome com banco em memória, tela 390×844 confirmou gravação de texto/horário, texto personalizado no aluno, fechar a janela mantendo o banner, reaparecimento em Ranking, Financeiro e retorno ao check-in. Backup real da VPS executado e validado em 25/12 antes da migração externa. Análise dos novos modelos pela Meta, pagamento e entrega real seguem externos.
+
+
 ## Webhook oficial do WhatsApp
 
 A IA conferiu o contrato oficial de GET/POST da Meta e implementou validação sobre bytes originais antes do JSON, sem compartilhar o token de envio com a verificação. Apenas o Phone Number ID configurado gera recibos técnicos; telefone, conteúdo, identificador original e textos arbitrários dos erros não entram nos logs. Revisados lote, falha no registro e repetição: recibos não alteram financeiro nem provocam novos envios, e duplicação após reinício é uma limitação documentada dos logs. Sem migração nem histórico durável de recibos nesta etapa. Seis testes específicos passaram, incluindo integração com a autorização da API. Suíte completa: 417 testes passaram; build/typecheck e cinco testes do inicializador VPS aprovados. Credenciais reais e validação pela Meta são verificações externas separadas.

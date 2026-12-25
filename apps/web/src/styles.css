@@ -396,3 +396,5 @@ html:has(.dias-aulas){scrollbar-gutter:stable}
 }
 .homenagem-faixa-placa.placa-dupla{left:51%;font-size:4.8cqw;line-height:1.1}
 .homenagem-faixa p{max-width:34ch;margin:0;line-height:1.55;color:#425c50}
+
+.financial-overdue-banner{padding:20px 24px;margin:20px 0;border:1px solid #e4a3a0;border-left:5px solid #c43e38;border-radius:12px;background:#fff0ef;color:#9a2924;line-height:1.6}.financial-overdue-banner strong{display:block;font-size:18px}.financial-overdue-banner p{margin:6px 0 0}.financial-lock-icon{background:#fff0ef;color:#b53731}.financial-lock-summary{background:#fff5f4;border-color:#efd0cd;color:#9a2924}.financial-lock-summary>strong{color:#9a2924}.cobranca-config{margin-top:24px}.cobranca-config h3{margin:24px 0 8px}.cobranca-horarios{display:grid;gap:12px;margin:18px 0}.cobranca-horario{display:flex;align-items:flex-end;gap:14px}.cobranca-horario .field{flex:1;max-width:240px}.cobranca-horario .btn{margin-bottom:0}@media(max-width:480px){.financial-overdue-banner{padding:16px}.cobranca-horario{gap:8px}}

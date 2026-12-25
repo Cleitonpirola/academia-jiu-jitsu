@@ -1,33 +1,34 @@
 # Piloto de lembretes de mensalidade pelo WhatsApp
 
-O piloto consulta as mensalidades que vencem no dia entre 9h e 12h no horário de São Paulo. A consulta roda a cada cinco minutos. Mensalidades pagas e alunos inativos ou bolsistas são ignorados. Cada número precisa estar autorizado para o cadastro correspondente e coincidir com o telefone atual. Para menores ou alunos cujo acesso principal é o responsável, o telefone deve pertencer a um responsável vinculado.
+O piloto consulta vencimentos do dia e mensalidades atrasadas nos horários definidos em **Configurações → Mensalidades e check-in** (Brasília), com verificação a cada minuto. O padrão é 09:00; sem horários, não envia. Os textos de vencimento e atraso são editáveis, e cada versão exige modelo aprovado como Utilidade na Meta. [Configuração completa](COBRANCA_MENSALIDADES.md). Mensalidades pagas e alunos inativos ou bolsistas são ignorados. Cada número precisa estar autorizado para o cadastro correspondente e coincidir com o telefone atual. Para menores ou alunos cujo acesso principal é o responsável, o telefone deve pertencer a um responsável vinculado.
 
-O Tatame oferece o provedor oficial WhatsApp Cloud API da Meta para enviar o lembrete com o endereço do portal. O agendamento roda no servidor do Tatame e o bloqueio financeiro continua seguindo o vencimento registrado na mensalidade. A conexão com a API depende da conta comercial, do número e de um modelo aprovado pela Meta.
+O Tatame oferece o provedor oficial WhatsApp Cloud API da Meta para enviar o lembrete com o endereço do portal. O agendamento roda no servidor do Tatame e o bloqueio financeiro segue o vencimento registrado e o dia de atraso configurado. A conexão com a API depende da conta comercial, do número e de um modelo aprovado pela Meta.
 
 ## Configurar a API oficial da Meta
 
 1. Abra o [painel de aplicativos da Meta](https://developers.facebook.com/apps/) com sua conta e crie um aplicativo Tatame com o caso de uso de conexão com clientes pelo WhatsApp. Vincule o portfólio comercial e a conta do WhatsApp Business (WABA).
 2. Use o número de teste disponibilizado pela plataforma ou registre o número exclusivo do Tatame seguindo a verificação da Meta. Se o número já estiver em uso no WhatsApp, confira as opções de migração ou coexistência antes de prosseguir.
-3. No Gerenciador do WhatsApp, crie o modelo `lembrete_mensalidade_tatame`, idioma Português (Brasil), categoria Utilidade, com uma variável posicional no corpo. Texto sugerido para aprovação:
+3. Para o agendamento atual, salve os textos em Configurações e use **Enviar textos para análise da Meta** e **Consultar aprovação**. O token precisa de `whatsapp_business_management` para gerir/consultar modelos, além de `whatsapp_business_messaging` para enviar. A implementação anterior usava o modelo fixo `lembrete_mensalidade_tatame`, idioma Português (Brasil), categoria Utilidade, com uma variável posicional no corpo. Texto sugerido para aprovação:
 
    > Olá! Uma mensalidade da academia vence hoje. Consulte o Financeiro no Tatame: {{1}}. Se já realizou o pagamento, desconsidere este lembrete.
 
    Exemplo do parâmetro `{{1}}`: `https://app.gestaotatame.com.br/`.
 
-4. Aguarde a aprovação do modelo. Obtenha o ID do número de telefone comercial (Phone Number ID) e um token de acesso de usuário de sistema com a permissão `whatsapp_business_messaging`. Configure o token apenas no ambiente de execução do Coolify.
+4. Aguarde a aprovação do modelo e confira também a categoria atribuída pela Meta. Solicitar Utilidade não comprova que essa categoria foi mantida: se o painel/API indicar Marketing, mantenha o piloto pausado e revise o modelo/categoria antes de liberar os envios. Obtenha o ID do número de telefone comercial (Phone Number ID) e um token de acesso de usuário de sistema com a permissão `whatsapp_business_messaging`. Configure o token apenas no ambiente de execução do Coolify, indisponível durante o build.
 5. Use as variáveis abaixo. O mapa de destinatários deve conter somente cadastros fictícios e números de teste previamente autorizados durante o piloto.
 
 ```dotenv
 WHATSAPP_LEMBRETES=false
 WHATSAPP_PROVEDOR=meta
 META_WHATSAPP_VERSAO=v27.0
+META_WHATSAPP_CONTA_ID=
 META_WHATSAPP_TELEFONE_ID=
 META_WHATSAPP_TOKEN=
 META_WHATSAPP_MODELO=lembrete_mensalidade_tatame
 WHATSAPP_DESTINATARIOS=
 ```
 
-6. Com a migração existente de lembretes aplicada, revise a versão selecionada da Graph API, a autorização do destinatário, a aprovação do modelo e a conta de cobrança. Habilite `WHATSAPP_LEMBRETES=true` para o piloto, reimplante e confira uma única mensagem recebida no celular com uma mensalidade fictícia vencendo no dia. A resposta de aceite do Graph API não confirma a entrega ao aparelho. Configure o webhook abaixo para conferir os retornos nos logs privados.
+6. Com as migrações de lembretes e configuração de cobrança aplicadas, revise a versão selecionada da Graph API, a autorização do destinatário, a aprovação dos modelos e a conta de cobrança. Habilite `WHATSAPP_LEMBRETES=true` para o piloto, reimplante e confira uma única mensagem recebida no celular com uma mensalidade fictícia, em um dos horários configurados. A resposta de aceite do Graph API não confirma a entrega ao aparelho. Configure o webhook abaixo para conferir os retornos nos logs privados.
 
 ## Webhook oficial: confirmação e falhas
 

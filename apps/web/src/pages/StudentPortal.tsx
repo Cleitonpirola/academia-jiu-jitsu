@@ -32,11 +32,21 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
   const [response, setResponse] = useState<RespostaPortalAluno | null>(null);
   const data = response && !response.bloqueado ? response : null;
   const bloqueio = response?.bloqueado ? response : null;
+  const [page, setPage] = useState('agenda');
+  const [avisoCobranca,setAvisoCobranca]=useState(false);
+  const bloqueado=Boolean(bloqueio);
+  useEffect(()=>{
+    setAvisoCobranca(bloqueado);
+    if(!bloqueado)return;
+    const aoRetornar=()=>{if(!document.hidden)setAvisoCobranca(true);};
+    document.addEventListener('visibilitychange',aoRetornar);
+    window.addEventListener('focus',aoRetornar);
+    return()=>{document.removeEventListener('visibilitychange',aoRetornar);window.removeEventListener('focus',aoRetornar);};
+  },[bloqueado,apiBase,page]);
   const trocaFaixa = data?.trocaFaixa;
   const chaveHomenagem = trocaFaixa ? `tatame:faixa-vista:${apiBase}:${trocaFaixa.id}` : '';
   const [error, setError] = useState('');
   const [notice, setNotice] = useState<{mensagem:string; aulaId?:string}|null>(null);
-  const [page, setPage] = useState('agenda');
   const menuPortal = useRef<HTMLDetailsElement>(null);
   const menuId = useId();
   useEffect(() => {
@@ -89,7 +99,7 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
         if (result.bloqueado) setNotice(null);
         return result;
       }
-    } catch (error) { if (id === sequence.current) { setResponse(null); setNotice(null); setError((error as Error).message); } }
+    } catch (error) { if (id === sequence.current) { setResponse(atual=>atual?.bloqueado?atual:null); setNotice(null); setError((error as Error).message); } }
     finally { if (id === sequence.current) setLoading(false); }
   }, [apiBase]);
   useEffect(() => {
@@ -132,7 +142,7 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
   const paginaAtiva = page === 'adicionais' ? 'financeiro' : page;
   const itensMenu = nav.filter(item => {
     if (!response) return item.id === 'perfil';
-    return !bloqueio || ['tecnicas', 'financeiro', 'avisos', 'perfil'].includes(item.id);
+    return true;
   });
   const historico = data?.aulas.filter(aula => aula.presenca || aula.checkin).sort((a, b) => (b.dataAula + b.horaInicio).localeCompare(a.dataAula + a.horaInicio)) ?? [];
   const aulasDoDia = data?.aulas.filter(aula => aula.dataAula === diaSelecionado) ?? [];
@@ -177,6 +187,7 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
         <span>Não foi possível atualizar os comunicados.</span>
         <Button variant="secondary" onClick={() => void caixaComunicados.load()}>Tentar novamente</Button>
       </div>}
+      {bloqueio && <div className="financial-overdue-banner" role="alert"><strong>Check-in bloqueado por mensalidade pendente</strong><p>{bloqueio.mensagem}</p></div>}
       {!bloqueio && <section className="portal-welcome portal-welcome-compact"><h1>Oss{data ? `, ${data.aluno.nome.trim().split(/\s+/)[0]}` : ''}!</h1>{data && <Belt value={data.aluno.faixa} grauId={data.aluno.grauId}/>}</section>}
       {data && data.aluno.dataNascimento.slice(5) === dia.slice(5) && <div className="portal-birthday"><PartyPopper size={28}/><div><strong>Hoje o tatame celebra você!</strong><p>{mensagemAniversario(data.aluno.nome, data.mensagemAniversario)}</p></div></div>}
       {data && <ResumoPlano uso={data.plano}/>}
@@ -184,7 +195,7 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
       {data?.debitoVencido&&<p className="portal-notice" role="alert">Você possui débito de aula adicional vencido. Regularize com a academia para fazer novos check-ins.</p>}<FormError message={error}/>{error && <Button variant="secondary" disabled={loading} onClick={() => void load()}>Tentar novamente</Button>}
       {notice&&!notice.aulaId&&<p className="portal-notice" role="status"><CheckCircle2 size={19}/>{notice.mensagem}</p>}
       {responsavel&&!podeCheckin&&<p className="portal-notice">O aluno possui celular próprio e faz o próprio check-in. Você acompanha os dados, débitos e comunicados.</p>}
-      {page==='tecnicas'?<TecnicasAluno apiBase={apiBase}/>:page==='ranking'&&!bloqueio ? <RankingPage/> : page==='perfil' ? <>
+      {page==='tecnicas'?<TecnicasAluno apiBase={apiBase}/>:page==='ranking' ? <RankingPage/> : page==='perfil' ? <>
         {responsavel ? data && <FotoPerfilEditor base={apiBase} titulo="Foto do aluno"/> : <><PerfilAluno onSaved={load}/><GraduacaoAluno apiBase={apiBase}/></>}
         <div className="mt-5"><Button variant="secondary" onClick={onLogout}><LogOut size={16} aria-hidden="true"/>Sair da conta</Button></div>
       </> : page === 'avisos' ? <div ref={painelComunicados} tabIndex={-1} aria-label="Mensagens da academia"><Comunicados base={apiBase} caixa={caixaComunicados}/></div> : paginaAtiva === 'financeiro' ?
@@ -216,6 +227,11 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
         </section>}
         {page === 'historico' && <section className="card portal-panel"><h2>Meus treinos</h2>{data.plano.limiteSemanal===null&&data.saldoMensal?.limiteMensal==null&&<p><strong>{contarAulasRealizadas(data.aulas,dia)}</strong> aulas realizadas</p>}{historico.length ? <div className="portal-history">{historico.map(aula => <div key={aula.id}><div><strong>{tituloDaAula(aula)}</strong><CidadeTreino cidade={aula.cidade}/><small>{dateLabel(aula.dataAula)} · {aula.horaInicio} – {aula.horaFim}</small></div><span className={`attendance-status ${aula.situacao === 'cancelada' ? 'is-absent' : aula.presenca ? aula.presenca.presente ? 'is-present' : 'is-absent' : 'unmarked'}`}>{aula.situacao === 'cancelada' ? 'Aula cancelada' : aula.presenca ? aula.presenca.presente ? 'Presente' : 'Ausente' : 'Aguardando confirmação'}</span></div>)}</div> : <Empty title="Seu histórico começa no próximo treino" description="Seus check-ins e confirmações aparecerão aqui."/>}{data.historicoAntigo.length > 0 && <><h3>Registros anteriores por modalidade</h3><p className="helper">Histórico preservado; esses registros não identificam uma aula da agenda.</p><div className="portal-history">{data.historicoAntigo.map(item => <div key={item.id}><div><strong>{item.tipoTreino}</strong><small>{dateLabel(item.dataTreino)}</small></div><Badge value={item.presente ? 'Presente' : 'Ausente'}/></div>)}</div></>}</section>}
       </>}
+      {avisoCobranca&&bloqueio&&<Modal title="Check-ins temporariamente bloqueados" onClose={()=>setAvisoCobranca(false)} closeOnBackdrop>
+        <div className="financial-overdue-banner"><strong>Mensalidade pendente</strong><p>{bloqueio.mensagem}</p></div>
+        <p>Os check-ins ficam desativados até a academia registrar a regularização. Você pode fechar este aviso; isso não libera o check-in.</p>
+        <div className="form-actions"><Button onClick={()=>setAvisoCobranca(false)}>Entendi</Button></div>
+      </Modal>}
       {adicional && data && <Modal title="Confirmar aula adicional" onClose={()=>{if(!busy)setAdicional(null);}}><p><strong>{nomeAulaPorHorario(adicional.horaInicio)}</strong> · {dateLabel(adicional.dataAula)}, às {adicional.horaInicio}</p><p>Valor: <strong>{money(data.condicoesAdicionais.valorAulaAdicionalCentavos ?? 0)}</strong>. Prazo: <strong>{data.condicoesAdicionais.prazoPagamentoDias} dia(s)</strong> a partir da confirmação.</p><p className="helper">Ao confirmar, você autoriza a geração deste débito. Depois da reserva, faça o check-in na agenda para avisar ao professor que pretende ir.</p><FormError message={error}/><div className="form-actions"><Button variant="secondary" disabled={busy} onClick={()=>setAdicional(null)}>Voltar</Button><Button disabled={busy||data.debitoVencido||data.condicoesAdicionais.valorAulaAdicionalCentavos===null} onClick={()=>void confirmarAdicional()}>Confirmar aula e gerar débito</Button></div></Modal>}
       {(loading || error) && <footer className="app-footer"><span>{loading ? 'Atualizando…' : 'Confira a conexão'}</span></footer>}
     </main></div>;

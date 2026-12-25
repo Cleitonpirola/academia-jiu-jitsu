@@ -82,9 +82,10 @@ it('contas antigas de professor permanecem válidas; novo acesso exige matrícul
 });
 it('professor é bloqueado nas rotas administrativas, inclusive chamadas diretas e alterações financeiras',async()=>{
   const {repo,app,client}=await preparar();try{
-    for(const p of ['/api/mensalidades','/api/dashboard','/api/health','/api/analytics','/api/analises','/api/debitos','/api/professores','/api/tecnicas','/api/comunicados','/api/armazenamento','/api/configuracoes/academia','/api/graduacoes/regras','/api/matriculas'])await client().get(p).expect(403);
+    for(const p of ['/api/mensalidades','/api/dashboard','/api/health','/api/analytics','/api/analises','/api/debitos','/api/professores','/api/tecnicas','/api/comunicados','/api/armazenamento','/api/configuracoes/academia','/api/configuracoes/cobranca','/api/graduacoes/regras','/api/matriculas'])await client().get(p).expect(403);
     await client().post('/api/professores').send({nome:'Ataque',email:'ataque@teste.invalid'}).expect(403);
     await client().post('/api/graduacoes/faixas').send({}).expect(403);
+    await client().put('/api/configuracoes/cobranca').send({diasBloqueio:3,horarios:['09:00']}).expect(403);
     await client().put('/api/configuracoes/academia').send({exibirControlePlanos:true}).expect(403);
     await client().post('/api/tecnicas/videos').send({}).expect(403);
     await client().post('/api/comunicados').send({}).expect(403);

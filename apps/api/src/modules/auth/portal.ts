@@ -8,6 +8,7 @@ import type { Repository } from '../../repository.js';
 import { HttpError } from '../../http-error.js';
 import { mensalidadePausada, statusOf, today } from '../../domain.js';
 import { usuarioAtual } from './routes.js';
+import { lerCobranca } from '../whatsapp/cobranca.js';
 import { bloqueioFinanceiro } from './financial-access.js';
 import { semana, usoPlano } from '../planos/rules.js';
 import { saldoMensal } from '../planos/saldo-mensal.js';
@@ -82,8 +83,9 @@ export function portalRouter(repo: Repository, responsavel=false, sincronizarAge
     const aluno = await repo.get('Aluno', id);
     if (!aluno || aluno.situacao !== 'ativo') throw new HttpError(403, 'Cadastro indisponível.');
     const mensalidades = await repo.list('Mensalidade');
-    const bloqueio = aluno.bolsista ? null : bloqueioFinanceiro(mensalidades, id);
-    if (bloqueio) { res.json(bloqueio); return; }
+    const cobranca = await lerCobranca(repo);
+    const bloqueio = aluno.bolsista ? null : bloqueioFinanceiro(mensalidades, id, today(), cobranca.diasBloqueio);
+    if (bloqueio) { res.json({...bloqueio,mensagem:cobranca.mensagemBloqueio}); return; }
     await sincronizarAgenda();
     const [aulas, checkins, chamada, antigas, planos, liberacoes, todosDebitos, config, eventosFaixa] = await Promise.all([repo.list('Aula'), repo.list('CheckinAula'), repo.list('PresencaAula'), repo.list('Presenca'), repo.list('PlanoAluno'), repo.list('LiberacaoAula'),repo.list('DebitoAula'),repo.get('ConfiguracaoAcademia','principal'),repo.listarTrocasFaixa(id)]);
     const debitos=todosDebitos.filter(item=>item.alunoId===id), condicoes=config ?? condicoesPadrao;

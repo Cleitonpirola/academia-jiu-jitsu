@@ -1,3 +1,5 @@
+import { consultarModeloCobranca } from './modelos.js';
+import { janelasLembrete, lerCobranca } from './cobranca.js';
 import { z } from 'zod';
 import { today } from '../../domain.js';
 import type { LembreteMensalidade, Repository } from '../../repository.js';
@@ -9,11 +11,10 @@ type NumeroResolvido = { destino: string } | { motivo: string };
 export type TransporteLembrete = {
   nome: string;
   resolver(telefone: string): Promise<NumeroResolvido>;
-  enviar(destino: string, texto: string): Promise<Resultado>;
+  enviar(destino: string, texto: string, pendencia?: boolean, textoModelo?: string, confirmarPendencia?: () => Promise<boolean>): Promise<Resultado>;
 };
 
 const numeroBrasileiro = /^55[1-9]\d(?:9\d{8}|[2-5]\d{7})$/;
-const horaBrasil = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hourCycle: 'h23' });
 const autorizacoesSchema = z.record(z.string().uuid(), z.string().regex(numeroBrasileiro));
 
 function telefoneBrasil(valor: string) {
@@ -43,8 +44,9 @@ export function transporteWaha(origem: string, chave: string, sessao: string, re
         return { motivo: 'consulta_indisponivel' };
       }
     },
-    async enviar(chatId, text) {
+    async enviar(chatId, text, _pendencia, _modelo, confirmarPendencia) {
       try {
+        if(confirmarPendencia && !await confirmarPendencia())return {situacao:'falhou',motivo:'pendencia_regularizada'};
         const response = await chamar('/api/sendText', {
           method: 'POST', body: JSON.stringify({ session: sessao, chatId, text, linkPreview: false }),
         });
@@ -63,22 +65,26 @@ export function transporteWaha(origem: string, chave: string, sessao: string, re
   };
 }
 
-export function transporteMeta(config: { versao: string; telefoneId: string; token: string; modelo: string; origemApp: string }, request = fetch): TransporteLembrete {
+export function transporteMeta(config: { versao: string; telefoneId: string; token: string; modelo: string; origemApp: string; modeloPendencia?: string; contaId?:string }, request = fetch): TransporteLembrete {
   const url = `https://graph.facebook.com/${config.versao}/${config.telefoneId}/messages`;
   return {
     nome: 'meta',
     async resolver(telefone) {
       return numeroBrasileiro.test(telefone) ? { destino: telefone } : { motivo: 'numero_invalido' };
     },
-    async enviar(destino) {
+    async enviar(destino, _texto, pendencia = false, textoModelo, confirmarPendencia) {
+      if (!textoModelo && pendencia && !config.modeloPendencia) return { situacao: 'falhou', motivo: 'modelo_pendencia_ausente' };
       try {
+        const modelo = textoModelo ? await consultarModeloCobranca(config,textoModelo,request) : null;
+        if(modelo && !modelo.aprovado)return {situacao:'falhou',motivo:'modelo_nao_aprovado_como_utilidade'};
+        if(confirmarPendencia && !await confirmarPendencia())return {situacao:'falhou',motivo:'pendencia_regularizada'};
         const response = await request(url, {
           method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000),
           headers: { Authorization: `Bearer ${config.token}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({
             messaging_product: 'whatsapp', recipient_type: 'individual', to: destino, type: 'template',
             template: {
-              name: config.modelo, language: { code: 'pt_BR' },
+              name: modelo?.nome ?? (pendencia ? config.modeloPendencia : config.modelo), language: { code: 'pt_BR' },
               components: [{ type: 'body', parameters: [{ type: 'text', text: config.origemApp }] }],
             },
           }),
@@ -111,8 +117,10 @@ export function configurarLembretes(env: NodeJS.ProcessEnv) {
       token: z.string().regex(/^[A-Za-z0-9_-]{20,}$/).parse(env.META_WHATSAPP_TOKEN),
       modelo: z.string().regex(/^[a-z0-9_]{1,512}$/).parse(env.META_WHATSAPP_MODELO),
       origemApp,
+      contaId: env.META_WHATSAPP_CONTA_ID,
+      modeloPendencia: env.META_WHATSAPP_MODELO_PENDENCIA ? z.string().regex(/^[a-z0-9_]{1,512}$/).parse(env.META_WHATSAPP_MODELO_PENDENCIA) : undefined,
     };
-    return { origemApp, autorizacoes, transporte: transporteMeta(config) };
+    return { origemApp, autorizacoes, transporte: transporteMeta(config), modeloPendencia: config.modeloPendencia };
   }
   const url = new URL(z.url({ protocol: /^https?$/ }).parse(env.WAHA_URL));
   if (url.username || url.password || url.pathname !== '/' || url.search || url.hash) throw new Error('Origem WAHA inválida.');
@@ -125,6 +133,7 @@ export async function processarLembretes(
   repo: Repository,
   config: NonNullable<ReturnType<typeof configurarLembretes>>,
   data = today(),
+  horario?: string,
 ) {
   const { autorizacoes, transporte, origemApp } = config;
   const alunoIds = Object.keys(autorizacoes);
@@ -142,27 +151,45 @@ export async function processarLembretes(
     return telefoneBrasil(aluno.telefone) === numero ? numero : null;
   }
 
-  for (const mensalidade of await repo.mensalidadesParaLembrete(data, alunoIds)) {
+  const regras = horario ? await lerCobranca(repo) : null;
+  const alunosProcessados = new Set<string>();
+  for (const mensalidade of await repo.mensalidadesParaLembrete(data, alunoIds, Boolean(horario))) {
     const { id, alunoId } = mensalidade;
+    const pendencia = mensalidade.dataVencimento < data;
+    // O modelo "vence hoje" nunca é usado para uma mensalidade atrasada.
+    if (!horario && pendencia && transporte.nome === 'meta' && !config.modeloPendencia) continue;
+    if (horario && alunosProcessados.has(alunoId)) continue;
     const numero = await destinatario(alunoId);
-    if (!numero || !(await repo.reservarLembrete({
-      id, provedor: transporte.nome, situacao: 'reservado', motivo: null, atualizadoEm: new Date().toISOString(),
-    }))) continue;
+    if (!numero) continue;
+    if (horario) alunosProcessados.add(alunoId);
+    const registroId = horario ? `${alunoId}:${data}:${horario}` : id;
+    // Evita repetir no dia de transição um envio realizado pelo agendador antigo.
+    const legado = horario ? await repo.get('LembreteMensalidade', id) : null;
+    if (legado && legado.atualizadoEm.slice(0,10) === data) continue;
+    const registro = { id: registroId, provedor: transporte.nome, situacao: 'reservado' as const, motivo: null, atualizadoEm: new Date().toISOString() };
+    const reservado = horario ? await repo.reservarDisparo({...registro, mensalidadeId:id}) : await repo.reservarLembrete(registro);
+    if (!reservado) continue;
+    const tabela = horario ? 'DisparoMensalidade' as const : 'LembreteMensalidade' as const;
 
     const destino = await transporte.resolver(numero);
     const contato = await destinatario(alunoId);
     const atual = await repo.get('Mensalidade', id);
-    if (contato !== numero || !atual || atual.alunoId !== alunoId || atual.dataVencimento !== data || atual.dataPagamento) {
-      if (atual) await repo.remove('LembreteMensalidade', id);
+    if (contato !== numero || !atual || atual.alunoId !== alunoId || (horario ? atual.dataVencimento > data : atual.dataVencimento !== data) || atual.dataPagamento) {
+      if (atual) await repo.remove(tabela, registroId);
       continue;
     }
 
     // Após chamar o provedor, uma recusa ambígua ou queda do processo exige conferência antes de reenviar.
+    const confirmarPendencia = async () => {
+      const m = await repo.get('Mensalidade',id);
+      return Boolean(m && !m.dataPagamento && m.alunoId===alunoId && m.dataVencimento<=data && await destinatario(alunoId)===numero);
+    };
+    const textoModelo = regras ? (pendencia ? regras.mensagemPendencia : regras.mensagemVencimento) : undefined;
     const resultado: Resultado = 'destino' in destino
-      ? await transporte.enviar(destino.destino, `Olá! Uma mensalidade da academia vence hoje. Consulte o Financeiro no Tatame: ${origemApp}`)
+      ? await transporte.enviar(destino.destino, textoModelo ? textoModelo.replace('{link}',origemApp) : `Olá! ${pendencia ? 'Há mensalidade pendente na academia' : 'Uma mensalidade da academia vence hoje'}. Consulte o Financeiro no Tatame: ${origemApp}`, pendencia, textoModelo, confirmarPendencia)
       : { situacao: 'falhou', motivo: destino.motivo };
     const { referenciaMeta, ...dados } = resultado;
-    await repo.update('LembreteMensalidade', id, { ...dados, atualizadoEm: new Date().toISOString() });
+    await repo.update(tabela, registroId, { ...dados, atualizadoEm: new Date().toISOString() });
     if (referenciaMeta) console.info('WhatsApp aceite Meta', JSON.stringify({ mensalidade: id, mensagem: referenciaMeta }));
     if (resultado.motivo) console.warn('WhatsApp mensalidades', id, resultado.situacao, resultado.motivo);
   }
@@ -181,14 +208,16 @@ export function iniciarLembretes(repo: Repository, env: NodeJS.ProcessEnv) {
   const configuracao = config;
   let execucao: Promise<void> | undefined;
   const verificar = () => {
-    const hora = Number(horaBrasil.format(new Date()));
-    if (hora < 9 || hora >= 12 || execucao) return;
-    execucao = processarLembretes(repo, configuracao)
+    if (execucao) return;
+    execucao = (async () => {
+      const {horarios} = await lerCobranca(repo);
+      for (const janela of janelasLembrete(horarios)) await processarLembretes(repo, configuracao, janela.data, janela.horario);
+    })()
       .catch(() => console.error('WhatsApp mensalidades: falha ao processar ou gravar o resultado.'))
       .finally(() => { execucao = undefined; });
   };
   verificar();
-  const timer = setInterval(verificar, 5 * 60 * 1000).unref();
+  const timer = setInterval(verificar, 60 * 1000).unref();
   return async () => {
     clearInterval(timer);
     await execucao;

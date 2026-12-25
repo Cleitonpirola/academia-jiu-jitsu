@@ -1,5 +1,10 @@
 # Configurações da academia e planos opcionais
 
+## Mensalidades e check-in
+
+O administrador também edita horários e textos dos lembretes e o dia de atraso que inicia o bloqueio. O aviso no aplicativo pode ser personalizado. A janela reaparece ao navegar entre seções, com o banner vermelho persistente. Os controles são independentes de planos limitados. [Regras, aprovação da Meta e exemplos](COBRANCA_MENSALIDADES.md).
+
+
 Entrega local de 27/10/2026, aguardando validação humana antes de commit/push.
 
 ## Como usar

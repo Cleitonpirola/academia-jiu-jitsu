@@ -42,7 +42,9 @@ export type LembreteMensalidade = {
   motivo: string | null;
   atualizadoEm: string;
 };
-export type Tables = { LembreteMensalidade: LembreteMensalidade; CategoriaGraduacao:CategoriaGraduacao; EventoMatricula: EventoMatricula; ConfiguracaoTecnicas:ConfiguracaoTecnicas; VideoTecnica:VideoTecnica; AcessoTecnicas:AcessoTecnicas; FotoPerfil:FotoPerfil; LoteComunicado:LoteComunicado; EntregaComunicado:EntregaComunicado; PreferenciasAcademia:PreferenciasAcademia; RegraGraduacao:RegraGraduacao; EstadoGraduacao:EstadoGraduacao; EventoGraduacao:EventoGraduacao; AulaProfessor:AulaProfessor; FaixaGraduacao:FaixaGraduacao; GrauFaixa:GrauFaixa; ResponsavelAluno: ResponsavelAluno; EventoAcessoAluno: EventoAcessoAluno; ComunicadoAluno: ComunicadoAluno; ConfiguracaoAcademia: ConfiguracaoAcademia; DebitoAula: DebitoAula; Aluno: Aluno; Mensalidade: Mensalidade; Presenca: Presenca; Analise: Analise; Turma: Turma; HorarioTurma: HorarioTurma; AlunoTurma: AlunoTurma; Aula: Aula; AulaAlunoPrevisto: AulaAlunoPrevisto; PresencaAula: PresencaAula; Usuario: Usuario; Sessao: Sessao; CheckinAula: CheckinAula; PlanoAluno: PlanoAluno; LiberacaoAula: LiberacaoAula };
+export type ConfiguracaoCobranca = { id: string; diasBloqueio: number; horarios: string; mensagemBloqueio:string; mensagemVencimento:string; mensagemPendencia:string; atualizadoEm: string; atualizadoPorId: string };
+export type DisparoMensalidade = LembreteMensalidade & { mensalidadeId: string };
+export type Tables = { ConfiguracaoCobranca: ConfiguracaoCobranca; DisparoMensalidade: DisparoMensalidade; LembreteMensalidade: LembreteMensalidade; CategoriaGraduacao:CategoriaGraduacao; EventoMatricula: EventoMatricula; ConfiguracaoTecnicas:ConfiguracaoTecnicas; VideoTecnica:VideoTecnica; AcessoTecnicas:AcessoTecnicas; FotoPerfil:FotoPerfil; LoteComunicado:LoteComunicado; EntregaComunicado:EntregaComunicado; PreferenciasAcademia:PreferenciasAcademia; RegraGraduacao:RegraGraduacao; EstadoGraduacao:EstadoGraduacao; EventoGraduacao:EventoGraduacao; AulaProfessor:AulaProfessor; FaixaGraduacao:FaixaGraduacao; GrauFaixa:GrauFaixa; ResponsavelAluno: ResponsavelAluno; EventoAcessoAluno: EventoAcessoAluno; ComunicadoAluno: ComunicadoAluno; ConfiguracaoAcademia: ConfiguracaoAcademia; DebitoAula: DebitoAula; Aluno: Aluno; Mensalidade: Mensalidade; Presenca: Presenca; Analise: Analise; Turma: Turma; HorarioTurma: HorarioTurma; AlunoTurma: AlunoTurma; Aula: Aula; AulaAlunoPrevisto: AulaAlunoPrevisto; PresencaAula: PresencaAula; Usuario: Usuario; Sessao: Sessao; CheckinAula: CheckinAula; PlanoAluno: PlanoAluno; LiberacaoAula: LiberacaoAula };
 export type Table = keyof Tables;
 export type NovaMatricula = {aluno: Aluno; mensalidade?: Mensalidade};
 type AlteracaoMensalidade = { tipo: 'criar'; registro: Mensalidade }
@@ -70,7 +72,9 @@ export interface Repository {
   saveCadastroAluno(aluno: Aluno, create: boolean): Promise<Aluno>;
   saveNovosAlunos(registros: NovaMatricula[]): Promise<Aluno[]>;
   salvarMensalidade(alteracao: AlteracaoMensalidade): Promise<Mensalidade>;
-  mensalidadesParaLembrete(data: string, alunoIds: string[]): Promise<Mensalidade[]>;
+  saveCobranca(row: ConfiguracaoCobranca): Promise<ConfiguracaoCobranca>;
+  reservarDisparo(row: DisparoMensalidade): Promise<boolean>;
+  mensalidadesParaLembrete(data: string, alunoIds: string[], agendado?: boolean): Promise<Mensalidade[]>;
   reservarLembrete(registro: LembreteMensalidade): Promise<boolean>;
   savePerfilAluno(usuarioId: string, sessaoId: string, input: PerfilBasicoAluno, senhaHashVerificada?: string): Promise<Aluno>;
   responderComunicado(id: string, usuarioId: string, resposta: NonNullable<ComunicadoAluno['resposta']>, timestamp: string): Promise<ComunicadoAluno>;
@@ -104,6 +108,8 @@ export interface Repository {
   close(): Promise<void>;
 }
 const columns: Record<Table, string[]> = {
+  ConfiguracaoCobranca: ['id','diasBloqueio','horarios','mensagemBloqueio','mensagemVencimento','mensagemPendencia','atualizadoEm','atualizadoPorId'],
+  DisparoMensalidade: ['id','mensalidadeId','provedor','situacao','motivo','atualizadoEm'],
   LembreteMensalidade: ['id','provedor','situacao','motivo','atualizadoEm'],
   CategoriaGraduacao:['id','nome','chave','idadeMinima','idadeMaxima','ordem','situacao','criadoEm','atualizadoEm'],
   EventoMatricula: ['id','alunoId','referenciaAluno','tipo','dataEvento','criadoEm'],
@@ -166,7 +172,19 @@ function credencialDoPedido(pedido: RecuperacaoSenha, usuario: Usuario | null | 
 }
 export class SqliteRepository implements Repository {
   kind = 'sqlite' as const;
-  async mensalidadesParaLembrete(data: string, alunoIds: string[]) {
+  async saveCobranca(row: ConfiguracaoCobranca) {
+    this.db.prepare(`INSERT INTO ConfiguracaoCobranca(id,diasBloqueio,horarios,mensagemBloqueio,mensagemVencimento,mensagemPendencia,atualizadoEm,atualizadoPorId) VALUES(?,?,?,?,?,?,?,?)
+      ON CONFLICT(id) DO UPDATE SET diasBloqueio=excluded.diasBloqueio,horarios=excluded.horarios,mensagemBloqueio=excluded.mensagemBloqueio,mensagemVencimento=excluded.mensagemVencimento,mensagemPendencia=excluded.mensagemPendencia,atualizadoEm=excluded.atualizadoEm,atualizadoPorId=excluded.atualizadoPorId`)
+      .run(row.id,row.diasBloqueio,row.horarios,row.mensagemBloqueio,row.mensagemVencimento,row.mensagemPendencia,row.atualizadoEm,row.atualizadoPorId);
+    return row;
+  }
+  async reservarDisparo(row: DisparoMensalidade) {
+    return this.db.prepare(`INSERT INTO DisparoMensalidade(id,mensalidadeId,provedor,situacao,motivo,atualizadoEm)
+      VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING`).run(row.id,row.mensalidadeId,row.provedor,row.situacao,row.motivo,row.atualizadoEm).changes === 1;
+  }
+  async mensalidadesParaLembrete(data: string, alunoIds: string[], agendado = false) {
+    if (agendado) return this.db.prepare(`SELECT * FROM Mensalidade WHERE dataVencimento<=? AND dataPagamento IS NULL
+      AND alunoId IN (SELECT value FROM json_each(?)) ORDER BY dataVencimento,id`).all(data,JSON.stringify(alunoIds)) as unknown as Mensalidade[];
     return this.db.prepare(`
       SELECT m.* FROM Mensalidade m
       WHERE m.dataVencimento = ? AND m.dataPagamento IS NULL
@@ -545,7 +563,8 @@ export class SqliteRepository implements Repository {
       validateCheckin(aula, aluno);
       assertAcessoPortal(aluno!, this.db.prepare('SELECT * FROM ResponsavelAluno WHERE alunoId=?').all(alunoId) as unknown as ResponsavelAluno[], ator, true);
       const mensalidades = this.db.prepare('SELECT * FROM Mensalidade WHERE alunoId=?').all(alunoId) as unknown as Mensalidade[];
-      if (!aluno!.bolsista) assertFinanceiroRegular(mensalidades, alunoId);
+      const politica = this.db.prepare("SELECT * FROM ConfiguracaoCobranca WHERE id='principal'").get() as ConfiguracaoCobranca | undefined;
+      if (!aluno!.bolsista) assertFinanceiroRegular(mensalidades, alunoId, today(), politica?.diasBloqueio ?? 1, politica?.mensagemBloqueio);
       let row = this.db.prepare('SELECT * FROM CheckinAula WHERE aulaId=? AND alunoId=?').get(aulaId, alunoId) as unknown as CheckinAula | undefined;
       if (!row) {
         if (this.db.prepare('SELECT id FROM PresencaAula WHERE aulaId=? AND alunoId=?').get(aulaId, alunoId)) throw new HttpError(409, 'Esta aula já foi avaliada pelo responsável.');
@@ -646,7 +665,8 @@ export class SqliteRepository implements Repository {
       assertAcessoPortal(aluno, this.db.prepare('SELECT * FROM ResponsavelAluno WHERE alunoId=?').all(alunoId) as unknown as ResponsavelAluno[], ator);
       const existing = this.db.prepare('SELECT * FROM DebitoAula WHERE alunoId=? AND aulaId=?').get(alunoId,aulaId) as unknown as DebitoAula | undefined;
       if (existing) { if (!adicionalAtivo(existing)) throw new HttpError(409, 'A reserva desta aula foi cancelada.'); this.db.exec('COMMIT'); return existing; }
-      if (!aluno.bolsista) assertFinanceiroRegular(this.db.prepare('SELECT * FROM Mensalidade WHERE alunoId=?').all(alunoId) as unknown as Mensalidade[],alunoId);
+      const politica = this.db.prepare("SELECT * FROM ConfiguracaoCobranca WHERE id='principal'").get() as ConfiguracaoCobranca | undefined;
+      if (!aluno.bolsista) assertFinanceiroRegular(this.db.prepare('SELECT * FROM Mensalidade WHERE alunoId=?').all(alunoId) as unknown as Mensalidade[],alunoId,today(),politica?.diasBloqueio ?? 1,politica?.mensagemBloqueio);
       if (this.db.prepare('SELECT id FROM PresencaAula WHERE alunoId=? AND aulaId=?').get(alunoId,aulaId)) throw new HttpError(409,'Esta aula já foi avaliada pelo responsável.');
       const contexto = this.contextoPlano(alunoId), aula = this.db.prepare('SELECT * FROM Aula WHERE id=?').get(aulaId) as unknown as Aula | undefined;
       const config = this.db.prepare("SELECT * FROM ConfiguracaoAcademia WHERE id='principal'").get() as unknown as ConfiguracaoAcademia | undefined;
@@ -850,7 +870,14 @@ async function sincronizarSaldoPrisma(client: Prisma.TransactionClient, alunoId:
 }
 export class PrismaRepository implements Repository {
   kind = 'supabase' as const;
-  async mensalidadesParaLembrete(data: string, alunoIds: string[]) {
+  async saveCobranca(row: ConfiguracaoCobranca) {
+    return this.client.configuracaoCobranca.upsert({where:{id:row.id},create:row,update:row});
+  }
+  async reservarDisparo(row: DisparoMensalidade) {
+    return (await this.client.disparoMensalidade.createMany({data:row,skipDuplicates:true})).count === 1;
+  }
+  async mensalidadesParaLembrete(data: string, alunoIds: string[], agendado = false) {
+    if (agendado) return this.client.mensalidade.findMany({where:{dataVencimento:{lte:data},dataPagamento:null,alunoId:{in:alunoIds}},orderBy:[{dataVencimento:'asc'},{id:'asc'}]});
     return this.client.mensalidade.findMany({
       where: { dataVencimento: data, dataPagamento: null, alunoId: { in: alunoIds }, lembrete: null },
       orderBy: { id: 'asc' },
@@ -1154,7 +1181,8 @@ export class PrismaRepository implements Repository {
       const [aluno] = await client.$queryRaw<Aluno[]>`SELECT * FROM "Aluno" WHERE id=${alunoId}::uuid FOR UPDATE`;
       validateCheckin(aula, aluno);
       assertAcessoPortal(aluno, await client.responsavelAluno.findMany({where:{alunoId}}) as ResponsavelAluno[], ator, true);
-      if (!aluno!.bolsista) assertFinanceiroRegular(await client.mensalidade.findMany({ where: { alunoId } }), alunoId);
+      const politica = await client.configuracaoCobranca.findUnique({where:{id:'principal'}});
+      if (!aluno!.bolsista) assertFinanceiroRegular(await client.mensalidade.findMany({ where: { alunoId } }), alunoId, today(), politica?.diasBloqueio ?? 1, politica?.mensagemBloqueio);
       const existing = await client.checkinAula.findUnique({ where: { aulaId_alunoId: { aulaId, alunoId } } });
       if (existing) return existing;
       if (await client.presencaAula.findUnique({ where: { aulaId_alunoId: { aulaId, alunoId } } })) throw new HttpError(409, 'Esta aula já foi avaliada pelo responsável.');
@@ -1224,7 +1252,8 @@ export class PrismaRepository implements Repository {
       assertAcessoPortal(aluno, await client.responsavelAluno.findMany({where:{alunoId}}) as ResponsavelAluno[], ator);
       const existing = await client.debitoAula.findUnique({where:{alunoId_aulaId:{alunoId,aulaId}}});
       if (existing) {if(!adicionalAtivo(existing as DebitoAula))throw new HttpError(409,'A reserva desta aula foi cancelada.');return existing as DebitoAula;}
-      if (!aluno.bolsista) assertFinanceiroRegular(await client.mensalidade.findMany({where:{alunoId}}),alunoId);
+      const politica = await client.configuracaoCobranca.findUnique({where:{id:'principal'}});
+      if (!aluno.bolsista) assertFinanceiroRegular(await client.mensalidade.findMany({where:{alunoId}}),alunoId,today(),politica?.diasBloqueio ?? 1,politica?.mensagemBloqueio);
       if(await client.presencaAula.findUnique({where:{aulaId_alunoId:{aulaId,alunoId}}}))throw new HttpError(409,'Esta aula já foi avaliada pelo responsável.');
       const contexto = await contextoPlanoPrisma(client,alunoId), config = await client.configuracaoAcademia.findUnique({where:{id:'principal'}});
       const debito = novoDebito(aluno,aula,contexto.aulas,contexto.checkins,contexto.debitos ?? [],config ?? condicoesPadrao,aceite,timestamp);
