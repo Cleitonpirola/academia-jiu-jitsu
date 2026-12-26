@@ -542,3 +542,21 @@ model DisparoMensalidade {
   atualizadoEm String
   @@index([mensalidadeId],map:"DisparoMensalidade_mensalidade")
 }
+
+model ConfiguracaoAniversario {
+  id String @id
+  dados String
+  atualizadoEm String
+  atualizadoPorId String @db.Uuid
+}
+model DisparoAniversario {
+  id String @id
+  referenciaAluno String @db.Uuid
+  data String
+  modelo String
+  destinoHash String
+  situacao String
+  motivo String?
+  atualizadoEm String
+  @@unique([referenciaAluno,data],map:"DisparoAniversario_aluno_data")
+}

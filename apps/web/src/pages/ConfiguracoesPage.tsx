@@ -1,5 +1,6 @@
 import {LimitesAlunosConfiguracao} from '../components/LimitesAlunosConfiguracao';
 import {ConfiguracaoCobranca} from '../components/ConfiguracaoCobranca';
+import {ConfiguracaoAniversarios} from '../components/ConfiguracaoAniversarios';
 import {useEffect,useState,type FormEvent} from 'react';
 import {Button,Field,FormError} from '../components';
 import {FotoPerfilEditor} from '../components/FotoPerfil';
@@ -48,6 +49,7 @@ export function ConfiguracoesPage() {
       {ativo&&preferencias?.exibirControlePlanos&&<LimitesAlunosConfiguracao/>}
       {loadError&&<RefreshButton variant="secondary" onRefresh={reload}>Tentar novamente</RefreshButton>}
     </section>
+    <ConfiguracaoAniversarios textoPendente={dirty}/>
     <ConfiguracaoCobranca/>
     <FotoPerfilEditor/>
   </>;

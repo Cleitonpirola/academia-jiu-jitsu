@@ -1,5 +1,7 @@
 # Piloto de lembretes de mensalidade pelo WhatsApp
 
+Parabéns têm programação, autorizações e ativação independentes: [guia](WHATSAPP_ANIVERSARIOS.md). Nome, valor da cobrança, vencimento e chave Pix nas mensagens financeiras continuam planejados; o modelo atual contém apenas o endereço do portal. A baixa continua manual, sem integração bancária nesta entrega.
+
 O piloto consulta vencimentos do dia e mensalidades atrasadas nos horários definidos em **Configurações → Mensalidades e check-in** (Brasília), com verificação a cada minuto. O padrão é 09:00; sem horários, não envia. Os textos de vencimento e atraso são editáveis, e cada versão exige modelo aprovado como Utilidade na Meta. [Configuração completa](COBRANCA_MENSALIDADES.md). Mensalidades pagas e alunos inativos ou bolsistas são ignorados. Cada número precisa estar autorizado para o cadastro correspondente e coincidir com o telefone atual. Para menores ou alunos cujo acesso principal é o responsável, o telefone deve pertencer a um responsável vinculado.
 
 O Tatame oferece o provedor oficial WhatsApp Cloud API da Meta para enviar o lembrete com o endereço do portal. O agendamento roda no servidor do Tatame e o bloqueio financeiro segue o vencimento registrado e o dia de atraso configurado. A conexão com a API depende da conta comercial, do número e de um modelo aprovado pela Meta.

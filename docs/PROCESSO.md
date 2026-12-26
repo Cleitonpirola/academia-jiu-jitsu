@@ -1,5 +1,14 @@
 # Processo
 
+## Parabéns oficiais pelo WhatsApp — preparação
+
+Pedido: priorizar aniversário e deixar pagamentos para depois, explicando custo e momento de cobrança antes da ativação. Implementadas configuração administrativa, confirmação de autorização por contato, horário de Brasília, modelo Marketing exato aprovado e reserva persistente por aluno/data. Desligado por padrão no Compose; sem ativar lembretes financeiros. Nenhuma mensagem real foi enviada.
+
+433 testes passaram; build/typecheck aprovado. Chrome com base fictícia confirmou busca, autorização, gravação/remoção e layout móvel. Migração SQLite 32 e PostgreSQL 20261226090000_whatsapp_aniversarios adicionam duas tabelas privadas. Backup da VPS de 26/12/2026 validado pelo serviço existente (164788 bytes); uma tentativa extra de executar pg_restore no host encontrou cliente ausente, mas o serviço usa o cliente do contêiner e o journal confirmou a validação integral. Migração real preservou resumos das 40 tabelas anteriores, com RLS e privilégios públicos revogados nas novas tabelas. Sem exportação de cadastros.
+
+A consulta da Meta encontrou a conta Tatame 1462347431959924 sem forma de pagamento, saldo zero e sem gastos recentes. Ajuda oficial confirmou cobrança por limite acumulado e saldo residual na data mensal. Tarifa/moeda e calendário final precisam ser conferidos antes de ativar. Commit, implantação e análise externa serão conferidos separadamente.
+
+
 ## Textos diretos nas Configurações
 
 Alteração restrita a textos de apresentação e guias com os novos rótulos. Conferidos o aviso de que marcar só mostra controles, a necessidade de salvar quantidade por aluno, a manutenção dos limites ocultos e a aprovação das mensagens. A frase sobre administradores saiu da tela, sem mudar as permissões da API. Build/typecheck aprovados nesta tarefa. No Chrome com base fictícia, Configurações abriu com os textos curtos; marcar/salvar mostrou a busca com a nova orientação. Nenhum aluno real foi alterado. A suíte completa não foi repetida neste ajuste exclusivamente textual; os testes anteriores não são apresentados como uma execução nova.

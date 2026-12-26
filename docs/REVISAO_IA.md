@@ -1,5 +1,9 @@
 # Revisão de IA
 
+## Parabéns pelo WhatsApp
+
+Revisão de autorização, menores/responsáveis, número alterado, concorrência, reinício, categoria Marketing e resultado ambíguo. A suíte final passou com 433 testes; build/typecheck aprovado. Os novos testes de preservação inicialmente usaram valor zero em uma fixture de técnicas que exige valor positivo; corrigida somente a fixture. SQLite e PostgreSQL descartável validam reservas e preservação. Chrome confirmou busca Álvaro, confirmação exigida, adicionar/salvar/remover contato e apresentação em 390×844, sempre em base fictícia, sem Meta real. A primeira prévia não abriu dentro do sandbox; a prévia autorizada fora do sandbox funcionou. Backup da VPS validado antes da migração real; 40 tabelas anteriores preservadas por resumos calculados no banco, duas novas com RLS/acesso público revogado. Não se considera confirmação de entrega externa.
+
 ## Textos diretos nas Configurações
 
 Alteração restrita a textos de apresentação e guias com os novos rótulos. Conferidos o aviso de que marcar só mostra controles, a necessidade de salvar quantidade por aluno, a manutenção dos limites ocultos e a aprovação das mensagens. A frase sobre administradores saiu da tela, sem mudar as permissões da API. Build/typecheck aprovados nesta tarefa. No Chrome com base fictícia, Configurações abriu com os textos curtos; marcar/salvar mostrou a busca com a nova orientação. Nenhum aluno real foi alterado. A suíte completa não foi repetida neste ajuste exclusivamente textual; os testes anteriores não são apresentados como uma execução nova.

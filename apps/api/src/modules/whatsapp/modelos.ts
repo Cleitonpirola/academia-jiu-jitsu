@@ -37,3 +37,18 @@ export function credenciaisModelos(env:NodeJS.ProcessEnv):Credenciais {
   if(!versao||!/^v\d+\.0$/.test(versao)||!token||!contaId)throw new HttpError(503,'Conclua a configuração oficial do WhatsApp no servidor.');
   return {versao,token,contaId};
 }
+
+export const nomeModeloAniversario=(texto:string)=>'tatame_aniversario_'+createHash('sha256').update(texto).digest('hex').slice(0,20);
+export async function consultarModeloAniversario(config:Credenciais,texto:string,request=fetch){
+  const nome=nomeModeloAniversario(texto);
+  const resposta=await chamar(config,'?'+new URLSearchParams({name:nome,fields:'name,status,category,language,components'}),{},request);
+  const modelo=resposta.data?.find(m=>m.name===nome&&m.language==='pt_BR');
+  const confere=modelo?.components?.length===1&&modelo.components[0].type==='BODY'&&modelo.components[0].text===texto.replace('{nome}','{{1}}');
+  return {nome,situacao:modelo?.status??'RASCUNHO',categoria:modelo?.category??null,aprovado:Boolean(confere&&modelo?.status==='APPROVED'&&modelo?.category==='MARKETING')};
+}
+export async function submeterModeloAniversario(config:Credenciais,texto:string,request=fetch){
+  const atual=await consultarModeloAniversario(config,texto,request);
+  if(atual.situacao!=='RASCUNHO')return atual;
+  await chamar(config,'',{method:'POST',body:JSON.stringify({name:atual.nome,language:'pt_BR',category:'MARKETING',allow_category_change:false,components:[{type:'BODY',text:texto.replace('{nome}','{{1}}'),example:{body_text:[['Ana']]}}]})},request);
+  return consultarModeloAniversario(config,texto,request);
+}

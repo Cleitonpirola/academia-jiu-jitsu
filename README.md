@@ -1,5 +1,7 @@
 # Tatame — Academia de Jiu-Jitsu
 
+**Parabéns pelo WhatsApp.** Configurações permite preparar horário, contatos autorizados, análise do modelo e histórico de tentativas. A ativação do servidor é independente dos lembretes financeiros e vem pausada por padrão; exige aprovação da Meta e configuração de pagamento. [Preparação e limites](docs/WHATSAPP_ANIVERSARIOS.md).
+
 **Limites por aluno nas Configurações.** A opção de exibição apenas mostra os controles na ficha; não limita aulas automaticamente. Após marcar e salvar, a busca por nome permite selecionar um aluno e salvar o limite semanal ou mensal na mesma tela. [Como usar](docs/CONFIGURACOES_ACADEMIA.md).
 
 **Navegação móvel.** O menu recolhe ao tocar fora, escolher uma página ou usar Escape. A liberação na equipe técnica usa um único campo para digitar o nome e selecionar o aluno, sem busca separada.

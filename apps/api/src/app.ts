@@ -1,3 +1,4 @@
+import {aniversariosRouter} from './modules/whatsapp/aniversarios-routes.js';
 import {credenciaisModelos,consultarModeloCobranca,submeterModeloCobranca} from './modules/whatsapp/modelos.js';
 import { cobrancaSchema, lerCobranca } from './modules/whatsapp/cobranca.js';
 import { matriculasRouter } from './modules/matriculas/routes.js';
@@ -68,6 +69,7 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
   app.use('/api/aulas',auth.requireProfessor,aulasRouter(repo,sincronizarAgenda));
   app.use('/api',acessoProfessor(auth.requireAdmin));
   app.use('/api/professores',professoresRouter(repo));
+  app.use('/api/configuracoes/whatsapp/aniversarios',aniversariosRouter(repo));
   app.use('/api/matriculas', matriculasRouter(repo));
   app.use('/api/armazenamento',arquivosRouter(arquivos));
   app.use('/api/tecnicas',tecnicasAdminRouter(repo));

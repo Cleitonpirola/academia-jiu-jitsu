@@ -1,5 +1,9 @@
 # Arquitetura — Academia de Jiu-Jitsu
 
+## Parabéns pelo WhatsApp
+
+O módulo `whatsapp/aniversarios` mantém agenda independente de mensalidades, com `WHATSAPP_ANIVERSARIOS=false` por padrão. Configuração JSON auditada em `ConfiguracaoAniversario`, autorização de número atual/vinculado e reserva atômica em `DisparoAniversario` por aluno/data. SQLite 32 e PostgreSQL 20261226090000 adicionam tabelas privadas sem alterar registros anteriores. Modelos de aniversário são Marketing, validados por texto, categoria, idioma e aprovação. Não há reenvio automático após reserva/resultado ambíguo nem endpoint de disparo manual. Rotas administrativas consultam candidatos, modelos e últimas tentativas; recibos seguem nos logs do webhook. [Contrato e operação](WHATSAPP_ANIVERSARIOS.md).
+
 ## Busca de limites nas Configurações
 
 A página administrativa reutiliza a coleção de alunos já autorizada do Store e os editores PlanoAlunoEditor/SaldoMensalAlunoEditor, com chave por aluno para reiniciar o estado ao trocar de cadastro. Busca não grava; os PUT existentes de plano/saldo continuam sendo a única aplicação de limite. O combobox genérico SelecionarAluno atende a nova tela e a liberação da equipe técnica por um wrapper que preserva os rótulos de instrutor/professor. Estado de leitura/erro da coleção impede editar um cadastro a partir de lista indisponível. Sem novos endpoints, permissões ou migrações.

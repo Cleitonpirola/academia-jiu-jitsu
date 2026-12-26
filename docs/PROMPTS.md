@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## Preparação de parabéns pelo WhatsApp
+
+O proprietário pediu resolver o WhatsApp, priorizando parabéns e permitindo adiar pagamentos. Exigiu explicar tarifa e momento da cobrança antes de concluir/ativar. A IA implementou configuração administrativa, destinatários autorizados e envio oficial agendado com reserva persistente. Envios reais permanecem pausados; a consulta ao painel encontrou a conta Tatame sem forma de pagamento e sem gastos recentes. Personalização financeira e integração bancária continuam pendentes, sem baixa automática prometida.
+
 ## Textos diretos nas Configurações
 
 O proprietário pediu textos mais curtos e a retirada da frase sobre apenas administradores poderem alterar configurações. A IA reduziu rótulos e explicações de limites, lembretes, bloqueio e análise da Meta, mantendo as informações necessárias para salvar limites individuais e distinguir análise de envio.

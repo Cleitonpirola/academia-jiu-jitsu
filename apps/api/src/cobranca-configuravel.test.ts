@@ -95,7 +95,7 @@ test('migração SQLite 31 preserva as 30 anteriores e pode ser reaplicada sem d
  const db=new DatabaseSync(':memory:');try{db.exec('PRAGMA foreign_keys=ON');migrateSqlite(db,undefined,sqliteMigrations.slice(0,30));
  const tabelas=db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name!='_tatame_migrations' ORDER BY name").all().map(r=>String(r.name));
  const snapshot=()=>tabelas.map(t=>db.prepare(`SELECT * FROM "${t}" ORDER BY 1`).all());const antes=snapshot();
- assert.deepEqual(migrateSqlite(db).applied,[31]);assert.deepEqual(snapshot(),antes);assert.deepEqual(migrateSqlite(db).applied,[]);
+ assert.deepEqual(migrateSqlite(db).applied,sqliteMigrations.filter(m=>m.version>30).map(m=>m.version));assert.deepEqual(snapshot(),antes);assert.deepEqual(migrateSqlite(db).applied,[]);
  assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
  }finally{db.close();}
 });
