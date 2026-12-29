@@ -1,5 +1,9 @@
 # Arquitetura — Academia de Jiu-Jitsu
 
+## Cópia externa do banco no Drive
+
+Rotina operacional no host `scripts/backup-drive-vps.py`, separada da API/Docker, usa o dump já validado por `backup-vps.sh` e a mesma trava. Remotos rclone drive.file + crypt, credenciais privadas 0600 no host. Objetos por projeto/data/hash sem sincronização destrutiva; comprovante local só após releitura integral e comparação SHA-256/tamanho. Timers independentes 04h15/05h em São Paulo e OnFailure reaproveitam o alerta existente. Não altera o banco nem inclui mídias/configurações. Implementado localmente; OAuth e validação real externos pendentes. [Operação](BACKUP_GOOGLE_DRIVE.md).
+
 ## Parabéns pelo WhatsApp
 
 O módulo `whatsapp/aniversarios` mantém agenda independente de mensalidades, com `WHATSAPP_ANIVERSARIOS=false` por padrão. Configuração JSON auditada em `ConfiguracaoAniversario`, autorização de número atual/vinculado e reserva atômica em `DisparoAniversario` por aluno/data. SQLite 32 e PostgreSQL 20261226090000 adicionam tabelas privadas sem alterar registros anteriores. Modelos de aniversário são Marketing, validados por texto, categoria, idioma e aprovação. Não há reenvio automático após reserva/resultado ambíguo nem endpoint de disparo manual. Rotas administrativas consultam candidatos, modelos e últimas tentativas; recibos seguem nos logs do webhook. [Contrato e operação](WHATSAPP_ANIVERSARIOS.md).

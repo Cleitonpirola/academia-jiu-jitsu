@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## Cópia extra no Google Drive
+
+O proprietário pediu avaliar e começar o backup extra no Drive do e-mail da plataforma e confirmou gestaotatame@gmail.com. A IA preparou rotina independente no host, com rclone crypt/escopo drive.file, objetos por conteúdo, comparação integral da cópia e timers/alertas. Preservou o backup local e não ativou envio sem OAuth e recuperação real. Nesta rodada passaram sete testes novos, três testes do alerta e build/typecheck. Transporte foi simulado com dados fictícios; não houve autorização Google, upload real, instalação no host ou restauração externa. O console do Coolify abriu, mas a entrada de comandos não foi confirmada; nenhuma instalação foi presumida. Alterações anteriores de PROCESSO.md e arquivos alheios permanecem fora do conjunto.
+
 ## Preparação de parabéns pelo WhatsApp
 
 O proprietário pediu resolver o WhatsApp, priorizando parabéns e permitindo adiar pagamentos. Exigiu explicar tarifa e momento da cobrança antes de concluir/ativar. A IA implementou configuração administrativa, destinatários autorizados e envio oficial agendado com reserva persistente. Envios reais permanecem pausados; a consulta ao painel encontrou a conta Tatame sem forma de pagamento e sem gastos recentes. Personalização financeira e integração bancária continuam pendentes, sem baixa automática prometida.

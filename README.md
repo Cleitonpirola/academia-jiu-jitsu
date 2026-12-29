@@ -1,5 +1,7 @@
 # Tatame — Academia de Jiu-Jitsu
 
+**Cópia extra no Google Drive — preparada, não ativada.** Rotina de envio criptografado do dump validado, leitura integral para conferir integridade e verificação diária com alerta. Conta escolhida: gestaotatame@gmail.com. Falta autorizar Google, instalar no host e validar cópia/recuperação reais antes de ativar os timers. [Configuração e recuperação](docs/BACKUP_GOOGLE_DRIVE.md).
+
 **Parabéns pelo WhatsApp.** Configurações permite preparar horário, contatos autorizados, análise do modelo e histórico de tentativas. A ativação do servidor é independente dos lembretes financeiros e vem pausada por padrão; exige aprovação da Meta e configuração de pagamento. [Preparação e limites](docs/WHATSAPP_ANIVERSARIOS.md).
 
 **Limites por aluno nas Configurações.** A opção de exibição apenas mostra os controles na ficha; não limita aulas automaticamente. Após marcar e salvar, a busca por nome permite selecionar um aluno e salvar o limite semanal ou mensal na mesma tela. [Como usar](docs/CONFIGURACOES_ACADEMIA.md).

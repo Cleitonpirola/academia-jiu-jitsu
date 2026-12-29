@@ -44,6 +44,8 @@ O login público abriu no navegador com HTTPS. JavaScript e CSS publicados coinc
 
 ## Backup diário do PostgreSQL na VPS
 
+Cópia extra no Google Drive preparada em rotina separada; ainda exige conexão Google e validação real antes da ativação. [Instalar, autorizar e recuperar](BACKUP_GOOGLE_DRIVE.md). O agendamento local descrito abaixo permanece independente.
+
 Rotina ativa na VPS, implementada em `scripts/backup-vps.sh` com unidades `systemd` em `scripts/deploy/`. O agendamento é diário às 03h30 de São Paulo, com execução compensatória se a VPS estiver desligada no horário. A cópia abrange o esquema `public` do PostgreSQL do Tatame, incluindo o histórico de migrações. Arquivos ficam em `/var/lib/tatame-backup`, com permissões privadas e retenção de cerca de 14 dias. Mídias em provedores externos e outros esquemas estão fora desse escopo.
 
 O script localiza um único contêiner em execução pelo projeto Compose e serviço `tatame`. Usa a conexão de execução do aplicativo com certificado do Supabase e `verify-full`, sem gravar a senha no script ou nos arquivos de backup. `pg_restore` confere o catálogo e lê o arquivo inteiro antes de o tornar a cópia do dia. Isso verifica o arquivo, enquanto um ensaio de restauração em banco descartável confirma a recuperação. A cópia na VPS não cobre a perda do disco da própria VPS.

@@ -55,7 +55,7 @@ def notificar(projeto, data, ambiente):
         "to": [destino],
         "subject": "Tatame | Atenção ao backup diário",
         "text": (
-            f"O backup do Tatame falhou ou a verificação não encontrou a cópia esperada.\n"
+            f"O backup do Tatame ou sua cópia externa falhou, ou a verificação não confirmou a cópia esperada.\n"
             f"Data do aviso em São Paulo: {data.isoformat()}.\n"
             "Consulte os registros do backup e da verificação no servidor."
         ),
