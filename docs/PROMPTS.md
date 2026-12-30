@@ -1,5 +1,9 @@
 # Registro de prompts
 
+## Conexão própria e ensaio externo do backup — 30/12/2026
+
+Após o limite do cliente compartilhado, o proprietário autorizou aceitar a política de dados Google e criar a credencial própria restrita. Configurados projeto tatame-backups, Drive API e somente drive.file; usuário de teste exclusivo da conta escolhida. Transporte fictício criptografado passou. Após login manual no Coolify HTTPS, instalada a rotina no host, preservado o backup local e validado envio/recuperação do dump de 169.086 bytes. Restauração em PostgreSQL 17 descartável e sem rede confirmou 43 tabelas; serviços novos terminaram com sucesso. Os timers continuam desligados porque OAuth ainda está em Testando e expira em sete dias. Preparado rascunho técnico de privacidade para revisão, sem publicar nem mudar o branding para URLs inexistentes. O site e health retornaram 200. Não houve teste novo de e-mail, suíte/build ou commit dessas atualizações exclusivamente documentais.
+
 ## Cópia extra no Google Drive
 
 O proprietário pediu avaliar e começar o backup extra no Drive do e-mail da plataforma e confirmou gestaotatame@gmail.com. A IA preparou rotina independente no host, com rclone crypt/escopo drive.file, objetos por conteúdo, comparação integral da cópia e timers/alertas. Preservou o backup local e não ativou envio sem OAuth e recuperação real. Nesta rodada passaram sete testes novos, três testes do alerta e build/typecheck. Transporte foi simulado com dados fictícios; não houve autorização Google, upload real, instalação no host ou restauração externa. O console do Coolify abriu, mas a entrada de comandos não foi confirmada; nenhuma instalação foi presumida. Alterações anteriores de PROCESSO.md e arquivos alheios permanecem fora do conjunto.
@@ -687,3 +691,8 @@ Contexto utilizado: código e contratos locais, tabelas existentes, regras de co
 ## 27/10/2026 — refinamento do ranking
 
 Pedido: “Eu quero que todo mês renove. Porém, no final do ano, faça a contabilização de quem treinou mais o ano todo.” Interpretação implementada: Mensal começa no período corrente, Anual acumula janeiro–dezembro; não apagar as presenças nem somar posições mensais. Histórico segue consultável, virada de calendário acompanhada na UI. Não foi solicitado envio de relatório/notificação ou congelamento permanente de resultados, portanto nenhuma automação externa foi criada.267testes e build aprovados, UI conferida; sem Supabase/commit/push.
+
+
+## Publicação do aviso do backup — 30/12/2026
+
+Usuário aprovou publicar o aviso específico da integração para concluir a configuração permanente no Google. Criadas páginas estáticas públicas /backup/index.html e /backup/privacidade.html, sem scripts, login ou dados privados. Texto limita-se ao acesso drive.file, finalidade, criptografia, retenção cumulativa e revogação. Build/typecheck e teste existente do servidor frontend passaram; smoke local dos dois HTML retornou 200 sem autenticação. Nenhuma migração ou alteração de permissões da aplicação. Publicação, OAuth e timers serão confirmados separadamente; não se apresenta o build como ativação do agendamento.

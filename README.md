@@ -1,6 +1,6 @@
 # Tatame — Academia de Jiu-Jitsu
 
-**Cópia extra no Google Drive — preparada, não ativada.** Rotina de envio criptografado do dump validado, leitura integral para conferir integridade e verificação diária com alerta. Conta escolhida: gestaotatame@gmail.com. Falta autorizar Google, instalar no host e validar cópia/recuperação reais antes de ativar os timers. [Configuração e recuperação](docs/BACKUP_GOOGLE_DRIVE.md).
+**Cópia extra no Google Drive — teste real aprovado, agendamento desligado.** Conexão própria, instalação na VPS, envio criptografado e recuperação do dump confirmados. Restauração isolada em PostgreSQL 17 recuperou 43 tabelas. Conta: gestaotatame@gmail.com. Falta concluir a configuração permanente do OAuth antes de ativar os timers; o app Google ainda está em modo de teste, com renovação limitada a sete dias. [Configuração e recuperação](docs/BACKUP_GOOGLE_DRIVE.md).
 
 **Parabéns pelo WhatsApp.** Configurações permite preparar horário, contatos autorizados, análise do modelo e histórico de tentativas. A ativação do servidor é independente dos lembretes financeiros e vem pausada por padrão; exige aprovação da Meta e configuração de pagamento. [Preparação e limites](docs/WHATSAPP_ANIVERSARIOS.md).
 
