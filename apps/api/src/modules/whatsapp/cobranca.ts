@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { Repository } from '../../repository.js';
 
 export const textosCobranca = {
+  mensagemPreVencimento: 'Olá! Sua mensalidade está próxima do vencimento. Consulte a data e o valor no Financeiro do Tatame: {link}. Se já realizou o pagamento, desconsidere este lembrete.',
   mensagemBloqueio: 'Seu check-in está bloqueado por mensalidade pendente. Regularize com a academia para liberar seu acesso.',
   mensagemVencimento: 'Olá! Uma mensalidade da academia vence hoje. Consulte o Financeiro no Tatame: {link}. Se já realizou o pagamento, desconsidere este lembrete.',
   mensagemPendencia: 'Olá! Há mensalidade pendente na academia. Consulte o Financeiro no Tatame: {link}. Se já realizou o pagamento, avise a academia para confirmar a baixa.',
@@ -9,6 +10,8 @@ export const textosCobranca = {
 const textoWhatsApp = z.string().trim().min(10).max(1024)
   .refine(texto => texto.split('{link}').length === 2 && !/[{}]/.test(texto.replace('{link}', '')), 'Inclua {link} uma única vez, sem outros marcadores.');
 export const cobrancaSchema = z.object({
+  diasPreVencimento: z.number().int().min(0).max(365).default(0),
+  mensagemPreVencimento: textoWhatsApp.default(textosCobranca.mensagemPreVencimento),
   mensagemBloqueio: z.string().trim().min(5).max(500).default(textosCobranca.mensagemBloqueio),
   mensagemVencimento: textoWhatsApp.default(textosCobranca.mensagemVencimento),
   mensagemPendencia: textoWhatsApp.default(textosCobranca.mensagemPendencia),
@@ -16,10 +19,10 @@ export const cobrancaSchema = z.object({
   horarios: z.array(z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/)).max(24)
     .refine(horas => new Set(horas).size === horas.length, 'Não repita horários.'),
 }).strict();
-export const cobrancaPadrao = { diasBloqueio: 1, horarios: ['09:00'], ...textosCobranca };
+export const cobrancaPadrao = { diasPreVencimento: 0, diasBloqueio: 1, horarios: ['09:00'], ...textosCobranca };
 export async function lerCobranca(repo: Pick<Repository, 'get'>) {
   const row = await repo.get('ConfiguracaoCobranca', 'principal');
-  return row ? { diasBloqueio: row.diasBloqueio, horarios: JSON.parse(row.horarios) as string[], mensagemBloqueio:row.mensagemBloqueio, mensagemVencimento:row.mensagemVencimento, mensagemPendencia:row.mensagemPendencia } : cobrancaPadrao;
+  return row ? { diasPreVencimento:row.diasPreVencimento, mensagemPreVencimento:row.mensagemPreVencimento, diasBloqueio: row.diasBloqueio, horarios: JSON.parse(row.horarios) as string[], mensagemBloqueio:row.mensagemBloqueio, mensagemVencimento:row.mensagemVencimento, mensagemPendencia:row.mensagemPendencia } : cobrancaPadrao;
 }
 
 const relogio = new Intl.DateTimeFormat('sv-SE', {

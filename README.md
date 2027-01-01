@@ -341,3 +341,8 @@ docs/                 Arquitetura, prompts, processo e revisão
 - Ambiente validado em 19/10/2026: Node 24.19, Python 3.14.7, 65 testes TypeScript e 12 testes Python (executados antes do incremento de exclusão, sem mudanças no Python). requirements.lock.txt registra as dependências Python desse ambiente.
 
 Referências usadas na implementação: [Prisma/Supabase](https://supabase.com/docs/guides/database/prisma), [Tailwind/Vite](https://tailwindcss.com/docs/installation/using-vite), [FastAPI](https://fastapi.tiangolo.com/tutorial/first-steps/), [OpenAI Responses](https://developers.openai.com/api/docs/quickstart).
+
+
+### WhatsApp: lembretes de mensalidade
+
+Configurações permite personalizar a antecedência do pré-vencimento (zero desliga), os horários e os três textos: antes, no dia e após o vencimento. Pagamentos registrados interrompem os avisos. Os modelos precisam de aprovação como Utilidade e o envio depende da ativação do servidor. Parabéns privados ficam preparados e desativados nesta academia. [Guia de cobrança](docs/COBRANCA_MENSALIDADES.md).

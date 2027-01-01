@@ -112,7 +112,7 @@ test('aniversário: migração SQLite preserva registros e só aplica uma vez',(
     migrateSqlite(db,undefined,sqliteMigrations.slice(0,31));
     db.exec(`INSERT INTO ConfiguracaoTecnicas VALUES ('principal',0,100,'Preservar','2026-12-26')`);
     const antes=db.prepare('SELECT * FROM ConfiguracaoTecnicas').all();
-    assert.deepEqual(migrateSqlite(db).applied,[32]);assert.deepEqual(db.prepare('SELECT * FROM ConfiguracaoTecnicas').all(),antes);
+    assert.deepEqual(migrateSqlite(db).applied,sqliteMigrations.filter(m=>m.version>31).map(m=>m.version));assert.deepEqual(db.prepare('SELECT * FROM ConfiguracaoTecnicas').all(),antes);
     assert.deepEqual(migrateSqlite(db).applied,[]);
   }finally{db.close();}
 });

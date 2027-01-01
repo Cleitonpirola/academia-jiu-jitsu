@@ -31,7 +31,7 @@ test('configura prazo, horários e mensagens; valida limites, marcadores e prese
  assert.deepEqual((await api.get('/api/configuracoes/cobranca').expect(200)).body,cobrancaPadrao);
  const dados={...cobrancaPadrao,diasBloqueio:3,horarios:['18:00','09:00'],mensagemBloqueio:'Regularize sua mensalidade com a academia.'};
  assert.deepEqual((await api.put('/api/configuracoes/cobranca').send(dados).expect(200)).body,{...dados,horarios:['09:00','18:00']});
- for(const patch of [{diasBloqueio:0},{diasBloqueio:366},{diasBloqueio:1.5},{horarios:['25:00']},{horarios:['09:00','09:00']},{horarios:Array(25).fill('09:00')},{mensagemVencimento:'Sem marcador de endereço.'},{mensagemPendencia:'Olá! {link} {nome}'}])await api.put('/api/configuracoes/cobranca').send({...dados,...patch}).expect(400);
+ for(const patch of [{diasPreVencimento:-1},{diasPreVencimento:366},{diasPreVencimento:1.5},{mensagemPreVencimento:'Texto sem link válido.'},{diasBloqueio:0},{diasBloqueio:366},{diasBloqueio:1.5},{horarios:['25:00']},{horarios:['09:00','09:00']},{horarios:Array(25).fill('09:00')},{mensagemVencimento:'Sem marcador de endereço.'},{mensagemPendencia:'Olá! {link} {nome}'}])await api.put('/api/configuracoes/cobranca').send({...dados,...patch}).expect(400);
  await api.put('/api/configuracoes/cobranca').send({...dados,horarios:[]}).expect(200);
  assert.equal((await repo.list('ConfiguracaoCobranca')).length,1);
 });
@@ -76,6 +76,30 @@ async function cenarios(repo:Repository) {
  await assert.rejects(repo.saveCheckin(aula.id,aluno.id,iso),/mensalidade pendente/);
  await repo.update('Mensalidade',mensalidade.id,{dataPagamento:today()});await repo.saveCheckin(aula.id,aluno.id,iso);
 }
+async function antecipacao(repo:Repository) {
+ const {aluno,mensalidade}=await preparar(repo),{config,enviados}=simulacao(aluno.id);
+ await repo.update('Mensalidade',mensalidade.id,{dataVencimento:'2027-01-02'});
+ const dia='2026-12-30';
+ await processarLembretes(repo,config,dia,'09:00');assert.equal(enviados.length,0,'aviso antecipado desligado por padrão');
+ const usuario=await repo.insert('Usuario',{id:randomUUID(),nome:'Admin teste',email:randomUUID()+'@teste.invalid',perfil:'admin',alunoId:null,senhaHash:null,conviteHash:null,conviteExpiraEm:null,criadoEm:iso});
+ await repo.saveCobranca({id:'principal',...cobrancaPadrao,horarios:'["09:00"]',diasPreVencimento:3,mensagemPreVencimento:'Aviso antecipado personalizado: {link}',atualizadoEm:iso,atualizadoPorId:usuario.id});
+ await processarLembretes(repo,config,'2026-12-29','09:00');assert.equal(enviados.length,0,'não antecipa em dia diferente');
+ await Promise.all([processarLembretes(repo,config,dia,'09:00'),processarLembretes(repo,config,dia,'09:00')]);
+ assert.deepEqual(enviados,['Aviso antecipado personalizado: https://tatame.test']);
+ await repo.update('Mensalidade',mensalidade.id,{dataPagamento:dia});
+ await processarLembretes(repo,config,dia,'18:00');assert.equal(enviados.length,1,'baixa antecipada interrompe lembrete');
+ await repo.update('Mensalidade',mensalidade.id,{dataPagamento:null});
+ const transporte:TransporteLembrete={nome:'waha',async resolver(numero){await repo.update('Mensalidade',mensalidade.id,{dataPagamento:dia});return {destino:numero};},async enviar(){throw new Error('não pode enviar após baixa durante resolução');}};
+ await processarLembretes(repo,{...config,transporte},dia,'20:00');assert.equal(enviados.length,1);
+ await repo.update('Mensalidade',mensalidade.id,{dataPagamento:null});
+ await processarLembretes(repo,config,'2027-01-02','09:00');assert.match(enviados[1],/vence hoje/);
+ await processarLembretes(repo,config,'2027-01-03','09:00');assert.match(enviados[2],/pendente/);
+}
+
+test('SQLite: pré-vencimento personalizável, virada do ano, duplicação e baixa antes do envio',async t=>{
+ const repo=new SqliteRepository(':memory:');t.after(()=>repo.close());await antecipacao(repo);
+});
+
 test('SQLite: repetição, concorrência, agrupamento, baixa antes de envio e prazo real no check-in',async t=>{
  const repo=new SqliteRepository(':memory:');t.after(()=>repo.close());await cenarios(repo);
 });

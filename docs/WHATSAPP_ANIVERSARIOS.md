@@ -1,5 +1,7 @@
 # Parabéns pelo WhatsApp
 
+**Decisão desta academia (30/12/2026): manter o envio privado desativado.** Implementação preservada para academias que optarem por esse recurso no futuro. Parabéns no grupo continuam manuais; não há automação de grupo nesta mudança. A pausa é independente dos lembretes financeiros.
+
 Implementado com a Cloud API oficial. Em **Configurações → Parabéns pelo WhatsApp**, prepare o horário de Brasília e os contatos que autorizaram receber a mensagem. O texto é o mesmo de **Mensagem de aniversário**, salvo acima; use `{nome}` exatamente uma vez para o WhatsApp. Em branco, usa o texto padrão. Salvar não envia mensagens.
 
 ## Preparação

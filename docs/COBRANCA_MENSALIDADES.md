@@ -4,7 +4,8 @@ Em **Configurações → Mensalidades e check-in**, o administrador pode salvar:
 
 - De 0 a 24 horários diários distintos, em Brasília. Zero horários pausa os lembretes; dois horários, como 09:00 e 18:00, geram até duas tentativas por aluno no dia.
 - O dia de atraso que inicia o bloqueio, entre 1 e 365. Vencimento dia 10 e prazo 3 bloqueiam a partir do dia 13. O padrão 1 mantém a regra anterior; não altera cobranças nem pagamentos.
-- A mensagem de bloqueio dentro do aplicativo, a mensagem de vencimento e a mensagem de pendência após o vencimento.
+- A antecedência do pré-vencimento entre 0 e 365 dias: zero desativa. O aviso ocorre exatamente no dia escolhido e usa os mesmos horários diários. Ex.: 3 avisa três dias antes.
+- As mensagens de pré-vencimento, vencimento, pendência após o vencimento e bloqueio dentro do aplicativo.
 
 O aviso vermelho não pode ser dispensado. A janela pode ser fechada por Entendi, X, Escape ou clique externo, mas reaparece ao entrar/recarregar o app, voltar à janela/aba e trocar de seção, incluindo Ranking, Financeiro e check-in. Consultas periódicas em segundo plano não reabrem a janela. Fechar o aviso não libera check-in. Pagamento registrado ou ajuste do prazo são considerados na próxima consulta; a regra também é conferida na transação de check-in/reserva adicional. Bolsistas continuam isentos do bloqueio por mensalidade. Débitos de aula adicional mantêm suas regras próprias.
 
@@ -18,7 +19,7 @@ O servidor só usa o novo texto se o modelo em pt_BR tiver o corpo exato, soment
 
 ## Agendamento e privacidade
 
-O servidor consulta os horários a cada minuto e considera somente o horário atual ou até quatro minutos de atraso. Não acumula disparos perdidos após indisponibilidade. Mensalidades do dia e atrasadas entram na seleção; o aluno recebe uma tentativa por horário/dia, mesmo com várias mensalidades abertas. Pagas, inativos, bolsistas e contatos sem autorização válida do piloto são ignorados. O contato e a pendência são conferidos novamente antes de chamar o transporte.
+O servidor consulta os horários a cada minuto e considera somente o horário atual ou até quatro minutos de atraso. Não acumula disparos perdidos após indisponibilidade. Mensalidades do dia, atrasadas e do dia exato de pré-vencimento configurado entram na seleção; o aluno recebe uma tentativa por horário/dia, mesmo com várias mensalidades abertas. Pagas, inativos, bolsistas e contatos sem autorização válida do piloto são ignorados. O contato e a pendência são conferidos novamente antes de chamar o transporte.
 
 A reserva durável `DisparoMensalidade` impede duplicatas do mesmo aluno/data/horário entre processos e reinícios. Uma resposta ambígua não é repetida naquele horário. O próximo horário é uma nova ocorrência prevista na configuração. O histórico legado `LembreteMensalidade` é preservado e evita repetição no dia da transição. Aceite do provedor não equivale a entrega; os retornos continuam nos logs privados do webhook.
 
@@ -27,3 +28,6 @@ Salvar horários/textos não liga `WHATSAPP_LEMBRETES`, não autoriza novos núm
 ## Banco e permissões
 
 Migrações SQLite 31 e PostgreSQL `20261224090000_configuracao_cobranca`: tabelas aditivas `ConfiguracaoCobranca` e `DisparoMensalidade`, sem alteração dos registros anteriores. Configuração com autor/data; reserva com FK da mensalidade e índice. RLS habilitada e acesso direto das funções públicas revogado no PostgreSQL. GET/PUT da configuração e GET/POST de modelos ficam restritos ao administrador. Alunos/responsáveis recebem somente a mensagem e as próprias pendências quando bloqueados.
+
+
+SQLite 33 e PostgreSQL `20261230100000_pre_vencimento` acrescentam somente `diasPreVencimento` (padrão zero) e `mensagemPreVencimento`, preservando as demais regras e proteções. Os três textos exigem aprovação própria; parabéns privados são independentes e permanecem pausados por decisão do proprietário.

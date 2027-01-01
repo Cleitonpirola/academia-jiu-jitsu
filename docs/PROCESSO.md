@@ -1169,3 +1169,14 @@ Entrega concreta aguarda validação humana antes de commit/push. Sem merge, rel
 Usuário esclareceu que deseja começar uma nova contagem todo mês e contabilizar os treinos de todo o ano ao encerramento. Alterada a interface compartilhada para Mensal padrão e Anual (substitui Geral). API filtra mês ou ano civil, usa mês corrente quando omitido e rejeita combinações conflitantes. História preservada; sem cron, sem migração ou alteração de registros.
 
 Executados novamente npm test:267pass/0fail e npm run build (typecheck/Vite) aprovado. Três provas novas: virada mês/ano e conservação do ano encerrado; contrato/default/validação de filtros sem escrita; atualização automática preservando consultas históricas. UI: Mensal default, Anual2026 e2025, retorno ao ano corrente, mesmos controles no portal do aluno. Servidores locais reiniciados após conferir os processos, sem ressemear QA. Supabase permanece parado. Entrega para validação, sem commit/push.
+
+
+## WhatsApp: foco nas mensalidades — 30/12/2026
+
+O proprietário decidiu manter parabéns privados preparados, mas desativados nesta academia; mensagens de aniversário no grupo continuam manuais. Consulta nova ao contêiner confirmou WHATSAPP_ANIVERSARIOS=false e WHATSAPP_LEMBRETES=false. Código e modelos de aniversário preservados para uso futuro, sem habilitar contatos ou disparar mensagens.
+
+Acrescentado pré-vencimento com antecedência editável entre 0 e 365 dias; zero desliga e é o padrão. Texto próprio editável, mesmos horários da cobrança e aprovação UTILITY exata pela Meta. Seleção usa apenas o dia configurado, preserva prioridade das pendências antigas e uma ocorrência por aluno/dia/horário. Revalida contato, vencimento e pagamento antes do envio; não cria cobrança nem baixa pagamentos. Migração SQLite 33 e PostgreSQL 20261230100000 somente adicionam duas colunas, sem alterar dados existentes ou RLS.
+
+Validação: 434 testes passaram e build/typecheck aprovado, incluindo cenários SQLite/PostgreSQL de pré-vencimento desativado, antecedência personalizada, virada de ano, concorrência e baixa durante a resolução do contato. Não houve mensagem real nem teste de entrega na Meta. Publicação e migração reais serão registradas separadamente.
+
+Conferência pré-publicação: backup local e cópia no Drive executaram com success/0. Migração real aplicada preservando hashes e quantidades das 42 tabelas de aplicação (excluído o histórico Prisma), com RLS mantida e antecedência zero. Prévia em banco fictício confirmou edição para cinco dias e texto próprio, salvamento e persistência após recarregar. A primeira tentativa visual usou uma origem local fora da lista permitida e foi recusada; corrigido somente APP_ORIGIN da fixture, sem enfraquecer a proteção de produção. Nenhuma mensagem foi enviada.

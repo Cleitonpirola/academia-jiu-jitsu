@@ -152,8 +152,10 @@ export async function processarLembretes(
   }
 
   const regras = horario ? await lerCobranca(repo) : null;
+  const preVencimento = regras?.diasPreVencimento ? new Date(Date.parse(data+'T00:00:00Z')+regras.diasPreVencimento*86400000).toISOString().slice(0,10) : undefined;
+  const elegivel = (vencimento:string) => horario ? vencimento<=data || vencimento===preVencimento : vencimento===data;
   const alunosProcessados = new Set<string>();
-  for (const mensalidade of await repo.mensalidadesParaLembrete(data, alunoIds, Boolean(horario))) {
+  for (const mensalidade of await repo.mensalidadesParaLembrete(data, alunoIds, Boolean(horario),preVencimento)) {
     const { id, alunoId } = mensalidade;
     const pendencia = mensalidade.dataVencimento < data;
     // O modelo "vence hoje" nunca é usado para uma mensalidade atrasada.
@@ -174,7 +176,7 @@ export async function processarLembretes(
     const destino = await transporte.resolver(numero);
     const contato = await destinatario(alunoId);
     const atual = await repo.get('Mensalidade', id);
-    if (contato !== numero || !atual || atual.alunoId !== alunoId || (horario ? atual.dataVencimento > data : atual.dataVencimento !== data) || atual.dataPagamento) {
+    if (contato !== numero || !atual || atual.alunoId !== alunoId || (!elegivel(atual.dataVencimento) || atual.dataVencimento!==mensalidade.dataVencimento) || atual.dataPagamento) {
       if (atual) await repo.remove(tabela, registroId);
       continue;
     }
@@ -182,9 +184,9 @@ export async function processarLembretes(
     // Após chamar o provedor, uma recusa ambígua ou queda do processo exige conferência antes de reenviar.
     const confirmarPendencia = async () => {
       const m = await repo.get('Mensalidade',id);
-      return Boolean(m && !m.dataPagamento && m.alunoId===alunoId && m.dataVencimento<=data && await destinatario(alunoId)===numero);
+      return Boolean(m && !m.dataPagamento && m.alunoId===alunoId && elegivel(m.dataVencimento) && m.dataVencimento===mensalidade.dataVencimento && await destinatario(alunoId)===numero);
     };
-    const textoModelo = regras ? (pendencia ? regras.mensagemPendencia : regras.mensagemVencimento) : undefined;
+    const textoModelo = regras ? (mensalidade.dataVencimento>data ? regras.mensagemPreVencimento : pendencia ? regras.mensagemPendencia : regras.mensagemVencimento) : undefined;
     const resultado: Resultado = 'destino' in destino
       ? await transporte.enviar(destino.destino, textoModelo ? textoModelo.replace('{link}',origemApp) : `Olá! ${pendencia ? 'Há mensalidade pendente na academia' : 'Uma mensalidade da academia vence hoje'}. Consulte o Financeiro no Tatame: ${origemApp}`, pendencia, textoModelo, confirmarPendencia)
       : { situacao: 'falhou', motivo: destino.motivo };

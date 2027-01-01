@@ -76,13 +76,13 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
   app.use('/api/comunicados',comunicadosEquipeRouter(repo));
   app.get('/api/configuracoes/cobranca/modelos',async(_req,res)=>{
     const regras=await lerCobranca(repo),config=credenciaisModelos(process.env);
-    res.json({vencimento:await consultarModeloCobranca(config,regras.mensagemVencimento),pendencia:await consultarModeloCobranca(config,regras.mensagemPendencia)});
+    res.json({preVencimento:await consultarModeloCobranca(config,regras.mensagemPreVencimento),vencimento:await consultarModeloCobranca(config,regras.mensagemVencimento),pendencia:await consultarModeloCobranca(config,regras.mensagemPendencia)});
   });
   app.post('/api/configuracoes/cobranca/modelos',async(req,res)=>{
     z.object({}).strict().parse(req.body);
     const regras=await lerCobranca(repo),config=credenciaisModelos(process.env);
     const origemApp=z.url({protocol:/^https$/}).parse(process.env.APP_ORIGIN);
-    res.json({vencimento:await submeterModeloCobranca(config,regras.mensagemVencimento,origemApp),pendencia:await submeterModeloCobranca(config,regras.mensagemPendencia,origemApp)});
+    res.json({preVencimento:await submeterModeloCobranca(config,regras.mensagemPreVencimento,origemApp),vencimento:await submeterModeloCobranca(config,regras.mensagemVencimento,origemApp),pendencia:await submeterModeloCobranca(config,regras.mensagemPendencia,origemApp)});
   });
   app.get('/api/configuracoes/cobranca',async(_req,res)=>res.json(await lerCobranca(repo)));
   app.put('/api/configuracoes/cobranca',async(req,res)=>{

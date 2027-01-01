@@ -42,7 +42,7 @@ export type LembreteMensalidade = {
   motivo: string | null;
   atualizadoEm: string;
 };
-export type ConfiguracaoCobranca = { id: string; diasBloqueio: number; horarios: string; mensagemBloqueio:string; mensagemVencimento:string; mensagemPendencia:string; atualizadoEm: string; atualizadoPorId: string };
+export type ConfiguracaoCobranca = { diasPreVencimento:number; mensagemPreVencimento:string; id: string; diasBloqueio: number; horarios: string; mensagemBloqueio:string; mensagemVencimento:string; mensagemPendencia:string; atualizadoEm: string; atualizadoPorId: string };
 export type DisparoMensalidade = LembreteMensalidade & { mensalidadeId: string };
 export type ConfiguracaoAniversario={id:string;dados:string;atualizadoEm:string;atualizadoPorId:string};
 export type DisparoAniversario=Omit<LembreteMensalidade,'provedor'>&{referenciaAluno:string;data:string;modelo:string;destinoHash:string};
@@ -78,7 +78,7 @@ export interface Repository {
   reservarAniversario(row:DisparoAniversario):Promise<boolean>;
   saveCobranca(row: ConfiguracaoCobranca): Promise<ConfiguracaoCobranca>;
   reservarDisparo(row: DisparoMensalidade): Promise<boolean>;
-  mensalidadesParaLembrete(data: string, alunoIds: string[], agendado?: boolean): Promise<Mensalidade[]>;
+  mensalidadesParaLembrete(data: string, alunoIds: string[], agendado?: boolean, preVencimento?: string): Promise<Mensalidade[]>;
   reservarLembrete(registro: LembreteMensalidade): Promise<boolean>;
   savePerfilAluno(usuarioId: string, sessaoId: string, input: PerfilBasicoAluno, senhaHashVerificada?: string): Promise<Aluno>;
   responderComunicado(id: string, usuarioId: string, resposta: NonNullable<ComunicadoAluno['resposta']>, timestamp: string): Promise<ComunicadoAluno>;
@@ -114,7 +114,7 @@ export interface Repository {
 const columns: Record<Table, string[]> = {
   ConfiguracaoAniversario:['id','dados','atualizadoEm','atualizadoPorId'],
   DisparoAniversario:['id','referenciaAluno','data','modelo','destinoHash','situacao','motivo','atualizadoEm'],
-  ConfiguracaoCobranca: ['id','diasBloqueio','horarios','mensagemBloqueio','mensagemVencimento','mensagemPendencia','atualizadoEm','atualizadoPorId'],
+  ConfiguracaoCobranca: ['diasPreVencimento','mensagemPreVencimento','id','diasBloqueio','horarios','mensagemBloqueio','mensagemVencimento','mensagemPendencia','atualizadoEm','atualizadoPorId'],
   DisparoMensalidade: ['id','mensalidadeId','provedor','situacao','motivo','atualizadoEm'],
   LembreteMensalidade: ['id','provedor','situacao','motivo','atualizadoEm'],
   CategoriaGraduacao:['id','nome','chave','idadeMinima','idadeMaxima','ordem','situacao','criadoEm','atualizadoEm'],
@@ -185,18 +185,18 @@ export class SqliteRepository implements Repository {
     return this.db.prepare('INSERT INTO DisparoAniversario(id,referenciaAluno,data,modelo,destinoHash,situacao,motivo,atualizadoEm) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING').run(row.id,row.referenciaAluno,row.data,row.modelo,row.destinoHash,row.situacao,row.motivo,row.atualizadoEm).changes===1;
   }
   async saveCobranca(row: ConfiguracaoCobranca) {
-    this.db.prepare(`INSERT INTO ConfiguracaoCobranca(id,diasBloqueio,horarios,mensagemBloqueio,mensagemVencimento,mensagemPendencia,atualizadoEm,atualizadoPorId) VALUES(?,?,?,?,?,?,?,?)
-      ON CONFLICT(id) DO UPDATE SET diasBloqueio=excluded.diasBloqueio,horarios=excluded.horarios,mensagemBloqueio=excluded.mensagemBloqueio,mensagemVencimento=excluded.mensagemVencimento,mensagemPendencia=excluded.mensagemPendencia,atualizadoEm=excluded.atualizadoEm,atualizadoPorId=excluded.atualizadoPorId`)
-      .run(row.id,row.diasBloqueio,row.horarios,row.mensagemBloqueio,row.mensagemVencimento,row.mensagemPendencia,row.atualizadoEm,row.atualizadoPorId);
+    this.db.prepare(`INSERT INTO ConfiguracaoCobranca(diasPreVencimento,mensagemPreVencimento,id,diasBloqueio,horarios,mensagemBloqueio,mensagemVencimento,mensagemPendencia,atualizadoEm,atualizadoPorId) VALUES(?,?,?,?,?,?,?,?,?,?)
+      ON CONFLICT(id) DO UPDATE SET diasPreVencimento=excluded.diasPreVencimento,mensagemPreVencimento=excluded.mensagemPreVencimento,diasBloqueio=excluded.diasBloqueio,horarios=excluded.horarios,mensagemBloqueio=excluded.mensagemBloqueio,mensagemVencimento=excluded.mensagemVencimento,mensagemPendencia=excluded.mensagemPendencia,atualizadoEm=excluded.atualizadoEm,atualizadoPorId=excluded.atualizadoPorId`)
+      .run(row.diasPreVencimento,row.mensagemPreVencimento,row.id,row.diasBloqueio,row.horarios,row.mensagemBloqueio,row.mensagemVencimento,row.mensagemPendencia,row.atualizadoEm,row.atualizadoPorId);
     return row;
   }
   async reservarDisparo(row: DisparoMensalidade) {
     return this.db.prepare(`INSERT INTO DisparoMensalidade(id,mensalidadeId,provedor,situacao,motivo,atualizadoEm)
       VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING`).run(row.id,row.mensalidadeId,row.provedor,row.situacao,row.motivo,row.atualizadoEm).changes === 1;
   }
-  async mensalidadesParaLembrete(data: string, alunoIds: string[], agendado = false) {
-    if (agendado) return this.db.prepare(`SELECT * FROM Mensalidade WHERE dataVencimento<=? AND dataPagamento IS NULL
-      AND alunoId IN (SELECT value FROM json_each(?)) ORDER BY dataVencimento,id`).all(data,JSON.stringify(alunoIds)) as unknown as Mensalidade[];
+  async mensalidadesParaLembrete(data: string, alunoIds: string[], agendado = false, preVencimento?: string) {
+    if (agendado) return this.db.prepare(`SELECT * FROM Mensalidade WHERE (dataVencimento<=? OR dataVencimento=?) AND dataPagamento IS NULL
+      AND alunoId IN (SELECT value FROM json_each(?)) ORDER BY dataVencimento,id`).all(data,preVencimento??null,JSON.stringify(alunoIds)) as unknown as Mensalidade[];
     return this.db.prepare(`
       SELECT m.* FROM Mensalidade m
       WHERE m.dataVencimento = ? AND m.dataPagamento IS NULL
@@ -890,8 +890,8 @@ export class PrismaRepository implements Repository {
   async reservarDisparo(row: DisparoMensalidade) {
     return (await this.client.disparoMensalidade.createMany({data:row,skipDuplicates:true})).count === 1;
   }
-  async mensalidadesParaLembrete(data: string, alunoIds: string[], agendado = false) {
-    if (agendado) return this.client.mensalidade.findMany({where:{dataVencimento:{lte:data},dataPagamento:null,alunoId:{in:alunoIds}},orderBy:[{dataVencimento:'asc'},{id:'asc'}]});
+  async mensalidadesParaLembrete(data: string, alunoIds: string[], agendado = false, preVencimento?: string) {
+    if (agendado) return this.client.mensalidade.findMany({where:{OR:[{dataVencimento:{lte:data}},...(preVencimento?[{dataVencimento:preVencimento}]:[])],dataPagamento:null,alunoId:{in:alunoIds}},orderBy:[{dataVencimento:'asc'},{id:'asc'}]});
     return this.client.mensalidade.findMany({
       where: { dataVencimento: data, dataPagamento: null, alunoId: { in: alunoIds }, lembrete: null },
       orderBy: { id: 'asc' },

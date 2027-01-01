@@ -2,9 +2,9 @@ import {useCallback,useEffect,useState,type FormEvent} from 'react';
 import {Button,Field,FormError} from '../components';
 import {api} from '../lib';
 
-type Cobranca = {diasBloqueio:number;horarios:string[];mensagemBloqueio:string;mensagemVencimento:string;mensagemPendencia:string};
+type Cobranca = {diasPreVencimento:number;mensagemPreVencimento:string;diasBloqueio:number;horarios:string[];mensagemBloqueio:string;mensagemVencimento:string;mensagemPendencia:string};
 type Modelo={nome:string;situacao:string;categoria:string|null;aprovado:boolean};
-type Modelos={vencimento:Modelo;pendencia:Modelo};
+type Modelos={preVencimento:Modelo;vencimento:Modelo;pendencia:Modelo};
 export function ConfiguracaoCobranca() {
   const [config,setConfig]=useState<Cobranca|null>(null),[busy,setBusy]=useState(false);
   const [dirty,setDirty]=useState(false),[modelos,setModelos]=useState<Modelos|null>(null);
@@ -39,7 +39,10 @@ export function ConfiguracaoCobranca() {
         <p className="helper">Ex.: vencimento dia 10 e prazo de 3 dias → bloqueio dia 13.</p>
         <Field label="Mensagem de bloqueio no aplicativo" full><textarea rows={3} required minLength={5} maxLength={500} value={config?.mensagemBloqueio??''} onChange={e=>editar({mensagemBloqueio:e.target.value})}/></Field>
         <h3>Lembretes no WhatsApp</h3>
-        <p className="helper">{config?.horarios.length??0} lembrete(s) por dia, do vencimento até o pagamento. Horário de Brasília.</p>
+        <p className="helper">{config?.horarios.length??0} lembrete(s) por dia no vencimento e após o atraso. O pré-vencimento usa esses mesmos horários. Horário de Brasília.</p>
+        <Field label="Quantos dias antes do vencimento avisar"><input type="number" min={0} max={365} step={1} required value={config?.diasPreVencimento??0} onChange={e=>editar({diasPreVencimento:e.target.valueAsNumber})}/></Field>
+        <p className="helper">Zero desativa o aviso antecipado. Ex.: 3 avisa três dias antes, nos horários abaixo. Não envia se a mensalidade já estiver paga.</p>
+        <Field label="Mensagem antes do vencimento" full><textarea rows={4} required minLength={10} maxLength={1024} value={config?.mensagemPreVencimento??''} onChange={e=>editar({mensagemPreVencimento:e.target.value})}/></Field>
         <Field label="Mensagem no dia do vencimento" full><textarea rows={4} required minLength={10} maxLength={1024} value={config?.mensagemVencimento??''} onChange={e=>editar({mensagemVencimento:e.target.value})}/></Field>
         <Field label="Mensagem após o vencimento" full><textarea rows={4} required minLength={10} maxLength={1024} value={config?.mensagemPendencia??''} onChange={e=>editar({mensagemPendencia:e.target.value})}/></Field>
         <p className="helper">Use {'{link}'} uma vez para incluir o Tatame. Alterar o texto exige nova aprovação da Meta.</p>
@@ -61,7 +64,7 @@ export function ConfiguracaoCobranca() {
       <p className="helper">Salve os textos e envie para análise da Meta. Os lembretes exigem aprovação como Utilidade. Analisar não envia mensagens aos alunos.</p>
       <div className="form-actions"><Button variant="secondary" disabled={busy||dirty} onClick={()=>void modelosMeta(true)}>Enviar para análise</Button><Button variant="secondary" disabled={busy||dirty} onClick={()=>void modelosMeta(false)}>Consultar aprovação</Button></div>
       {dirty&&<p className="helper">Salve as alterações antes da análise.</p>}
-      {modelos&&<div role="status">{(['vencimento','pendencia'] as const).map(chave=><p key={chave}><strong>{chave==='vencimento'?'Vencimento':'Pendência'}:</strong> {modelos[chave].aprovado?'Aprovado para uso':modelos[chave].situacao==='RASCUNHO'?'Ainda não enviado':`${modelos[chave].situacao} · ${modelos[chave].categoria??'sem categoria'}`}</p>)}</div>}
+      {modelos&&<div role="status">{(['preVencimento','vencimento','pendencia'] as const).map(chave=><p key={chave}><strong>{chave==='preVencimento'?'Pré-vencimento':chave==='vencimento'?'Vencimento':'Pendência'}:</strong> {modelos[chave].aprovado?'Aprovado para uso':modelos[chave].situacao==='RASCUNHO'?'Ainda não enviado':`${modelos[chave].situacao} · ${modelos[chave].categoria??'sem categoria'}`}</p>)}</div>}
     </div>}
     {!config&&error&&<Button variant="secondary" onClick={()=>void carregar()}>Tentar novamente</Button>}
   </section>;

@@ -558,3 +558,12 @@ GET /api/equipe/ranking aceita mes=AAAA-MM ou ano=AAAA, mutuamente exclusivos; s
 ## Publicação do aviso do backup — 30/12/2026
 
 Usuário aprovou publicar o aviso específico da integração para concluir a configuração permanente no Google. Criadas páginas estáticas públicas /backup/index.html e /backup/privacidade.html, sem scripts, login ou dados privados. Texto limita-se ao acesso drive.file, finalidade, criptografia, retenção cumulativa e revogação. Build/typecheck e teste existente do servidor frontend passaram; smoke local dos dois HTML retornou 200 sem autenticação. Nenhuma migração ou alteração de permissões da aplicação. Publicação, OAuth e timers serão confirmados separadamente; não se apresenta o build como ativação do agendamento.
+
+
+## WhatsApp: foco nas mensalidades — 30/12/2026
+
+O proprietário decidiu manter parabéns privados preparados, mas desativados nesta academia; mensagens de aniversário no grupo continuam manuais. Consulta nova ao contêiner confirmou WHATSAPP_ANIVERSARIOS=false e WHATSAPP_LEMBRETES=false. Código e modelos de aniversário preservados para uso futuro, sem habilitar contatos ou disparar mensagens.
+
+Acrescentado pré-vencimento com antecedência editável entre 0 e 365 dias; zero desliga e é o padrão. Texto próprio editável, mesmos horários da cobrança e aprovação UTILITY exata pela Meta. Seleção usa apenas o dia configurado, preserva prioridade das pendências antigas e uma ocorrência por aluno/dia/horário. Revalida contato, vencimento e pagamento antes do envio; não cria cobrança nem baixa pagamentos. Migração SQLite 33 e PostgreSQL 20261230100000 somente adicionam duas colunas, sem alterar dados existentes ou RLS.
+
+Validação: 434 testes passaram e build/typecheck aprovado, incluindo cenários SQLite/PostgreSQL de pré-vencimento desativado, antecedência personalizada, virada de ano, concorrência e baixa durante a resolução do contato. Não houve mensagem real nem teste de entrega na Meta. Publicação e migração reais serão registradas separadamente.

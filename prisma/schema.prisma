@@ -522,6 +522,8 @@ model EventoMatricula {
 }
 
 model ConfiguracaoCobranca {
+  diasPreVencimento Int @default(0)
+  mensagemPreVencimento String @default("Olá! Sua mensalidade está próxima do vencimento. Consulte a data e o valor no Financeiro do Tatame: {link}. Se já realizou o pagamento, desconsidere este lembrete.")
   mensagemBloqueio String
   mensagemVencimento String
   mensagemPendencia String
