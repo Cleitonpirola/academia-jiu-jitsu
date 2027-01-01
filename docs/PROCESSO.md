@@ -1198,3 +1198,8 @@ Conferência antes da publicação: backup local e cópia no Drive concluídos c
 ## Texto do aviso de aniversariantes — 31/12/2026
 
 Usuário preferiu a introdução Hoje a equipe celebra a vida de: no modal diário. Alterado somente o texto do componente; ciência diária, lista e permissões permanecem com os mesmos contratos. Build/typecheck aprovado nesta alteração textual; suíte completa não repetida. Prévia e implantação serão conferidas separadamente.
+
+
+## Mensagem pessoal de aniversário — 31/12/2026
+
+Usuário corrigiu o título do banner do próprio aniversariante para Hoje o tatame celebra a sua vida!. Alterado somente o texto em StudentPortal; mensagem do modal coletivo e regras de ciência preservadas. Build/typecheck aprovados; suíte completa não repetida para esta mudança textual.

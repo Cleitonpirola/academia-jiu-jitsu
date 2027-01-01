@@ -193,7 +193,7 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
       </div>}
       {bloqueio && <div className="financial-overdue-banner" role="alert"><strong>Check-in bloqueado por mensalidade pendente</strong><p>{bloqueio.mensagem}</p></div>}
       {!bloqueio && <section className="portal-welcome portal-welcome-compact"><h1>Oss{data ? `, ${data.aluno.nome.trim().split(/\s+/)[0]}` : ''}!</h1>{data && <Belt value={data.aluno.faixa} grauId={data.aluno.grauId}/>}</section>}
-      {data && data.aluno.dataNascimento.slice(5) === dia.slice(5) && <div className="portal-birthday"><PartyPopper size={28}/><div><strong>Hoje o tatame celebra você!</strong><p>{mensagemAniversario(data.aluno.nome, data.mensagemAniversario)}</p></div></div>}
+      {data && data.aluno.dataNascimento.slice(5) === dia.slice(5) && <div className="portal-birthday"><PartyPopper size={28}/><div><strong>Hoje o tatame celebra a sua vida!</strong><p>{mensagemAniversario(data.aluno.nome, data.mensagemAniversario)}</p></div></div>}
       {data && <ResumoPlano uso={data.plano}/>}
       {data?.saldoMensal && <ResumoSaldoMensal saldo={data.saldoMensal} valorAdicionalCentavos={data.condicoesAdicionais?.valorAulaAdicionalCentavos}/>}
       {data?.debitoVencido&&<p className="portal-notice" role="alert">Você possui débito de aula adicional vencido. Regularize com a academia para fazer novos check-ins.</p>}<FormError message={error}/>{error && <Button variant="secondary" disabled={loading} onClick={() => void load()}>Tentar novamente</Button>}
