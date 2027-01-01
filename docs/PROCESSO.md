@@ -2,6 +2,8 @@
 
 ## Parabéns oficiais pelo WhatsApp — preparação
 
+Conferência posterior: commit 160c70389484da83b513a03727d5b57e8d2412f0 enviado à branch codex/evolucao-tatame. Implantação bd2hyzdlfnjgt4dqafhnaw0z concluída com sucesso em 26/12/2026 às 09:24:56 UTC, Tatame Running e analytics Healthy. Build online index--USo1bYS.js/index-iVc1HcQG.css confirmado. Prova autenticada confirmou aniversário desativado na configuração e no servidor, sem autorizados e sem tentativas reais, além de saúde e restrições de acesso. Modelo de aniversário submetido pela API administrativa retornou PENDING/MARKETING; não é aprovação nem entrega. Nenhum aluno real foi alterado; sessões encerradas e prévia fictícia desligada. A tabela oficial BRL, vinculada pela Meta, chegou como XLSX apesar da extensão CSV; leitura local da linha Brasil confirmou Marketing 0,3217 e Utility 0,035, efetivos em 01/10/2026. Estimativa anual de 150 parabéns: R$ 48,26 antes de tributos, condicionada à moeda aplicável. O botão de preços do site não mostrou valor, por isso a conferência usou a tabela oficial. O patch do processo precisou tolerar CRLF e o commit contém avisos de whitespace nesse trecho documental, sem efeito funcional; não houve reescrita do commit publicado. Este registro operacional posterior permanece local.
+
 Pedido: priorizar aniversário e deixar pagamentos para depois, explicando custo e momento de cobrança antes da ativação. Implementadas configuração administrativa, confirmação de autorização por contato, horário de Brasília, modelo Marketing exato aprovado e reserva persistente por aluno/data. Desligado por padrão no Compose; sem ativar lembretes financeiros. Nenhuma mensagem real foi enviada.
 
 433 testes passaram; build/typecheck aprovado. Chrome com base fictícia confirmou busca, autorização, gravação/remoção e layout móvel. Migração SQLite 32 e PostgreSQL 20261226090000_whatsapp_aniversarios adicionam duas tabelas privadas. Backup da VPS de 26/12/2026 validado pelo serviço existente (164788 bytes); uma tentativa extra de executar pg_restore no host encontrou cliente ausente, mas o serviço usa o cliente do contêiner e o journal confirmou a validação integral. Migração real preservou resumos das 40 tabelas anteriores, com RLS e privilégios públicos revogados nas novas tabelas. Sem exportação de cadastros.
@@ -10,12 +12,16 @@ A consulta da Meta encontrou a conta Tatame 1462347431959924 sem forma de pagame
 
 
 ## Textos diretos nas Configurações
+Conferência posterior: commit df4d1a2b14ca558a2af3fbc4b48038f335755d15 enviado à branch codex/evolucao-tatame e implantação joqqxviqpotskjef7c9innsa concluída com sucesso no Coolify em 25/12/2026 às 23:48:35 UTC. Build online index-B8drXh1A.js e index-iVc1HcQG.css confirmado; prova autenticada aprovou saúde Supabase/analytics, contratos de configuração e restrições por perfil. Nenhuma preferência ou limite real foi alterado; sessões de teste encerradas. Este registro posterior à publicação permanece local.
 
 Alteração restrita a textos de apresentação e guias com os novos rótulos. Conferidos o aviso de que marcar só mostra controles, a necessidade de salvar quantidade por aluno, a manutenção dos limites ocultos e a aprovação das mensagens. A frase sobre administradores saiu da tela, sem mudar as permissões da API. Build/typecheck aprovados nesta tarefa. No Chrome com base fictícia, Configurações abriu com os textos curtos; marcar/salvar mostrou a busca com a nova orientação. Nenhum aluno real foi alterado. A suíte completa não foi repetida neste ajuste exclusivamente textual; os testes anteriores não são apresentados como uma execução nova.
 
 Publicação funcional autorizada no fluxo do projeto; commit e implantação serão conferidos separadamente.
 
+
 ## Exibição e edição de limites por aluno
+
+Após o commit 3bca0dcf18a909b51898adf5fffb785753379242 e push na branch codex/evolucao-tatame, o Coolify concluiu com sucesso a implantação 7epdh3qlw4bbir7b8luvzlcl em 25/12/2026. O endereço existente serviu index-C2v5lgR2.js e index-iVc1HcQG.css correspondentes ao build validado. A prova autenticada confirmou preferência visual, lista de alunos autorizada, saúde PostgreSQL/analytics, contrato da equipe técnica e restrições da conta de teste atualmente vinculada como professor. Nenhuma preferência ou cota de aluno real foi alterada pela prova. Sessões de teste encerradas; viewport restaurado, aba fictícia fechada e processo local de prévia encerrado. Sem migração ou configuração de WhatsApp. Este registro posterior à publicação permanece local.
 
 Pedido do proprietário: explicar a opção e adicionar pesquisa de nomes nas Configurações. A IA reutilizou os editores existentes, separou seleção de aplicação e preservou a ocultação como preferência visual. Sem nova API, migração ou regra de acesso.
 
@@ -23,7 +29,10 @@ Pedido do proprietário: explicar a opção e adicionar pesquisa de nomes nas Co
 
 Publicação segue o fluxo autorizado no AGENTS.md; commit e implantação serão conferidos separadamente.
 
+
 ## Cobrança e lembretes configuráveis
+
+Conferência posterior à publicação: o commit funcional 5e60198 e o complemento de execução c6c0240 foram enviados à branch codex/evolucao-tatame. O Coolify concluiu com sucesso a implantação ahsotcb4aotd2j2wqtmbmm3e em 25/12/2026, importando c6c0240c51e0ffd8f5612219f3e8a7b4931fb4eb. No contêiner atualizado, disparosPausados, contaComercialCorreta e provedorOficial retornaram true. A identificação da WABA foi adicionada somente ao runtime; nenhum segredo foi exibido. O endereço existente serviu os assets index-CRrH3P8c.js e index-DLy-55No.css do build validado. A conferência autenticada confirmou PostgreSQL/analytics, configuração administrativa, consulta real dos modelos e restrição de financeiro/configuração para a conta vinculada ao aluno. A primeira prova online revelou que a conta fictícia antes usada como aluno já estava promovida a professor; o teste foi ajustado ao perfil atual sem modificar o cadastro. O perfil puro de aluno permanece coberto na suíte local, não foi criado outro usuário real nesta etapa. Sessões e terminais de teste encerrados, viewport restaurado e prévias fictícias locais desligadas. Nenhum texto foi submetido à Meta nem mensagem enviada nesta publicação; aprovação e teste autorizado de entrega continuam externos. Este complemento operacional posterior aos commits permanece local.
 
 Revisados prazo em dias corridos/virada de mês, transação de check-in e reserva adicional, perfis sem permissão administrativa, agrupamento de várias mensalidades e duplicação entre processos/reinícios. Mensagens são texto, sem HTML. O novo modelo oficial é consultado por nome derivado do conteúdo e só pode enviar com corpo exato, idioma pt_BR, categoria UTILITY e status APPROVED. Textos antigos e mensagens "vence hoje" não são usados para o novo rascunho de atraso. Pagamento e autorização do contato são conferidos antes do transporte; o webhook não dá baixa.
 
@@ -32,36 +41,45 @@ Validação desta tarefa: 425 testes da aplicação passaram, build/typecheck e 
 O proprietário autorizou publicação de mudanças funcionais após validação conforme AGENTS.md. A documentação anterior pendente permanece fora do conjunto de commit. A migração PostgreSQL 20261224090000_configuracao_cobranca foi aplicada após os testes e backup da VPS. Comparação por hashes calculados no banco preservou os registros das 38 tabelas anteriores; as duas novas tabelas têm RLS e acesso público revogado. Nenhum cadastro foi exportado para o computador. Commit e publicação ainda serão conferidos separadamente.
 
 
-
 ## Callback oficial do WhatsApp
+
+Conclusão da configuração técnica: o nome do modelo foi aplicado na implantação i1knpemi2erkdalpufccjp3b do mesmo commit cbcf021, concluída com sucesso e recurso Running. No contêiner atualizado, a validação de configurarLembretes com cópia isolada das variáveis e mapa fictício vazio confirmou provedor Meta e nome correto do modelo; a variável real de disparos permaneceu desativada. Não houve chamada de envio. A consulta externa do modelo continuava PENDING/MARKETING, com texto correspondente ao planejado, e não foi apresentada como aprovação. Sessões de terminal encerradas. Sem novo commit de código, migração ou ativação de cobrança; revisão/aprovação da categoria, forma de pagamento, requisitos de publicação na Meta e envio real autorizado continuam sendo etapas externas. Este registro posterior à publicação permanece local.
+
+Token permanente e modelo de mensalidade: após autorização expressa para gerar a credencial e armazená-la no servidor, o proprietário concluiu a autenticação de dois fatores exigida pela Meta. A IA salvou o token somente no runtime do Coolify e retirou sua disponibilidade no build, sem valor no chat, Git ou arquivo local. Também selecionou provedor meta e Graph API v27.0. A implantação beea7ncuvscne3emgr86vfu0 do commit cbcf021 concluiu com sucesso. Consultas reais, sem envio, retornaram HTTP 200 para o número comercial e debug_token confirmou credencial válida, do aplicativo Tatame, sem vencimento definido e com permissões de mensagens e gestão do WhatsApp. A primeira consulta de modelos confirmou ausência do lembrete. Foi criado um único lembrete_mensalidade_tatame em pt_BR com um parâmetro para o endereço do portal, solicitando categoria UTILITY e sem autorizar mudança de categoria. A criação retornou PENDING/UTILITY; a consulta posterior retornou PENDING/MARKETING. O texto registrado foi conferido e corresponde ao planejado. Não se considera aprovado como Utilidade: revisão de categoria/aprovação e cobrança da Meta continuam pendentes. O nome do modelo foi salvo no runtime para completar a configuração estrutural, mantendo WHATSAPP_LEMBRETES desativado. Nenhuma mensagem foi enviada a alunos nem pagamento registrado; a classificação e a análise externa não foram contornadas. Este registro operacional permanece local.
+
+Continuação da conexão do número: o proprietário autorizou expressamente os termos do WhatsApp Business e hospedagem Cloud API apresentados no fluxo oficial. A IA manteve o portfólio Tatame e preparou a conexão por coexistência; diante de erro genérico no celular, deixou a alternativa oficial por código de acesso. O proprietário realizou a confirmação no WhatsApp Business e informou a conclusão. A conferência posterior no Gerenciador mostrou o número comercial Conectado, substituindo o estado Offline observado anteriormente. A inscrição de webhooks da conta comercial foi ativada e o painel confirmou Inscrito. A etapa de produção passou a listar o número comercial com o Phone Number ID já configurado no Tatame. O token permanente de envio ainda não foi gerado e a forma de pagamento continua pendente; disparos seguem pausados. Sem envio real nem mudança no código. Este registro operacional permanece local.
 
 O proprietário pediu que a IA preparasse no Tatame o webhook exigido pela Etapa 2 da Meta. Implementados GET com desafio e token próprio, POST com assinatura HMAC-SHA256 do corpo original, limite do corpo, filtro do número comercial e logs técnicos de envio/entrega/leitura/falha. O aceite associa a mensalidade à referência SHA-256 da mensagem; não há alteração de pagamento ou bloqueio. A retenção é a dos logs privados e a deduplicação limitada é em memória; não se afirma histórico persistente. Configuração privada com segredo do aplicativo é necessária e o erro de restrição 130497 permanece uma pendência externa. Sem migração de banco.
 
 Validação desta tarefa: seis testes específicos passaram; 417 testes da aplicação passaram, build/typecheck e cinco testes do inicializador VPS aprovados. Nenhuma mensagem real foi enviada pelo Tatame durante estes testes. Publicação e validação do callback pela Meta devem ser conferidas separadamente.
 
+Após o commit cbcf021, enviado à branch codex/evolucao-tatame, o Coolify concluiu a implantação lfkixuxkytloef1tagpz2kr4 com sucesso e o recurso voltou a Running. A conferência online confirmou build, PostgreSQL/analytics, logins fictícios e permissões preservadas, encerrando as sessões. GET/POST do callback retornaram 503/no-store conforme esperado sem configuração privada; não houve verificação de callback pela Meta. A leitura do Gerenciador confirmou a conta comercial Tatame separada da conta de teste, com número comercial Offline. A URL foi preparada no formulário da Meta, sem preencher token nem salvar assinatura. Transferência da chave secreta e ativação dependem da etapa privada seguinte. Este complemento posterior ao commit permanece local.
+
+Na continuação, o proprietário autorizou expressamente transferir a chave secreta do aplicativo Meta ao ambiente privado do Tatame e confirmou pessoalmente a reautenticação exigida pela Meta. A IA configurou chave, token aleatório de verificação e identificador do número comercial somente no runtime do Coolify, sem valores no chat, Git ou arquivos locais. A implantação zg3owfo2jcvyqhyc67yatgdg do mesmo commit concluiu com sucesso e recurso Running. A Meta aceitou e salvou o callback; o campo messages ficou Assinado em v27.0 pela assinatura automática do painel. Foi acionada a amostra Status Message no painel, sem um recibo de resposta visível que pudesse ser apresentado como entrega. Na aplicação publicada, teste sintético de envelope vazio assinado dentro do contêiner retornou 200 e assinatura incorreta retornou 403, sem mensagens ou mutações financeiras. GET/POST externos sem token/assinatura retornaram 403. Saúde PostgreSQL/analytics e logins fictícios foram novamente conferidos, com sessões encerradas. A sessão de terminal foi encerrada e a chave voltou a ficar oculta na Meta. O número comercial permanece Offline; disparos estão pausados e token de envio não está configurado. Callback validado não significa número conectado, app publicado, modelo aprovado ou lembrete entregue. Este registro de validação externa posterior ao commit permanece local.
+
 ## Busca integrada à seleção do aluno
 
 O proprietário aprovou digitar e escolher no mesmo campo de liberação da equipe técnica. A IA substituiu o seletor nativo por combobox de nome com resultados filtrados, preservando os candidatos elegíveis e o envio exclusivo do alunoId selecionado. Editar/limpar o texto desfaz a escolha; texto livre sem seleção mantém a liberação indisponível. Setas/Enter selecionam e Escape/toque externo/foco fora recolhem a lista. A lista tem rolagem limitada e suporte a rótulo/acessibilidade. Nenhuma mudança de API, banco ou permissões.
 
-Validação desta tarefa: 411 testes da aplicação passaram, build/typecheck aprovado. Após ajustes de foco e ponteiro, o build foi repetido com sucesso. Navegador em base fictícia conferiu busca andre → André, seleção por Enter e toque, mudança de texto invalidando a escolha, nenhum resultado, Escape sem fechar a janela, limpeza mostrando a lista completa, setas e rótulos de instrutor/professor. Conferência visual também em 390×844, com viewport restaurado. Nenhuma função foi concedida na prova. Publicação externa pendente neste registro.
+Validação desta tarefa: 411 testes da aplicação passaram, build/typecheck aprovado. Após ajustes de foco e ponteiro, o build foi repetido com sucesso. Navegador em base fictícia conferiu busca andre → André, seleção por Enter e toque, mudança de texto invalidando a escolha, nenhum resultado, Escape sem fechar a janela, limpeza mostrando a lista completa, setas e rótulos de instrutor/professor. Conferência visual também em 390×844, com viewport restaurado. Nenhuma função foi concedida na prova. Após o commit 17f7318, o Coolify concluiu com sucesso a implantação tqyi0vbgnnupgse37jd5u0bm. A conferência externa confirmou JS/CSS correspondentes ao build, candidatos da equipe técnica, saúde PostgreSQL/analytics e logins sintéticos de administrador/aluno com restrições preservadas. Sessões de teste encerradas. Este complemento posterior ao commit permanece local.
 
 ## Menu móvel e seleção simplificada na equipe técnica
 
 O proprietário pediu recolher o menu ao tocar fora e retirar a duplicação entre Buscar aluno e Selecionar aluno. A IA acrescentou fechamento externo por pointerdown/foco no menu administrativo e de professor/instrutor, preservando fechamento por seleção, barrinhas e Escape. O formulário de liberação mantém somente o seletor de alunos elegíveis, sem mudar permissões ou API.
 
-Validação atual: 411 testes passaram e build/typecheck aprovado. Navegador em base fictícia a 390×844 confirmou abertura do menu, fechamento ao tocar no título fora da navegação, reabertura, navegação para Equipe técnica com recolhimento e janela com um único seletor. A escolha habilitou Liberar professor; nenhuma função foi concedida durante a prova. Viewport restaurado. Publicação externa pendente neste registro.
+Validação atual: 411 testes passaram e build/typecheck aprovado. Navegador em base fictícia a 390×844 confirmou abertura do menu, fechamento ao tocar no título fora da navegação, reabertura, navegação para Equipe técnica com recolhimento e janela com um único seletor. A escolha habilitou Liberar professor; nenhuma função foi concedida durante a prova. Viewport restaurado. Depois do commit 95952f9, o Coolify concluiu com sucesso a implantação dtl5ydy0ozmmfsktf96bbseo e manteve o recurso Running. A conferência externa confirmou build correspondente, saúde PostgreSQL/analytics, candidatos da equipe técnica e logins sintéticos de administrador/aluno com bloqueio administrativo preservado. As sessões de teste foram encerradas. Este complemento posterior ao commit permanece local.
 
 ## Instrutor e professor conforme a faixa
 
 O proprietário pediu mostrar a liberação somente para roxa, marrom e preta, usando instrutor para roxa/marrom e professor para preta. A IA centralizou a classificação da faixa padrão (nome completo ou legado), ocultou a seção nas demais fichas, filtrou a seleção e acrescentou validação no servidor. Faixas infantis com detalhe preto não são confundidas com preta. A nomenclatura acompanha a faixa atual nos botões, lista e áreas; as permissões e a aprovação manual do administrador permanecem. Sem migração nem alteração automática de contas existentes. Remoção de acessos anteriores continua disponível na equipe técnica.
 
-Validação atual: 411 testes passaram; build/typecheck aprovados. Testes cobrem onze nomes completos/legados, distinção de detalhes pretos, POST/PUT recusados nas demais faixas, título dinâmico e retirada de acesso anterior. A primeira fixture tentou alterar apenas o vínculo de faixa e foi recusada pela integridade de graduação; corrigida para atualizar nome/vínculo/grau juntos e a suíte completa passou. Navegador em base fictícia confirmou Área do instrutor, ficha marrom como instrutor e seleção de preta como professor. Nenhuma função foi concedida a uma conta real durante a implementação. Publicação externa pendente neste registro.
+Validação atual: 411 testes passaram; build/typecheck aprovados. Testes cobrem onze nomes completos/legados, distinção de detalhes pretos, POST/PUT recusados nas demais faixas, título dinâmico e retirada de acesso anterior. A primeira fixture tentou alterar apenas o vínculo de faixa e foi recusada pela integridade de graduação; corrigida para atualizar nome/vínculo/grau juntos e a suíte completa passou. Navegador em base fictícia confirmou Área do instrutor, ficha marrom como instrutor e seleção de preta como professor. Nenhuma função foi concedida a uma conta real durante a implementação. Após o commit 08b9f00, o Coolify concluiu com sucesso a implantação ophonlbx3ruxdfwetn7cxyz4. A conferência externa confirmou build correspondente, contrato e títulos dos candidatos, login administrativo, saúde PostgreSQL/analytics e login/portal do aluno com administração recusada. Sessões sintéticas encerradas; nenhuma função foi concedida online. Este complemento posterior ao commit permanece local.
 
 ## Professor liberado na conta do aluno
 
 O proprietário esclareceu que professores já treinam na equipe e pediu acesso direto dentro do sistema, sem novo cadastro/e-mail/convite. A IA substituiu a criação independente por seleção de aluno com acesso próprio ativado e botão administrativo na ficha. A mesma conta mantém senha e matrícula e alterna entre áreas; retirar a função retorna ao perfil aluno. Contas antigas sem matrícula continuam preservadas. A nova migração amplia somente a restrição de vínculo; administrador/responsável continuam sem alunoId e aluno continua exigindo vínculo.
 
-Validação local atual: 409 testes passaram, build/typecheck aprovados. A primeira execução da suíte encontrou texto de erro com codificação alterada no registro de migrações; o arquivo foi corrigido e a suíte inteira foi executada novamente com zero falhas. Provas de API conferiram concessão/retirada na mesma sessão, senha preservada, bloqueio de autopromoção/financeiro/administração, portal próprio e acesso principal. PostgreSQL WASM verificou a migração nova, preservação e alteração de perfil pelo Prisma. Navegador em base fictícia conferiu seleção sem e-mail/convite, opção na ficha e alternância para o portal do mesmo aluno. Não foi alterada a permissão de uma pessoa no banco online durante a validação. Publicação externa ainda pendente neste registro.
+Validação local atual: 409 testes passaram, build/typecheck aprovados. A primeira execução da suíte encontrou texto de erro com codificação alterada no registro de migrações; o arquivo foi corrigido e a suíte inteira foi executada novamente com zero falhas. Provas de API conferiram concessão/retirada na mesma sessão, senha preservada, bloqueio de autopromoção/financeiro/administração, portal próprio e acesso principal. PostgreSQL WASM verificou a migração nova, preservação e alteração de perfil pelo Prisma. Navegador em base fictícia conferiu seleção sem e-mail/convite, opção na ficha e alternância para o portal do mesmo aluno. Não foi alterada a permissão de uma pessoa no banco online durante a validação. Após o commit funcional b507f50, o Coolify concluiu a implantação 5jpl4cuexyuedwi430mvxtnj e mostrou Running. Backup da VPS validado (159043 bytes); migração PostgreSQL aplicada com resumos dos registros anteriores idênticos. A primeira consulta online ocorreu enquanto os contêineres iniciavam e retornou 503; após conclusão, a conferência passou: JS/CSS idênticos ao build, login administrativo, candidatos de professor, saúde PostgreSQL/analytics, login/portal do aluno e recusa administrativa. Sessões sintéticas encerradas. Nenhuma conta online foi promovida. Este complemento de verificação posterior ao commit permanece local.
 
 ## Cadastro de professores e permissões próprias
 
@@ -74,6 +92,18 @@ O proprietário pediu cadastro separado de professor e confirmou que deve permit
 A API valida as permissões e preserva bolsas/planos do aluno durante edição pelo professor. Campos financeiros não são retornados nas consultas cadastrais do professor. O menu e o carregamento seguem o mesmo conjunto. Migrações SQLite/PostgreSQL incluem o perfil e a data de desativação. Os 408 testes da aplicação, cinco da VPS e build passaram, incluindo preservação das contas/sessões em bancos descartáveis e bloqueios por chamadas diretas. A prévia fictícia no navegador confirmou o menu do professor, cadastro de aluno sem financeiro e geração do convite pela administração. A primeira prévia recusou a origem local incorreta; corrigido somente o auxiliar e repetida a conferência. [Uso e limites](PROFESSORES.md).
 
 A revisão automática de aprovação recusou exportar o banco completo para o notebook por envolver dados pessoais/financeiros; essa exportação não foi executada. A preparação externa usou o backup já autorizado na VPS e metadados sem conteúdo de cadastros. A migração e a publicação foram concluídas depois, conforme a conferência registrada acima.
+
+## Teste autorizado do alerta — 21/12/2026
+
+O proprietário pediu executar o teste adiado. No console da VPS, a verificação encontrou a cópia de 20/12, esperada antes do prazo da nova cópia. Foi corrigido um erro no nome da instância do timer de verificação para corresponder ao projeto Docker e ao backup existentes (`tk3dagsefnvwllbn2t7dj0w2`); o timer antigo foi desabilitado, sem alterar o horário nem interromper o backup. A verificação terminou com sucesso e os dois agendamentos ficaram alinhados.
+
+Um serviço transitório carregou a configuração privada e chamou a função instalada `notificar`, alterando somente assunto/texto para identificar o teste e usando o identificador separado `teste-email-piloto`, sem consumir a idempotência do alerta real. O processo encerrou com código zero e o journal confirmou aceite pelo provedor. O destinatário é o endereço previamente aprovado pelo proprietário. A entrega na caixa de entrada ainda precisa ser confirmada. Nenhuma cópia foi apagada, nenhuma falha foi provocada no backup e o console foi fechado após a conferência. Registro exclusivamente documental mantido local para aprovação antes de commit.
+
+## Publicação para o piloto da equipe — 21/12/2026
+
+O proprietário autorizou publicar a versão validada e preparar acessos individuais para a equipe. O Coolify concluiu com sucesso a implantação `g1aknufqic2hovfcfbjupjyh`, da branch `codex/evolucao-tatame`, commit `5d41b498130921aed267a8e1017ee151cc7e1b98`. O endereço existente foi preservado. A conferência externa confirmou que JS/CSS publicados correspondem ao build validado, login administrativo, saúde do banco e analytics, login/portal do aluno e recusa de acesso administrativo ao aluno. As sessões sintéticas foram encerradas ao final. Os 399 testes e build citados na seção anterior são a validação anterior ao commit, não uma nova execução nesta publicação.
+
+Os acessos individuais aguardam nomes, e-mails e definição de quem terá administração; o sistema atual não possui um perfil separado de professor com permissões restritas. Nenhuma conta foi criada sem esses dados. O proprietário adiou a conferência do alerta de backup; não houve novo disparo de e-mail nesta etapa. Este registro de publicação permanece local, aguardando autorização de commit por ser alteração exclusivamente documental.
 
 ## Centralização das placas dos troféus
 
@@ -1170,6 +1200,12 @@ Usuário esclareceu que deseja começar uma nova contagem todo mês e contabiliz
 
 Executados novamente npm test:267pass/0fail e npm run build (typecheck/Vite) aprovado. Três provas novas: virada mês/ano e conservação do ano encerrado; contrato/default/validação de filtros sem escrita; atualização automática preservando consultas históricas. UI: Mensal default, Anual2026 e2025, retorno ao ano corrente, mesmos controles no portal do aluno. Servidores locais reiniciados após conferir os processos, sem ressemear QA. Supabase permanece parado. Entrega para validação, sem commit/push.
 
+## Retomada — aprovação externa dos parabéns no WhatsApp
+
+Pedido do usuário: finalizar os disparos oficiais e deixar a integração de recebimento/conciliação das mensalidades para depois. Consulta nova, somente de leitura, à aplicação online confirmou health HTTP 200 com Supabase e modelo de aniversário APPROVED/MARKETING na Meta. Configuração permanece inativa, sem contatos autorizados, servidor desabilitado e histórico sem tentativas. Modelos financeiros permanecem RASCUNHO; nenhum disparo foi executado nesta retomada.
+
+Consulta autenticada à cobrança da conta real Tatame confirmou moeda BRL, saldo R$ 0,00, ausência de gastos recentes e nenhuma forma de pagamento cadastrada. Aberto no Chrome o formulário vazio de cartão para preenchimento pelo usuário; nenhum cartão escolhido ou salvo pela IA. Solicitados número próprio e autorização para um único teste pago antes da ativação. Entrega real e agendamento ainda pendentes. Não houve nova execução da suíte/build, mudança de código, implantação ou commit nesta checagem operacional.
+
 
 ## WhatsApp: foco nas mensalidades — 30/12/2026
 
@@ -1180,6 +1216,8 @@ Acrescentado pré-vencimento com antecedência editável entre 0 e 365 dias; zer
 Validação: 434 testes passaram e build/typecheck aprovado, incluindo cenários SQLite/PostgreSQL de pré-vencimento desativado, antecedência personalizada, virada de ano, concorrência e baixa durante a resolução do contato. Não houve mensagem real nem teste de entrega na Meta. Publicação e migração reais serão registradas separadamente.
 
 Conferência pré-publicação: backup local e cópia no Drive executaram com success/0. Migração real aplicada preservando hashes e quantidades das 42 tabelas de aplicação (excluído o histórico Prisma), com RLS mantida e antecedência zero. Prévia em banco fictício confirmou edição para cinco dias e texto próprio, salvamento e persistência após recarregar. A primeira tentativa visual usou uma origem local fora da lista permitida e foi recusada; corrigido somente APP_ORIGIN da fixture, sem enfraquecer a proteção de produção. Nenhuma mensagem foi enviada.
+
+Conferência posterior desta entrega (01/01/2027 UTC; 31/12/2026 em Brasília): commit 91ac098b13ce8f120f50f13b78a3e6c28ee21fda enviado na branch codex/evolucao-tatame e implantação n0hy0wibgn0oaf2n8sowcikv concluída com Success no Coolify. O título de preparação acima usa 30/12; esta é a data efetiva da conferência externa. Frontend HTTP 200 e SHA-256 do bundle index-D1WStkHN.js idêntico ao build local. Leitura pelo contêiner novo confirmou PostgreSQL disponível, texto antecipado presente e antecedência zero; aniversário inativo na configuração e no runtime, lembretes financeiros pausados no runtime e analytics HTTP OK. Ambos os contêineres Healthy. Nenhum contato/modelo real foi ativado ou mensagem enviada. Registro operacional posterior permanece local.
 
 
 ## Aniversariantes da semana e aviso diário — 31/12/2026
@@ -1194,15 +1232,21 @@ Validação: 440 testes completos e build/typecheck passaram. Cobertos domingo/s
 
 Conferência antes da publicação: backup local e cópia no Drive concluídos com success/0. Migração real aplicada preservando hashes/quantidades das 42 tabelas anteriores da aplicação, com nova tabela vazia, RLS habilitada e acesso público revogado. Nenhuma ciência foi criada em produção durante a validação.
 
+Conferência posterior (01/01/2027 UTC, 31/12/2026 em Brasília): commit 7b79be63951ffb743d59133e4010a1378b7899d2 enviado à branch codex/evolucao-tatame. Implantação gqwdg3ebkaodlhxnllsbefla concluída com Success, contêineres Tatame/analytics Healthy. Leitura agregada na imagem nova confirmou banco Supabase, semana 27/12 a 02/01, tabela de ciência disponível e sem registros criados pelo teste; WhatsApp aniversário/cobrança continuaram desativados. Verificação pública confirmou HTTP 200, JavaScript/CSS idênticos ao build e recusa 401 das rotas de aniversariantes e ciência sem login. Não se simulou aniversário nem confirmação em conta real. Registro posterior permanece local.
+
 
 ## Texto do aviso de aniversariantes — 31/12/2026
 
 Usuário preferiu a introdução Hoje a equipe celebra a vida de: no modal diário. Alterado somente o texto do componente; ciência diária, lista e permissões permanecem com os mesmos contratos. Build/typecheck aprovado nesta alteração textual; suíte completa não repetida. Prévia e implantação serão conferidas separadamente.
 
+Conferência posterior do texto: commit daaa81167e9af17c89eefb7dc022692652bcd640 enviado à branch codex/evolucao-tatame. Implantação qxv2ousav1kgs09redy9nyny concluída com Success; aplicação Running, analytics Healthy e página HTTP 200. JavaScript/CSS online idênticos ao build validado; rotas seguem recusando acesso sem login. Prévia aberta para o proprietário já mostra Hoje a equipe celebra a vida de:. Registro posterior local, sem novo commit documental.
+
 
 ## Mensagem pessoal de aniversário — 31/12/2026
 
 Usuário corrigiu o título do banner do próprio aniversariante para Hoje o tatame celebra a sua vida!. Alterado somente o texto em StudentPortal; mensagem do modal coletivo e regras de ciência preservadas. Build/typecheck aprovados; suíte completa não repetida para esta mudança textual.
+
+Conferência posterior: commit d805e1c95d809795e2cec720f7dd0e8de841fde6 na branch codex/evolucao-tatame, implantação rmuj9rtbsfejvdhq17xdgml7 com Success; analytics Healthy, Tatame iniciado e página HTTP 200. Bundle online idêntico ao build aprovado. Prévia do aluno confirmou Hoje o tatame celebra a sua vida!. Registro posterior local.
 
 
 ## Imagens de faixas sincronizadas com graduação
@@ -1212,11 +1256,17 @@ Pedido: usar os nove atlas de faixas enviados pelo usuário conforme a graduaç�
 Validação: três testes novos passaram, cobrindo todas as combinações, limites de recorte, equivalência entre categorias/referências, graus inválidos e arte ausente. Build/typecheck passaram. Navegador confirmou todas as famílias e graus em galeria fictícia e a faixa na área do aluno local. Suíte completa executada: 443 testes passaram, sem falhas. Publicação será conferida separadamente.
 
 
+Conferência posterior das faixas: commit c2bd5df1cb53ae8abfc6b8e1f957fbb1241af57e enviado à branch codex/evolucao-tatame. Implantação nhrot6yxfajpsnntkvhoh3q4 com Success, concluída em 01/01/2027 às 06:47:20 UTC; Tatame e analytics Healthy. Página pública HTTP 200; JavaScript, CSS e nove atlas online tiveram SHA-256 idênticos ao build validado. Nenhum aluno real foi alterado. Registro posterior permanece local.
+
+
 ## Saída acessível no menu do aluno
 
 Pedido: corrigir a ausência de Sair no menu da área do aluno. Adicionado botão Sair da conta no menu de StudentPortal, inclusive quando o professor/instrutor alterna para sua área de aluno. Ação reutiliza onLogout existente; CSS mantém o botão no rodapé durante a rolagem. Não altera autenticação, permissões ou dados.
 
 Validação: build/typecheck passaram. Navegador, com sessões fictícias reais do servidor local, confirmou o botão e o encerramento da sessão do aluno e do professor na área do aluno; recarga após a saída não reabriu a área autenticada. Conferidas telas de 375x667 e 375x480; viewport restaurado ao padrão. Suíte completa não repetida para esta alteração de interface; 43 testes existentes de autenticação, segurança HTTP e configuração hospedada passaram.
+
+
+Conferência posterior da saída: commit 943d8ed4cd9b72015dee2f5abe0dbe14ce2e7425 na branch codex/evolucao-tatame. Implantação 3tdrcxjrlxzlwbq4qkh4dyha com Success em 01/01/2027 às 08:17:24 UTC; painel confirmou Running após o healthcheck inicial e analytics Healthy nos logs. Página HTTP 200 e JavaScript/CSS online com SHA-256 idênticos ao build testado. Teste interativo do logout foi em sessões fictícias locais, sem encerrar sessão de usuário real. Registro posterior local.
 
 
 ## Sair sem posição fixa
@@ -1226,11 +1276,17 @@ Pedido: fazer Sair da conta rolar como os demais itens do menu do aluno. Removid
 Validação: build/typecheck passaram. Prévia fictícia no navegador, em 375x480, confirmou rolagem sem sobrepor opções e estilo computado static/sem sombra. Viewport restaurado. Sem alteração funcional de autenticação; testes de autenticação e suíte completa não repetidos nesta mudança exclusivamente de CSS.
 
 
+Conferência posterior da rolagem: commit fb6c47d7fe9f1bbf27312aca6831f3a318869410 na branch codex/evolucao-tatame; implantação rbrm0gjujc2ywyos5kd1s6bu com Success em 01/01/2027 às 08:31:20 UTC. Painel Running e analytics Healthy nos logs; página HTTP 200 e JS/CSS online idênticos ao build validado. Prévia local confirmou visualmente a rolagem. Chrome foi recarregado, mas cliques posteriores falharam por timeout do controle do navegador; não se afirma teste interativo final no Chrome. Registro posterior local.
+
+
 ## Histórico de graduação coerente e interface mais direta
 
 Pedido: remover descrições destacadas em Minha trajetória e corrigir a aparente ausência do primeiro grau no histórico. A graduação atual já estava correta; o histórico filtrava apenas concessões do tipo grau, excluindo ajustes. Implementada projeção de ajuste/grau/faixa com rótulos específicos e uma linha de cadastro atual sem data quando falta evento correspondente. Não cria recebimentos, datas ou alterações em alunos reais. Rótulo 1 grau(s) substituído por 1º grau; removida a descrição de contagem do cabeçalho e ocultos diagnósticos de regra para o aluno.
 
 Validação: quatro testes novos passaram para ajuste de primeiro grau, legado sem evento/data, solicitações, ordem e preservação de registros anteriores. Build/typecheck aprovados. Prévia fictícia com Roxa de primeiro grau e evento de ajuste confirmou o mesmo grau no topo e no histórico, sem os textos destacados. 38 testes direcionados de histórico e graduação passaram, incluindo os quatro novos; suíte completa não repetida.
+
+
+Conferência posterior do histórico: commit a1b746cb7618aad4b8c13bf0975fb815f3fbc6fb na branch codex/evolucao-tatame; implantação 4iaob0r1qwnxslbxzr1d97kc com Success em 01/01/2027 às 08:39:19 UTC. Painel Running, analytics Healthy nos logs e página HTTP 200. JavaScript/CSS online com SHA-256 idênticos ao build validado. Teste interativo da graduação foi em prévia fictícia, sem alterar histórico real. Registro posterior local.
 
 
 ## Instrutores restritos à chamada por padrão
@@ -1244,11 +1300,24 @@ Validação: 452 testes completos passaram; build/typecheck e geração do Prism
 
 Conferência pré-publicação: backup local e cópia no Drive concluídos com success/0. Migração real aplicada, com 43 tabelas preservadas na comparação de quantidades/hashes e zero liberações extras. A checagem inicial esperava ausência de SELECT para anon, mas o banco real já possui esse GRANT; a verificação correta confirmou RLS habilitada e zero linhas visíveis ao papel anon em transação só de leitura. Nenhuma política ou GRANT foi alterado. Nenhuma conta real teve acesso extra concedido.
 
+Conferência posterior dos acessos: commit 4597255a395a1d459933b2d3ff63d3fadd4029ae na branch codex/evolucao-tatame; implantação owxa4kp4xozcgmdwn5bm6wtu com Success em 01/01/2027, painel Running e analytics Healthy nos logs. Página HTTP 200 e JavaScript/CSS online com SHA-256 idênticos ao build validado. Às 08:58 UTC, sessão exclusiva de teste confirmou instrutor sem permissões extras: chamada e portal HTTP 200; alunos, turmas, graduandos, equipe e mensalidades HTTP 403. Nenhum cadastro ou presença real foi alterado; sessão de teste encerrada. A aparência foi validada em prévia fictícia; na retomada, a aba do Tatame não estava mais aberta no Chrome, portanto não se afirma nova conferência visual nessa sessão. Registro posterior local.
+
+
 ## Chamada do instrutor na própria área do aluno
 
 Pedido: retirar a troca para Área do instrutor, mantendo habilidades na conta do aluno. AuthGate direciona instrutores vinculados ao StudentPortal; chamada reutilizada no mesmo portal por Fazer chamada e Presenças. Recursos extras liberados aparecem no menu habitual. Professores/admin preservados. Sem migração e sem ampliação das permissões da API.
 
 Validação: 453 testes completos passaram; build/typecheck aprovado. Navegador com base fictícia confirmou entrada como aluno Bruno, botão na aula, chamada no mesmo cabeçalho, marcação de Ana e menu único com Presenças e Sair, sem Área do instrutor ou gestão não liberada. Nenhum aluno real foi alterado. Publicação será conferida separadamente.
+
+Conferência posterior do portal: commit 07e2c939c501e78f6fbc4bdf98bfe4adb18471a0 enviado à branch codex/evolucao-tatame. Implantação ps8rmjjghoebdtt27sohad5o com Success, 48 segundos, concluída em 01/01/2027 às 13:02:35 UTC; painel Running e analytics Healthy nos logs. Página HTTP 200 e JavaScript/CSS online com SHA-256 idênticos ao build validado. Teste adicional no portal fictício do aluno Ana mostrou Presença confirmada após a marcação pelo instrutor Bruno, sem botão Fazer chamada para a conta comum. Nenhuma presença real foi alterada. Este registro posterior permanece local.
+
+
+## Retomada dos lembretes financeiros oficiais — 01/01/2027
+
+Pedido: concluir WhatsApp. Consulta online confirmou API/analytics disponíveis, aniversário privado inativo no servidor e na configuração, zero contatos de aniversário autorizados e zero tentativas. Modelos financeiros estavam RASCUNHO. Enviados os três textos existentes pelo endpoint administrativo para análise, sem alterar cadastros, horários ou antecedência. A Meta retornou HTTP 200 e PENDING/UTILITY para pré-vencimento, vencimento e pendência; isto não é aprovação nem entrega. Sessão exclusiva de consulta/submissão encerrada. Evidência privada em .test-output/whatsapp-modelos-retomada.json.
+
+Configuração atual: antecedência zero (desativada), horário 09:00 e bloqueio após um dia. Nenhum disparo foi ativado. Cobrança da conta real Tatame, identificada separadamente da Test Messaging Account, confirmou BRL, saldo zero, sem gastos recentes e sem forma de pagamento. Formulário vazio de cartão aberto no Chrome, sem inserir/salvar dados pela IA. Ajuda oficial https://www.facebook.com/business/help/535561817791563 confirmou cobrança por limite acumulado e saldo residual na data mensal; limite/data específicos ainda não aparecem sem configuração de pagamento. Tabela de preço exata ainda precisa ser conferida antes de autorização do teste pago. Número próprio do destinatário solicitado, ainda pendente. Concluir cartão exige ação manual do proprietário, aprovação dos modelos depende da Meta e entrega real continua não testada. Sem mudança de código, nova suíte, commit ou implantação nesta operação.
+
 
 ## Personalização dos lembretes financeiros
 
@@ -1256,8 +1325,21 @@ Pedido: executar as pendências item por item. Implementados marcadores opcionai
 
 Validação: 456 testes completos passaram e build/typecheck aprovados. Testes de payload Meta simulado conferiram ordem e exemplos, bloqueio sem dados, modelos legados, validação de marcadores e duas mensalidades com nomes/datas distintos. Duas falhas iniciais foram corrigidas: colisão de nomes locais e fixture sem autor obrigatório. Sem mensagem real nem ativação; configuração, submissão dos textos novos e publicação serão registradas separadamente. Usuário escolheu três dias de antecedência e informou número de teste; horário não alterado, mantido 09h.
 
+Conferência posterior da personalização: commit bd4f7cdde8c8ca07472a1919416a3a292d66b566, branch codex/evolucao-tatame, implantação ejn20xr7e0rcio0ltwkzyiyj Success em 01/01/2027 às 13:37:03 UTC, painel Running e analytics Healthy nos logs. Página HTTP 200, JS/CSS online idênticos por SHA-256 ao build validado. API confirmou banco/analytics disponíveis. Textos personalizados salvos e relidos, antecedência 3 dias, horário preservado 09h e bloqueio preservado 1 dia. Sem alteração de cadastros ou mensalidades.
+
+Primeira submissão recusada: diagnóstico sanitizado no contêiner mostrou Meta 400/code100/subcode2388299, parâmetros iniciais ou finais não permitidos. Acrescentado Se precisar, fale com a academia. ao fim dos textos de pré-vencimento e vencimento; texto de pendência preservado. Nova submissão HTTP 200 retornou inicialmente PENDING/UTILITY nos três. Nomes finais: tatame_cobranca_edfd73efcc7cbd12d0ae, tatame_cobranca_a0e7143bf05641e7337c, tatame_cobranca_182d93bed77ffcacbe41. Consulta posterior mostrou pré-vencimento PENDING/MARKETING, demais PENDING/UTILITY: nenhum aprovado para envio, revisão de categoria pendente. Não afirmar liberação dos modelos.
+
+Cobrança real da conta Tatame confirmou cartão padrão cadastrado e saldo zero, sem copiar dados fiscais ou do cartão para o registro. Tabela oficial BRL de 01/01/2027, vinculada pela documentação Meta, foi baixada e lida: linha Brazil/BRL Utility 0.035 e Marketing 0.3217; primeiro nível de utilidade até 250000 mensagens. Arquivo privado .test-output/meta-tarifas-brl-20270101.xlsx. Explicados 3,5 centavos antes de tributos e faturamento por limite/data mensal, sem autorização ou execução de teste pago nesta rodada.
+
+Consulta Graph do telefone configurado confirmou que o número informado pelo proprietário para receber o teste é o próprio remetente; solicitado outro WhatsApp, ainda pendente. Leitura booleana no runtime confirmou lembretes e aniversários desativados e zero destinatários autorizados. Nenhuma mensagem real foi enviada. Configuração/modelos em .test-output/whatsapp-personalizacao-config-online.json; sessões exclusivas da API encerradas. Alteração funcional publicada; este registro operacional posterior permanece local.
+
+
+Complemento: proprietário informou outro número próprio e autorizou explicitamente uma única mensagem de teste, somente com modelo APPROVED/UTILITY e limite total R$ 0,05. Destinatário e autorização guardados somente em .test-output/whatsapp-teste-autorizado.json. Consulta posterior ainda retornou PENDING/MARKETING no pré-vencimento e PENDING/UTILITY no vencimento/pendência. Zero tentativas reais executadas; não há entrega a marcar como OK. Ativação geral permanece pendente.
+
 ## Calendário compacto na agenda do aluno
 
 Pedido: resumir o seletor e abrir calendário mensal como a referência. Substituído cabeçalho extenso por mês/ano abreviados e modal do Tatame, com setas, mês/ano, seleção, Cancelar e OK. A grade usa domingo a sábado e preserva limites existentes; cancelar não muda a agenda. Sem API, migração ou mudança em presenças.
 
 Validação: sete testes de datas passaram, incluindo alinhamento mensal, fevereiro bissexto, virada de ano e limites. Build/typecheck aprovados. Navegador com base fictícia confirmou Jan 2027, abertura, próximo mês, escolha de 10/02/2027, atualização da faixa e cancelamento de outra seleção sem alterar o dia aplicado. Conferência visual em 375x667; viewport restaurado. Inicialmente foi avaliado o seletor nativo, mas a versão final usa modal da aplicação. Suíte completa não repetida nesta mudança da agenda; nenhum cadastro real alterado.
+
+Conferência posterior do calendário: commit d11da0f3f6eafe5d7746aaf8520caa88d2fd84a5 enviado à branch codex/evolucao-tatame; implantação knsd6n3ee5xy0xpx3cehj5qe com Success em 01/01/2027 às 17:55:39 UTC. Painel Running e analytics Healthy nos logs. Página HTTP 200, JavaScript/CSS online idênticos por SHA-256 ao build validado. A tentativa inicial de commit/push não foi executada por falha da revisão automática causada por limite de uso; após o pedido de continuar, a revisão foi concluída e a publicação ocorreu normalmente. Sem dados reais alterados. Registro operacional posterior permanece local.
