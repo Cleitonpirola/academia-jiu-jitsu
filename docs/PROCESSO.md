@@ -1249,3 +1249,9 @@ Conferência pré-publicação: backup local e cópia no Drive concluídos com s
 Pedido: retirar a troca para Área do instrutor, mantendo habilidades na conta do aluno. AuthGate direciona instrutores vinculados ao StudentPortal; chamada reutilizada no mesmo portal por Fazer chamada e Presenças. Recursos extras liberados aparecem no menu habitual. Professores/admin preservados. Sem migração e sem ampliação das permissões da API.
 
 Validação: 453 testes completos passaram; build/typecheck aprovado. Navegador com base fictícia confirmou entrada como aluno Bruno, botão na aula, chamada no mesmo cabeçalho, marcação de Ana e menu único com Presenças e Sair, sem Área do instrutor ou gestão não liberada. Nenhum aluno real foi alterado. Publicação será conferida separadamente.
+
+## Personalização dos lembretes financeiros
+
+Pedido: executar as pendências item por item. Implementados marcadores opcionais únicos {nome} e {data}, junto de {link} obrigatório; primeiro nome e vencimento brasileiro vêm do aluno/mensalidade selecionados. Modelo e envio usam ordem posicional dos marcadores; link único legado continua compatível. Editor explica os campos, sem prometer pagamento externo.
+
+Validação: 456 testes completos passaram e build/typecheck aprovados. Testes de payload Meta simulado conferiram ordem e exemplos, bloqueio sem dados, modelos legados, validação de marcadores e duas mensalidades com nomes/datas distintos. Duas falhas iniciais foram corrigidas: colisão de nomes locais e fixture sem autor obrigatório. Sem mensagem real nem ativação; configuração, submissão dos textos novos e publicação serão registradas separadamente. Usuário escolheu três dias de antecedência e informou número de teste; horário não alterado, mantido 09h.

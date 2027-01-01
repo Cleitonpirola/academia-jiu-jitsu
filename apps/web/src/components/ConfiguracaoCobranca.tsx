@@ -45,7 +45,7 @@ export function ConfiguracaoCobranca() {
         <Field label="Mensagem antes do vencimento" full><textarea rows={4} required minLength={10} maxLength={1024} value={config?.mensagemPreVencimento??''} onChange={e=>editar({mensagemPreVencimento:e.target.value})}/></Field>
         <Field label="Mensagem no dia do vencimento" full><textarea rows={4} required minLength={10} maxLength={1024} value={config?.mensagemVencimento??''} onChange={e=>editar({mensagemVencimento:e.target.value})}/></Field>
         <Field label="Mensagem após o vencimento" full><textarea rows={4} required minLength={10} maxLength={1024} value={config?.mensagemPendencia??''} onChange={e=>editar({mensagemPendencia:e.target.value})}/></Field>
-        <p className="helper">Use {'{link}'} uma vez para incluir o Tatame. Alterar o texto exige nova aprovação da Meta.</p>
+        <p className="helper">Use {'{nome}'} para o primeiro nome, {'{data}'} para o vencimento e {'{link}'} para o Tatame. Cada marcador pode aparecer uma vez; o link é obrigatório. Alterar o texto exige nova aprovação da Meta.</p>
         <div className="cobranca-horarios">{config?.horarios.map((hora,i)=><div className="cobranca-horario" key={i}>
           <Field label={`Horário ${i+1}`}><input type="time" required value={hora} onChange={e=>editar({horarios:config.horarios.map((h,j)=>j===i?e.target.value:h)})}/></Field>
           <Button type="button" variant="secondary" aria-label={`Remover horário ${i+1}`} onClick={()=>editar({horarios:config.horarios.filter((_,j)=>j!==i)})}>Remover</Button>

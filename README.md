@@ -375,3 +375,5 @@ Instrutores entram em Presenças e podem registrar, corrigir ou limpar marcaçõ
 Aplicar a migração Prisma 20270101090000_permissoes_instrutor antes de iniciar esta versão em PostgreSQL e gerar novamente o cliente Prisma. SQLite aplica automaticamente a migração 35. O campo Usuario.permissoesInstrutor é opcional; ausente, vazio ou inválido significa nenhum acesso extra.
 
 Instrutor vinculado ao aluno entra no próprio portal e usa Fazer chamada nas aulas ou Presenças no menu, sem Área do instrutor separada. Liberações opcionais aparecem no mesmo menu e conservam os bloqueios da API; professores e administradores mantêm sua navegação.
+
+Lembretes financeiros aceitam {nome} e {data} para primeiro nome e vencimento de cada aluno, além de {link} para o Tatame. Dependem de aprovação do texto exato na Meta; não dão baixa automática.

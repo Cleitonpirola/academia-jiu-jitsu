@@ -1,3 +1,4 @@
+import {textoCobrancaValido} from './personalizacao-cobranca.js';
 import { z } from 'zod';
 import type { Repository } from '../../repository.js';
 
@@ -8,7 +9,7 @@ export const textosCobranca = {
   mensagemPendencia: 'Olá! Há mensalidade pendente na academia. Consulte o Financeiro no Tatame: {link}. Se já realizou o pagamento, avise a academia para confirmar a baixa.',
 };
 const textoWhatsApp = z.string().trim().min(10).max(1024)
-  .refine(texto => texto.split('{link}').length === 2 && !/[{}]/.test(texto.replace('{link}', '')), 'Inclua {link} uma única vez, sem outros marcadores.');
+  .refine(textoCobrancaValido, 'Inclua {link} uma vez. Use {nome} e {data} opcionalmente, uma vez cada, sem outros marcadores.');
 export const cobrancaSchema = z.object({
   diasPreVencimento: z.number().int().min(0).max(365).default(0),
   mensagemPreVencimento: textoWhatsApp.default(textosCobranca.mensagemPreVencimento),

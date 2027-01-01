@@ -759,3 +759,5 @@ Usuário relatou acesso excessivo de instrutor a Alunos, Graduandos e Treinos e 
 ## Instrutor integrado ao portal do aluno
 
 O proprietário pediu que instrutor fosse uma habilidade da mesma conta de aluno, sem aba especial. Implementado início direto no portal, Fazer chamada por aula, Presenças no menu e recursos extras condicionados às liberações administrativas já existentes. Sem alteração de banco ou concessão adicional.
+
+Pedido: executar item por item e informar OK. Implementar primeiro nome e data nas três mensagens escolhidas, mantendo link para o portal enquanto não há integração InfinitePay. Aprovação, cartão, tarifa, destinatário e entrega real devem ser conferidos externamente antes da ativação.

@@ -31,7 +31,7 @@ test('configura prazo, horários e mensagens; valida limites, marcadores e prese
  assert.deepEqual((await api.get('/api/configuracoes/cobranca').expect(200)).body,cobrancaPadrao);
  const dados={...cobrancaPadrao,diasBloqueio:3,horarios:['18:00','09:00'],mensagemBloqueio:'Regularize sua mensalidade com a academia.'};
  assert.deepEqual((await api.put('/api/configuracoes/cobranca').send(dados).expect(200)).body,{...dados,horarios:['09:00','18:00']});
- for(const patch of [{diasPreVencimento:-1},{diasPreVencimento:366},{diasPreVencimento:1.5},{mensagemPreVencimento:'Texto sem link válido.'},{diasBloqueio:0},{diasBloqueio:366},{diasBloqueio:1.5},{horarios:['25:00']},{horarios:['09:00','09:00']},{horarios:Array(25).fill('09:00')},{mensagemVencimento:'Sem marcador de endereço.'},{mensagemPendencia:'Olá! {link} {nome}'}])await api.put('/api/configuracoes/cobranca').send({...dados,...patch}).expect(400);
+ for(const patch of [{diasPreVencimento:-1},{diasPreVencimento:366},{diasPreVencimento:1.5},{mensagemPreVencimento:'Texto sem link válido.'},{diasBloqueio:0},{diasBloqueio:366},{diasBloqueio:1.5},{horarios:['25:00']},{horarios:['09:00','09:00']},{horarios:Array(25).fill('09:00')},{mensagemVencimento:'Sem marcador de endereço.'},{mensagemPendencia:'Olá! {link} {valor}'}])await api.put('/api/configuracoes/cobranca').send({...dados,...patch}).expect(400);
  await api.put('/api/configuracoes/cobranca').send({...dados,horarios:[]}).expect(200);
  assert.equal((await repo.list('ConfiguracaoCobranca')).length,1);
 });
@@ -157,4 +157,19 @@ test('aluno não edita regras/modelos; portal usa mensagem própria persistente 
  const bloqueio=(await alunoApi().expect(200)).body;assert.equal(bloqueio.bloqueado,true);assert.equal(bloqueio.mensagem,'Regularize sua mensalidade. Procure a academia.');
  assert.deepEqual((await alunoApi().expect(200)).body,bloqueio);
  await repo.update('Mensalidade',mensalidade.id,{dataPagamento:today()});assert.equal((await alunoApi().expect(200)).body.bloqueado,false);
+});
+
+
+test('agendador personaliza cada aluno com seu próprio nome e vencimento, sem misturar cobranças',async t=>{
+ const repo=new SqliteRepository(':memory:');t.after(()=>repo.close());
+ const a=await preparar(repo),b=await preparar(repo);
+ await repo.update('Aluno',a.aluno.id,{nome:'Ana Souza'});await repo.update('Aluno',b.aluno.id,{nome:'Bruno Lima'});
+ await repo.update('Mensalidade',b.mensalidade.id,{dataVencimento:'2026-12-23'});
+ const autor=await repo.insert('Usuario',{id:randomUUID(),nome:'Admin fictício',email:randomUUID()+'@teste.invalid',perfil:'admin',alunoId:null,senhaHash:'fixture',conviteHash:null,conviteExpiraEm:null,criadoEm:iso});
+ const mensagem='Oi, {nome}! Vencimento {data}. Veja: {link}';
+ await repo.saveCobranca({id:'principal',...cobrancaPadrao,mensagemVencimento:mensagem,mensagemPendencia:mensagem,horarios:'["09:00"]',atualizadoEm:iso,atualizadoPorId:autor.id});
+ const enviados:string[]=[];
+ const transporte:TransporteLembrete={nome:'waha',async resolver(numero){return {destino:numero};},async enviar(_numero,texto){enviados.push(texto);return {situacao:'aceito',motivo:null};}};
+ await processarLembretes(repo,{origemApp:'https://tatame.test',autorizacoes:{[a.aluno.id]:telefone,[b.aluno.id]:telefone},transporte},data,'09:00');
+ assert.deepEqual(enviados.sort(),['Oi, Ana! Vencimento 24/12/2026. Veja: https://tatame.test','Oi, Bruno! Vencimento 23/12/2026. Veja: https://tatame.test']);
 });

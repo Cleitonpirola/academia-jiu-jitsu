@@ -11,7 +11,7 @@ O aviso vermelho não pode ser dispensado. A janela pode ser fechada por Entendi
 
 ## Mensagens editáveis na API oficial
 
-Cada texto do WhatsApp precisa conter **{link}** uma única vez. O endereço do Tatame substitui esse marcador; nenhum dado de pagamento, telefone ou valor é incorporado pelo editor. Salvar o aviso interno tem efeito imediato. Salvar textos do WhatsApp cria um rascunho local, sem envio externo.
+Cada texto do WhatsApp precisa conter **{link}** uma única vez. **{nome}** e **{data}** são opcionais, uma vez cada: recebem o primeiro nome do aluno e o vencimento da mensalidade selecionada em DD/MM/AAAA. O endereço do Tatame substitui {link}; pagamento externo e valor não são incorporados. O modelo numera os parâmetros na ordem dos marcadores no texto, preservando os modelos antigos somente com link. Exemplos enviados à Meta são fictícios. Salvar o aviso interno tem efeito imediato. Salvar textos do WhatsApp cria um rascunho local, sem envio externo.
 
 Após salvar, **Enviar para análise** consulta os modelos correspondentes e submete somente os que ainda não existem. O nome é determinístico pelo texto. **Consultar aprovação** mostra o estado retornado. Editar o texto produz outro nome/modelo; os modelos anteriores são preservados, mas não são usados como alternativa para o novo texto.
 

@@ -1,10 +1,11 @@
+import {corpoModeloCobranca,marcadoresCobranca} from './personalizacao-cobranca.js';
 import {createHash} from 'node:crypto';
 import {HttpError} from '../../http-error.js';
 
 type Credenciais = {versao:string;token:string;contaId?:string};
 type Modelo = {name?:string;status?:string;category?:string;language?:string;components?:{type:string;text?:string}[]};
 export const nomeModeloCobranca = (texto:string) => 'tatame_cobranca_' + createHash('sha256').update(texto).digest('hex').slice(0,20);
-const corpo = (texto:string) => texto.replace('{link}','{{1}}');
+const corpo = corpoModeloCobranca;
 async function chamar(config:Credenciais, query:string, init:RequestInit={}, request=fetch) {
   if (!config.contaId || !/^\d{5,25}$/.test(config.contaId)) throw new HttpError(503,'Configure a conta comercial do WhatsApp no servidor.');
   try {
@@ -28,7 +29,7 @@ export async function submeterModeloCobranca(config:Credenciais,texto:string,ori
   const atual=await consultarModeloCobranca(config,texto,request);
   if(atual.situacao!=='RASCUNHO')return atual;
   await chamar(config,'',{method:'POST',body:JSON.stringify({name:atual.nome,language:'pt_BR',category:'UTILITY',allow_category_change:false,
-    components:[{type:'BODY',text:corpo(texto),example:{body_text:[[origemApp]]}}],
+    components:[{type:'BODY',text:corpo(texto),example:{body_text:[marcadoresCobranca(texto).map(c=>({nome:'Ana',data:'10/02/2027',link:origemApp})[c])]}}],
   })},request);
   return consultarModeloCobranca(config,texto,request);
 }

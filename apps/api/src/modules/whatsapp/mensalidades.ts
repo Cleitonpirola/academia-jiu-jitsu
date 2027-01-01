@@ -1,3 +1,4 @@
+import {dadosCobranca,preencherCobranca,marcadoresCobranca,type DadosCobranca} from './personalizacao-cobranca.js';
 import { consultarModeloCobranca } from './modelos.js';
 import { janelasLembrete, lerCobranca } from './cobranca.js';
 import { z } from 'zod';
@@ -11,7 +12,7 @@ type NumeroResolvido = { destino: string } | { motivo: string };
 export type TransporteLembrete = {
   nome: string;
   resolver(telefone: string): Promise<NumeroResolvido>;
-  enviar(destino: string, texto: string, pendencia?: boolean, textoModelo?: string, confirmarPendencia?: () => Promise<boolean>): Promise<Resultado>;
+  enviar(destino: string, texto: string, pendencia?: boolean, textoModelo?: string, confirmarPendencia?: () => Promise<boolean>, dados?:DadosCobranca): Promise<Resultado>;
 };
 
 const numeroBrasileiro = /^55[1-9]\d(?:9\d{8}|[2-5]\d{7})$/;
@@ -72,11 +73,13 @@ export function transporteMeta(config: { versao: string; telefoneId: string; tok
     async resolver(telefone) {
       return numeroBrasileiro.test(telefone) ? { destino: telefone } : { motivo: 'numero_invalido' };
     },
-    async enviar(destino, _texto, pendencia = false, textoModelo, confirmarPendencia) {
+    async enviar(destino, _texto, pendencia = false, textoModelo, confirmarPendencia, personalizacao) {
       if (!textoModelo && pendencia && !config.modeloPendencia) return { situacao: 'falhou', motivo: 'modelo_pendencia_ausente' };
       try {
         const modelo = textoModelo ? await consultarModeloCobranca(config,textoModelo,request) : null;
         if(modelo && !modelo.aprovado)return {situacao:'falhou',motivo:'modelo_nao_aprovado_como_utilidade'};
+        const campos=textoModelo?marcadoresCobranca(textoModelo):['link' as const];
+        if(campos.some(c=>c!=='link'&&!personalizacao?.[c]))return {situacao:'falhou',motivo:'personalizacao_ausente'};
         if(confirmarPendencia && !await confirmarPendencia())return {situacao:'falhou',motivo:'pendencia_regularizada'};
         const response = await request(url, {
           method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000),
@@ -85,7 +88,7 @@ export function transporteMeta(config: { versao: string; telefoneId: string; tok
             messaging_product: 'whatsapp', recipient_type: 'individual', to: destino, type: 'template',
             template: {
               name: modelo?.nome ?? (pendencia ? config.modeloPendencia : config.modelo), language: { code: 'pt_BR' },
-              components: [{ type: 'body', parameters: [{ type: 'text', text: config.origemApp }] }],
+              components: [{ type: 'body', parameters: campos.map(c=>({type:'text',text:c==='link'?config.origemApp:personalizacao![c]})) }],
             },
           }),
         });
@@ -187,8 +190,10 @@ export async function processarLembretes(
       return Boolean(m && !m.dataPagamento && m.alunoId===alunoId && elegivel(m.dataVencimento) && m.dataVencimento===mensalidade.dataVencimento && await destinatario(alunoId)===numero);
     };
     const textoModelo = regras ? (mensalidade.dataVencimento>data ? regras.mensagemPreVencimento : pendencia ? regras.mensagemPendencia : regras.mensagemVencimento) : undefined;
+    const alunoAtual=await repo.get('Aluno',alunoId);
+    const personalizacao=dadosCobranca(alunoAtual?.nome??'',mensalidade.dataVencimento,origemApp);
     const resultado: Resultado = 'destino' in destino
-      ? await transporte.enviar(destino.destino, textoModelo ? textoModelo.replace('{link}',origemApp) : `Olá! ${pendencia ? 'Há mensalidade pendente na academia' : 'Uma mensalidade da academia vence hoje'}. Consulte o Financeiro no Tatame: ${origemApp}`, pendencia, textoModelo, confirmarPendencia)
+      ? await transporte.enviar(destino.destino, textoModelo ? preencherCobranca(textoModelo,personalizacao) : `Olá! ${pendencia ? 'Há mensalidade pendente na academia' : 'Uma mensalidade da academia vence hoje'}. Consulte o Financeiro no Tatame: ${origemApp}`, pendencia, textoModelo, confirmarPendencia, personalizacao)
       : { situacao: 'falhou', motivo: destino.motivo };
     const { referenciaMeta, ...dados } = resultado;
     await repo.update(tabela, registroId, { ...dados, atualizadoEm: new Date().toISOString() });
