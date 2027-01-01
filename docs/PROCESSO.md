@@ -1224,3 +1224,10 @@ Validação: build/typecheck passaram. Navegador, com sessões fictícias reais 
 Pedido: fazer Sair da conta rolar como os demais itens do menu do aluno. Removida a posição sticky e a sombra do botão; preservado o encerramento de sessão existente. README atualizado para substituir a descrição anterior do rodapé fixo.
 
 Validação: build/typecheck passaram. Prévia fictícia no navegador, em 375x480, confirmou rolagem sem sobrepor opções e estilo computado static/sem sombra. Viewport restaurado. Sem alteração funcional de autenticação; testes de autenticação e suíte completa não repetidos nesta mudança exclusivamente de CSS.
+
+
+## Histórico de graduação coerente e interface mais direta
+
+Pedido: remover descrições destacadas em Minha trajetória e corrigir a aparente ausência do primeiro grau no histórico. A graduação atual já estava correta; o histórico filtrava apenas concessões do tipo grau, excluindo ajustes. Implementada projeção de ajuste/grau/faixa com rótulos específicos e uma linha de cadastro atual sem data quando falta evento correspondente. Não cria recebimentos, datas ou alterações em alunos reais. Rótulo 1 grau(s) substituído por 1º grau; removida a descrição de contagem do cabeçalho e ocultos diagnósticos de regra para o aluno.
+
+Validação: quatro testes novos passaram para ajuste de primeiro grau, legado sem evento/data, solicitações, ordem e preservação de registros anteriores. Build/typecheck aprovados. Prévia fictícia com Roxa de primeiro grau e evento de ajuste confirmou o mesmo grau no topo e no histórico, sem os textos destacados. 38 testes direcionados de histórico e graduação passaram, incluindo os quatro novos; suíte completa não repetida.

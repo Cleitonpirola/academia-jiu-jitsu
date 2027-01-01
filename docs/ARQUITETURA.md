@@ -583,3 +583,8 @@ Validação: 440 testes completos e build/typecheck passaram. Cobertos domingo/s
 ### Artes das faixas vinculadas à graduação
 
 `Belt` resolve o número do grau pelo catálogo de `GraduacoesProvider` ou pelo `grauNumero` explícito, e consulta `imagens-faixas.ts` usando a referência visual da faixa. O módulo seleciona uma das 87 peças dos nove atlas JPEG originais em `public/graduacao/faixas`; a interface recorta a exibição por CSS sem modificar os arquivos enviados. Imagens têm carregamento tardio e decodificação assíncrona. Nome e grau continuam como texto acessível. Sem grau informado, apenas a arte sem marcas é exibida, sem presumir um grau no rótulo. Faixas/graus sem imagem usam o desenho CSS anterior. A mudança é visual, sem migração ou escrita nas graduações dos alunos; acompanha a atualização existente das consultas.
+
+
+### Projeção de graduação no portal
+
+`historico-graduacao.ts` projeta os eventos de ajuste, grau e faixa para o histórico exibido por `GraduacaoAluno`, excluindo solicitações de revisão. Quando o evento mais recente não corresponde à faixa/grau atual ou não existe evento, inclui uma linha visual Graduação cadastrada sem data. Não insere eventos ou promoções no banco. O rótulo de cada linha distingue cadastro de concessão. Mensagens diagnósticas de regra ficam na visão administrativa; os contratos da API e o modelo de dados permanecem iguais.

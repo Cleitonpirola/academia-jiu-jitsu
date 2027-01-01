@@ -361,3 +361,8 @@ As telas que usam o componente de faixa exibem as artes fornecidas pela equipe c
 ### Saída na área do aluno
 
 O menu da área do aluno contém Sair da conta, disponível em qualquer seção e também para professores/instrutores que acessam sua área de aluno. A opção acompanha a rolagem normal dos outros itens, sem posição fixa ou sobreposição.
+
+
+### Histórico de graduação do aluno
+
+Minha trajetória mostra a faixa/grau atual e o histórico de promoções e ajustes de cadastro. Registros de ajuste aparecem como Graduação cadastrada; concessões continuam identificadas como Grau recebido ou Faixa recebida. Cadastros legados sem evento exibem apenas a graduação atual, sem inventar data de recebimento. As descrições sobre regras de evolução ficam na área de gestão.

@@ -745,3 +745,8 @@ Usuário relatou que o botão Sair desaparecia na área do aluno, inclusive no a
 ### Saída acompanhando a rolagem do menu
 
 Usuário pediu que Sair da conta se comportasse como os demais itens, sem ficar fixo. Removidos position sticky, bottom e sombra da regra CSS; preservada a ação de logout e sua cor de destaque.
+
+
+### Trajetória sem textos redundantes e grau coerente no histórico
+
+Usuário pediu remover as descrições destacadas e questionou a exibição de Roxa 1 grau com Nenhum grau recebido registrado. Identificada filtragem exclusiva de eventos grau que omitia ajustes de cadastro. Alterada a lista para Histórico de graduação, distinguindo cadastro, grau recebido e faixa recebida, com alternativa sem data para cadastros legados. Padronizado 1º grau e removido texto de contagem do cabeçalho; diagnóstico de regras restrito à gestão.
