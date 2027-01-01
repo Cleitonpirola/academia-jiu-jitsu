@@ -256,3 +256,7 @@ O botão de data mostra mês abreviado e ano. Ao tocar, Escolha o dia abre um ca
 ## Professores da aula
 
 Cada aula mostra Professores: com fotos pequenas e nomes, na ordem cadastrada para aquele encontro. A imagem vem do perfil da equipe técnica; sem foto, nome correspondente ou em caso de homônimos, aparecem iniciais. O nome genérico de um registro antigo permanece visível até a academia cadastrar os responsáveis corretos.
+
+## Marcar presenças na própria aula
+
+Para instrutores, Ver alunos e marcar presença abre a lista no cartão de Aulas e check-in. Marque Presente ou Ausente sem sair da agenda; Fechar presenças recolhe a lista. A confirmação em lote e inclusão de outro participante continuam disponíveis. Alunos comuns veem somente os confirmados, sem controles de chamada.

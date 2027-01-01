@@ -38,7 +38,7 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
   const [page, setPage] = useState('agenda');
   const [aulaChamada,setAulaChamada]=useState<{id:string;dataAula:string}|undefined>();
   const paginaInstrutor=page.startsWith('docente:')?page.slice(8):null;
-  useEffect(()=>{if(paginaInstrutor&&(!usuarioInstrutor||!paginaPermitida(usuarioInstrutor,paginaInstrutor)))setPage('agenda');},[usuarioInstrutor,paginaInstrutor]);
+  useEffect(()=>{if(paginaInstrutor&&(paginaInstrutor==='presencas'||!usuarioInstrutor||!paginaPermitida(usuarioInstrutor,paginaInstrutor)))setPage('agenda');},[usuarioInstrutor,paginaInstrutor]);
   const [avisoCobranca,setAvisoCobranca]=useState(false);
   const bloqueado=Boolean(bloqueio);
   useEffect(()=>{
@@ -148,7 +148,7 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
     catch(error){await load();setError((error as Error).message);}finally{setBusy(false);}
   };
   const nav = [{ id: 'agenda', label: 'Aulas e check-in', icon: CalendarDays }, { id: 'historico', label: 'Meus treinos', icon: CheckCircle2 }, {id:'tecnicas',label:'Técnicas da semana',icon:CheckCircle2}, {id:'ranking',label:'Ranking',icon:CheckCircle2}, { id: 'financeiro', label: 'Financeiro', icon: CreditCard }, { id: 'avisos', label: 'Comunicados', icon: User }, { id: 'perfil', label: 'Meu perfil', icon: User }];
-  if(usuarioInstrutor)for(const [id,label] of [['presencas','Presenças'],['alunos','Alunos'],['graduandos','Graduandos'],['aulas','Gerenciar treinos']] as const)if(paginaPermitida(usuarioInstrutor,id))nav.push({id:'docente:'+id,label,icon:CheckCircle2});
+  if(usuarioInstrutor)for(const [id,label] of [['alunos','Alunos'],['graduandos','Graduandos'],['aulas','Gerenciar treinos']] as const)if(paginaPermitida(usuarioInstrutor,id))nav.push({id:'docente:'+id,label,icon:CheckCircle2});
   const paginaAtiva = page === 'adicionais' ? 'financeiro' : page==='docente:turmas'?'docente:aulas':page;
   const itensMenu = nav.filter(item => {
     if (!response) return item.id === 'perfil';
@@ -229,10 +229,11 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
               </div>
               <div className="portal-aula-action">
                 {acaoAula(aula)}
-                {usuarioInstrutor&&<Button variant="secondary" onClick={()=>{setAulaChamada({id:aula.id,dataAula:aula.dataAula});navegar('docente:presencas');}}>Fazer chamada</Button>}
+                {usuarioInstrutor&&<Button variant="secondary" aria-expanded={aulaChamada?.id===aula.id} aria-controls={`chamada-agenda-${aula.id}`} onClick={()=>setAulaChamada(atual=>atual?.id===aula.id?undefined:{id:aula.id,dataAula:aula.dataAula})}>{aulaChamada?.id===aula.id?'Fechar presenças':'Ver alunos e marcar presença'}</Button>}
                 {notice?.aulaId === aula.id && <p className="portal-checkin-retorno" role="status">{notice.mensagem}</p>}
               </div>
-              {aula.situacao === 'agendada' && aula.dataAula >= dia && <ParticipantesTreino participantes={aula.participantes}/>}
+              {usuarioInstrutor&&aulaChamada?.id===aula.id&&<section className="portal-chamada-inline" id={`chamada-agenda-${aula.id}`} aria-label={`Presenças da aula ${aula.horaInicio}`}><RecursosInstrutor key={aula.id} usuario={usuarioInstrutor} pagina="presencas" somenteChamada aulaInicial={aulaChamada} onNavegar={()=>{}} onAtualizarPortal={load}/></section>}
+              {!usuarioInstrutor&&aula.situacao === 'agendada' && aula.dataAula >= dia && <ParticipantesTreino participantes={aula.participantes}/>}
             </article>)}
           </div>
           {!aulasDoDia.length && <Empty title="Nenhum treino neste dia" description=""/>}

@@ -1,3 +1,4 @@
+import {ChamadaAula} from './ChamadaAula';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import type {UsuarioView} from '@tatame/shared';
 import {StoreContext} from '../store';
@@ -14,10 +15,10 @@ import {TurmasPage} from '../pages/TurmasPage';
 import {Button,FormError} from '../components';
 
 // Reutiliza as telas e a chamada dentro do portal, sem outro menu ou área.
-export function RecursosInstrutor({usuario,pagina,aulaInicial,onNavegar,onAtualizarPortal}:{usuario:UsuarioView;pagina:string;aulaInicial?:{id:string;dataAula:string};onNavegar:(pagina:string)=>void;onAtualizarPortal:()=>Promise<unknown>}) {
+export function RecursosInstrutor({usuario,pagina,aulaInicial,onNavegar,onAtualizarPortal,somenteChamada=false}:{usuario:UsuarioView;pagina:string;somenteChamada?:boolean;aulaInicial?:{id:string;dataAula:string};onNavegar:(pagina:string)=>void;onAtualizarPortal:()=>Promise<unknown>}) {
   const [data,setData]=useState(initialData),[status,setStatus]=useState(initialResourceStatus);
   const [revision,setRevision]=useState(0),[notice,setNotice]=useState('');
-  const sequence=useRef(0),chave=recursosDoProfessor(usuario).join(',');
+  const sequence=useRef(0),chave=somenteChamada?'aulas':recursosDoProfessor(usuario).join(',');
   const month=today().slice(0,7);
   const reload=useCallback(async()=>{
     const id=++sequence.current;
@@ -37,12 +38,13 @@ export function RecursosInstrutor({usuario,pagina,aulaInicial,onNavegar,onAtuali
   };
   const atualizarTudo=async()=>{await reload();await onAtualizarPortal();};
   const permitido=paginaPermitida(usuario,pagina);
+  const aulaSelecionada=data.aulas.find(a=>a.id===aulaInicial?.id);
   const error=Object.values(status).flatMap(item=>item.error?[item.error]:[]).join(' ');
   return <StoreContext.Provider value={{...data,administrador:false,gerenciarTreinos:paginaPermitida(usuario,'aulas'),graduacaoPermitida:paginaPermitida(usuario,'graduandos'),resourceStatus:status,month,revision,mutate,reload:atualizarTudo}}>
     <PreferenciasAcademiaProvider habilitado={false}>
       {notice&&<p className="portal-notice" role="status">{notice}</p>}
       <FormError message={error}/>{error&&<Button variant="secondary" onClick={()=>void reload()}>Tentar novamente</Button>}
-      {!permitido?<p role="status">Este acesso não está liberado.</p>:pagina==='presencas'?<AttendancePage aulaInicial={aulaInicial}/>:pagina==='alunos'?<StudentsPage onPayments={()=>{}}/>:pagina==='graduandos'?<GraduandosPage/>:pagina==='aulas'?<AulasPage onGerenciarGrade={()=>onNavegar('turmas')}/>:pagina==='turmas'?<TurmasPage onAgenda={()=>onNavegar('aulas')}/>:null}
+      {!permitido?<p role="status">Este acesso não está liberado.</p>:somenteChamada?(aulaSelecionada?<ChamadaAula aula={aulaSelecionada}/>:<p role="status">{status.aulas.loading?'Carregando alunos da aula…':'Aula indisponível. Atualize a agenda.'}</p>):pagina==='presencas'?<AttendancePage aulaInicial={aulaInicial}/>:pagina==='alunos'?<StudentsPage onPayments={()=>{}}/>:pagina==='graduandos'?<GraduandosPage/>:pagina==='aulas'?<AulasPage onGerenciarGrade={()=>onNavegar('turmas')}/>:pagina==='turmas'?<TurmasPage onAgenda={()=>onNavegar('aulas')}/>:null}
     </PreferenciasAcademiaProvider>
   </StoreContext.Provider>;
 }

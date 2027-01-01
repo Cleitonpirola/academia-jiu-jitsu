@@ -598,7 +598,7 @@ O middleware restringirInstrutor executa após identificação e antes dos rotea
 
 GET /api/aulas/alunos-chamada retorna AlunoChamada (id, nome, situacao, dataMatricula). ChamadaAula usa essa consulta em vez da ficha completa. O carregamento de recursos e as páginas são filtrados pelas permissões atuais, e dados de recursos revogados são removidos do estado da interface. AttendancePage sem acesso à gestão não oferece atalhos para criar aulas ou abrir a agenda. SQLite 35 e Prisma 20270101090000_permissoes_instrutor só acrescentam a coluna opcional, sem alterar permissões existentes para valores positivos.
 
-Instrutor vinculado ao aluno entra no próprio portal e usa Fazer chamada nas aulas ou Presenças no menu, sem Área do instrutor separada. Liberações opcionais aparecem no mesmo menu e conservam os bloqueios da API; professores e administradores mantêm sua navegação.
+Instrutor vinculado ao aluno entra no próprio portal e expande a chamada no cartão de Aulas e check-in, sem Presenças no menu. RecursosInstrutor em modo somenteChamada carrega somente aulas e reutiliza ChamadaAula no encontro selecionado. Liberações opcionais aparecem no mesmo menu e conservam os bloqueios da API; professores e administradores mantêm sua navegação.
 
 WhatsApp financeiro: personalizacao-cobranca centraliza validação de marcadores únicos nome/data/link, corpo posicional e preenchimento literal. O agendador usa o aluno e a mensalidade selecionados, com data DD/MM/AAAA; o transporte envia parâmetros na ordem do corpo aprovado e recusa dados ausentes. Modelos antigos de link único permanecem compatíveis; nenhum contrato de banco muda.
 

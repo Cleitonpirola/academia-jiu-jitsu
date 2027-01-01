@@ -767,3 +767,7 @@ Pedido: usar seletor compacto de mês e ano inspirado nas fotos, abrindo calend�
 ## Fotos dos professores na agenda
 
 Pedido do proprietário: substituir a indicação simples de professor por Professores: com fotos dos responsáveis da aula. Implementação usa os nomes por encontro e as fotos de perfil existentes, com iniciais quando indisponíveis e sem associação ambígua de homônimos.
+
+## Chamada na agenda
+
+Pedido: ver quem está na aula e confirmar presença na mesma aba do check-in, retirando a navegação separada de Presenças. Implementada expansão da chamada no cartão da aula; validação com dados fictícios, build e testes direcionados.

@@ -381,3 +381,5 @@ Lembretes financeiros aceitam {nome} e {data} para primeiro nome e vencimento de
 Na agenda do aluno, o seletor de data mostra mês e ano abreviados, como Jan 2027. O botão abre calendário mensal com navegação, mês/ano, Cancelar e OK; a faixa de sete dias continua disponível.
 
 Na agenda do aluno, Professores mostra as fotos pequenas e os nomes dos responsáveis pela aula. Sem foto ou correspondência única com a equipe técnica, aparecem as iniciais.
+
+Instrutores vinculados ao portal marcam presenças diretamente no cartão da aula em Aulas e check-in, sem uma aba separada de Presenças.
