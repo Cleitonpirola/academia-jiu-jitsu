@@ -106,6 +106,7 @@ export interface ProfessorView { alunoId: string | null; id: string; nome: strin
 export interface AuthState { configuracaoInicial: boolean; usuario: UsuarioView | null; recuperacaoDisponivel?: boolean }
 export interface ParticipanteTreino { nome: string; fotoUrl?: string | null }
 export interface AulaAlunoView extends Aula {
+  professores?: ParticipanteTreino[];
   participantes?: ParticipanteTreino[];
   checkin: CheckinAula | null;
   presenca: PresencaAula | null;

@@ -252,3 +252,7 @@ Perguntas de fixação: por que esconder o botão administrativo não basta para
 ## Calendário compacto na agenda
 
 O botão de data mostra mês abreviado e ano. Ao tocar, Escolha o dia abre um calendário mensal do Tatame. Setas e seleção de mês/ano permitem navegar; o dia só é aplicado ao confirmar OK. Cancelar, fechar ou Escape preservam a data anterior. Hoje volta à data atual e a faixa de sete dias permanece. O calendário segue os limites já existentes para aulas.
+
+## Professores da aula
+
+Cada aula mostra Professores: com fotos pequenas e nomes, na ordem cadastrada para aquele encontro. A imagem vem do perfil da equipe técnica; sem foto, nome correspondente ou em caso de homônimos, aparecem iniciais. O nome genérico de um registro antigo permanece visível até a academia cadastrar os responsáveis corretos.

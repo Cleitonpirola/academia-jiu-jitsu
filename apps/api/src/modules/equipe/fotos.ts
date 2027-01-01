@@ -25,3 +25,14 @@ export async function fotoAluno(repo:Repository,id:string,res:Response,arquivos?
  const imagem=isArquivo(foto.imagem)?await exigirArquivos(arquivos).lerFoto(foto.imagem,id):foto.imagem;
  res.set('Cache-Control','private, no-store').type('image/jpeg').send(Buffer.from(imagem.split(',')[1],'base64'));
 }
+
+export async function fotoProfessor(repo:Repository,id:string,res:Response,arquivos?:Arquivos){
+ if(!z.string().uuid().safeParse(id).success)throw new HttpError(404,'Foto indisponível.');
+ const usuario=await repo.get('Usuario',id);
+ if(!usuario||usuario.perfil!=='professor'||usuario.desativadoEm)throw new HttpError(404,'Foto indisponível.');
+ if(usuario.alunoId)return fotoAluno(repo,usuario.alunoId,res,arquivos);
+ const foto=await repo.get('FotoPerfil',id);
+ if(!foto||foto.usuarioId!==id)throw new HttpError(404,'Foto indisponível.');
+ const imagem=isArquivo(foto.imagem)?await exigirArquivos(arquivos).lerFoto(foto.imagem,id):foto.imagem;
+ res.set('Cache-Control','private, no-store').type('image/jpeg').send(Buffer.from(imagem.split(',')[1],'base64'));
+}

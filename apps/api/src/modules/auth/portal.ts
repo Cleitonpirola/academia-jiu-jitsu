@@ -1,3 +1,4 @@
+import { professoresDaAgenda } from '../equipe/professores-aula.js';
 import { confirmadosAula, type CheckinAula, type PresencaAula } from '@tatame/shared';
 import {rotasFoto} from '../equipe/fotos.js';
 import {tecnicasPortalRouter} from '../tecnicas/routes.js';
@@ -99,6 +100,7 @@ export function portalRouter(repo: Repository, responsavel=false, sincronizarAge
     const contexto = { plano: planos.find(item => item.alunoId === id) ?? null, aulas, checkins, chamada, antigas, liberacoes, debitos };
     const plano = usoPlano(contexto, id, hoje);
     const saldo = saldoMensal(aluno, aulas, checkins, hoje, debitos);
+    const resolverProfessores = professoresDaAgenda(await repo.list('AulaProfessor'), await repo.list('Usuario'), await repo.list('Aluno'));
     const porSemana = new Map([[plano.inicioSemana, plano]]);
     const porMes = new Map([[saldo.competencia, saldo]]);
     const agenda = aulas.filter(aula => aula.dataAula >= aluno.dataMatricula).map(aula => {
@@ -116,7 +118,7 @@ export function portalRouter(repo: Repository, responsavel=false, sincronizarAge
       }
       const participantes=aula.situacao==='agendada'&&aula.dataAula>=hoje
         ? confirmadosAula(participacao.get(aula.id)??{checkins:[],chamada:[]}).map(({alunoId,nome})=>({nome,fotoUrl:`/api/equipe/alunos/${encodeURIComponent(alunoId)}/foto`})) : [];
-      return { ...aula, participantes, checkin: meusCheckins.get(aula.id) ?? null, presenca: minhasPresencas.get(aula.id) ?? null, limiteMensalAtingido, limiteSemanalAtingido, liberacaoSemanal };
+      return { ...aula, professores: resolverProfessores(aula), participantes, checkin: meusCheckins.get(aula.id) ?? null, presenca: minhasPresencas.get(aula.id) ?? null, limiteMensalAtingido, limiteSemanalAtingido, liberacaoSemanal };
     }).sort((a, b) => (a.dataAula + a.horaInicio).localeCompare(b.dataAula + b.horaInicio));
     const preferencias = aluno.dataNascimento.slice(5) === hoje.slice(5) ? await repo.get('PreferenciasAcademia','principal') : undefined;
     const troca = eventosFaixa.find(evento => {

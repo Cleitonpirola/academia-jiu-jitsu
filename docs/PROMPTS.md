@@ -763,3 +763,7 @@ O proprietário pediu que instrutor fosse uma habilidade da mesma conta de aluno
 Pedido: executar item por item e informar OK. Implementar primeiro nome e data nas três mensagens escolhidas, mantendo link para o portal enquanto não há integração InfinitePay. Aprovação, cartão, tarifa, destinatário e entrega real devem ser conferidos externamente antes da ativação.
 
 Pedido: usar seletor compacto de mês e ano inspirado nas fotos, abrindo calendário mensal. Implementado botão abreviado na agenda do aluno e modal com seleção do dia, mês/ano, Cancelar e OK. Sem alterações de check-in ou dados.
+
+## Fotos dos professores na agenda
+
+Pedido do proprietário: substituir a indicação simples de professor por Professores: com fotos dos responsáveis da aula. Implementação usa os nomes por encontro e as fotos de perfil existentes, com iniciais quando indisponíveis e sem associação ambígua de homônimos.

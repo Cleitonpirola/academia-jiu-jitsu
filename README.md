@@ -379,3 +379,5 @@ Instrutor vinculado ao aluno entra no próprio portal e usa Fazer chamada nas au
 Lembretes financeiros aceitam {nome} e {data} para primeiro nome e vencimento de cada aluno, além de {link} para o Tatame. Dependem de aprovação do texto exato na Meta; não dão baixa automática.
 
 Na agenda do aluno, o seletor de data mostra mês e ano abreviados, como Jan 2027. O botão abre calendário mensal com navegação, mês/ano, Cancelar e OK; a faixa de sete dias continua disponível.
+
+Na agenda do aluno, Professores mostra as fotos pequenas e os nomes dos responsáveis pela aula. Sem foto ou correspondência única com a equipe técnica, aparecem as iniciais.

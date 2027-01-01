@@ -6,7 +6,7 @@ import {RefreshButton} from '../components/RefreshButton';
 import { ParticipantesTreino } from '../components/ParticipantesTreino';
 import {TecnicasAluno} from './TecnicasPage';
 import {RankingPage} from './RankingPage';
-import {FotoPerfilEditor} from '../components/FotoPerfil';
+import {AvatarFoto,FotoPerfilEditor} from '../components/FotoPerfil';
 import {DiasAulas} from '../components/DiasAulas';
 import { nomeAulaPorHorario } from '../nome-aula';
 import { contarAulasRealizadas } from '../treinos-realizados';
@@ -223,7 +223,8 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
                 <span className="eyebrow">{aula.origem === 'extra' ? (aula.turmaNome ? 'HORÁRIO EXTRA' : 'REGISTRO ANTERIOR') : 'GRADE DA TURMA'}</span>
                 <h3>{tituloDaAula(aula)}</h3><CidadeTreino cidade={aula.cidade}/>
                 {aula.liberacaoSemanal && <span className="attendance-status is-present">Aula extra autorizada</span>}
-                <p>{aula.professor} {aula.turmaNome && aula.turmaNome !== aula.titulo ? `· ${aula.turmaNome}` : ''}</p>
+                <div className="portal-professores"><span>Professores:</span><ul aria-label="Professores da aula">{(aula.professores ?? [{nome:aula.professor}]).map((professor,index)=><li key={`${professor.nome}-${index}`} title={professor.nome}><AvatarFoto nome={professor.nome} src={professor.fotoUrl}/><span>{professor.nome}</span></li>)}</ul></div>
+                {aula.turmaNome && aula.turmaNome !== aula.titulo && <p>{aula.turmaNome}</p>}
                 {aula.situacao === 'cancelada' && <p className="portal-cancelled">Cancelada · {aula.motivoCancelamento}</p>}
               </div>
               <div className="portal-aula-action">
