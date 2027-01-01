@@ -1,3 +1,5 @@
+import {RecursosInstrutor} from '../components/RecursosInstrutor';
+import {paginaPermitida} from '../permissoes-professor';
 import {AvisoAniversariantes} from '../components/AvisoAniversariantes';
 import {TatameMark} from '../components/TatameMark';
 import {RefreshButton} from '../components/RefreshButton';
@@ -14,7 +16,7 @@ import { Comunicados } from '../components/Comunicados';
 import { useComunicados } from '../use-comunicados';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Bell, CalendarDays, CheckCircle2, Clock3, CreditCard, LogOut, Menu, User, PartyPopper } from 'lucide-react';
-import type { AulaAlunoView, RespostaPortalAluno } from '@tatame/shared';
+import type { AulaAlunoView, RespostaPortalAluno, UsuarioView } from '@tatame/shared';
 import { Badge, Belt, Button, Empty, FormError, Modal } from '../components';
 import { api, dateLabel, money, today } from '../lib';
 import { mensagemAniversario } from '../aniversarios';
@@ -29,11 +31,14 @@ function tituloDaAula(aula: AulaAlunoView) {
   return aula.origem === 'extra' ? aula.titulo : nomeAulaPorHorario(aula.horaInicio);
 }
 
-export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='professor', apiBase='/portal', responsavel=false, podeCheckin=true }: { onLogout: () => void; onProfessorArea?: () => void; funcaoDocente?: 'instrutor'|'professor'; apiBase?:string; responsavel?:boolean; podeCheckin?:boolean }) {
+export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='professor', apiBase='/portal', responsavel=false, podeCheckin=true, usuarioInstrutor }: { onLogout: () => void; onProfessorArea?: () => void; funcaoDocente?: 'instrutor'|'professor'; apiBase?:string; responsavel?:boolean; podeCheckin?:boolean; usuarioInstrutor?:UsuarioView }) {
   const [response, setResponse] = useState<RespostaPortalAluno | null>(null);
   const data = response && !response.bloqueado ? response : null;
   const bloqueio = response?.bloqueado ? response : null;
   const [page, setPage] = useState('agenda');
+  const [aulaChamada,setAulaChamada]=useState<{id:string;dataAula:string}|undefined>();
+  const paginaInstrutor=page.startsWith('docente:')?page.slice(8):null;
+  useEffect(()=>{if(paginaInstrutor&&(!usuarioInstrutor||!paginaPermitida(usuarioInstrutor,paginaInstrutor)))setPage('agenda');},[usuarioInstrutor,paginaInstrutor]);
   const [avisoCobranca,setAvisoCobranca]=useState(false);
   const bloqueado=Boolean(bloqueio);
   useEffect(()=>{
@@ -143,7 +148,8 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
     catch(error){await load();setError((error as Error).message);}finally{setBusy(false);}
   };
   const nav = [{ id: 'agenda', label: 'Aulas e check-in', icon: CalendarDays }, { id: 'historico', label: 'Meus treinos', icon: CheckCircle2 }, {id:'tecnicas',label:'Técnicas da semana',icon:CheckCircle2}, {id:'ranking',label:'Ranking',icon:CheckCircle2}, { id: 'financeiro', label: 'Financeiro', icon: CreditCard }, { id: 'avisos', label: 'Comunicados', icon: User }, { id: 'perfil', label: 'Meu perfil', icon: User }];
-  const paginaAtiva = page === 'adicionais' ? 'financeiro' : page;
+  if(usuarioInstrutor)for(const [id,label] of [['presencas','Presenças'],['alunos','Alunos'],['graduandos','Graduandos'],['aulas','Gerenciar treinos']] as const)if(paginaPermitida(usuarioInstrutor,id))nav.push({id:'docente:'+id,label,icon:CheckCircle2});
+  const paginaAtiva = page === 'adicionais' ? 'financeiro' : page==='docente:turmas'?'docente:aulas':page;
   const itensMenu = nav.filter(item => {
     if (!response) return item.id === 'perfil';
     return true;
@@ -172,7 +178,7 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
   return <div className="portal-shell portal-aluno"><header className="portal-header"><a className="brand" href="#" onClick={event => { event.preventDefault(); navegar('agenda'); }}><TatameMark/><div>tatame<small>{responsavel?'ALUNO ACOMPANHADO':'ÁREA DO ALUNO'}</small></div></a><div>
       <details className="portal-menu" ref={menuPortal}>
         <summary className="btn btn-secondary" aria-controls={menuId}><Menu size={18} aria-hidden="true"/><span className="portal-menu-label">Menu</span>{comunicadosPendentes.length > 0 && <span className="comunicados-contador" aria-label={`${comunicadosPendentes.length} comunicados aguardando confirmação`}>{comunicadosPendentes.length}</span>}</summary>
-        <nav id={menuId} className="portal-nav portal-menu-nav" aria-label="Minha área">{itensMenu.map(({ id, label, icon: Icon }) => <button key={id} type="button" onClick={() => navegar(id)} aria-current={paginaAtiva === id ? 'page' : undefined} className={paginaAtiva === id ? 'active' : ''}><Icon size={18} aria-hidden="true"/>{label}{id==='avisos' && comunicadosPendentes.length > 0 && <span className="comunicados-contador" aria-label={`${comunicadosPendentes.length} aguardando confirmação`}>{comunicadosPendentes.length}</span>}</button>)}{onProfessorArea&&<button type="button" onClick={onProfessorArea}>Área do {funcaoDocente}</button>}<button type="button" className="portal-sair" onClick={onLogout}><LogOut size={18} aria-hidden="true"/>Sair da conta</button></nav>
+        <nav id={menuId} className="portal-nav portal-menu-nav" aria-label="Minha área">{itensMenu.map(({ id, label, icon: Icon }) => <button key={id} type="button" onClick={() => navegar(id)} aria-current={paginaAtiva === id ? 'page' : undefined} className={paginaAtiva === id ? 'active' : ''}><Icon size={18} aria-hidden="true"/>{label}{id==='avisos' && comunicadosPendentes.length > 0 && <span className="comunicados-contador" aria-label={`${comunicadosPendentes.length} aguardando confirmação`}>{comunicadosPendentes.length}</span>}</button>)}{onProfessorArea&&!usuarioInstrutor&&<button type="button" onClick={onProfessorArea}>Área do {funcaoDocente}</button>}<button type="button" className="portal-sair" onClick={onLogout}><LogOut size={18} aria-hidden="true"/>Sair da conta</button></nav>
       </details>
       <RefreshButton variant="ghost" className="portal-recarregar" disabled={loading} onRefresh={load} aria-label="Atualizar minha área"/></div></header>
     <main className="portal-main">
@@ -199,7 +205,7 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
       {data?.debitoVencido&&<p className="portal-notice" role="alert">Você possui débito de aula adicional vencido. Regularize com a academia para fazer novos check-ins.</p>}<FormError message={error}/>{error && <Button variant="secondary" disabled={loading} onClick={() => void load()}>Tentar novamente</Button>}
       {notice&&!notice.aulaId&&<p className="portal-notice" role="status"><CheckCircle2 size={19}/>{notice.mensagem}</p>}
       {responsavel&&!podeCheckin&&<p className="portal-notice">O aluno possui celular próprio e faz o próprio check-in. Você acompanha os dados, débitos e comunicados.</p>}
-      {page==='tecnicas'?<TecnicasAluno apiBase={apiBase}/>:page==='ranking' ? <RankingPage/> : page==='perfil' ? <>
+      {paginaInstrutor&&usuarioInstrutor?<RecursosInstrutor key={`${paginaInstrutor}:${aulaChamada?.id??''}`} usuario={usuarioInstrutor} pagina={paginaInstrutor} aulaInicial={aulaChamada} onNavegar={destino=>navegar('docente:'+destino)} onAtualizarPortal={load}/>:page==='tecnicas'?<TecnicasAluno apiBase={apiBase}/>:page==='ranking' ? <RankingPage/> : page==='perfil' ? <>
         {responsavel ? data && <FotoPerfilEditor base={apiBase} titulo="Foto do aluno"/> : <><PerfilAluno onSaved={load}/><GraduacaoAluno apiBase={apiBase}/></>}
         <div className="mt-5"><Button variant="secondary" onClick={onLogout}><LogOut size={16} aria-hidden="true"/>Sair da conta</Button></div>
       </> : page === 'avisos' ? <div ref={painelComunicados} tabIndex={-1} aria-label="Mensagens da academia"><Comunicados base={apiBase} caixa={caixaComunicados}/></div> : paginaAtiva === 'financeiro' ?
@@ -222,6 +228,7 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
               </div>
               <div className="portal-aula-action">
                 {acaoAula(aula)}
+                {usuarioInstrutor&&<Button variant="secondary" onClick={()=>{setAulaChamada({id:aula.id,dataAula:aula.dataAula});navegar('docente:presencas');}}>Fazer chamada</Button>}
                 {notice?.aulaId === aula.id && <p className="portal-checkin-retorno" role="status">{notice.mensagem}</p>}
               </div>
               {aula.situacao === 'agendada' && aula.dataAula >= dia && <ParticipantesTreino participantes={aula.participantes}/>}

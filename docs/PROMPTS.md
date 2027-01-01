@@ -755,3 +755,7 @@ Usuário pediu remover as descrições destacadas e questionou a exibição de R
 ### Instrutor somente com presença e liberações opcionais
 
 Usuário relatou acesso excessivo de instrutor a Alunos, Graduandos e Treinos e pediu liberações opcionais, com apenas presença disponível inicialmente. Implementados três acessos adicionais por conta, todos desligados por padrão, configuráveis pela administração em Equipe técnica. Restrições aplicadas na API e interface, consulta mínima para chamada e preservação da área pessoal do aluno. Validações usam contas e aulas fictícias; nenhuma liberação extra em conta real é necessária para o teste.
+
+## Instrutor integrado ao portal do aluno
+
+O proprietário pediu que instrutor fosse uma habilidade da mesma conta de aluno, sem aba especial. Implementado início direto no portal, Fazer chamada por aula, Presenças no menu e recursos extras condicionados às liberações administrativas já existentes. Sem alteração de banco ou concessão adicional.

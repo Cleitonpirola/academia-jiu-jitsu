@@ -8,9 +8,9 @@ import { Button, Empty, FormError } from '../components';
 import { today } from '../lib';
 import { ChamadaAula } from '../components/ChamadaAula';
 import { CidadeTreino } from '../components/CidadeTreino';
-export function AttendancePage({onAgenda}:{onAgenda?:()=>void}){
+export function AttendancePage({onAgenda,aulaInicial}:{onAgenda?:()=>void;aulaInicial?:{id:string;dataAula:string}}){
  const {aulas,resourceStatus,reload}=useAcademia();
- const [date,setDate]=useState(today),[aulaId,setAulaId]=useState('');
+ const [date,setDate]=useState(()=>aulaInicial?.dataAula??today()),[aulaId,setAulaId]=useState(aulaInicial?.id??'');
  const rows=aulas.filter(a=>a.dataAula===date).sort((a,b)=>a.horaInicio.localeCompare(b.horaInicio)||a.titulo.localeCompare(b.titulo));
  const selected=rows.find(a=>a.id===aulaId);
  return <><div className="page-heading"><div><h1>Presenças<span className="heading-dot">.</span></h1></div>{onAgenda&&<Button variant="secondary" onClick={onAgenda}><CalendarCheck size={16}/>Ver agenda</Button>}</div>

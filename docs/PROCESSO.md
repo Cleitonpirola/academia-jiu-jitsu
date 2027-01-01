@@ -1243,3 +1243,9 @@ Validação: 452 testes completos passaram; build/typecheck e geração do Prism
 
 
 Conferência pré-publicação: backup local e cópia no Drive concluídos com success/0. Migração real aplicada, com 43 tabelas preservadas na comparação de quantidades/hashes e zero liberações extras. A checagem inicial esperava ausência de SELECT para anon, mas o banco real já possui esse GRANT; a verificação correta confirmou RLS habilitada e zero linhas visíveis ao papel anon em transação só de leitura. Nenhuma política ou GRANT foi alterado. Nenhuma conta real teve acesso extra concedido.
+
+## Chamada do instrutor na própria área do aluno
+
+Pedido: retirar a troca para Área do instrutor, mantendo habilidades na conta do aluno. AuthGate direciona instrutores vinculados ao StudentPortal; chamada reutilizada no mesmo portal por Fazer chamada e Presenças. Recursos extras liberados aparecem no menu habitual. Professores/admin preservados. Sem migração e sem ampliação das permissões da API.
+
+Validação: 453 testes completos passaram; build/typecheck aprovado. Navegador com base fictícia confirmou entrada como aluno Bruno, botão na aula, chamada no mesmo cabeçalho, marcação de Ana e menu único com Presenças e Sair, sem Área do instrutor ou gestão não liberada. Nenhum aluno real foi alterado. Publicação será conferida separadamente.

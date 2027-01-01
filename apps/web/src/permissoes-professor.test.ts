@@ -1,7 +1,17 @@
 import {it} from 'node:test';
 import assert from 'node:assert/strict';
-import {paginaPermitida,recursosProfessor,recursosDoProfessor} from './permissoes-professor';
+import {paginaPermitida,recursosProfessor,recursosDoProfessor,instrutorNoPortal} from './permissoes-professor';
 import {loadResources} from './load-data';
+
+it('instrutor vinculado entra no portal do aluno mesmo com extras; professor e admin mantêm a gestão',()=>{
+ const usuario={id:'i',nome:'Instrutor',email:'i@teste.invalid',perfil:'professor' as const,alunoId:'a',funcaoDocente:'instrutor' as const};
+ assert.equal(instrutorNoPortal(usuario),true);
+ assert.equal(instrutorNoPortal({...usuario,permissoesInstrutor:{alunos:true,graduacoes:true,treinos:true}}),true);
+ assert.equal(instrutorNoPortal({...usuario,funcaoDocente:'professor'}),false);
+ assert.equal(instrutorNoPortal({...usuario,perfil:'admin'}),false);
+ assert.equal(instrutorNoPortal({...usuario,perfil:'aluno'}),false);
+ assert.equal(instrutorNoPortal({...usuario,alunoId:null}),false);
+});
 
 it('professor acessa somente alunos, treinos, presenças e graduandos; administração conserva as telas',()=>{
   for(const p of ['alunos','aulas','turmas','presencas','graduandos'])assert.equal(paginaPermitida('professor',p),true,p);

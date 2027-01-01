@@ -1,5 +1,6 @@
 import {lerPermissoesInstrutor,type UsuarioView} from '@tatame/shared';
 import type {Resource} from './data';
+export const instrutorNoPortal=(usuario:UsuarioView)=>usuario.perfil==='professor'&&usuario.funcaoDocente==='instrutor'&&Boolean(usuario.alunoId);
 export const paginasProfessor=['aulas','turmas','presencas','graduandos','alunos'] as const;
 export const recursosProfessor:readonly Resource[]=['alunos','aulas','turmas'];
 export const paginaPermitida=(acesso:UsuarioView|UsuarioView['perfil'],pagina:string)=>{
