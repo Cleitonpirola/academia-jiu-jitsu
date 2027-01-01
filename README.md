@@ -356,3 +356,8 @@ Administradores e professores acompanham os aniversariantes da semana inteira, d
 ### Imagens das faixas por graduação
 
 As telas que usam o componente de faixa exibem as artes fornecidas pela equipe conforme a faixa e o grau cadastrados. Inclui branca, azul, roxa e marrom de zero a quatro graus, variações infantis cinza/amarela/laranja/verde e preta de zero a seis graus. Alterar a graduação atualiza a seleção da imagem nas próximas leituras do cadastro; não existe promoção automática. Referências visuais do catálogo são respeitadas. Faixas especiais, personalizadas sem referência e graus sem arte mantêm a representação anterior.
+
+
+### Saída na área do aluno
+
+O menu da área do aluno contém Sair da conta, disponível em qualquer seção e também para professores/instrutores que acessam sua área de aluno. O botão permanece visível no rodapé do menu em telas de pouca altura.

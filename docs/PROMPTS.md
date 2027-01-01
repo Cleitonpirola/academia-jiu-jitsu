@@ -735,3 +735,8 @@ Usuário corrigiu o título do banner do próprio aniversariante para Hoje o tat
 ### Faixas ilustradas por graduação
 
 Pedido do usuário: “quero que você atualize e sincronize as faixas conforme a graduação de cada um”, acompanhado de nove atlas JPEG. Implementação: seleção centralizada da arte por faixa/referência visual e grau no componente compartilhado Belt, preservando os dados dos alunos e a alternativa CSS para casos sem arte. Revisão inclui variantes infantis, seis graus da preta e nomes categorizados/renomeados; validação visual usa somente prévia fictícia.
+
+
+### Botão Sair no menu do aluno
+
+Usuário relatou que o botão Sair desaparecia na área do aluno, inclusive no acesso de instrutor. Identificado que a saída existia apenas em Meu perfil. Adicionada a ação Sair da conta no menu compartilhado do portal, usando o encerramento de sessão já existente e com rodapé fixo durante a rolagem do menu.

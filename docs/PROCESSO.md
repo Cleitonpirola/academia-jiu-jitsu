@@ -1210,3 +1210,10 @@ Usuário corrigiu o título do banner do próprio aniversariante para Hoje o tat
 Pedido: usar os nove atlas de faixas enviados pelo usuário conforme a graduação atual de cada aluno. Implementado mapeamento de 87 peças por referência visual e grau no componente compartilhado Belt, preservando os nomes/legendas e a representação anterior quando não existe arte. Arquivos originais copiados sem edição; recorte somente visual por CSS, imagens com lazy loading e decoding async. Nenhum cadastro ou grau real foi alterado; sem migração.
 
 Validação: três testes novos passaram, cobrindo todas as combinações, limites de recorte, equivalência entre categorias/referências, graus inválidos e arte ausente. Build/typecheck passaram. Navegador confirmou todas as famílias e graus em galeria fictícia e a faixa na área do aluno local. Suíte completa executada: 443 testes passaram, sem falhas. Publicação será conferida separadamente.
+
+
+## Saída acessível no menu do aluno
+
+Pedido: corrigir a ausência de Sair no menu da área do aluno. Adicionado botão Sair da conta no menu de StudentPortal, inclusive quando o professor/instrutor alterna para sua área de aluno. Ação reutiliza onLogout existente; CSS mantém o botão no rodapé durante a rolagem. Não altera autenticação, permissões ou dados.
+
+Validação: build/typecheck passaram. Navegador, com sessões fictícias reais do servidor local, confirmou o botão e o encerramento da sessão do aluno e do professor na área do aluno; recarga após a saída não reabriu a área autenticada. Conferidas telas de 375x667 e 375x480; viewport restaurado ao padrão. Suíte completa não repetida para esta alteração de interface; 43 testes existentes de autenticação, segurança HTTP e configuração hospedada passaram.
