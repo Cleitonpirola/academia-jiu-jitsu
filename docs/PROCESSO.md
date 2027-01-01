@@ -1193,3 +1193,8 @@ SQLite 34 e PostgreSQL 20270101020000 acrescentam CienciaAniversariantes privada
 Validação: 440 testes completos e build/typecheck passaram. Cobertos domingo/sábado, virada de ano, 29/02, ativos, lista mínima, login/perfis, ciência por conta, concorrência, dia seguinte e migração SQLite/PostgreSQL/RLS. Prévia fictícia confirmou modal com foto/iniciais, Estou ciente, recarga e navegação sem repetir, além da semana na área técnica. Não houve aniversário real reconhecido ou mensagem enviada. Publicação e migração reais serão conferidas separadamente.
 
 Conferência antes da publicação: backup local e cópia no Drive concluídos com success/0. Migração real aplicada preservando hashes/quantidades das 42 tabelas anteriores da aplicação, com nova tabela vazia, RLS habilitada e acesso público revogado. Nenhuma ciência foi criada em produção durante a validação.
+
+
+## Texto do aviso de aniversariantes — 31/12/2026
+
+Usuário preferiu a introdução Hoje a equipe celebra a vida de: no modal diário. Alterado somente o texto do componente; ciência diária, lista e permissões permanecem com os mesmos contratos. Build/typecheck aprovado nesta alteração textual; suíte completa não repetida. Prévia e implantação serão conferidas separadamente.

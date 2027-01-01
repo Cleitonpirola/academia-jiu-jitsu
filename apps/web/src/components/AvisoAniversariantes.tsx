@@ -14,7 +14,7 @@ export function AvisoAniversariantes({pausado=false}:{pausado?:boolean}){
  }
  if(pausado||!dados||dados.ciente||ciencia===chave||!dados.aniversariantes.length)return null;
  return <Modal title={dados.aniversariantes.length===1?'Aniversariante do dia':'Aniversariantes do dia'} className="modal-aniversariantes" onClose={()=>void confirmar()}>
-  <div className="birthday-student-intro"><Cake size={26} aria-hidden="true"/><p>Hoje é dia de celebrar na equipe!</p></div>
+  <div className="birthday-student-intro"><Cake size={26} aria-hidden="true"/><p>Hoje a equipe celebra a vida de:</p></div>
   <div className="birthday-student-list">{dados.aniversariantes.map(aluno=><Person key={aluno.id} name={aluno.nome} alunoId={aluno.id}/>)}</div>
   <FormError message={erro}/><div className="form-actions"><Button disabled={busy} onClick={()=>void confirmar()}>{busy?'Salvando…':'Estou ciente'}</Button></div>
  </Modal>;
