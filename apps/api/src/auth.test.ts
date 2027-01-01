@@ -332,7 +332,7 @@ describe('Login, autorização e portal do aluno', () => {
     await write(app).send({ email: aluno.email, senha: password }).expect(200);
     const result = await authenticated(alunoToken).get('/api/portal').expect(200);
     assert.equal(result.body.bloqueado, true);
-    assert.match(result.body.mensagem, /Consulte seu professor/);
+    assert.match(result.body.mensagem, /check-in está bloqueado/);
     assert.deepEqual(Object.keys(result.body).sort(), ['bloqueado','mensagem','pendencias']);
     assert.deepEqual(result.body.pendencias.map((item: { id: string }) => item.id), [debt.id]);
     assert.equal(JSON.stringify(result.body).includes(outro.id), false);

@@ -1,8 +1,42 @@
 # Arquitetura — Academia de Jiu-Jitsu
 
+## Cópia externa do banco no Drive
+
+Rotina operacional no host `scripts/backup-drive-vps.py`, separada da API/Docker, usa o dump já validado por `backup-vps.sh` e a mesma trava. Remotos rclone drive.file + crypt, credenciais privadas 0600 no host. Objetos por projeto/data/hash sem sincronização destrutiva; comprovante local só após releitura integral e comparação SHA-256/tamanho. Timers independentes 04h15/05h em São Paulo e OnFailure reaproveitam o alerta existente. Não altera o banco nem inclui mídias/configurações. Implementado localmente; OAuth e validação real externos pendentes. [Operação](BACKUP_GOOGLE_DRIVE.md).
+
+## Parabéns pelo WhatsApp
+
+O módulo `whatsapp/aniversarios` mantém agenda independente de mensalidades, com `WHATSAPP_ANIVERSARIOS=false` por padrão. Configuração JSON auditada em `ConfiguracaoAniversario`, autorização de número atual/vinculado e reserva atômica em `DisparoAniversario` por aluno/data. SQLite 32 e PostgreSQL 20261226090000 adicionam tabelas privadas sem alterar registros anteriores. Modelos de aniversário são Marketing, validados por texto, categoria, idioma e aprovação. Não há reenvio automático após reserva/resultado ambíguo nem endpoint de disparo manual. Rotas administrativas consultam candidatos, modelos e últimas tentativas; recibos seguem nos logs do webhook. [Contrato e operação](WHATSAPP_ANIVERSARIOS.md).
+
+## Busca de limites nas Configurações
+
+A página administrativa reutiliza a coleção de alunos já autorizada do Store e os editores PlanoAlunoEditor/SaldoMensalAlunoEditor, com chave por aluno para reiniciar o estado ao trocar de cadastro. Busca não grava; os PUT existentes de plano/saldo continuam sendo a única aplicação de limite. O combobox genérico SelecionarAluno atende a nova tela e a liberação da equipe técnica por um wrapper que preserva os rótulos de instrutor/professor. Estado de leitura/erro da coleção impede editar um cadastro a partir de lista indisponível. Sem novos endpoints, permissões ou migrações.
+
+
+## Cobrança configurável e modelos por versão do texto
+
+Tabelas aditivas ConfiguracaoCobranca (singleton auditado) e DisparoMensalidade (reserva por aluno/data/horário, FK/índice da mensalidade). As migrações preservam preferências e reservas legadas. Rotas administrativas GET/PUT /api/configuracoes/cobranca e GET/POST /api/configuracoes/cobranca/modelos. O prazo é lido também dentro das transações de check-in/reserva adicional nos dois repositórios. O portal retorna somente pendências próprias que atingiram o prazo e texto configurado.
+
+O agendador consulta a configuração a cada minuto, usa Brasília e janela de cinco minutos, agrupa mensalidades por aluno e reserva cada ocorrência antes do transporte. Não há fila de disparos atrasados. Textos do WhatsApp com {link} viram modelos pt_BR com uma variável e nome derivado do SHA-256 do texto; submeter é uma ação administrativa explícita. O transporte confere aprovação, categoria UTILITY e corpo exato antes do POST de mensagem. Não usa modelo antigo/Marketing como fallback. META_WHATSAPP_CONTA_ID identifica a WABA para consulta/gestão. Credenciais continuam privadas, disparos condicionados à chave de ativação e mapa de autorização existentes.
+
+A janela de cobrança depende de bloqueio + seção ativa (e retorno de foco/visibilidade), sem ser reaberta pelas consultas periódicas. O banner fica visível inclusive nas outras seções; fechar não altera o bloqueio do servidor. [Guia](COBRANCA_MENSALIDADES.md).
+
+
+## Perfil de professor
+
+`Usuario.perfil` admite `professor` vinculado ao próprio Aluno; contas antigas sem matrícula continuam válidas. `desativadoEm` impede identificação, login e recuperação da conta desativada; a desativação também invalida convites e remove sessões. O administrador gerencia esses cadastros em `/api/professores`, sem poder editar administradores por essa rota. A concessão atual exige faixa roxa/marrom (instrutor) ou preta (professor), além de aluno ativo com acesso próprio e senha já ativada; altera somente perfil e desativadoEm da conta, preservando identidade, senha, sessões e autoria. A retirada retorna o perfil a aluno; contas antigas sem matrícula mantêm desativação/reativação com revogação de sessões. Apenas administrador acessa `/api/professores`, incluindo candidatos e GET/PUT `/alunos/:id`. SQLite 30 e PostgreSQL `20261221120000_professor_aluno` ampliam a restrição de vínculo para professor, sem converter contas. O portal resolve exclusivamente o alunoId da sessão, verifica matrícula/acesso principal e mantém suas regras financeiras. Comunicados da equipe incluem o professor como destinatário na condição de aluno. O título deriva da faixa atual do catálogo, reconhecida pelo nome padrão completo ou legado, sem busca parcial por palavras/cor; faixas infantis com detalhe preto não são elegíveis. A API filtra candidatos e recusa POST/PUT de nova liberação fora dessas três faixas. O perfil técnico continua professor, com o mesmo conjunto de permissões; funcaoDocente na sessão e funcao na gestão determinam os rótulos. Não há promoção automática nem nova migração neste ajuste. Acessos anteriores não são apagados e podem ser retirados na equipe técnica. A UI alterna áreas sem trocar a autenticação; a sessão consulta o perfil atual na API e a tela o atualiza ao ganhar foco ou a cada 30 segundos visíveis.
+
+`requireProfessor` admite professor e administrador nas rotas de agenda/chamada e evolução de graduação. Uma lista fechada libera ao professor somente os cadastros individuais e acessos familiares de alunos; bolsas e mensalidades são recusadas no corpo e campos financeiros não entram nas respostas cadastrais. As demais rotas continuam administrativas. O frontend abre Treinos e carrega somente alunos, aulas e turmas; o menu esconde os módulos restritos e o cadastro administrativo de professores. [Contrato e validação](PROFESSORES.md).
+
+## Homenagem por troca de faixa
+
+O portal autenticado devolve `trocaFaixa` com o identificador do evento e o nome da faixa atual. SQLite e PostgreSQL consultam os eventos de faixa e ajuste do aluno vinculado, em ordem de versão. A projeção ignora a graduação inicial, os ajustes que só mudam o grau e os eventos que já não correspondem à faixa atual. O navegador guarda a dispensa por evento e rota do portal. O atlas de artes faz parte dos arquivos estáticos da interface. Nenhuma migração é necessária.
+
 ## Lembretes de mensalidade pelo WhatsApp
 
-O servidor Express agenda a consulta de vencimentos em São Paulo. O repositório reserva um registro privado por mensalidade em `LembreteMensalidade` no SQLite e no PostgreSQL e mantém o resultado. O módulo confere a autorização do número e revalida cadastro e pagamento antes de chamar o adaptador WAHA. O provedor recebe o telefone autorizado e o texto genérico. O histórico e a regra do bloqueio pertencem ao Tatame. O serviço WAHA usa um contêiner separado da aplicação. [Configuração do piloto](WHATSAPP_MENSALIDADES.md).
+`GET/POST /api/whatsapp/webhook` é montado antes do parser JSON e dos middlewares de sessão/CSRF. O GET valida um token próprio e devolve o desafio; o POST exige assinatura HMAC-SHA256 da Meta com a chave secreta do aplicativo sobre bytes originais, sem descompressão intermediária. Há limite de 1 MiB, validação do envelope, seleção do Phone Number ID configurado e omissão de mensagens recebidas. Registra somente referência SHA-256 da mensagem, estado, instante e códigos numéricos nos logs privados. O aceite do envio imprime a mesma referência com o ID da mensalidade. Não grava conteúdo/telefone nem altera pagamentos, bloqueios ou reservas. Deduplicação limitada em memória reduz repetição nos logs, sem pretender ser histórico durável. Sem migração nesta etapa; ausência de configuração responde 503 e mantém o envio independente. [Contrato, limites e ativação](WHATSAPP_MENSALIDADES.md#webhook-oficial-confirmação-e-falhas).
+
+O servidor Express agenda a consulta de vencimentos em São Paulo. O repositório reserva um registro privado por mensalidade em `LembreteMensalidade` no SQLite e no PostgreSQL e mantém o resultado. O módulo confere a autorização do número e revalida cadastro e pagamento antes de chamar o adaptador selecionado. O provedor Meta recebe o telefone autorizado, o modelo oficial em português e o endereço do portal. O transporte WAHA continua disponível para instalações anteriores. O histórico e a regra do bloqueio pertencem ao Tatame. [Configuração do piloto](WHATSAPP_MENSALIDADES.md).
 
 ## Cadastro em lote e preferências da academia — 11/12/2026
 
@@ -519,3 +553,51 @@ Comunicados coletivos reutilizam ComunicadoAluno, acrescentando LoteComunicado e
 ## Ranking mensal e anual — ajuste de 27/10/2026
 
 GET /api/equipe/ranking aceita mes=AAAA-MM ou ano=AAAA, mutuamente exclusivos; sem filtro assume mês atual em São Paulo. UI Mensal padrão e Anual substituem Geral. A projeção filtra dataAula pelo período; não zera tabelas nem precisa cron/migração. Página acompanha a mudança de mês/ano (focus, visibilitychange e verificação30s), conservando consultas históricas. Total anual soma presenças confirmadas do ano civil, não posições mensais. Mesmas exclusões, permissões e regra de empate.267testes/build aprovados localmente; Supabase sem acesso.
+
+
+## Publicação do aviso do backup — 30/12/2026
+
+Usuário aprovou publicar o aviso específico da integração para concluir a configuração permanente no Google. Criadas páginas estáticas públicas /backup/index.html e /backup/privacidade.html, sem scripts, login ou dados privados. Texto limita-se ao acesso drive.file, finalidade, criptografia, retenção cumulativa e revogação. Build/typecheck e teste existente do servidor frontend passaram; smoke local dos dois HTML retornou 200 sem autenticação. Nenhuma migração ou alteração de permissões da aplicação. Publicação, OAuth e timers serão confirmados separadamente; não se apresenta o build como ativação do agendamento.
+
+
+## WhatsApp: foco nas mensalidades — 30/12/2026
+
+O proprietário decidiu manter parabéns privados preparados, mas desativados nesta academia; mensagens de aniversário no grupo continuam manuais. Consulta nova ao contêiner confirmou WHATSAPP_ANIVERSARIOS=false e WHATSAPP_LEMBRETES=false. Código e modelos de aniversário preservados para uso futuro, sem habilitar contatos ou disparar mensagens.
+
+Acrescentado pré-vencimento com antecedência editável entre 0 e 365 dias; zero desliga e é o padrão. Texto próprio editável, mesmos horários da cobrança e aprovação UTILITY exata pela Meta. Seleção usa apenas o dia configurado, preserva prioridade das pendências antigas e uma ocorrência por aluno/dia/horário. Revalida contato, vencimento e pagamento antes do envio; não cria cobrança nem baixa pagamentos. Migração SQLite 33 e PostgreSQL 20261230100000 somente adicionam duas colunas, sem alterar dados existentes ou RLS.
+
+Validação: 434 testes passaram e build/typecheck aprovado, incluindo cenários SQLite/PostgreSQL de pré-vencimento desativado, antecedência personalizada, virada de ano, concorrência e baixa durante a resolução do contato. Não houve mensagem real nem teste de entrega na Meta. Publicação e migração reais serão registradas separadamente.
+
+
+## Aniversariantes da semana e aviso diário — 31/12/2026
+
+Pedido do proprietário: semana completa de domingo a sábado para professores, sem retirar quem já aniversariou antes do domingo seguinte; no portal, modal pequeno com nome/foto dos aniversariantes do dia e Estou ciente, sem repetição naquele dia. Áudio transcrito localmente sugeriu visibilidade fácil e aviso para a equipe; implementado o formato explícito do pedido, sem criar chat nem mensagem de WhatsApp.
+
+Implementados cálculo semanal compartilhado, painel em Visão geral administrativa e início de Treinos dos instrutores/professores, endpoint autenticado mínimo para dia/semana e modal com foto existente ou iniciais. Visão semanal restrita a administrador/professor; aluno/responsável recebe somente o dia. Não são retornados nascimento completo, idade, telefone ou e-mail. Ciência persistida por conta/dia do servidor (Brasília), idempotente, rejeita data antiga e não permite confirmar por outro usuário. A confirmação vale entre recargas/dispositivos; dia seguinte é independente. Modal espera avisos prioritários de bloqueio, faixa e reserva adicional.
+
+SQLite 34 e PostgreSQL 20270101020000 acrescentam CienciaAniversariantes privada, com FK para Usuario e chave única por conta/dia. API não envia WhatsApp, não altera mensalidades e não cria aniversários fictícios em produção.
+
+Validação: 440 testes completos e build/typecheck passaram. Cobertos domingo/sábado, virada de ano, 29/02, ativos, lista mínima, login/perfis, ciência por conta, concorrência, dia seguinte e migração SQLite/PostgreSQL/RLS. Prévia fictícia confirmou modal com foto/iniciais, Estou ciente, recarga e navegação sem repetir, além da semana na área técnica. Não houve aniversário real reconhecido ou mensagem enviada. Publicação e migração reais serão conferidas separadamente.
+
+
+### Artes das faixas vinculadas à graduação
+
+`Belt` resolve o número do grau pelo catálogo de `GraduacoesProvider` ou pelo `grauNumero` explícito, e consulta `imagens-faixas.ts` usando a referência visual da faixa. O módulo seleciona uma das 87 peças dos nove atlas JPEG originais em `public/graduacao/faixas`; a interface recorta a exibição por CSS sem modificar os arquivos enviados. Imagens têm carregamento tardio e decodificação assíncrona. Nome e grau continuam como texto acessível. Sem grau informado, apenas a arte sem marcas é exibida, sem presumir um grau no rótulo. Faixas/graus sem imagem usam o desenho CSS anterior. A mudança é visual, sem migração ou escrita nas graduações dos alunos; acompanha a atualização existente das consultas.
+
+
+### Projeção de graduação no portal
+
+`historico-graduacao.ts` projeta os eventos de ajuste, grau e faixa para o histórico exibido por `GraduacaoAluno`, excluindo solicitações de revisão. Quando o evento mais recente não corresponde à faixa/grau atual ou não existe evento, inclui uma linha visual Graduação cadastrada sem data. Não insere eventos ou promoções no banco. O rótulo de cada linha distingue cadastro de concessão. Mensagens diagnósticas de regra ficam na visão administrativa; os contratos da API e o modelo de dados permanecem iguais.
+
+
+### Autorizações específicas de instrutor
+
+Usuario.permissoesInstrutor armazena JSON textual opcional com alunos, graduacoes e treinos. O normalizador compartilhado aceita somente booleanos true explícitos; legado nulo e conteúdo inválido resultam em todos os extras desligados. A resposta pública da conta de instrutor expõe somente os três booleanos. Função docente sem faixa reconhecida em conta vinculada segue o acesso restrito de instrutor; contas legadas de professor sem matrícula preservam seu papel.
+
+O middleware restringirInstrutor executa após identificação e antes dos roteadores, inclusive dos convites de aluno. Sua lista fechada permite a própria área de aluno, catálogo de faixas, consulta mínima de chamada e registro de presenças; permissões adicionais só abrem os grupos indicados, mantendo as restrições administrativas posteriores. Gerenciar alunos não permite mudar a graduação existente sem graduacoes; gerenciar treinos não concede ficha de alunos ou financeiro. Apenas a administração altera permissões por PUT /api/professores/:id/permissoes. As sessões são preservadas e a decisão é reavaliada no servidor a cada chamada.
+
+GET /api/aulas/alunos-chamada retorna AlunoChamada (id, nome, situacao, dataMatricula). ChamadaAula usa essa consulta em vez da ficha completa. O carregamento de recursos e as páginas são filtrados pelas permissões atuais, e dados de recursos revogados são removidos do estado da interface. AttendancePage sem acesso à gestão não oferece atalhos para criar aulas ou abrir a agenda. SQLite 35 e Prisma 20270101090000_permissoes_instrutor só acrescentam a coluna opcional, sem alterar permissões existentes para valores positivos.
+
+Instrutor vinculado ao aluno entra no próprio portal e usa Fazer chamada nas aulas ou Presenças no menu, sem Área do instrutor separada. Liberações opcionais aparecem no mesmo menu e conservam os bloqueios da API; professores e administradores mantêm sua navegação.
+
+WhatsApp financeiro: personalizacao-cobranca centraliza validação de marcadores únicos nome/data/link, corpo posicional e preenchimento literal. O agendador usa o aluno e a mensalidade selecionados, com data DD/MM/AAAA; o transporte envia parâmetros na ordem do corpo aprovado e recusa dados ausentes. Modelos antigos de link único permanecem compatíveis; nenhum contrato de banco muda.

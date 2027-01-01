@@ -1,4 +1,8 @@
+export {lerPermissoesInstrutor,permissoesInstrutorPadrao} from './permissoes-instrutor.js';
+export type {PermissoesInstrutor} from './permissoes-instrutor.js';
 export type { EventoMatricula, MovimentoMensal, ResumoMatriculas } from './matriculas.js';
+export {funcaoDocenteFaixa} from './funcao-docente.js';
+export type {FuncaoDocente} from './funcao-docente.js';
 export { limiteGrausFaixa, intervaloIdades, dentroIdades, gruposGraduacao } from './graduacao-config.js';
 export { confirmadosAula } from './participantes-aula.js';
 export const FAIXAS = ['Branca', 'Cinza', 'Amarela', 'Laranja', 'Verde', 'Azul', 'Roxa', 'Marrom', 'Preta'] as const;
@@ -97,7 +101,8 @@ export interface UsoPlano {
 export interface GestaoPlano { plano: PlanoAluno | null; uso: UsoPlano; aulasHoje: Aula[]; liberacoes: (LiberacaoAula & { aula: Aula; utilizada: boolean })[] }
 export interface AulaProfessor { id: string; aulaId: string; nome: string; ordem: number }
 export interface AulaView extends Aula { professores: string[]; alunosPrevistos: AulaAlunoPrevisto[]; chamada: PresencaAula[]; checkins: CheckinAula[] }
-export interface UsuarioView { id: string; nome: string; email: string; perfil: 'admin' | 'aluno' | 'responsavel'; alunoId: string | null }
+export interface UsuarioView { id: string; nome: string; email: string; perfil: 'admin' | 'professor' | 'aluno' | 'responsavel'; alunoId: string | null; funcaoDocente?:import('./funcao-docente.js').FuncaoDocente; permissoesInstrutor?:import('./permissoes-instrutor.js').PermissoesInstrutor }
+export interface ProfessorView { alunoId: string | null; id: string; nome: string; email: string; ativo: boolean; acessoAtivado: boolean; funcao:import('./funcao-docente.js').FuncaoDocente; permissoesInstrutor?:import('./permissoes-instrutor.js').PermissoesInstrutor }
 export interface AuthState { configuracaoInicial: boolean; usuario: UsuarioView | null; recuperacaoDisponivel?: boolean }
 export interface ParticipanteTreino { nome: string; fotoUrl?: string | null }
 export interface AulaAlunoView extends Aula {
@@ -112,6 +117,7 @@ export interface PortalAluno {
   bloqueado: false;
   aluno: Aluno; aulas: AulaAlunoView[];
   mensagemAniversario?: string | null;
+  trocaFaixa?: { id: string; faixa: string } | null;
   mensalidades: (Mensalidade & { status: Status })[];
   historicoAntigo: Presenca[];
   plano: UsoPlano;
@@ -168,3 +174,7 @@ export interface LoteComunicadoView extends LoteComunicado { entregas:(EntregaCo
 
 export interface FotoPerfil {id:string;alunoId:string|null;usuarioId:string|null;imagem:string;atualizadoEm:string}
 export interface PosicaoRanking {alunoId:string;nome:string;aulas:number;posicao:number;fotoUrl:string|null}
+
+export * from './aniversariantes.js';
+
+export type AlunoChamada = Pick<Aluno,'id'|'nome'|'situacao'|'dataMatricula'>;

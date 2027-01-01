@@ -33,3 +33,9 @@ export function moverDiasAulas(dia: string, direcao: -1 | 1, inicio = inicioDias
   if (!dataAulasPermitida(proximoDia)) return null;
   return { dia: proximoDia, inicio: limitarInicio(deslocarDia(inicio, direcao)) };
 }
+
+export function calendarioDoMes(mes:string):(string|null)[]{
+ const primeiro=new Date(mes+'-01T12:00:00Z');
+ const seguinte=new Date(primeiro);seguinte.setUTCMonth(seguinte.getUTCMonth()+1);seguinte.setUTCDate(0);
+ return [...Array<string|null>(primeiro.getUTCDay()).fill(null),...Array.from({length:seguinte.getUTCDate()},(_,i)=>mes+'-'+String(i+1).padStart(2,'0'))];
+}

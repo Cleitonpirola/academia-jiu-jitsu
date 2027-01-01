@@ -35,6 +35,13 @@ export const sqliteMigrations: readonly SqliteMigration[] = [
   { version: 26, name: '026_aparencia_faixas', sql: readFileSync(new URL('./migrations/026_aparencia_faixas.sql', import.meta.url), 'utf8') },
   { version: 27, name: '027_mensagem_aniversario', sql: readFileSync(new URL('./migrations/027_mensagem_aniversario.sql', import.meta.url), 'utf8') },
   { version: 28, name: '028_lembretes_mensalidade', sql: readFileSync(new URL('./migrations/028_lembretes_mensalidade.sql', import.meta.url), 'utf8') },
+  { version: 29, name: '029_professores', sql: readFileSync(new URL('./migrations/029_professores.sql', import.meta.url), 'utf8'), rebuildForeignKeys: true },
+  { version: 30, name: '030_professor_aluno', sql: readFileSync(new URL('./migrations/030_professor_aluno.sql', import.meta.url), 'utf8'), rebuildForeignKeys: true },
+  { version: 31, name: '031_configuracao_cobranca', sql: readFileSync(new URL('./migrations/031_configuracao_cobranca.sql', import.meta.url), 'utf8') },
+  { version: 32, name: '032_whatsapp_aniversarios', sql: readFileSync(new URL('./migrations/032_whatsapp_aniversarios.sql', import.meta.url), 'utf8') },
+  { version: 33, name: '033_pre_vencimento', sql: readFileSync(new URL('./migrations/033_pre_vencimento.sql', import.meta.url), 'utf8') },
+  { version: 34, name: '034_ciencia_aniversariantes', sql: readFileSync(new URL('./migrations/034_ciencia_aniversariantes.sql', import.meta.url), 'utf8') },
+  { version: 35, name: '035_permissoes_instrutor', sql: readFileSync(new URL('./migrations/035_permissoes_instrutor.sql', import.meta.url), 'utf8') },
 ];
 
 const checksum = (sql: string) => createHash('sha256').update(sql.replace(/\r\n/g, '\n').trim()).digest('hex');

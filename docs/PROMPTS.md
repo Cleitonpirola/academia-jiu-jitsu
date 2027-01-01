@@ -1,5 +1,36 @@
 # Registro de prompts
 
+## Conexão própria e ensaio externo do backup — 30/12/2026
+
+Após o limite do cliente compartilhado, o proprietário autorizou aceitar a política de dados Google e criar a credencial própria restrita. Configurados projeto tatame-backups, Drive API e somente drive.file; usuário de teste exclusivo da conta escolhida. Transporte fictício criptografado passou. Após login manual no Coolify HTTPS, instalada a rotina no host, preservado o backup local e validado envio/recuperação do dump de 169.086 bytes. Restauração em PostgreSQL 17 descartável e sem rede confirmou 43 tabelas; serviços novos terminaram com sucesso. Os timers continuam desligados porque OAuth ainda está em Testando e expira em sete dias. Preparado rascunho técnico de privacidade para revisão, sem publicar nem mudar o branding para URLs inexistentes. O site e health retornaram 200. Não houve teste novo de e-mail, suíte/build ou commit dessas atualizações exclusivamente documentais.
+
+## Cópia extra no Google Drive
+
+O proprietário pediu avaliar e começar o backup extra no Drive do e-mail da plataforma e confirmou gestaotatame@gmail.com. A IA preparou rotina independente no host, com rclone crypt/escopo drive.file, objetos por conteúdo, comparação integral da cópia e timers/alertas. Preservou o backup local e não ativou envio sem OAuth e recuperação real. Nesta rodada passaram sete testes novos, três testes do alerta e build/typecheck. Transporte foi simulado com dados fictícios; não houve autorização Google, upload real, instalação no host ou restauração externa. O console do Coolify abriu, mas a entrada de comandos não foi confirmada; nenhuma instalação foi presumida. Alterações anteriores de PROCESSO.md e arquivos alheios permanecem fora do conjunto.
+
+## Preparação de parabéns pelo WhatsApp
+
+O proprietário pediu resolver o WhatsApp, priorizando parabéns e permitindo adiar pagamentos. Exigiu explicar tarifa e momento da cobrança antes de concluir/ativar. A IA implementou configuração administrativa, destinatários autorizados e envio oficial agendado com reserva persistente. Envios reais permanecem pausados; a consulta ao painel encontrou a conta Tatame sem forma de pagamento e sem gastos recentes. Personalização financeira e integração bancária continuam pendentes, sem baixa automática prometida.
+
+## Textos diretos nas Configurações
+
+O proprietário pediu textos mais curtos e a retirada da frase sobre apenas administradores poderem alterar configurações. A IA reduziu rótulos e explicações de limites, lembretes, bloqueio e análise da Meta, mantendo as informações necessárias para salvar limites individuais e distinguir análise de envio.
+
+
+## Controles de planos explicativos e busca por aluno
+
+O proprietário pediu explicitar que a opção apenas mostra os controles na ficha e não limita aulas automaticamente, e acrescentar busca por nomes para selecionar quem terá limite. A IA esclareceu que a seleção abre os campos e o limite só se aplica depois de escolher quantidade e salvar. Implementados texto, busca e reaproveitamento dos editores individuais em Configurações, sem impor quantidades ou alterar permissões.
+
+
+## Lembretes, prazo e avisos editáveis
+
+O proprietário pediu escolher quantas vezes por dia e os horários dos lembretes de pendência, configurar após quantos dias de atraso bloquear check-in e manter aviso vermelho. Depois pediu editar também as mensagens. A imagem de referência sugeriu uma janela dispensável ao entrar no app; a orientação posterior ampliou o reaparecimento para toda troca de seção, incluindo check-in, Ranking e Mensalidades. A IA implementou os controles administrativos, textos versionados para análise de modelos oficiais, reservas duráveis e janela + banner, sem ativar envios reais.
+
+
+## Webhook oficial do WhatsApp
+
+Após cadastrar o número no painel da Meta, o proprietário pediu que a IA preparasse a integração do callback no Tatame. O escopo implementado é verificação do endpoint e recebimento autenticado dos retornos de entrega/leitura/falha nos logs privados. Configuração privada e validação externa não são presumidas pelo teste local; cobrança, aprovação do modelo e restrições da conta continuam dependendo da Meta.
+
 ## Login no celular — 13/12/2026
 
 Após enviar uma gravação do iPhone com zoom e deslocamento ao tocar no campo de e-mail, o proprietário autorizou o ajuste no tamanho dos campos e no espaçamento, com o zoom manual disponível.
@@ -660,3 +691,75 @@ Contexto utilizado: código e contratos locais, tabelas existentes, regras de co
 ## 27/10/2026 — refinamento do ranking
 
 Pedido: “Eu quero que todo mês renove. Porém, no final do ano, faça a contabilização de quem treinou mais o ano todo.” Interpretação implementada: Mensal começa no período corrente, Anual acumula janeiro–dezembro; não apagar as presenças nem somar posições mensais. Histórico segue consultável, virada de calendário acompanhada na UI. Não foi solicitado envio de relatório/notificação ou congelamento permanente de resultados, portanto nenhuma automação externa foi criada.267testes e build aprovados, UI conferida; sem Supabase/commit/push.
+
+
+## Publicação do aviso do backup — 30/12/2026
+
+Usuário aprovou publicar o aviso específico da integração para concluir a configuração permanente no Google. Criadas páginas estáticas públicas /backup/index.html e /backup/privacidade.html, sem scripts, login ou dados privados. Texto limita-se ao acesso drive.file, finalidade, criptografia, retenção cumulativa e revogação. Build/typecheck e teste existente do servidor frontend passaram; smoke local dos dois HTML retornou 200 sem autenticação. Nenhuma migração ou alteração de permissões da aplicação. Publicação, OAuth e timers serão confirmados separadamente; não se apresenta o build como ativação do agendamento.
+
+
+## WhatsApp: foco nas mensalidades — 30/12/2026
+
+O proprietário decidiu manter parabéns privados preparados, mas desativados nesta academia; mensagens de aniversário no grupo continuam manuais. Consulta nova ao contêiner confirmou WHATSAPP_ANIVERSARIOS=false e WHATSAPP_LEMBRETES=false. Código e modelos de aniversário preservados para uso futuro, sem habilitar contatos ou disparar mensagens.
+
+Acrescentado pré-vencimento com antecedência editável entre 0 e 365 dias; zero desliga e é o padrão. Texto próprio editável, mesmos horários da cobrança e aprovação UTILITY exata pela Meta. Seleção usa apenas o dia configurado, preserva prioridade das pendências antigas e uma ocorrência por aluno/dia/horário. Revalida contato, vencimento e pagamento antes do envio; não cria cobrança nem baixa pagamentos. Migração SQLite 33 e PostgreSQL 20261230100000 somente adicionam duas colunas, sem alterar dados existentes ou RLS.
+
+Validação: 434 testes passaram e build/typecheck aprovado, incluindo cenários SQLite/PostgreSQL de pré-vencimento desativado, antecedência personalizada, virada de ano, concorrência e baixa durante a resolução do contato. Não houve mensagem real nem teste de entrega na Meta. Publicação e migração reais serão registradas separadamente.
+
+Conferência pré-publicação: backup local e cópia no Drive executaram com success/0. Migração real aplicada preservando hashes e quantidades das 42 tabelas de aplicação (excluído o histórico Prisma), com RLS mantida e antecedência zero. Prévia em banco fictício confirmou edição para cinco dias e texto próprio, salvamento e persistência após recarregar. A primeira tentativa visual usou uma origem local fora da lista permitida e foi recusada; corrigido somente APP_ORIGIN da fixture, sem enfraquecer a proteção de produção. Nenhuma mensagem foi enviada.
+
+
+## Aniversariantes da semana e aviso diário — 31/12/2026
+
+Pedido do proprietário: semana completa de domingo a sábado para professores, sem retirar quem já aniversariou antes do domingo seguinte; no portal, modal pequeno com nome/foto dos aniversariantes do dia e Estou ciente, sem repetição naquele dia. Áudio transcrito localmente sugeriu visibilidade fácil e aviso para a equipe; implementado o formato explícito do pedido, sem criar chat nem mensagem de WhatsApp.
+
+Implementados cálculo semanal compartilhado, painel em Visão geral administrativa e início de Treinos dos instrutores/professores, endpoint autenticado mínimo para dia/semana e modal com foto existente ou iniciais. Visão semanal restrita a administrador/professor; aluno/responsável recebe somente o dia. Não são retornados nascimento completo, idade, telefone ou e-mail. Ciência persistida por conta/dia do servidor (Brasília), idempotente, rejeita data antiga e não permite confirmar por outro usuário. A confirmação vale entre recargas/dispositivos; dia seguinte é independente. Modal espera avisos prioritários de bloqueio, faixa e reserva adicional.
+
+SQLite 34 e PostgreSQL 20270101020000 acrescentam CienciaAniversariantes privada, com FK para Usuario e chave única por conta/dia. API não envia WhatsApp, não altera mensalidades e não cria aniversários fictícios em produção.
+
+Validação: 440 testes completos e build/typecheck passaram. Cobertos domingo/sábado, virada de ano, 29/02, ativos, lista mínima, login/perfis, ciência por conta, concorrência, dia seguinte e migração SQLite/PostgreSQL/RLS. Prévia fictícia confirmou modal com foto/iniciais, Estou ciente, recarga e navegação sem repetir, além da semana na área técnica. Não houve aniversário real reconhecido ou mensagem enviada. Publicação e migração reais serão conferidas separadamente.
+
+Conferência antes da publicação: backup local e cópia no Drive concluídos com success/0. Migração real aplicada preservando hashes/quantidades das 42 tabelas anteriores da aplicação, com nova tabela vazia, RLS habilitada e acesso público revogado. Nenhuma ciência foi criada em produção durante a validação.
+
+
+## Texto do aviso de aniversariantes — 31/12/2026
+
+Usuário preferiu a introdução Hoje a equipe celebra a vida de: no modal diário. Alterado somente o texto do componente; ciência diária, lista e permissões permanecem com os mesmos contratos. Build/typecheck aprovado nesta alteração textual; suíte completa não repetida. Prévia e implantação serão conferidas separadamente.
+
+
+## Mensagem pessoal de aniversário — 31/12/2026
+
+Usuário corrigiu o título do banner do próprio aniversariante para Hoje o tatame celebra a sua vida!. Alterado somente o texto em StudentPortal; mensagem do modal coletivo e regras de ciência preservadas. Build/typecheck aprovados; suíte completa não repetida para esta mudança textual.
+
+
+### Faixas ilustradas por graduação
+
+Pedido do usuário: “quero que você atualize e sincronize as faixas conforme a graduação de cada um”, acompanhado de nove atlas JPEG. Implementação: seleção centralizada da arte por faixa/referência visual e grau no componente compartilhado Belt, preservando os dados dos alunos e a alternativa CSS para casos sem arte. Revisão inclui variantes infantis, seis graus da preta e nomes categorizados/renomeados; validação visual usa somente prévia fictícia.
+
+
+### Botão Sair no menu do aluno
+
+Usuário relatou que o botão Sair desaparecia na área do aluno, inclusive no acesso de instrutor. Identificado que a saída existia apenas em Meu perfil. Adicionada a ação Sair da conta no menu compartilhado do portal, usando o encerramento de sessão já existente e com rodapé fixo durante a rolagem do menu.
+
+
+### Saída acompanhando a rolagem do menu
+
+Usuário pediu que Sair da conta se comportasse como os demais itens, sem ficar fixo. Removidos position sticky, bottom e sombra da regra CSS; preservada a ação de logout e sua cor de destaque.
+
+
+### Trajetória sem textos redundantes e grau coerente no histórico
+
+Usuário pediu remover as descrições destacadas e questionou a exibição de Roxa 1 grau com Nenhum grau recebido registrado. Identificada filtragem exclusiva de eventos grau que omitia ajustes de cadastro. Alterada a lista para Histórico de graduação, distinguindo cadastro, grau recebido e faixa recebida, com alternativa sem data para cadastros legados. Padronizado 1º grau e removido texto de contagem do cabeçalho; diagnóstico de regras restrito à gestão.
+
+
+### Instrutor somente com presença e liberações opcionais
+
+Usuário relatou acesso excessivo de instrutor a Alunos, Graduandos e Treinos e pediu liberações opcionais, com apenas presença disponível inicialmente. Implementados três acessos adicionais por conta, todos desligados por padrão, configuráveis pela administração em Equipe técnica. Restrições aplicadas na API e interface, consulta mínima para chamada e preservação da área pessoal do aluno. Validações usam contas e aulas fictícias; nenhuma liberação extra em conta real é necessária para o teste.
+
+## Instrutor integrado ao portal do aluno
+
+O proprietário pediu que instrutor fosse uma habilidade da mesma conta de aluno, sem aba especial. Implementado início direto no portal, Fazer chamada por aula, Presenças no menu e recursos extras condicionados às liberações administrativas já existentes. Sem alteração de banco ou concessão adicional.
+
+Pedido: executar item por item e informar OK. Implementar primeiro nome e data nas três mensagens escolhidas, mantendo link para o portal enquanto não há integração InfinitePay. Aprovação, cartão, tarifa, destinatário e entrega real devem ser conferidos externamente antes da ativação.
+
+Pedido: usar seletor compacto de mês e ano inspirado nas fotos, abrindo calendário mensal. Implementado botão abreviado na agenda do aluno e modal com seleção do dia, mês/ano, Cancelar e OK. Sem alterações de check-in ou dados.

@@ -1,6 +1,6 @@
 import {it} from 'node:test';
 import assert from 'node:assert/strict';
-import {DATA_MINIMA_AULAS,DATA_MAXIMA_AULAS,deslocarDia,inicioAposSelecao,inicioDiasAulas,moverDiasAulas} from './dias-aulas';
+import {DATA_MINIMA_AULAS,DATA_MAXIMA_AULAS,calendarioDoMes,deslocarDia,inicioAposSelecao,inicioDiasAulas,moverDiasAulas} from './dias-aulas';
 
 it('setas avançam um dia e mantêm o destaque no centro, inclusive na virada da semana',()=>{
   let dia='2026-12-11',inicio=inicioDiasAulas(dia);
@@ -59,4 +59,11 @@ it('limites não deixam selecionar datas ou montar uma janela fora do intervalo 
   assert.equal(moverDiasAulas(DATA_MAXIMA_AULAS,1),null);
   assert.equal(moverDiasAulas(deslocarDia(DATA_MAXIMA_AULAS,-1),1)!.inicio,fim);
   assert.equal(moverDiasAulas(deslocarDia(DATA_MINIMA_AULAS,1),-1)!.inicio,DATA_MINIMA_AULAS);
+});
+
+it('calendário mensal alinha domingo a sábado, inclui fevereiro bissexto e preserva os limites',()=>{
+ const janeiro=calendarioDoMes('2027-01');assert.deepEqual(janeiro.slice(0,5),Array(5).fill(null));assert.equal(janeiro[5],'2027-01-01');assert.equal(janeiro.at(-1),'2027-01-31');
+ const fevereiro=calendarioDoMes('2028-02');assert.equal(fevereiro.filter(Boolean).length,29);assert.equal(fevereiro.at(-1),'2028-02-29');
+ assert.equal(calendarioDoMes('2027-02').filter(Boolean).length,28);
+ assert.equal(calendarioDoMes('1900-01').filter(Boolean)[0],'1900-01-01');assert.equal(calendarioDoMes('9999-12').at(-1),'9999-12-31');
 });

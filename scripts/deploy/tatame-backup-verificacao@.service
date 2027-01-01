@@ -1,0 +1,9 @@
+[Unit]
+Description=Verificar a cópia diária do Tatame (%i)
+After=tatame-backup@%i.service
+OnFailure=tatame-backup-alerta@%i.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/tatame-backup-alerta verificar %i
+UMask=0077

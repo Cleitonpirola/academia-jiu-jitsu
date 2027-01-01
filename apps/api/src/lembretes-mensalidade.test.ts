@@ -6,7 +6,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { PGLiteSocketServer } from '@electric-sql/pglite-socket';
 import type { Aluno } from '@tatame/shared';
 import { PrismaRepository, SqliteRepository, type Repository } from './repository.js';
-import { configurarLembretes, processarLembretes, transporteWaha, type TransporteLembrete } from './modules/whatsapp/mensalidades.js';
+import { configurarLembretes, processarLembretes, transporteMeta, transporteWaha, type TransporteLembrete } from './modules/whatsapp/mensalidades.js';
 
 const dia = '2026-12-12';
 const iso = dia + 'T12:00:00Z';
@@ -119,6 +119,55 @@ test('envio fica desligado por padrão e exige configuração de piloto válida'
     WHATSAPP_LEMBRETES: 'true', APP_ORIGIN: 'https://tatame.test', WAHA_URL: 'http://waha.test',
     WAHA_API_KEY: 'chave-ficticia-para-testes-123456', WHATSAPP_DESTINATARIOS: '{"incorreto":"11988880100"}',
   }));
+});
+
+const metaConfig = { versao: 'v27.0', telefoneId: '123456789', token: 'token_ficticio_suficientemente_longo', modelo: 'lembrete_mensalidade_tatame', origemApp: 'https://tatame.test' };
+
+test('Meta envia o modelo oficial em português apenas uma vez por mensalidade e preserva o histórico', async t => {
+  const repo = new SqliteRepository(':memory:');
+  t.after(() => repo.close());
+  const { aluno, mensalidade } = await preparar(repo);
+  let envios = 0;
+  const fakeFetch: typeof fetch = async (input, init) => {
+    envios++;
+    assert.equal(String(input), 'https://graph.facebook.com/v27.0/123456789/messages');
+    assert.equal(new Headers(init?.headers).get('Authorization'), `Bearer ${metaConfig.token}`);
+    assert.equal(init?.redirect, 'error');
+    assert.deepEqual(JSON.parse(String(init?.body)), {
+      messaging_product: 'whatsapp', recipient_type: 'individual', to: telefone, type: 'template',
+      template: { name: metaConfig.modelo, language: { code: 'pt_BR' }, components: [{ type: 'body', parameters: [{ type: 'text', text: metaConfig.origemApp }] }] },
+    });
+    return Response.json({ messages: [{ id: 'wamid.ficticio' }] });
+  };
+  const config = { origemApp: metaConfig.origemApp, autorizacoes: { [aluno.id]: telefone }, transporte: transporteMeta(metaConfig, fakeFetch) };
+  await Promise.all([processarLembretes(repo, config, dia), processarLembretes(repo, config, dia)]);
+  await processarLembretes(repo, config, dia);
+  assert.equal(envios, 1);
+  const registro = await repo.get('LembreteMensalidade', mensalidade.id);
+  assert.equal(registro?.provedor, 'meta');
+  assert.equal(registro?.situacao, 'aceito');
+});
+
+test('Meta diferencia uma rejeição, uma resposta ambígua e um aceite sem identificador', async () => {
+  const respostas = [new Response(null, { status: 401 }), new Response(null, { status: 503 }), Response.json({ messages: [] })];
+  const transporte = transporteMeta(metaConfig, async () => respostas.shift()!);
+  assert.deepEqual(await transporte.resolver('123'), { motivo: 'numero_invalido' });
+  assert.deepEqual(await transporte.resolver(telefone), { destino: telefone });
+  assert.deepEqual(await transporte.enviar(telefone, ''), { situacao: 'falhou', motivo: 'envio_http_401' });
+  assert.deepEqual(await transporte.enviar(telefone, ''), { situacao: 'indeterminado', motivo: 'envio_http_503' });
+  assert.deepEqual(await transporte.enviar(telefone, ''), { situacao: 'indeterminado', motivo: 'envio_sem_identificador' });
+  const semResposta = transporteMeta(metaConfig, async () => { throw new Error('rede'); });
+  assert.deepEqual(await semResposta.enviar(telefone, ''), { situacao: 'indeterminado', motivo: 'envio_sem_resposta' });
+});
+
+test('configuração oficial exige os dados da Meta e não recorre ao WAHA quando incompleta', () => {
+  const env = { WHATSAPP_LEMBRETES: 'true', APP_ORIGIN: 'https://tatame.test', WHATSAPP_PROVEDOR: 'meta',
+    META_WHATSAPP_VERSAO: metaConfig.versao, META_WHATSAPP_TELEFONE_ID: metaConfig.telefoneId,
+    META_WHATSAPP_TOKEN: metaConfig.token, META_WHATSAPP_MODELO: metaConfig.modelo };
+  assert.equal(configurarLembretes(env)?.transporte.nome, 'meta');
+  assert.throws(() => configurarLembretes({ ...env, META_WHATSAPP_TOKEN: '' }));
+  assert.throws(() => configurarLembretes({ ...env, META_WHATSAPP_VERSAO: 'https://teste.invalid' }));
+  assert.equal(configurarLembretes({ ...env, WHATSAPP_LEMBRETES: 'false' }), null);
 });
 
 test('PostgreSQL aplica a migração privada e reserva o lembrete uma vez', { timeout: 90000 }, async t => {

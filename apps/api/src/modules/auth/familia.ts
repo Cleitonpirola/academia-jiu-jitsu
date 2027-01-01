@@ -109,6 +109,7 @@ export function responsavelPodeAcessar(aluno: Aluno, vinculos: ResponsavelAluno[
   return aluno.situacao==='ativo'&&menorDeIdade(aluno)&&!Boolean(aluno.possuiCelular)&&aluno.acessoPrincipal==='responsavel'&&vinculos.some(v=>v.alunoId===aluno.id&&v.usuarioId===usuarioId&&v.tipoVinculo==='responsavel');
 }
 export function usuarioHabilitado(usuario: Usuario, alunos: Aluno[], vinculos: ResponsavelAluno[]) {
+  if(usuario.perfil==='professor')return !usuario.desativadoEm;
   if(usuario.perfil==='admin')return true;
   if(usuario.perfil==='responsavel')return alunos.some(a=>responsavelPodeAcessar(a,vinculos,usuario.id));
   return alunos.some(a=>a.id===usuario.alunoId&&a.situacao==='ativo'&&a.acessoPrincipal!=='responsavel');
@@ -118,5 +119,5 @@ export function assertAcessoPortal(aluno: Aluno, vinculos: ResponsavelAluno[], a
   if(ator.perfil==='responsavel'){
     if(!responsavelPodeAcessar(aluno,vinculos,ator.id))throw new HttpError(403,'Este dependente não está disponível para seu acesso.');
     if(checkin&&aluno.acessoPrincipal!=='responsavel')throw new HttpError(403,'Este aluno possui acesso próprio e deve fazer o próprio check-in.');
-  } else if(ator.perfil==='aluno'&&aluno.acessoPrincipal==='responsavel')throw new HttpError(403,'O acesso principal deste aluno está com o responsável.');
+  } else if(['aluno','professor'].includes(ator.perfil)&&aluno.acessoPrincipal==='responsavel')throw new HttpError(403,'O acesso principal deste aluno está com o responsável.');
 }

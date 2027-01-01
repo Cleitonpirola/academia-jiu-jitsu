@@ -317,12 +317,9 @@ html:has(.dias-aulas){scrollbar-gutter:stable}
 .dias-cabecalho-compacto{align-items:center;flex-wrap:wrap;gap:6px 12px}
 .dias-data-destaque{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:1px solid #dce5e1;border-radius:10px;background:#fff;color:#255347}
 .dias-data-destaque:focus-within{outline:2px solid #20775f;outline-offset:2px}
-.dias-data-destaque span,.dias-data-destaque strong{display:block;line-height:1.3}
-.dias-data-destaque span{font-size:11px;color:#567266}
-.dias-data-destaque strong{font-size:clamp(13px,3.7vw,17px)}
+.dias-data-destaque strong{display:block;line-height:1.3}
+.dias-data-destaque strong{font-size:14px;white-space:nowrap}
 .dias-data-destaque strong::first-letter{text-transform:uppercase}
-.dias-data-destaque input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.dias-data-destaque input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;cursor:pointer}
 .portal-aula-hora{display:flex;align-items:center;gap:7px;white-space:nowrap}
 .portal-aula-hora strong{font-size:20px;line-height:1.15}
 .portal-checkin .portal-aula-time{color:#506d63}
@@ -360,3 +357,55 @@ html:has(.dias-aulas){scrollbar-gutter:stable}
   .app-shell .sidebar-toggle{min-height:54px}
   .workspace .topbar{position:absolute;top:0;right:0;height:54px;border:0;background:transparent}
 }
+
+.belt i.belt-amostra{
+  position:relative;display:inline-flex;justify-content:flex-end;align-items:stretch;
+  width:62px;height:19px;padding-right:5px;overflow:hidden;border:1px solid #15272155;
+  border-radius:3px;box-shadow:0 1px 2px #15272130,inset 0 1px 0 #ffffff55;
+}
+.belt-tarja{
+  z-index:0;display:flex;align-items:center;justify-content:center;gap:2px;
+  width:35px;padding:0 2px;border-inline:1px solid #ffffff24;background:#15191f;
+}
+.belt-tarja-vermelha{background:#a32335}
+.belt-grau{width:3px;height:12px;flex:none;border-radius:1px;background:#fff}
+.belt-graus-total{color:#fff;font-size:11px;line-height:1;font-weight:700}
+.portal-welcome-compact .belt{color:#40595b;font-size:12px;line-height:1.2;white-space:normal}
+
+.modal-homenagem-faixa .modal-header{
+  position:relative;justify-content:center;padding:26px 56px 14px;
+  text-align:center;border-bottom:0;
+}
+.modal-homenagem-faixa .modal-header h2{font-size:clamp(24px,5vw,30px);line-height:1.15;overflow-wrap:anywhere}
+.modal-homenagem-faixa .modal-header .icon-btn{position:absolute;top:15px;right:15px}
+.modal-homenagem-faixa .modal-body{padding-top:10px}
+.homenagem-faixa{display:grid;justify-items:center;gap:16px;padding:8px 4px 4px;text-align:center}
+.homenagem-faixa-trofeu{
+  display:grid;place-items:center;width:90px;height:90px;border-radius:50%;
+  background:#fbf2d9;border:1px solid #eedfb8;color:#98611b;
+}
+.homenagem-faixa-arte{position:relative;display:block;width:200px;max-width:100%;overflow:hidden;border-radius:8px;container-type:inline-size}
+.homenagem-faixa-arte img{position:absolute;display:block;height:auto;max-width:none}
+.homenagem-faixa-placa{
+  position:absolute;left:50%;width:34%;transform:translate(-50%,-50%);
+  display:grid;justify-items:center;text-align:center;white-space:nowrap;
+  color:#37230d;font-family:Arial,sans-serif;font-size:6cqw;font-weight:800;line-height:1;
+}
+.homenagem-faixa-placa.placa-dupla{left:51%;font-size:4.8cqw;line-height:1.1}
+.homenagem-faixa p{max-width:34ch;margin:0;line-height:1.55;color:#425c50}
+
+.financial-overdue-banner{padding:20px 24px;margin:20px 0;border:1px solid #e4a3a0;border-left:5px solid #c43e38;border-radius:12px;background:#fff0ef;color:#9a2924;line-height:1.6}.financial-overdue-banner strong{display:block;font-size:18px}.financial-overdue-banner p{margin:6px 0 0}.financial-lock-icon{background:#fff0ef;color:#b53731}.financial-lock-summary{background:#fff5f4;border-color:#efd0cd;color:#9a2924}.financial-lock-summary>strong{color:#9a2924}.cobranca-config{margin-top:24px}.cobranca-config h3{margin:24px 0 8px}.cobranca-horarios{display:grid;gap:12px;margin:18px 0}.cobranca-horario{display:flex;align-items:flex-end;gap:14px}.cobranca-horario .field{flex:1;max-width:240px}.cobranca-horario .btn{margin-bottom:0}@media(max-width:480px){.financial-overdue-banner{padding:16px}.cobranca-horario{gap:8px}}
+
+.settings-student-limits{margin-top:28px;padding-top:24px;border-top:1px solid #e4e9ed}.settings-student-limits>.helper{margin:12px 0 18px;line-height:1.7}.settings-student-limits-editor{margin-top:24px}.settings-student-limits-editor>.helper{margin:10px 0 18px;line-height:1.7}.settings-student-limits .aluno-equipe-campo{max-width:640px}
+
+.birthday-week-list article{padding:12px 0}.birthday-week-list .person small{margin-top:5px}.birthday-week-list .avatar,.birthday-student-list .avatar{width:44px;height:44px;min-width:44px}.birthday-student-intro{display:flex;gap:12px;align-items:center;color:#28745e;margin-bottom:22px}.birthday-student-intro p{margin:0}.birthday-student-list{display:grid;gap:18px;max-height:45vh;overflow-y:auto;padding:4px 2px 12px}.modal-aniversariantes{max-width:480px}.modal-aniversariantes .form-actions{justify-content:center;margin-top:24px}.modal-aniversariantes .person{min-width:0}.modal-aniversariantes .person strong{overflow-wrap:anywhere}
+
+/* Recorte visual dos atlas originais enviados pela equipe; a graduação vem do cadastro. */
+.belt .belt-arte{display:inline-flex;align-items:center;justify-content:center;width:86px;min-height:40px;flex:none}
+.belt-arte>span{position:relative;display:block;width:100%;overflow:hidden;isolation:isolate}
+.belt-arte img{position:absolute;display:block;max-width:none;height:auto;pointer-events:none;user-select:none}
+.portal-menu-nav .portal-sair{color:#a33838;border-color:#e8cccc}
+
+.permissoes-instrutor{display:grid;gap:16px;border:0;padding:20px 0;margin:0}.permissoes-instrutor label{display:flex;gap:10px;align-items:center}
+
+.dias-data-destaque{cursor:pointer;font:inherit}.modal-calendario-aulas{max-width:360px}.calendario-mes{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:16px}.calendario-mes>div{display:flex;gap:4px;min-width:0}.calendario-mes select{width:124px;padding:8px 4px;text-transform:capitalize}.calendario-mes input{width:76px;padding:8px 4px}.calendario-mes .btn{padding:8px;min-width:36px}.calendario-grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.calendario-grade>button{aspect-ratio:1;min-height:36px;border:0;border-radius:50%;background:transparent;color:#274d42;cursor:pointer;font:inherit}.calendario-grade>button:hover{background:#e8f2ed}.calendario-grade>button.selected{background:#20775f;color:white}.calendario-grade>button:focus-visible{outline:2px solid #20775f;outline-offset:2px}.calendario-grade>button:disabled{opacity:.35;cursor:default}.calendario-semana{font-size:12px;color:#6b8179;padding:8px 0}.modal-calendario-aulas .form-actions{margin-top:20px}

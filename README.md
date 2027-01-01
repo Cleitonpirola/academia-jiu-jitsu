@@ -1,10 +1,24 @@
 # Tatame — Academia de Jiu-Jitsu
 
+**Cópia extra no Google Drive — agendamento ativo e recuperação validada.** Conexão própria, instalação na VPS, envio criptografado e recuperação do dump confirmados. Restauração isolada em PostgreSQL 17 recuperou 43 tabelas. Conta: gestaotatame@gmail.com. OAuth em produção, renovação do token validada e timers ativos às 04h15 e 05h de Brasília. [Configuração e recuperação](docs/BACKUP_GOOGLE_DRIVE.md).
+
+**Parabéns pelo WhatsApp.** Configurações permite preparar horário, contatos autorizados, análise do modelo e histórico de tentativas. A ativação do servidor é independente dos lembretes financeiros e vem pausada por padrão; exige aprovação da Meta e configuração de pagamento. [Preparação e limites](docs/WHATSAPP_ANIVERSARIOS.md).
+
+**Limites por aluno nas Configurações.** A opção de exibição apenas mostra os controles na ficha; não limita aulas automaticamente. Após marcar e salvar, a busca por nome permite selecionar um aluno e salvar o limite semanal ou mensal na mesma tela. [Como usar](docs/CONFIGURACOES_ACADEMIA.md).
+
+**Navegação móvel.** O menu recolhe ao tocar fora, escolher uma página ou usar Escape. A liberação na equipe técnica usa um único campo para digitar o nome e selecionar o aluno, sem busca separada.
+
+**Professores com o login do aluno.** O administrador libera ou retira a função em **Alunos → Ver ficha → Acesso de professor**, ou seleciona o aluno em **Equipe técnica → Liberar acesso**. A opção aparece para roxa/marrom como **instrutor** e preta como **professor**; demais faixas não podem receber nova liberação. Sem novo e-mail, senha ou convite. A mesma conta alterna entre as áreas de aluno e professor, sem acesso à administração financeira, configurações, regras de graduação, técnicas ou comunicados da equipe. O professor cuida de alunos, treinos, chamada e graduações. [Permissões e uso](docs/PROFESSORES.md).
+
+**Troféus de graduação e indicador de faixa.** O portal do aluno e do responsável apresenta a homenagem ao mudar de faixa após a graduação inicial. O indicador de faixa usa tarja lisa com as marcas dos graus registrados. [Como funciona](docs/GRADUACOES.md#homenagem-por-troca-de-faixa).
+
 **Login no celular.** O cabeçalho compacto e os campos com texto de pelo menos 16 px facilitam o preenchimento. Em telas baixas, a página pode rolar para manter o formulário acessível.
 
 **Agenda do aluno.** A data selecionada aparece por extenso acima do carrossel, e o horário de início ganha destaque no cartão de cada aula.
 
-**Piloto de lembretes de mensalidade pelo WhatsApp.** O Tatame pode checar vencimentos do dia e enviar um lembrete por mensalidade pelo WAHA para números autorizados. A ativação depende da configuração privada e do pareamento do número de teste. [Configuração do piloto](docs/WHATSAPP_MENSALIDADES.md).
+**Lembretes e bloqueio configuráveis.** Em Configurações, o administrador edita horários diários, dia de atraso que bloqueia o check-in e textos de vencimento, pendência e aviso interno. O aviso vermelho permanece; a janela reaparece ao trocar de seção ou retornar ao aplicativo. Textos do WhatsApp só são usados após análise e aprovação como Utilidade na Meta. [Como configurar](docs/COBRANCA_MENSALIDADES.md).
+
+**Piloto de lembretes de mensalidade pelo WhatsApp.** O Tatame pode checar vencimentos do dia e atrasos e enviar lembretes nos horários configurados pela API oficial da Meta para números autorizados. A ativação depende da configuração privada, do registro do número e da aprovação do modelo. O webhook oficial valida a assinatura da Meta e registra entrega/leitura/falha nos logs privados; a configuração e o teste real da Meta são etapas separadas. [Configuração do piloto e webhook](docs/WHATSAPP_MENSALIDADES.md).
 
 **Gestão de alunos e interface — 11/12/2026.** A gestão oferece cadastro em lote pela planilha, primeira mensalidade opcional no cadastro e mensagem de aniversário editável. Os valores são digitados com vírgula, os filtros de período ficam nas telas e as configurações ficam no menu da foto.
 
@@ -27,6 +41,8 @@
 **Ajustes da agenda e da gestão — 11/12/2026, publicados.** O carrossel do aluno exibe os treinos do dia com botão e retorno do check-in no mesmo cartão. A gestão usa uma navegação responsiva, permite renomear no cartão e oferece o ajuste de faixa a partir da edição do aluno. O catálogo preserva os desenhos conhecidos e mantém ações alinhadas. [Verificação da publicação](docs/PUBLICACAO_VPS.md#correções-publicadas-em-11122026).
 
 **Backup do PostgreSQL — 11/12/2026, ativo na VPS.** A primeira cópia foi restaurada em banco descartável. O agendamento roda às 03h30 de São Paulo, com retenção de cerca de 14 dias na VPS. [Instalação e verificação](docs/PUBLICACAO_VPS.md#backup-diário-do-postgresql-na-vps).
+
+**Alerta do backup.** Ativo na VPS: aviso por e-mail quando o backup falhar ou quando a cópia diária estiver ausente às 04h30 de São Paulo. Destinatário e credenciais ficam em configuração privada no servidor. O teste real foi aceito pelo Resend; recebimento na caixa de entrada ainda depende de confirmação. [Configuração do alerta](docs/PUBLICACAO_VPS.md#alerta-de-falha-do-backup).
 
 **Ações dos treinos mais claras — 11/12/2026, alteração local.** A agenda apresenta cartões explicativos para Treinos fixos da semana e Treino extra em uma data. Configuração passa a usar Criar turma fixa/Voltar à agenda. Mesmas regras e dados. [Fluxos](docs/TURMAS.md). Sem commit/publicação.
 
@@ -325,3 +341,41 @@ docs/                 Arquitetura, prompts, processo e revisão
 - Ambiente validado em 19/10/2026: Node 24.19, Python 3.14.7, 65 testes TypeScript e 12 testes Python (executados antes do incremento de exclusão, sem mudanças no Python). requirements.lock.txt registra as dependências Python desse ambiente.
 
 Referências usadas na implementação: [Prisma/Supabase](https://supabase.com/docs/guides/database/prisma), [Tailwind/Vite](https://tailwindcss.com/docs/installation/using-vite), [FastAPI](https://fastapi.tiangolo.com/tutorial/first-steps/), [OpenAI Responses](https://developers.openai.com/api/docs/quickstart).
+
+
+### WhatsApp: lembretes de mensalidade
+
+Configurações permite personalizar a antecedência do pré-vencimento (zero desliga), os horários e os três textos: antes, no dia e após o vencimento. Pagamentos registrados interrompem os avisos. Os modelos precisam de aprovação como Utilidade e o envio depende da ativação do servidor. Parabéns privados ficam preparados e desativados nesta academia. [Guia de cobrança](docs/COBRANCA_MENSALIDADES.md).
+
+
+### Aniversariantes na equipe
+
+Administradores e professores acompanham os aniversariantes da semana inteira, de domingo a sábado. Alunos recebem um aviso com nomes e fotos dos aniversariantes do dia; Estou ciente registra a confirmação na conta e evita repetir naquele dia. Sem foto, aparecem iniciais. Nenhuma mensagem de WhatsApp é enviada por esse recurso.
+
+
+### Imagens das faixas por graduação
+
+As telas que usam o componente de faixa exibem as artes fornecidas pela equipe conforme a faixa e o grau cadastrados. Inclui branca, azul, roxa e marrom de zero a quatro graus, variações infantis cinza/amarela/laranja/verde e preta de zero a seis graus. Alterar a graduação atualiza a seleção da imagem nas próximas leituras do cadastro; não existe promoção automática. Referências visuais do catálogo são respeitadas. Faixas especiais, personalizadas sem referência e graus sem arte mantêm a representação anterior.
+
+
+### Saída na área do aluno
+
+O menu da área do aluno contém Sair da conta, disponível em qualquer seção e também para professores/instrutores que acessam sua área de aluno. A opção acompanha a rolagem normal dos outros itens, sem posição fixa ou sobreposição.
+
+
+### Histórico de graduação do aluno
+
+Minha trajetória mostra a faixa/grau atual e o histórico de promoções e ajustes de cadastro. Registros de ajuste aparecem como Graduação cadastrada; concessões continuam identificadas como Grau recebido ou Faixa recebida. Cadastros legados sem evento exibem apenas a graduação atual, sem inventar data de recebimento. As descrições sobre regras de evolução ficam na área de gestão.
+
+
+### Permissões por instrutor
+
+Instrutores entram em Presenças e podem registrar, corrigir ou limpar marcações da chamada. Os acessos extras começam desligados, inclusive para contas existentes. Em Equipe técnica → Permissões, o administrador pode liberar por instrutor: Gerenciar alunos, Alterar graduações e Gerenciar treinos e turmas. A restrição vale também na API e é reavaliada em cada requisição; o menu acompanha a atualização da sessão. A área pessoal de aluno continua disponível. Professores e administradores conservam seus acessos. A chamada consulta somente nome, identificação, situação e matrícula dos alunos; não depende da ficha completa.
+
+Aplicar a migração Prisma 20270101090000_permissoes_instrutor antes de iniciar esta versão em PostgreSQL e gerar novamente o cliente Prisma. SQLite aplica automaticamente a migração 35. O campo Usuario.permissoesInstrutor é opcional; ausente, vazio ou inválido significa nenhum acesso extra.
+
+Instrutor vinculado ao aluno entra no próprio portal e usa Fazer chamada nas aulas ou Presenças no menu, sem Área do instrutor separada. Liberações opcionais aparecem no mesmo menu e conservam os bloqueios da API; professores e administradores mantêm sua navegação.
+
+Lembretes financeiros aceitam {nome} e {data} para primeiro nome e vencimento de cada aluno, além de {link} para o Tatame. Dependem de aprovação do texto exato na Meta; não dão baixa automática.
+
+Na agenda do aluno, o seletor de data mostra mês e ano abreviados, como Jan 2027. O botão abre calendário mensal com navegação, mês/ano, Cancelar e OK; a faixa de sete dias continua disponível.

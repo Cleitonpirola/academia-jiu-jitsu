@@ -3,6 +3,7 @@ Description=Backup do PostgreSQL do Tatame (%i)
 Requires=docker.service
 After=docker.service network-online.target
 Wants=network-online.target
+OnFailure=tatame-backup-alerta@%i.service
 
 [Service]
 Type=oneshot

@@ -8,6 +8,7 @@ import type { Repository } from '../../repository.js';
 import { HttpError } from '../../http-error.js';
 import { mensalidadePausada, statusOf, today } from '../../domain.js';
 import { usuarioAtual } from './routes.js';
+import { lerCobranca } from '../whatsapp/cobranca.js';
 import { bloqueioFinanceiro } from './financial-access.js';
 import { semana, usoPlano } from '../planos/rules.js';
 import { saldoMensal } from '../planos/saldo-mensal.js';
@@ -23,7 +24,7 @@ export function portalRouter(repo: Repository, responsavel=false, sincronizarAge
   const alunoId=(res: import('express').Response):string=>res.locals.portalAlunoId;
   router.use(async(req, res, next) => {
     const usuario=usuarioAtual(res);
-    if (usuario.perfil !== (responsavel?'responsavel':'aluno')) throw new HttpError(403, 'Entre com a conta adequada para acessar esta área.');
+    if (responsavel ? usuario.perfil!=='responsavel' : !(usuario.perfil==='aluno'||(usuario.perfil==='professor'&&usuario.alunoId))) throw new HttpError(403, 'Entre com a conta adequada para acessar esta área.');
     const id=responsavel?z.string().uuid().parse(req.params.alunoId):usuario.alunoId!;
     const aluno=await repo.get('Aluno',id);
     if(!aluno||aluno.situacao!=='ativo')throw new HttpError(403,'Cadastro indisponível.');
@@ -82,10 +83,11 @@ export function portalRouter(repo: Repository, responsavel=false, sincronizarAge
     const aluno = await repo.get('Aluno', id);
     if (!aluno || aluno.situacao !== 'ativo') throw new HttpError(403, 'Cadastro indisponível.');
     const mensalidades = await repo.list('Mensalidade');
-    const bloqueio = aluno.bolsista ? null : bloqueioFinanceiro(mensalidades, id);
-    if (bloqueio) { res.json(bloqueio); return; }
+    const cobranca = await lerCobranca(repo);
+    const bloqueio = aluno.bolsista ? null : bloqueioFinanceiro(mensalidades, id, today(), cobranca.diasBloqueio);
+    if (bloqueio) { res.json({...bloqueio,mensagem:cobranca.mensagemBloqueio}); return; }
     await sincronizarAgenda();
-    const [aulas, checkins, chamada, antigas, planos, liberacoes, todosDebitos, config] = await Promise.all([repo.list('Aula'), repo.list('CheckinAula'), repo.list('PresencaAula'), repo.list('Presenca'), repo.list('PlanoAluno'), repo.list('LiberacaoAula'),repo.list('DebitoAula'),repo.get('ConfiguracaoAcademia','principal')]);
+    const [aulas, checkins, chamada, antigas, planos, liberacoes, todosDebitos, config, eventosFaixa] = await Promise.all([repo.list('Aula'), repo.list('CheckinAula'), repo.list('PresencaAula'), repo.list('Presenca'), repo.list('PlanoAluno'), repo.list('LiberacaoAula'),repo.list('DebitoAula'),repo.get('ConfiguracaoAcademia','principal'),repo.listarTrocasFaixa(id)]);
     const debitos=todosDebitos.filter(item=>item.alunoId===id), condicoes=config ?? condicoesPadrao;
     const participacao=new Map<string,{checkins:CheckinAula[];chamada:PresencaAula[]}>();
     const registros=(aulaId:string)=>{let row=participacao.get(aulaId);if(!row){row={checkins:[],chamada:[]};participacao.set(aulaId,row);}return row;};
@@ -117,8 +119,18 @@ export function portalRouter(repo: Repository, responsavel=false, sincronizarAge
       return { ...aula, participantes, checkin: meusCheckins.get(aula.id) ?? null, presenca: minhasPresencas.get(aula.id) ?? null, limiteMensalAtingido, limiteSemanalAtingido, liberacaoSemanal };
     }).sort((a, b) => (a.dataAula + a.horaInicio).localeCompare(b.dataAula + b.horaInicio));
     const preferencias = aluno.dataNascimento.slice(5) === hoje.slice(5) ? await repo.get('PreferenciasAcademia','principal') : undefined;
+    const troca = eventosFaixa.find(evento => {
+      if (evento.versaoEstado === 1 && evento.tipo === 'ajuste') return false;
+      return evento.faixaAnteriorId && evento.faixaNovaId
+        ? evento.faixaAnteriorId !== evento.faixaNovaId
+        : evento.faixaAnterior !== evento.faixaNova;
+    });
+    const faixaDaTroca = troca && (troca.faixaNovaId && aluno.faixaId
+      ? troca.faixaNovaId === aluno.faixaId
+      : troca.faixaNova === aluno.faixa);
     res.json({ bloqueado: false, aluno, aulas: agenda,
       mensagemAniversario: preferencias?.mensagemAniversario ?? null,
+      trocaFaixa: troca && faixaDaTroca ? {id: troca.id, faixa: aluno.faixa} : null,
       mensalidades: mensalidades.filter(item => item.alunoId === id && !mensalidadePausada(item, aluno)).map(item => ({ ...item, status: statusOf(item) })).sort((a, b) => b.dataVencimento.localeCompare(a.dataVencimento)),
       historicoAntigo: antigas.filter(item => item.alunoId === id).sort((a, b) => b.dataTreino.localeCompare(a.dataTreino)),
       plano, saldoMensal: saldo, debitos, debitoVencido:debitos.some(item=>debitoVencido(item)),

@@ -1,5 +1,11 @@
+import {restringirInstrutor} from './modules/equipe/instrutores.js';
+import {aniversariosRouter} from './modules/whatsapp/aniversarios-routes.js';
+import {credenciaisModelos,consultarModeloCobranca,submeterModeloCobranca} from './modules/whatsapp/modelos.js';
+import { cobrancaSchema, lerCobranca } from './modules/whatsapp/cobranca.js';
 import { matriculasRouter } from './modules/matriculas/routes.js';
 import {equipeRouter,fotoPropriaRouter} from './modules/equipe/routes.js';
+import {professoresRouter} from './modules/equipe/professores.js';
+import {acessoProfessor} from './modules/equipe/permissoes.js';
 import {tecnicasAdminRouter} from './modules/tecnicas/routes.js';
 import { configurarVideosDrive, type VideosDrive } from './modules/tecnicas/drive.js';
 import { configurarBibliotecaVideos, type BibliotecaVideos } from './modules/tecnicas/fontes.js';
@@ -33,8 +39,9 @@ import type { EmailRecuperacao } from './modules/auth/recuperacao.js';
 import { portalRouter } from './modules/auth/portal.js';
 import { planosRouter } from './modules/planos/routes.js';
 import { debitosRouter } from './modules/planos/debitos-routes.js';
+import { configurarWebhook, webhookRouter, type ConfiguracaoWebhook } from './modules/whatsapp/webhook.js';
 const fold = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-export function createApp(repo: Repository, options: { apiKey?: string; analyticsUrl?: string; localAdmin?: boolean; serveFrontend?:boolean;arquivos?:Arquivos; emailRecuperacao?:EmailRecuperacao; videosDrive?:VideosDrive; bibliotecaVideos?:BibliotecaVideos; agendaAutomatica?:boolean } = {}) {
+export function createApp(repo: Repository, options: { apiKey?: string; analyticsUrl?: string; localAdmin?: boolean; serveFrontend?:boolean;arquivos?:Arquivos; emailRecuperacao?:EmailRecuperacao; videosDrive?:VideosDrive; bibliotecaVideos?:BibliotecaVideos; agendaAutomatica?:boolean; whatsappWebhook?:ConfiguracaoWebhook|null } = {}) {
   const app = express();
   const sincronizarAgenda=options.agendaAutomatica===false?undefined:sincronizadorAgenda(repo);
   const arquivos=options.arquivos??configurarArquivos(process.env);
@@ -42,6 +49,7 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
   app.locals.videosDrive = options.videosDrive ?? configurarVideosDrive(process.env);
   app.locals.bibliotecaVideos = options.bibliotecaVideos ?? configurarBibliotecaVideos(arquivos, app.locals.videosDrive);
   app.disable('x-powered-by'); app.use(helmet());
+  app.use('/api/whatsapp/webhook', webhookRouter(options.whatsappWebhook === undefined ? configurarWebhook(process.env) : options.whatsappWebhook));
   const jsonNormal=express.json({limit:'32kb'}),jsonFoto=express.json({limit:'200kb'}),jsonLote=express.json({limit:'128kb'});
   app.use((req,res,next)=>{
     if (/^\/api\/alunos\/lote\/?$/i.test(req.path)) return jsonLote(req,res,next);
@@ -50,25 +58,46 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
   });
   const auth = authModule(repo, { localAdmin: options.localAdmin, emailRecuperacao: options.emailRecuperacao });
   app.use('/api', protectWrites, auth.identify);
+  app.use('/api', restringirInstrutor(repo));
   app.use('/api/auth', auth.router);
   app.use('/api', auth.requireLogin);
   app.use('/api/equipe',equipeRouter(repo));
   app.use('/api/perfil',fotoPropriaRouter(repo));
-  app.use('/api/graduacoes',graduacoesRouter(repo,auth.requireAdmin));
+  app.use('/api/graduacoes',graduacoesRouter(repo,auth.requireAdmin,auth.requireProfessor));
   app.use('/api/portal', portalRouter(repo,false,sincronizarAgenda));
   app.use('/api/responsavel', responsavelRouter(repo,sincronizarAgenda));
-  app.use('/api', auth.requireAdmin);
+  app.use('/api/alunos/:alunoId/graduacao',auth.requireProfessor,evolucaoRouter(repo));
+  app.use('/api/turmas',auth.requireProfessor,turmasRouter(repo,sincronizarAgenda));
+  app.use('/api/aulas',auth.requireProfessor,aulasRouter(repo,sincronizarAgenda));
+  app.use('/api',acessoProfessor(auth.requireAdmin));
+  app.use('/api/professores',professoresRouter(repo));
+  app.use('/api/configuracoes/whatsapp/aniversarios',aniversariosRouter(repo));
   app.use('/api/matriculas', matriculasRouter(repo));
   app.use('/api/armazenamento',arquivosRouter(arquivos));
   app.use('/api/tecnicas',tecnicasAdminRouter(repo));
   app.use('/api/comunicados',comunicadosEquipeRouter(repo));
+  app.get('/api/configuracoes/cobranca/modelos',async(_req,res)=>{
+    const regras=await lerCobranca(repo),config=credenciaisModelos(process.env);
+    res.json({preVencimento:await consultarModeloCobranca(config,regras.mensagemPreVencimento),vencimento:await consultarModeloCobranca(config,regras.mensagemVencimento),pendencia:await consultarModeloCobranca(config,regras.mensagemPendencia)});
+  });
+  app.post('/api/configuracoes/cobranca/modelos',async(req,res)=>{
+    z.object({}).strict().parse(req.body);
+    const regras=await lerCobranca(repo),config=credenciaisModelos(process.env);
+    const origemApp=z.url({protocol:/^https$/}).parse(process.env.APP_ORIGIN);
+    res.json({preVencimento:await submeterModeloCobranca(config,regras.mensagemPreVencimento,origemApp),vencimento:await submeterModeloCobranca(config,regras.mensagemVencimento,origemApp),pendencia:await submeterModeloCobranca(config,regras.mensagemPendencia,origemApp)});
+  });
+  app.get('/api/configuracoes/cobranca',async(_req,res)=>res.json(await lerCobranca(repo)));
+  app.put('/api/configuracoes/cobranca',async(req,res)=>{
+    const {diasBloqueio,horarios,...textos}=cobrancaSchema.parse(req.body);
+    await repo.saveCobranca({id:'principal',diasBloqueio,...textos,horarios:JSON.stringify(horarios.sort()),atualizadoPorId:usuarioAtual(res).id,atualizadoEm:new Date().toISOString()});
+    res.json(await lerCobranca(repo));
+  });
   app.get('/api/configuracoes/academia',async(_req,res)=>res.json(await repo.get('PreferenciasAcademia','principal')??{exibirControlePlanos:false,mensagemAniversario:null}));
   app.put('/api/configuracoes/academia',async(req,res)=>{
     const {exibirControlePlanos,mensagemAniversario}=z.object({exibirControlePlanos:z.boolean(),mensagemAniversario:z.string().trim().min(1).max(400).nullable().optional()}).strict().parse(req.body);
     res.json(await repo.savePreferenciasAcademia(exibirControlePlanos,usuarioAtual(res).id,new Date().toISOString(),mensagemAniversario));
   });
   app.use('/api/alunos', familiaAdminRouter(repo));
-  app.use('/api/alunos/:alunoId/graduacao',evolucaoRouter(repo));
   app.use('/api/alunos', planosRouter(repo));
   app.use('/api/debitos', debitosRouter(repo));
   const analyticsUrl = options.analyticsUrl || process.env.ANALYTICS_URL || 'http://127.0.0.1:8000';
@@ -128,7 +157,7 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
     const aluno=await repo.get('Aluno',z.string().uuid().parse(req.params.id));if(!aluno)throw new HttpError(404,'Aluno não encontrado.');
     const parsed=alunoSchema.parse({faixa:aluno.faixa,faixaId:aluno.faixaId,grauId:aluno.grauId,...req.body,possuiCelular:req.body.possuiCelular??aluno.possuiCelular??true});
     if(parsed.faixa!==aluno.faixa||(parsed.faixaId??aluno.faixaId)!==aluno.faixaId||(parsed.grauId??null)!==(aluno.grauId??null))throw new HttpError(409,'Altere a graduação pela seção Evolução da graduação na ficha do aluno.');
-    const input={...parsed,...graduacaoValida(parsed,await repo.list('FaixaGraduacao'),await repo.list('GrauFaixa'),aluno,await repo.list('CategoriaGraduacao'))};
+    const input={...parsed,...(usuarioAtual(res).perfil==='professor'?{bolsista:aluno.bolsista}:{}),...graduacaoValida(parsed,await repo.list('FaixaGraduacao'),await repo.list('GrauFaixa'),aluno,await repo.list('CategoriaGraduacao'))};
     if(input.possuiCelular!==(aluno.possuiCelular??true))throw new HttpError(409,'Altere o acesso pela seção Responsável e acesso.');
     // Mudanças de identidade de uma conta existente passam pela transferência auditada.
     if(input.email!==aluno.email&&(await repo.list('Usuario')).some(u=>u.alunoId===aluno.id))throw new HttpError(409,'Para trocar o e-mail de acesso, use Ativar acesso próprio na ficha.');
@@ -187,8 +216,6 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
     const row=await repo.insert('Analise',{id:randomUUID(),pergunta,resposta:answer,modelo:model,usuario:'Administrador local',metricas:JSON.stringify(snapshot),criadoEm:new Date().toISOString()});
     res.status(201).json(row);
   });
-  app.use('/api/turmas',turmasRouter(repo,sincronizarAgenda));
-  app.use('/api/aulas',aulasRouter(repo,sincronizarAgenda));
   app.use('/api',(_req,_res,next)=>next(new HttpError(404,'Rota não encontrada.')));
   const dist=resolve('apps/web/dist');
   if(options.serveFrontend!==false && existsSync(dist)) servirFrontend(app, dist);

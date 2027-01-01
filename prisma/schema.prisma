@@ -102,6 +102,7 @@ model Mensalidade {
   dataPagamento  String? @db.VarChar(10)
   criadoEm       String
   lembrete       LembreteMensalidade?
+  disparos DisparoMensalidade[]
   @@unique([alunoId, competencia])
   @@index([dataVencimento])
 }
@@ -231,18 +232,22 @@ model Usuario {
   nome String
   email String @unique
   perfil String
+  desativadoEm String?
+  permissoesInstrutor String?
   alunoId String? @unique @db.Uuid
   aluno Aluno? @relation(fields: [alunoId], references: [id], onDelete: Restrict)
   senhaHash String?
   conviteHash String? @unique
   conviteExpiraEm String?
   criadoEm String
+  cienciasAniversariantes CienciaAniversariantes[]
   sessoes Sessao[]
   recuperacaoSenha RecuperacaoSenha?
   liberacoes LiberacaoAula[]
   baixasDebitos DebitoAula[]
   configuracoes ConfiguracaoAcademia[]
   preferencias PreferenciasAcademia[]
+  cobranca ConfiguracaoCobranca[]
   dependentes ResponsavelAluno[]
   eventosAcesso EventoAcessoAluno[]
   comunicadosRecebidos ComunicadoAluno[] @relation("destinatario")
@@ -516,4 +521,55 @@ model EventoMatricula {
   criadoEm String
   @@index([alunoId])
   @@index([dataEvento,tipo])
+}
+
+model ConfiguracaoCobranca {
+  diasPreVencimento Int @default(0)
+  mensagemPreVencimento String @default("Olá! Sua mensalidade está próxima do vencimento. Consulte a data e o valor no Financeiro do Tatame: {link}. Se já realizou o pagamento, desconsidere este lembrete.")
+  mensagemBloqueio String
+  mensagemVencimento String
+  mensagemPendencia String
+  id String @id
+  diasBloqueio Int @default(1)
+  horarios String @default("[\"09:00\"]")
+  atualizadoEm String
+  atualizadoPorId String @db.Uuid
+  atualizadoPor Usuario @relation(fields:[atualizadoPorId],references:[id],onDelete:Restrict)
+}
+model DisparoMensalidade {
+  id String @id
+  mensalidadeId String @db.Uuid
+  mensalidade Mensalidade @relation(fields:[mensalidadeId],references:[id],onDelete:Cascade)
+  provedor String
+  situacao String
+  motivo String?
+  atualizadoEm String
+  @@index([mensalidadeId],map:"DisparoMensalidade_mensalidade")
+}
+
+model ConfiguracaoAniversario {
+  id String @id
+  dados String
+  atualizadoEm String
+  atualizadoPorId String @db.Uuid
+}
+model DisparoAniversario {
+  id String @id
+  referenciaAluno String @db.Uuid
+  data String
+  modelo String
+  destinoHash String
+  situacao String
+  motivo String?
+  atualizadoEm String
+  @@unique([referenciaAluno,data],map:"DisparoAniversario_aluno_data")
+}
+
+model CienciaAniversariantes {
+ id String @id
+ usuarioId String @db.Uuid
+ usuario Usuario @relation(fields:[usuarioId],references:[id],onDelete:Cascade)
+ dia String
+ criadoEm String
+ @@unique([usuarioId,dia])
 }

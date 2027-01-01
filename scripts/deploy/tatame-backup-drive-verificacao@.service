@@ -1,0 +1,12 @@
+[Unit]
+Description=Verificar a cópia externa do Tatame (%i)
+After=network-online.target tatame-backup-drive@%i.service
+Wants=network-online.target
+OnFailure=tatame-backup-alerta@%i.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/tatame-backup-drive verificar %i
+TimeoutStartSec=25min
+UMask=0077
+Nice=10

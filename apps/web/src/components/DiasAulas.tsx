@@ -1,8 +1,8 @@
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
-import { Button, Field } from '../components';
+import { Button, Field, Modal } from '../components';
 import { today } from '../lib';
-import { DATA_MINIMA_AULAS, DATA_MAXIMA_AULAS, DIAS_VISIVEIS, dataAulasPermitida, deslocarDia, inicioAposSelecao, inicioDiasAulas, moverDiasAulas } from '../dias-aulas';
+import { DATA_MINIMA_AULAS, DATA_MAXIMA_AULAS, DIAS_VISIVEIS, dataAulasPermitida, calendarioDoMes, deslocarDia, inicioAposSelecao, inicioDiasAulas, moverDiasAulas } from '../dias-aulas';
 export { deslocarDia } from '../dias-aulas';
 
 const margemDeslize = 3;
@@ -18,6 +18,12 @@ type Arraste = { id: number; x: number; y: number; origem: number; passo: number
 
 export function DiasAulas({ dia, onChange, diasComAula = [], dataEmDestaque = false }: { dia: string; onChange: (dia: string) => void; diasComAula?: string[]; dataEmDestaque?: boolean }) {
   const hoje = today();
+  const [calendarioAberto,setCalendarioAberto]=useState(false);
+  const [mesCalendario,setMesCalendario]=useState((dia||hoje).slice(0,7));
+  const [anoDigitado,setAnoDigitado]=useState<string|null>(null);
+  const [diaCalendario,setDiaCalendario]=useState(dia||hoje);
+  const abrirCalendario=()=>{setAnoDigitado(null);setMesCalendario((dia||hoje).slice(0,7));setDiaCalendario(dia||hoje);setCalendarioAberto(true);};
+  const mudarMes=(delta:number)=>{const data=new Date(mesCalendario+'-01T12:00:00Z');data.setUTCMonth(data.getUTCMonth()+delta);const valor=data.toISOString().slice(0,7);if(valor>=DATA_MINIMA_AULAS.slice(0,7)&&valor<=DATA_MAXIMA_AULAS.slice(0,7))setMesCalendario(valor);};
   const atual = dia || hoje;
   const [inicioJanela, setInicioJanela] = useState(() => inicioDiasAulas(atual));
   const inicio = inicioAposSelecao(inicioJanela, atual);
@@ -105,9 +111,9 @@ export function DiasAulas({ dia, onChange, diasComAula = [], dataEmDestaque = fa
   };
   const marcados = new Set(diasComAula);
   const dias = Array.from({ length: DIAS_VISIVEIS + 2 * margemDeslize }, (_, indice) => deslocarDia(inicio, indice - margemDeslize));
-  const dataPorExtenso = new Date(atual + 'T12:00:00Z').toLocaleDateString('pt-BR', {
-    timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long',
-  });
+  const mesAno = new Intl.DateTimeFormat('pt-BR', {timeZone:'UTC',month:'short',year:'numeric'})
+    .formatToParts(new Date(atual+'T12:00:00Z')).filter(parte=>parte.type==='month'||parte.type==='year')
+    .map(parte=>parte.value.replace('.', '')).join(' ');
   const seletor = <input
     aria-label="Dia das aulas"
     type="date"
@@ -119,17 +125,22 @@ export function DiasAulas({ dia, onChange, diasComAula = [], dataEmDestaque = fa
 
   return (
     <div className="dias-aulas">
+      {calendarioAberto&&<Modal title="Escolha o dia" onClose={()=>setCalendarioAberto(false)} className="modal-calendario-aulas">
+        <div className="calendario-mes"><Button variant="ghost" aria-label="Mês anterior" disabled={mesCalendario<=DATA_MINIMA_AULAS.slice(0,7)} onClick={()=>mudarMes(-1)}><ChevronLeft size={18}/></Button>
+          <div><select aria-label="Mês do calendário" value={mesCalendario.slice(5)} onChange={e=>setMesCalendario(mesCalendario.slice(0,4)+'-'+e.target.value)}>{Array.from({length:12},(_,i)=><option key={i} value={String(i+1).padStart(2,'0')}>{new Date(Date.UTC(2027,i,1)).toLocaleDateString('pt-BR',{timeZone:'UTC',month:'long'})}</option>)}</select>
+          <input aria-label="Ano do calendário" type="number" min="1900" max="9999" value={anoDigitado??mesCalendario.slice(0,4)} onChange={e=>setAnoDigitado(e.target.value)} onBlur={()=>{const ano=Number(anoDigitado);if(Number.isInteger(ano)&&ano>=1900&&ano<=9999)setMesCalendario(String(ano)+mesCalendario.slice(4));setAnoDigitado(null);}}/></div>
+          <Button variant="ghost" aria-label="Próximo mês" disabled={mesCalendario>=DATA_MAXIMA_AULAS.slice(0,7)} onClick={()=>mudarMes(1)}><ChevronRight size={18}/></Button></div>
+        <div className="calendario-grade" role="group" aria-label="Dias do mês">{['D','S','T','Q','Q','S','S'].map((letra,i)=><span className="calendario-semana" key={'s'+i} aria-hidden="true">{letra}</span>)}
+          {calendarioDoMes(mesCalendario).map((valor,i)=>valor?<button key={valor} type="button" className={valor===diaCalendario?'selected':''} aria-pressed={valor===diaCalendario} aria-label={new Date(valor+'T12:00:00Z').toLocaleDateString('pt-BR',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'})} disabled={!dataAulasPermitida(valor)} onClick={()=>setDiaCalendario(valor)}>{Number(valor.slice(8))}</button>:<span key={'v'+i}/>)}</div>
+        <div className="form-actions"><Button variant="ghost" onClick={()=>setCalendarioAberto(false)}>Cancelar</Button><Button onClick={()=>{selecionar(diaCalendario);setCalendarioAberto(false);}}>OK</Button></div>
+      </Modal>}
       {dataEmDestaque ? <div className="dias-cabecalho dias-cabecalho-compacto">
-        <div className="dias-data-destaque">
+        <button type="button" className="dias-data-destaque" aria-label="Escolher data das aulas" aria-haspopup="dialog" onClick={abrirCalendario}>
           <CalendarDays size={19} aria-hidden="true"/>
-          <div>
-            {atual === hoje && <span>Hoje</span>}
-            <strong>{dataPorExtenso}</strong>
-          </div>
+          <strong>{mesAno}</strong>
           <ChevronDown size={14} aria-hidden="true"/>
-          {seletor}
-        </div>
-        {atual !== hoje && <Button variant="ghost" onClick={() => selecionar(hoje)}>Voltar para hoje</Button>}
+        </button>
+        {atual !== hoje && <Button variant="ghost" onClick={() => selecionar(hoje)}>Hoje</Button>}
       </div> : <div className="dias-cabecalho">
         <Field label="Dia das aulas">{seletor}</Field>
         <Button variant="ghost" onClick={() => selecionar(hoje)}>Hoje</Button>

@@ -1,14 +1,18 @@
 import {RefreshButton} from './RefreshButton';
-import { useState } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Check, X, RotateCcw, Search, UserPlus, UserCheck, CalendarCheck } from 'lucide-react';
-import type { AulaView } from '@tatame/shared';
+import type { AulaView, AlunoChamada } from '@tatame/shared';
 import { Button, Empty, FormError, Person } from '../components';
 import { useAcademia } from '../store';
 import { api, fold, today } from '../lib';
 import { RemoverCheckin } from './RemoverCheckin';
 
 export function ChamadaAula({ aula }: { aula: AulaView }) {
-  const { alunos, mutate, resourceStatus, reload } = useAcademia();
+  const { mutate, resourceStatus, reload, gerenciarTreinos=true, revision } = useAcademia();
+  const [alunos,setAlunos]=useState<AlunoChamada[]>([]),[erroAlunos,setErroAlunos]=useState(''),[carregandoAlunos,setCarregandoAlunos]=useState(true);
+  const leitura=useRef(0);
+  const carregarAlunos=useCallback(async()=>{const id=++leitura.current;setCarregandoAlunos(true);try{const rows=await api<AlunoChamada[]>('/aulas/alunos-chamada');if(id===leitura.current){setAlunos(rows);setErroAlunos('');}}catch(e){if(id===leitura.current){setAlunos([]);setErroAlunos((e as Error).message);}}finally{if(id===leitura.current)setCarregandoAlunos(false);}},[]);
+  useEffect(()=>{void carregarAlunos();return()=>{leitura.current++;};},[carregarAlunos,aula.id,revision]);
   const [search, setSearch] = useState('');
   const [extraId, setExtraId] = useState('');
   const [busy, setBusy] = useState(false);
@@ -27,7 +31,7 @@ export function ChamadaAula({ aula }: { aula: AulaView }) {
   const candidates = alunos.filter(aluno => aluno.situacao === 'ativo' && aluno.dataMatricula <= aula.dataAula && !ids.has(aluno.id));
   const readOnly = aula.situacao === 'cancelada' ? 'Esta aula foi cancelada. A chamada está indisponível.'
     : aula.dataAula > today() ? 'A chamada será liberada na data da aula.' : '';
-  const disabled = busy || resourceStatus.aulas.loading;
+  const disabled = busy || resourceStatus.aulas.loading || carregandoAlunos;
   const pendentes = new Set(rows.flatMap(row => {
     const checkin = byCheckin.get(row.id);
     return checkin && !row.registro && row.aluno?.situacao === 'ativo' && row.aluno.dataMatricula <= aula.dataAula
@@ -110,12 +114,12 @@ export function ChamadaAula({ aula }: { aula: AulaView }) {
             <span className={`attendance-status ${row.registro ? row.registro.presente ? 'is-present' : 'is-absent' : 'unmarked'}`}>{row.registro ? row.registro.presente ? 'Presente' : 'Ausente' : byCheckin.has(row.id) ? 'Check-in · aguardando validação' : 'Sem marcação'}</span>
             {!row.registro && row.aluno?.situacao === 'inativo' && <small className="helper">Reative o aluno para registrar uma nova marcação.</small>}
           </div>
-          <div className="attendance-buttons"><button aria-label={`Marcar ${row.nome} como presente nesta aula`} aria-pressed={row.registro?.presente === true} disabled={blocked} className={row.registro?.presente ? 'selected present' : ''} onClick={() => void mark(row.id, true)}><Check size={16}/>Presente</button><button aria-label={`Marcar ${row.nome} como ausente nesta aula`} aria-pressed={row.registro?.presente === false} disabled={blocked} className={row.registro && !row.registro.presente ? 'selected absent' : ''} onClick={() => void mark(row.id, false)}><X size={16}/>Ausente</button>{row.registro && <button aria-label={`Limpar marcação de ${row.nome}`} disabled={disabled || Boolean(readOnly)} onClick={() => { setClearId(row.id); setError(''); }}><RotateCcw size={15}/>Limpar</button>}{byCheckin.has(row.id) && <RemoverCheckin aulaId={aula.id} alunoId={row.id} nome={row.nome} disabled={disabled || Boolean(readOnly)}/>}</div>
+          <div className="attendance-buttons"><button aria-label={`Marcar ${row.nome} como presente nesta aula`} aria-pressed={row.registro?.presente === true} disabled={blocked} className={row.registro?.presente ? 'selected present' : ''} onClick={() => void mark(row.id, true)}><Check size={16}/>Presente</button><button aria-label={`Marcar ${row.nome} como ausente nesta aula`} aria-pressed={row.registro?.presente === false} disabled={blocked} className={row.registro && !row.registro.presente ? 'selected absent' : ''} onClick={() => void mark(row.id, false)}><X size={16}/>Ausente</button>{row.registro && <button aria-label={`Limpar marcação de ${row.nome}`} disabled={disabled || Boolean(readOnly)} onClick={() => { setClearId(row.id); setError(''); }}><RotateCcw size={15}/>Limpar</button>}{gerenciarTreinos && byCheckin.has(row.id) && <RemoverCheckin aulaId={aula.id} alunoId={row.id} nome={row.nome} disabled={disabled || Boolean(readOnly)}/>}</div>
         </div>;
       })}</div> : <Empty title={search ? 'Nenhum aluno corresponde à busca' : 'Nenhum aluno nesta chamada'} description={search ? 'Ajuste o nome pesquisado.' : readOnly ? 'Não há marcações guardadas para esta aula.' : 'Os check-ins aparecerão aqui. Você também pode registrar um participante abaixo.'}/>}
     </div>
     {!readOnly && <div className="chamada-add"><h3><UserPlus size={17}/>Incluir outro aluno</h3><p className="helper">Alunos ativos de qualquer turma podem participar. Isso não altera a turma habitual e não gera cobrança.</p>
-      {resourceStatus.alunos.error ? <><FormError message={resourceStatus.alunos.error}/><RefreshButton variant="secondary" onRefresh={reload}>Recarregar alunos</RefreshButton></> : <div className="chamada-add-controls"><label className="field"><span>Aluno participante</span><select aria-label="Aluno participante de outra turma" value={extraId} disabled={disabled || resourceStatus.alunos.loading} onChange={event => setExtraId(event.target.value)}><option value="">{candidates.length ? 'Selecione um aluno cadastrado' : 'Nenhum outro aluno disponível'}</option>{candidates.map(aluno => <option key={aluno.id} value={aluno.id}>{aluno.nome}</option>)}</select></label><Button disabled={disabled || !extraId || resourceStatus.alunos.loading} onClick={() => void mark(extraId, true)}><Check size={16}/>Adicionar como presente</Button></div>}
+      {erroAlunos ? <><FormError message={erroAlunos}/><RefreshButton variant="secondary" onRefresh={carregarAlunos}>Recarregar alunos</RefreshButton></> : <div className="chamada-add-controls"><label className="field"><span>Aluno participante</span><select aria-label="Aluno participante de outra turma" value={extraId} disabled={disabled || carregandoAlunos} onChange={event => setExtraId(event.target.value)}><option value="">{candidates.length ? 'Selecione um aluno cadastrado' : 'Nenhum outro aluno disponível'}</option>{candidates.map(aluno => <option key={aluno.id} value={aluno.id}>{aluno.nome}</option>)}</select></label><Button disabled={disabled || !extraId || carregandoAlunos} onClick={() => void mark(extraId, true)}><Check size={16}/>Adicionar como presente</Button></div>}
     </div>}
     <p className="helper chamada-intro">Registre cada treino uma única vez: por aula ou pelo registro antigo por modalidade. O histórico antigo foi preservado e não é associado automaticamente aos horários.</p>
   </div>;

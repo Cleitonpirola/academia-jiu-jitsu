@@ -1,3 +1,6 @@
+import {LimitesAlunosConfiguracao} from '../components/LimitesAlunosConfiguracao';
+import {ConfiguracaoCobranca} from '../components/ConfiguracaoCobranca';
+import {ConfiguracaoAniversarios} from '../components/ConfiguracaoAniversarios';
 import {useEffect,useState,type FormEvent} from 'react';
 import {Button,Field,FormError} from '../components';
 import {FotoPerfilEditor} from '../components/FotoPerfil';
@@ -30,18 +33,24 @@ export function ConfiguracoesPage() {
       <FormError message={loadError||error}/>{notice&&<p className="portal-notice" role="status">{notice}</p>}
       <form onSubmit={save}>
         <fieldset className="configuracoes-preferencias" disabled={busy||!preferencias}>
-          <h2>Planos com limite de aulas</h2>
-          <label className="checkbox-label"><input type="checkbox" checked={ativo} onChange={e=>{setAtivo(e.target.checked);editar();}}/>Exibir controles de planos limitados</label>
+          <h2>Controle de aulas por aluno</h2>
+          <label className="checkbox-label"><input type="checkbox" aria-describedby="explicacao-controles-planos" checked={ativo} onChange={e=>{setAtivo(e.target.checked);editar();}}/>Mostrar limites de aulas na ficha do aluno</label>
+          <p className="helper" id="explicacao-controles-planos">Marcar só exibe os controles. Para limitar as aulas, escolha o aluno e salve a quantidade.</p>
+          <p className="helper">Ocultar os controles não remove os limites já salvos.</p>
+          {ativo&&!preferencias?.exibirControlePlanos&&<p className="helper">Salve para buscar alunos e definir os limites.</p>}
           <Field label="Mensagem de aniversário" full>
             <textarea rows={3} maxLength={400} value={mensagem} placeholder={mensagemAniversarioPadrao} onChange={e=>{setMensagem(e.target.value);editar();}}/>
           </Field>
-          <p className="helper">Use {'{nome}'} para incluir o primeiro nome. O campo em branco usa a mensagem padrão.</p>
+          <p className="helper">Use {'{nome}'} para incluir o primeiro nome. Em branco, usa o texto padrão.</p>
           <p className="helper"><strong>Prévia</strong> {mensagemAniversario('Ana',mensagem)}</p>
         </fieldset>
         <div className="form-actions"><Button type="submit" disabled={busy||!preferencias}>{busy?'Salvando…':'Salvar configurações'}</Button></div>
       </form>
+      {ativo&&preferencias?.exibirControlePlanos&&<LimitesAlunosConfiguracao/>}
       {loadError&&<RefreshButton variant="secondary" onRefresh={reload}>Tentar novamente</RefreshButton>}
     </section>
+    <ConfiguracaoAniversarios textoPendente={dirty}/>
+    <ConfiguracaoCobranca/>
     <FotoPerfilEditor/>
   </>;
 }

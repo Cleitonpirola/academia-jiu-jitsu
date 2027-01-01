@@ -1,5 +1,30 @@
 # Revisão de IA
 
+## Parabéns pelo WhatsApp
+
+Revisão de autorização, menores/responsáveis, número alterado, concorrência, reinício, categoria Marketing e resultado ambíguo. A suíte final passou com 433 testes; build/typecheck aprovado. Os novos testes de preservação inicialmente usaram valor zero em uma fixture de técnicas que exige valor positivo; corrigida somente a fixture. SQLite e PostgreSQL descartável validam reservas e preservação. Chrome confirmou busca Álvaro, confirmação exigida, adicionar/salvar/remover contato e apresentação em 390×844, sempre em base fictícia, sem Meta real. A primeira prévia não abriu dentro do sandbox; a prévia autorizada fora do sandbox funcionou. Backup da VPS validado antes da migração real; 40 tabelas anteriores preservadas por resumos calculados no banco, duas novas com RLS/acesso público revogado. Não se considera confirmação de entrega externa.
+
+## Textos diretos nas Configurações
+
+Alteração restrita a textos de apresentação e guias com os novos rótulos. Conferidos o aviso de que marcar só mostra controles, a necessidade de salvar quantidade por aluno, a manutenção dos limites ocultos e a aprovação das mensagens. A frase sobre administradores saiu da tela, sem mudar as permissões da API. Build/typecheck aprovados nesta tarefa. No Chrome com base fictícia, Configurações abriu com os textos curtos; marcar/salvar mostrou a busca com a nova orientação. Nenhum aluno real foi alterado. A suíte completa não foi repetida neste ajuste exclusivamente textual; os testes anteriores não são apresentados como uma execução nova.
+
+
+## Exibição e edição de limites por aluno
+
+425 testes da aplicação passaram e build/typecheck aprovado nesta tarefa. No Chrome, prévia com banco em memória confirmou: opção desmarcada sem busca; marcação antes de salvar apenas com explicação; após salvar, busca alvaro encontrou Álvaro; Enter selecionou sem aplicar limite; gravação explícita de 2 aulas semanais e 8 mensais; outro aluno continuou sem limites; texto sem resultado desfez a seleção; reabrir Álvaro manteve suas cotas. Em 390×844, a busca e os resultados ficaram legíveis. Após desmarcar/salvar a exibição, o portal fictício manteve as cotas de 2/8. A busca da equipe técnica preservou o rótulo Instrutor. A alteração não muda backend nem banco, e não houve aplicação de limite a aluno real.
+
+
+## Cobrança e lembretes configuráveis
+
+Revisados prazo em dias corridos/virada de mês, transação de check-in e reserva adicional, perfis sem permissão administrativa, agrupamento de várias mensalidades e duplicação entre processos/reinícios. Mensagens são texto, sem HTML. O novo modelo oficial é consultado por nome derivado do conteúdo e só pode enviar com corpo exato, idioma pt_BR, categoria UTILITY e status APPROVED. Textos antigos e mensagens "vence hoje" não são usados para o novo rascunho de atraso. Pagamento e autorização do contato são conferidos antes do transporte; o webhook não dá baixa.
+
+Validação desta tarefa: 425 testes da aplicação passaram, build/typecheck e cinco testes VPS aprovados. Integração sintética SQLite/PostgreSQL e transporte Meta simulado; nenhuma mensagem real. No Chrome com banco em memória, tela 390×844 confirmou gravação de texto/horário, texto personalizado no aluno, fechar a janela mantendo o banner, reaparecimento em Ranking, Financeiro e retorno ao check-in. Backup real da VPS executado e validado em 25/12 antes da migração externa. Análise dos novos modelos pela Meta, pagamento e entrega real seguem externos.
+
+
+## Webhook oficial do WhatsApp
+
+A IA conferiu o contrato oficial de GET/POST da Meta e implementou validação sobre bytes originais antes do JSON, sem compartilhar o token de envio com a verificação. Apenas o Phone Number ID configurado gera recibos técnicos; telefone, conteúdo, identificador original e textos arbitrários dos erros não entram nos logs. Revisados lote, falha no registro e repetição: recibos não alteram financeiro nem provocam novos envios, e duplicação após reinício é uma limitação documentada dos logs. Sem migração nem histórico durável de recibos nesta etapa. Seis testes específicos passaram, incluindo integração com a autorização da API. Suíte completa: 417 testes passaram; build/typecheck e cinco testes do inicializador VPS aprovados. Credenciais reais e validação pela Meta são verificações externas separadas.
+
 ## Login no celular — 13/12/2026
 
 A revisão confirmou que a alteração se limita à apresentação da autenticação e que a página preserva as opções de zoom do navegador. Conferidos no Chrome o foco, a largura em telas estreitas, o acesso ao botão com pouca altura, a alternância da visibilidade da senha e o login com conta fictícia. Safari e teclado físico de iPhone ficaram fora deste teste.

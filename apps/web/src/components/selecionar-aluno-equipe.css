@@ -1,0 +1,9 @@
+.aluno-equipe-campo{position:relative}
+.aluno-equipe-controle{position:relative}
+.aluno-equipe-controle input{width:100%;padding-right:38px}
+.aluno-equipe-controle>svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:#708793}
+.aluno-equipe-resultados{border:1px solid #dce3e8;border-radius:8px;background:#fff;overflow:hidden}
+.aluno-equipe-resultados ul{list-style:none;padding:0;margin:0;max-height:200px;overflow-y:auto;overscroll-behavior:contain}
+.aluno-equipe-resultados li{padding:12px;min-height:44px;cursor:pointer;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.aluno-equipe-resultados li[data-active=true]{background:#e8f4ef;color:#175c4b}
+.aluno-equipe-resultados p{padding:12px;color:#708793;font-size:13px}

@@ -1,0 +1,12 @@
+[Unit]
+Description=Cópia criptografada do Tatame no Drive (%i)
+After=network-online.target tatame-backup@%i.service
+Wants=network-online.target
+OnFailure=tatame-backup-alerta@%i.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/tatame-backup-drive copiar %i
+TimeoutStartSec=45min
+UMask=0077
+Nice=10
