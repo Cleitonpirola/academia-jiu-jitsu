@@ -1217,3 +1217,10 @@ Validação: três testes novos passaram, cobrindo todas as combinações, limit
 Pedido: corrigir a ausência de Sair no menu da área do aluno. Adicionado botão Sair da conta no menu de StudentPortal, inclusive quando o professor/instrutor alterna para sua área de aluno. Ação reutiliza onLogout existente; CSS mantém o botão no rodapé durante a rolagem. Não altera autenticação, permissões ou dados.
 
 Validação: build/typecheck passaram. Navegador, com sessões fictícias reais do servidor local, confirmou o botão e o encerramento da sessão do aluno e do professor na área do aluno; recarga após a saída não reabriu a área autenticada. Conferidas telas de 375x667 e 375x480; viewport restaurado ao padrão. Suíte completa não repetida para esta alteração de interface; 43 testes existentes de autenticação, segurança HTTP e configuração hospedada passaram.
+
+
+## Sair sem posição fixa
+
+Pedido: fazer Sair da conta rolar como os demais itens do menu do aluno. Removida a posição sticky e a sombra do botão; preservado o encerramento de sessão existente. README atualizado para substituir a descrição anterior do rodapé fixo.
+
+Validação: build/typecheck passaram. Prévia fictícia no navegador, em 375x480, confirmou rolagem sem sobrepor opções e estilo computado static/sem sombra. Viewport restaurado. Sem alteração funcional de autenticação; testes de autenticação e suíte completa não repetidos nesta mudança exclusivamente de CSS.

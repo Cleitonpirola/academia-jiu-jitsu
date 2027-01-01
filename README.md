@@ -360,4 +360,4 @@ As telas que usam o componente de faixa exibem as artes fornecidas pela equipe c
 
 ### Saída na área do aluno
 
-O menu da área do aluno contém Sair da conta, disponível em qualquer seção e também para professores/instrutores que acessam sua área de aluno. O botão permanece visível no rodapé do menu em telas de pouca altura.
+O menu da área do aluno contém Sair da conta, disponível em qualquer seção e também para professores/instrutores que acessam sua área de aluno. A opção acompanha a rolagem normal dos outros itens, sem posição fixa ou sobreposição.

@@ -740,3 +740,8 @@ Pedido do usuário: “quero que você atualize e sincronize as faixas conforme 
 ### Botão Sair no menu do aluno
 
 Usuário relatou que o botão Sair desaparecia na área do aluno, inclusive no acesso de instrutor. Identificado que a saída existia apenas em Meu perfil. Adicionada a ação Sair da conta no menu compartilhado do portal, usando o encerramento de sessão já existente e com rodapé fixo durante a rolagem do menu.
+
+
+### Saída acompanhando a rolagem do menu
+
+Usuário pediu que Sair da conta se comportasse como os demais itens, sem ficar fixo. Removidos position sticky, bottom e sombra da regra CSS; preservada a ação de logout e sua cor de destaque.

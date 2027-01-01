@@ -407,4 +407,4 @@ html:has(.dias-aulas){scrollbar-gutter:stable}
 .belt .belt-arte{display:inline-flex;align-items:center;justify-content:center;width:86px;min-height:40px;flex:none}
 .belt-arte>span{position:relative;display:block;width:100%;overflow:hidden;isolation:isolate}
 .belt-arte img{position:absolute;display:block;max-width:none;height:auto;pointer-events:none;user-select:none}
-.portal-menu-nav .portal-sair{position:sticky;bottom:0;flex-shrink:0;background:#fff;color:#a33838;border-color:#e8cccc;box-shadow:0 -6px 0 #fff}
+.portal-menu-nav .portal-sair{color:#a33838;border-color:#e8cccc}
