@@ -366,3 +366,10 @@ O menu da área do aluno contém Sair da conta, disponível em qualquer seção 
 ### Histórico de graduação do aluno
 
 Minha trajetória mostra a faixa/grau atual e o histórico de promoções e ajustes de cadastro. Registros de ajuste aparecem como Graduação cadastrada; concessões continuam identificadas como Grau recebido ou Faixa recebida. Cadastros legados sem evento exibem apenas a graduação atual, sem inventar data de recebimento. As descrições sobre regras de evolução ficam na área de gestão.
+
+
+### Permissões por instrutor
+
+Instrutores entram em Presenças e podem registrar, corrigir ou limpar marcações da chamada. Os acessos extras começam desligados, inclusive para contas existentes. Em Equipe técnica → Permissões, o administrador pode liberar por instrutor: Gerenciar alunos, Alterar graduações e Gerenciar treinos e turmas. A restrição vale também na API e é reavaliada em cada requisição; o menu acompanha a atualização da sessão. A área pessoal de aluno continua disponível. Professores e administradores conservam seus acessos. A chamada consulta somente nome, identificação, situação e matrícula dos alunos; não depende da ficha completa.
+
+Aplicar a migração Prisma 20270101090000_permissoes_instrutor antes de iniciar esta versão em PostgreSQL e gerar novamente o cliente Prisma. SQLite aplica automaticamente a migração 35. O campo Usuario.permissoesInstrutor é opcional; ausente, vazio ou inválido significa nenhum acesso extra.

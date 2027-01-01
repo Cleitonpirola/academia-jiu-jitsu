@@ -2,14 +2,15 @@ import {Router} from 'express';
 import {z} from 'zod';
 import type {Repository} from '../../repository.js';
 import type {Usuario} from '../auth/models.js';
-import {funcaoDocenteFaixa,type ProfessorView} from '@tatame/shared';
+import {funcaoDocenteFaixa,lerPermissoesInstrutor,type ProfessorView} from '@tatame/shared';
 import {HttpError} from '../../http-error.js';
 
 export function professoresRouter(repo:Repository){
   const router=Router();
   const view=async(u:Usuario):Promise<ProfessorView>=>{
     const aluno=u.alunoId?await repo.get('Aluno',u.alunoId):null;
-    return {id:u.id,nome:u.nome,email:u.email,alunoId:u.alunoId,ativo:!u.desativadoEm,acessoAtivado:Boolean(u.senhaHash),funcao:aluno?funcaoDocenteFaixa(aluno,await repo.list('FaixaGraduacao'))??'professor':'professor'};
+    const funcao=aluno?funcaoDocenteFaixa(aluno,await repo.list('FaixaGraduacao'))??'instrutor':'professor';
+    return {id:u.id,nome:u.nome,email:u.email,alunoId:u.alunoId,ativo:!u.desativadoEm,acessoAtivado:Boolean(u.senhaHash),funcao,...(funcao==='instrutor'?{permissoesInstrutor:lerPermissoesInstrutor(u.permissoesInstrutor)}:{})};
   };
   const acesso=async(id:unknown)=>{
     const aluno=await repo.get('Aluno',z.string().uuid().parse(id));
@@ -43,6 +44,12 @@ export function professoresRouter(repo:Repository){
   router.post('/',async(req,res)=>{
     const {alunoId}=z.object({alunoId:z.string().uuid()}).strict().parse(req.body);
     res.status(200).json(await view(await liberar(alunoId,true)));
+  });
+  router.put('/:id/permissoes',async(req,res)=>{
+    const permissoes=z.object({alunos:z.boolean(),graduacoes:z.boolean(),treinos:z.boolean()}).strict().parse(req.body);
+    const usuario=await repo.get('Usuario',z.string().uuid().parse(req.params.id));
+    if(!usuario||usuario.perfil!=='professor'||(await view(usuario)).funcao!=='instrutor')throw new HttpError(404,'Instrutor não encontrado.');
+    res.json(await view(await repo.update('Usuario',usuario.id,{permissoesInstrutor:JSON.stringify(permissoes)})));
   });
   router.patch('/:id/situacao',async(req,res)=>{
     const {ativo}=z.object({ativo:z.boolean()}).strict().parse(req.body);

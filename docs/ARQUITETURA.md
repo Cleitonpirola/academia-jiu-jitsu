@@ -588,3 +588,12 @@ Validação: 440 testes completos e build/typecheck passaram. Cobertos domingo/s
 ### Projeção de graduação no portal
 
 `historico-graduacao.ts` projeta os eventos de ajuste, grau e faixa para o histórico exibido por `GraduacaoAluno`, excluindo solicitações de revisão. Quando o evento mais recente não corresponde à faixa/grau atual ou não existe evento, inclui uma linha visual Graduação cadastrada sem data. Não insere eventos ou promoções no banco. O rótulo de cada linha distingue cadastro de concessão. Mensagens diagnósticas de regra ficam na visão administrativa; os contratos da API e o modelo de dados permanecem iguais.
+
+
+### Autorizações específicas de instrutor
+
+Usuario.permissoesInstrutor armazena JSON textual opcional com alunos, graduacoes e treinos. O normalizador compartilhado aceita somente booleanos true explícitos; legado nulo e conteúdo inválido resultam em todos os extras desligados. A resposta pública da conta de instrutor expõe somente os três booleanos. Função docente sem faixa reconhecida em conta vinculada segue o acesso restrito de instrutor; contas legadas de professor sem matrícula preservam seu papel.
+
+O middleware restringirInstrutor executa após identificação e antes dos roteadores, inclusive dos convites de aluno. Sua lista fechada permite a própria área de aluno, catálogo de faixas, consulta mínima de chamada e registro de presenças; permissões adicionais só abrem os grupos indicados, mantendo as restrições administrativas posteriores. Gerenciar alunos não permite mudar a graduação existente sem graduacoes; gerenciar treinos não concede ficha de alunos ou financeiro. Apenas a administração altera permissões por PUT /api/professores/:id/permissoes. As sessões são preservadas e a decisão é reavaliada no servidor a cada chamada.
+
+GET /api/aulas/alunos-chamada retorna AlunoChamada (id, nome, situacao, dataMatricula). ChamadaAula usa essa consulta em vez da ficha completa. O carregamento de recursos e as páginas são filtrados pelas permissões atuais, e dados de recursos revogados são removidos do estado da interface. AttendancePage sem acesso à gestão não oferece atalhos para criar aulas ou abrir a agenda. SQLite 35 e Prisma 20270101090000_permissoes_instrutor só acrescentam a coluna opcional, sem alterar permissões existentes para valores positivos.

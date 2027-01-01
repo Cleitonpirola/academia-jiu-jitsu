@@ -1,20 +1,22 @@
 # Professores
 
-O administrador abre **Alunos → Ver ficha → Acesso de professor → Liberar acesso de professor**. Também pode usar **Equipe técnica → Liberar acesso** e selecionar um aluno da equipe em um único campo com busca integrada: digite parte do nome e toque no resultado ou use as setas e Enter. A busca ignora diferenças de acento e maiúsculas; só digitar o nome não libera acesso, é preciso selecionar uma opção. O aluno precisa estar ativo e já ter ativado seu acesso próprio. Não há novo cadastro, convite ou envio de e-mail. Faixas **roxa e marrom** mostram **instrutor**; faixa **preta** mostra **professor**. Nas demais faixas a opção não aparece e a API recusa a liberação. A concessão é sempre manual. As permissões de instrutor e professor são as mesmas da tabela abaixo.
+O administrador abre **Alunos → Ver ficha → Acesso de professor → Liberar acesso de professor**. Também pode usar **Equipe técnica → Liberar acesso** e selecionar um aluno da equipe em um único campo com busca integrada: digite parte do nome e toque no resultado ou use as setas e Enter. A busca ignora diferenças de acento e maiúsculas; só digitar o nome não libera acesso, é preciso selecionar uma opção. O aluno precisa estar ativo e já ter ativado seu acesso próprio. Não há novo cadastro, convite ou envio de e-mail. Faixas **roxa e marrom** mostram **instrutor**; faixa **preta** mostra **professor**. Nas demais faixas a opção não aparece e a API recusa a liberação. A concessão é sempre manual. Instrutores começam somente com chamada e presenças. O administrador libera os acessos extras por pessoa em **Equipe técnica → Permissões**.
 
-A conta continua com a mesma senha, foto, matrícula e histórico. No menu da conta do professor, **Área do aluno** abre seu próprio check-in e perfil; no menu do aluno, **Área do instrutor** ou **Área do professor** retorna aos treinos e cadastros, conforme a faixa atual. Receber a preta atualiza o título de quem já foi liberado, sem criar outra conta. Acessos antigos fora dessas faixas não são removidos automaticamente; podem ser retirados em Equipe técnica. O perfil exibido se atualiza ao retornar à aba ou em até 30 segundos com a página visível; recarregar também atualiza. As permissões da API mudam já na próxima requisição.
+A conta continua com a mesma senha, foto, matrícula e histórico. No menu da conta do professor, **Área do aluno** abre seu próprio check-in e perfil; no menu do aluno, **Área do instrutor** ou **Área do professor** retorna à área técnica, com os acessos liberados para aquela conta. Receber a preta atualiza o título de quem já foi liberado, sem criar outra conta. Acessos antigos fora dessas faixas não são removidos automaticamente; podem ser retirados em Equipe técnica. O perfil exibido se atualiza ao retornar à aba ou em até 30 segundos com a página visível; recarregar também atualiza. As permissões da API mudam já na próxima requisição.
 
-| Função | Professor | Administrador |
-| --- | --- | --- |
-| Agenda, turmas e treinos | Sim | Sim |
-| Chamada e presenças | Sim | Sim |
-| Graduandos, alteração de graus/faixas | Sim | Sim |
-| Cadastro, edição e exclusão de alunos | Sim | Sim |
-| Convites do aluno e acesso familiar | Sim | Sim |
-| Financeiro, bolsas e planos | Não | Sim |
-| Regras e catálogo de graduação | Não | Sim |
-| Técnicas e comunicados | Não | Sim |
-| Configurações, análises e cadastro de professores | Não | Sim |
+| Função | Instrutor por padrão | Professor | Administrador |
+| --- | --- | --- | --- |
+| Chamada e presenças | Sim | Sim | Sim |
+| Agenda, turmas e treinos | Liberação de treinos | Sim | Sim |
+| Graduandos, alteração de graus/faixas | Liberação de graduações | Sim | Sim |
+| Cadastro, edição e exclusão de alunos | Liberação de alunos | Sim | Sim |
+| Convites do aluno e acesso familiar | Liberação de alunos | Sim | Sim |
+| Financeiro, bolsas e planos | Não | Não | Sim |
+| Editar regras e catálogo de graduação | Não | Não | Sim |
+| Técnicas e comunicados da equipe | Não | Não | Sim |
+| Configurações, análises e cadastro de professores | Não | Não | Sim |
+
+As três liberações são independentes e começam desmarcadas, inclusive para instrutores já cadastrados. A revogação vale na próxima requisição; a interface atualiza ao retornar à aba ou em até 30 segundos. Gerenciar alunos não libera alteração da graduação existente. A consulta da chamada retorna somente identificação, nome, situação e data de matrícula. A área pessoal de aluno continua disponível.
 
 O professor recebe os dados cadastrais dos alunos sem campos de bolsa/saldo/limite financeiro. O cadastro pelo professor não cria uma mensalidade. As restrições de exclusão por histórico financeiro, graduação, família, chamadas ou outros vínculos continuam valendo. As autorizações são conferidas pela API e pelo menu; rotas novas permanecem administrativas por padrão.
 
@@ -22,9 +24,12 @@ O administrador pode **Retirar acesso de professor**. A conta volta a aluno e ma
 
 ## Banco e validação
 
-O ajuste de rótulos e elegibilidade por faixa passou em 411 testes e build/typecheck. Inclui chamadas diretas recusadas fora de roxa/marrom/preta e conferência da interface com dados fictícios. Sem migração adicional.
+Permissões opcionais usam SQLite 35 e PostgreSQL `20270101090000_permissoes_instrutor`, acrescentando `Usuario.permissoesInstrutor` anulável. Nulo ou inválido desliga os extras. Geração Prisma, build/typecheck e 452 testes completos passaram nesta entrega; navegador confirmou chamada, liberação e revogação em conta fictícia. A migração real preservou os 43 conjuntos de dados anteriores e iniciou com zero liberações extras; RLS foi preservada e a consulta anônima não retornou contas.
 
-O fluxo atual usa SQLite 30 e PostgreSQL `20261221120000_professor_aluno` para permitir professor com alunoId, mantendo FK e unicidade. Não cria contas nem altera senhas na migração. Validação atual: 409 testes da aplicação e build/typecheck aprovados; teste integrado de conceder/retirar na mesma sessão, impedimento de autopromoção, acesso somente ao próprio portal e restrições administrativas. PostgreSQL WASM e SQLite verificam preservação e vínculo. Navegador em base descartável confirmou seleção de aluno, botão na ficha e alternância professor → aluno. Nenhuma pessoa real recebeu permissões durante esses testes.
+
+Na entrega anterior, o ajuste de rótulos e elegibilidade por faixa passou em 411 testes e build/typecheck. Inclui chamadas diretas recusadas fora de roxa/marrom/preta e conferência da interface com dados fictícios. Sem migração adicional.
+
+A entrega anterior usa SQLite 30 e PostgreSQL `20261221120000_professor_aluno` para permitir professor com alunoId, mantendo FK e unicidade. Não cria contas nem altera senhas na migração. Validação daquela entrega: 409 testes da aplicação e build/typecheck aprovados; teste integrado de conceder/retirar na mesma sessão, impedimento de autopromoção, acesso somente ao próprio portal e restrições administrativas. PostgreSQL WASM e SQLite verificam preservação e vínculo. Navegador em base descartável confirmou seleção de aluno, botão na ficha e alternância professor → aluno. Nenhuma pessoa real recebeu permissões durante esses testes.
 
 ### Registro da entrega anterior (superado pelo fluxo acima)
 

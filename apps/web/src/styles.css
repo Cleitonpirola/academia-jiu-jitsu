@@ -408,3 +408,5 @@ html:has(.dias-aulas){scrollbar-gutter:stable}
 .belt-arte>span{position:relative;display:block;width:100%;overflow:hidden;isolation:isolate}
 .belt-arte img{position:absolute;display:block;max-width:none;height:auto;pointer-events:none;user-select:none}
 .portal-menu-nav .portal-sair{color:#a33838;border-color:#e8cccc}
+
+.permissoes-instrutor{display:grid;gap:16px;border:0;padding:20px 0;margin:0}.permissoes-instrutor label{display:flex;gap:10px;align-items:center}

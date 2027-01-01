@@ -2,7 +2,7 @@ import { Router, type RequestHandler, type Request, type Response } from 'expres
 import { randomUUID } from 'node:crypto';
 import { setTimeout as esperar } from 'node:timers/promises';
 import { z } from 'zod';
-import { SENHA_MINIMA,funcaoDocenteFaixa, type UsuarioView } from '@tatame/shared';
+import { SENHA_MINIMA,funcaoDocenteFaixa,lerPermissoesInstrutor, type UsuarioView } from '@tatame/shared';
 import type { Repository } from '../../repository.js';
 import type { Usuario, Sessao } from './models.js';
 import { HttpError } from '../../http-error.js';
@@ -24,10 +24,11 @@ const activationSchema = z.object({ token: tokenSchema, senha: senhaSchema }).st
 export const usuarioAtual = (res: Response): UsuarioView => res.locals.usuario;
 
 export function authModule(repo: Repository, options: { localAdmin?: boolean; emailRecuperacao?: EmailRecuperacao } = {}) {
-  const publicUser=async({id,nome,email,perfil,alunoId}:Usuario):Promise<UsuarioView>=>{
+  const publicUser=async({id,nome,email,perfil,alunoId,permissoesInstrutor}:Usuario):Promise<UsuarioView>=>{
     if(perfil!=='professor')return {id,nome,email,perfil,alunoId};
     const aluno=alunoId?await repo.get('Aluno',alunoId):null;
-    return {id,nome,email,perfil,alunoId,funcaoDocente:aluno?funcaoDocenteFaixa(aluno,await repo.list('FaixaGraduacao'))??'professor':'professor'};
+    const funcaoDocente=aluno?funcaoDocenteFaixa(aluno,await repo.list('FaixaGraduacao'))??'instrutor':'professor';
+    return {id,nome,email,perfil,alunoId,funcaoDocente,...(funcaoDocente==='instrutor'?{permissoesInstrutor:lerPermissoesInstrutor(permissoesInstrutor)}:{})};
   };
   const router = Router();
   const emailRecuperacao = options.emailRecuperacao ?? configurarEmailRecuperacao(process.env);

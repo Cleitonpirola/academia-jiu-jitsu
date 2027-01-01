@@ -40,6 +40,8 @@ it('PostgreSQL preserva a conta e a sessão existentes e persiste o estado do pr
   assert.deepEqual((await db.query<Record<string,unknown>>('SELECT * FROM "Usuario"')).rows.map(({desativadoEm,...u})=>u),antes);
   assert.deepEqual((await db.query('SELECT * FROM "Sessao"')).rows,sessoes);
   assert.equal((await db.query<{rls:boolean}>(`SELECT relrowsecurity AS rls FROM pg_class WHERE relname='Usuario'`)).rows[0].rls,true);
+  // Compatibilidade do cliente Prisma atual; a migração específica mantém sua prova acima.
+  await db.exec(readFileSync(new URL('20270101090000_permissoes_instrutor/migration.sql',base),'utf8'));
   const server=new PGLiteSocketServer({db,host:'127.0.0.1',port:0,maxConnections:1});await server.start();
   const repo=new PrismaRepository(`postgresql://postgres@${server.getServerConn()}/postgres`);fechar=async()=>{await repo.close();await server.stop();await db.close();};
   const p=await repo.insert('Usuario',{id:randomUUID(),nome:'Professor',email:'professor@teste.invalid',perfil:'professor',alunoId:null,senhaHash:null,conviteHash:null,conviteExpiraEm:null,criadoEm:'2026-01-01',desativadoEm:null});

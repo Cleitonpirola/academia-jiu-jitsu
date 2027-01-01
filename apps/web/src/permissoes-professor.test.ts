@@ -1,6 +1,6 @@
 import {it} from 'node:test';
 import assert from 'node:assert/strict';
-import {paginaPermitida,recursosProfessor} from './permissoes-professor';
+import {paginaPermitida,recursosProfessor,recursosDoProfessor} from './permissoes-professor';
 import {loadResources} from './load-data';
 
 it('professor acessa somente alunos, treinos, presenças e graduandos; administração conserva as telas',()=>{
@@ -13,4 +13,17 @@ it('carregamento do professor não solicita financeiro, análises ou configuraç
   const chamadas:string[]=[];
   await loadResources('2026-12',async<T>(p:string)=>{chamadas.push(p);return [] as T;},{onSuccess:()=>{},onFailure:()=>assert.fail('Carga inesperada')},recursosProfessor);
   assert.deepEqual(chamadas.sort(),['/alunos','/aulas','/turmas']);
+});
+
+it('instrutor inicia apenas com presenças; liberações independentes não concedem administração',()=>{
+ const usuario={id:'i',nome:'Instrutor',email:'i@teste.invalid',perfil:'professor' as const,alunoId:'a',funcaoDocente:'instrutor' as const};
+ assert.equal(paginaPermitida(usuario,'presencas'),true);
+ assert.deepEqual(recursosDoProfessor(usuario),['aulas']);
+ for(const pagina of ['alunos','graduandos','aulas','turmas','professores','mensalidades'])assert.equal(paginaPermitida(usuario,pagina),false,pagina);
+ const permissoesInstrutor={alunos:true,graduacoes:false,treinos:false};
+ assert.equal(paginaPermitida({...usuario,permissoesInstrutor},'alunos'),true);
+ assert.equal(paginaPermitida({...usuario,permissoesInstrutor},'graduandos'),false);
+ const completo={...usuario,permissoesInstrutor:{alunos:true,graduacoes:true,treinos:true}};
+ for(const pagina of ['alunos','graduandos','aulas','turmas'])assert.equal(paginaPermitida(completo,pagina),true,pagina);
+ for(const pagina of ['professores','dashboard','mensalidades','configuracoes'])assert.equal(paginaPermitida(completo,pagina),false,pagina);
 });

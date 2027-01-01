@@ -233,6 +233,7 @@ model Usuario {
   email String @unique
   perfil String
   desativadoEm String?
+  permissoesInstrutor String?
   alunoId String? @unique @db.Uuid
   aluno Aluno? @relation(fields: [alunoId], references: [id], onDelete: Restrict)
   senhaHash String?

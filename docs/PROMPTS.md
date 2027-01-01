@@ -750,3 +750,8 @@ Usuário pediu que Sair da conta se comportasse como os demais itens, sem ficar 
 ### Trajetória sem textos redundantes e grau coerente no histórico
 
 Usuário pediu remover as descrições destacadas e questionou a exibição de Roxa 1 grau com Nenhum grau recebido registrado. Identificada filtragem exclusiva de eventos grau que omitia ajustes de cadastro. Alterada a lista para Histórico de graduação, distinguindo cadastro, grau recebido e faixa recebida, com alternativa sem data para cadastros legados. Padronizado 1º grau e removido texto de contagem do cabeçalho; diagnóstico de regras restrito à gestão.
+
+
+### Instrutor somente com presença e liberações opcionais
+
+Usuário relatou acesso excessivo de instrutor a Alunos, Graduandos e Treinos e pediu liberações opcionais, com apenas presença disponível inicialmente. Implementados três acessos adicionais por conta, todos desligados por padrão, configuráveis pela administração em Equipe técnica. Restrições aplicadas na API e interface, consulta mínima para chamada e preservação da área pessoal do aluno. Validações usam contas e aulas fictícias; nenhuma liberação extra em conta real é necessária para o teste.

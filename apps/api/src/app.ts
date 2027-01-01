@@ -1,3 +1,4 @@
+import {restringirInstrutor} from './modules/equipe/instrutores.js';
 import {aniversariosRouter} from './modules/whatsapp/aniversarios-routes.js';
 import {credenciaisModelos,consultarModeloCobranca,submeterModeloCobranca} from './modules/whatsapp/modelos.js';
 import { cobrancaSchema, lerCobranca } from './modules/whatsapp/cobranca.js';
@@ -57,6 +58,7 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
   });
   const auth = authModule(repo, { localAdmin: options.localAdmin, emailRecuperacao: options.emailRecuperacao });
   app.use('/api', protectWrites, auth.identify);
+  app.use('/api', restringirInstrutor(repo));
   app.use('/api/auth', auth.router);
   app.use('/api', auth.requireLogin);
   app.use('/api/equipe',equipeRouter(repo));

@@ -8,6 +8,7 @@ export function aulasRouter(repo: Repository, sincronizarAgenda?: () => Promise<
   const service = createAulasService(repo, sincronizarAgenda);
   const chamada = createChamadaService(repo);
   router.get('/', async (req, res) => res.json(await service.list(req.query)));
+  router.get('/alunos-chamada', async (_req,res)=>res.json((await repo.list('Aluno')).map(({id,nome,situacao,dataMatricula})=>({id,nome,situacao,dataMatricula}))));
   router.get('/:id', async (req, res) => res.json(await service.detail(req.params.id)));
   router.patch('/:id/nome', async (req, res) => res.json(await service.rename(req.params.id, req.body)));
   router.patch('/:id/professores', async (req, res) => res.json(await service.setProfessores(req.params.id, req.body)));

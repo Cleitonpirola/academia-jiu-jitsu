@@ -1231,3 +1231,15 @@ Validação: build/typecheck passaram. Prévia fictícia no navegador, em 375x48
 Pedido: remover descrições destacadas em Minha trajetória e corrigir a aparente ausência do primeiro grau no histórico. A graduação atual já estava correta; o histórico filtrava apenas concessões do tipo grau, excluindo ajustes. Implementada projeção de ajuste/grau/faixa com rótulos específicos e uma linha de cadastro atual sem data quando falta evento correspondente. Não cria recebimentos, datas ou alterações em alunos reais. Rótulo 1 grau(s) substituído por 1º grau; removida a descrição de contagem do cabeçalho e ocultos diagnósticos de regra para o aluno.
 
 Validação: quatro testes novos passaram para ajuste de primeiro grau, legado sem evento/data, solicitações, ordem e preservação de registros anteriores. Build/typecheck aprovados. Prévia fictícia com Roxa de primeiro grau e evento de ajuste confirmou o mesmo grau no topo e no histórico, sem os textos destacados. 38 testes direcionados de histórico e graduação passaram, incluindo os quatro novos; suíte completa não repetida.
+
+
+## Instrutores restritos à chamada por padrão
+
+Pedido: instrutor só registra presença inicialmente; gestão de alunos, graduação e treinos deve ser liberada opcionalmente. Implementado campo Usuario.permissoesInstrutor com três booleanos normalizados, rotas administrativas de edição, formulário em Equipe técnica e controle de páginas/recursos da interface. Middleware de lista fechada antes dos roteadores bloqueia acessos diretos, incluindo convites e alteração de graduação sem autorização própria. Chamada usa somente dados mínimos dos alunos e esconde remoção de check-in para instrutor sem gestão de treinos. Professores/admin e a área pessoal de aluno preservados.
+
+Migrações aditivas SQLite 35 e PostgreSQL 20270101090000_permissoes_instrutor, sem valores positivos para contas existentes. Testes históricos foram limitados à sua migração original ou receberam a coluna necessária para compatibilidade do cliente Prisma atual, mantendo as provas de preservação.
+
+Validação: 452 testes completos passaram; build/typecheck e geração do Prisma aprovados. Testes cobrem bloqueio padrão por API, chamada funcional, dados mínimos, liberação independente, revogação na mesma sessão, proibição de autoalteração e campos extras, JSON inválido, rotas com maiúsculas, professores legados e migração SQLite/PostgreSQL/RLS. Navegador confirmou menu só Presenças, salvamento de presença fictícia, formulário administrativo e liberação/revogação de Gerenciar alunos em conta fictícia. Backup, migração e implantação reais serão registrados separadamente.
+
+
+Conferência pré-publicação: backup local e cópia no Drive concluídos com success/0. Migração real aplicada, com 43 tabelas preservadas na comparação de quantidades/hashes e zero liberações extras. A checagem inicial esperava ausência de SELECT para anon, mas o banco real já possui esse GRANT; a verificação correta confirmou RLS habilitada e zero linhas visíveis ao papel anon em transação só de leitura. Nenhuma política ou GRANT foi alterado. Nenhuma conta real teve acesso extra concedido.

@@ -30,7 +30,7 @@ it('liberar e retirar professor preserva login, senha, sessão e acesso próprio
     assert.deepEqual(await repo.list('Sessao'),sessoes);
     const estado=(await get('/api/auth/estado').expect(200)).body.usuario;
     assert.equal(estado.perfil,'professor');assert.equal(estado.funcaoDocente,'instrutor');
-    await get('/api/alunos').expect(200);await get('/api/turmas').expect(200);
+    await get('/api/alunos').expect(403);await get('/api/turmas').expect(403);
     const portal=(await get('/api/portal').expect(200)).body;
     assert.equal(portal.aluno.id,aluno.id);
     assert.equal(destinatariosEquipe({alunos:await repo.list('Aluno'),usuarios:await repo.list('Usuario'),vinculos:[]}).destinatarios[0].destinatarioId,id);
