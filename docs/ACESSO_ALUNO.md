@@ -247,3 +247,8 @@ Na validação inicial de login/portal em 22/10/2026: 112 testes TypeScript, 13 
 “Login é a identificação na portaria; permissão define quais salas a pessoa pode acessar. O servidor obtém o aluno pela sessão, sem confiar num identificador enviado pela tela. Check-in é um pedido de confirmação, e não uma presença calculada automaticamente.”
 
 Perguntas de fixação: por que esconder o botão administrativo não basta para proteger os dados? Por que dois check-ins e uma presença confirmada resultam em apenas um treino nos indicadores?
+
+
+## Calendário compacto na agenda
+
+O botão de data mostra mês abreviado e ano. Ao tocar, Escolha o dia abre um calendário mensal do Tatame. Setas e seleção de mês/ano permitem navegar; o dia só é aplicado ao confirmar OK. Cancelar, fechar ou Escape preservam a data anterior. Hoje volta à data atual e a faixa de sete dias permanece. O calendário segue os limites já existentes para aulas.

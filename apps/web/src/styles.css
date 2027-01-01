@@ -317,12 +317,9 @@ html:has(.dias-aulas){scrollbar-gutter:stable}
 .dias-cabecalho-compacto{align-items:center;flex-wrap:wrap;gap:6px 12px}
 .dias-data-destaque{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:1px solid #dce5e1;border-radius:10px;background:#fff;color:#255347}
 .dias-data-destaque:focus-within{outline:2px solid #20775f;outline-offset:2px}
-.dias-data-destaque span,.dias-data-destaque strong{display:block;line-height:1.3}
-.dias-data-destaque span{font-size:11px;color:#567266}
-.dias-data-destaque strong{font-size:clamp(13px,3.7vw,17px)}
+.dias-data-destaque strong{display:block;line-height:1.3}
+.dias-data-destaque strong{font-size:14px;white-space:nowrap}
 .dias-data-destaque strong::first-letter{text-transform:uppercase}
-.dias-data-destaque input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.dias-data-destaque input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;cursor:pointer}
 .portal-aula-hora{display:flex;align-items:center;gap:7px;white-space:nowrap}
 .portal-aula-hora strong{font-size:20px;line-height:1.15}
 .portal-checkin .portal-aula-time{color:#506d63}
@@ -410,3 +407,5 @@ html:has(.dias-aulas){scrollbar-gutter:stable}
 .portal-menu-nav .portal-sair{color:#a33838;border-color:#e8cccc}
 
 .permissoes-instrutor{display:grid;gap:16px;border:0;padding:20px 0;margin:0}.permissoes-instrutor label{display:flex;gap:10px;align-items:center}
+
+.dias-data-destaque{cursor:pointer;font:inherit}.modal-calendario-aulas{max-width:360px}.calendario-mes{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:16px}.calendario-mes>div{display:flex;gap:4px;min-width:0}.calendario-mes select{width:124px;padding:8px 4px;text-transform:capitalize}.calendario-mes input{width:76px;padding:8px 4px}.calendario-mes .btn{padding:8px;min-width:36px}.calendario-grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.calendario-grade>button{aspect-ratio:1;min-height:36px;border:0;border-radius:50%;background:transparent;color:#274d42;cursor:pointer;font:inherit}.calendario-grade>button:hover{background:#e8f2ed}.calendario-grade>button.selected{background:#20775f;color:white}.calendario-grade>button:focus-visible{outline:2px solid #20775f;outline-offset:2px}.calendario-grade>button:disabled{opacity:.35;cursor:default}.calendario-semana{font-size:12px;color:#6b8179;padding:8px 0}.modal-calendario-aulas .form-actions{margin-top:20px}

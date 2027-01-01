@@ -1255,3 +1255,9 @@ Validação: 453 testes completos passaram; build/typecheck aprovado. Navegador 
 Pedido: executar as pendências item por item. Implementados marcadores opcionais únicos {nome} e {data}, junto de {link} obrigatório; primeiro nome e vencimento brasileiro vêm do aluno/mensalidade selecionados. Modelo e envio usam ordem posicional dos marcadores; link único legado continua compatível. Editor explica os campos, sem prometer pagamento externo.
 
 Validação: 456 testes completos passaram e build/typecheck aprovados. Testes de payload Meta simulado conferiram ordem e exemplos, bloqueio sem dados, modelos legados, validação de marcadores e duas mensalidades com nomes/datas distintos. Duas falhas iniciais foram corrigidas: colisão de nomes locais e fixture sem autor obrigatório. Sem mensagem real nem ativação; configuração, submissão dos textos novos e publicação serão registradas separadamente. Usuário escolheu três dias de antecedência e informou número de teste; horário não alterado, mantido 09h.
+
+## Calendário compacto na agenda do aluno
+
+Pedido: resumir o seletor e abrir calendário mensal como a referência. Substituído cabeçalho extenso por mês/ano abreviados e modal do Tatame, com setas, mês/ano, seleção, Cancelar e OK. A grade usa domingo a sábado e preserva limites existentes; cancelar não muda a agenda. Sem API, migração ou mudança em presenças.
+
+Validação: sete testes de datas passaram, incluindo alinhamento mensal, fevereiro bissexto, virada de ano e limites. Build/typecheck aprovados. Navegador com base fictícia confirmou Jan 2027, abertura, próximo mês, escolha de 10/02/2027, atualização da faixa e cancelamento de outra seleção sem alterar o dia aplicado. Conferência visual em 375x667; viewport restaurado. Inicialmente foi avaliado o seletor nativo, mas a versão final usa modal da aplicação. Suíte completa não repetida nesta mudança da agenda; nenhum cadastro real alterado.
