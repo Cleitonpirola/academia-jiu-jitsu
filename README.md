@@ -346,3 +346,8 @@ Referências usadas na implementação: [Prisma/Supabase](https://supabase.com/d
 ### WhatsApp: lembretes de mensalidade
 
 Configurações permite personalizar a antecedência do pré-vencimento (zero desliga), os horários e os três textos: antes, no dia e após o vencimento. Pagamentos registrados interrompem os avisos. Os modelos precisam de aprovação como Utilidade e o envio depende da ativação do servidor. Parabéns privados ficam preparados e desativados nesta academia. [Guia de cobrança](docs/COBRANCA_MENSALIDADES.md).
+
+
+### Aniversariantes na equipe
+
+Administradores e professores acompanham os aniversariantes da semana inteira, de domingo a sábado. Alunos recebem um aviso com nomes e fotos dos aniversariantes do dia; Estou ciente registra a confirmação na conta e evita repetir naquele dia. Sem foto, aparecem iniciais. Nenhuma mensagem de WhatsApp é enviada por esse recurso.

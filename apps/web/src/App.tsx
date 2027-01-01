@@ -1,5 +1,6 @@
 import {TatameMark} from './components/TatameMark';
 import {TecnicasPage} from './pages/TecnicasPage';
+import {Aniversariantes} from './components/Aniversariantes';
 import {RankingPage} from './pages/RankingPage';
 import { PreferenciasAcademiaProvider } from './preferencias-academia';
 import { ConfiguracoesPage } from './pages/ConfiguracoesPage';
@@ -127,7 +128,7 @@ export default function App({ usuario, onLogout, onStudentArea }: { usuario: Usu
             {page==='comunicados'&&<ComunicadosPage/>}
             {page==='configuracoes'&&<ConfiguracoesPage/>}
             {page==='turmas'&&<TurmasPage onAgenda={()=>goto('aulas')}/>}
-            {page==='aulas'&&<AulasPage onGerenciarGrade={()=>goto('turmas')}/>}
+            {page==='aulas'&&<>{!administrador&&<Aniversariantes/>}<AulasPage onGerenciarGrade={()=>goto('turmas')}/></>}
             {page==='mensalidades'&&<PaymentsPage initialStudent={paymentStudent}/>}
             {page==='debitos'&&<DebitosPage/>}
             {page==='ranking'&&<RankingPage/>}{page==='tecnicas'&&<TecnicasPage/>}

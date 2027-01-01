@@ -4,8 +4,8 @@ import { Button, Modal } from '../components';
 import { useGraduacoes } from '../graduacoes';
 import { atlasTrofeus, trofeuDaFaixa } from '../trofeus-faixas';
 
-export function HomenagemFaixa({ faixa, chaveVista, nome, responsavel }: {
-  faixa: string; chaveVista: string; nome: string; responsavel: boolean;
+export function HomenagemFaixa({ faixa, chaveVista, nome, responsavel, onClose }: {
+  faixa: string; chaveVista: string; nome: string; responsavel: boolean; onClose?:()=>void;
 }) {
   const catalogo = useGraduacoes();
   const referenciaVisual = catalogo?.faixas.find(item => item.nome === faixa)?.referenciaVisual;
@@ -17,7 +17,7 @@ export function HomenagemFaixa({ faixa, chaveVista, nome, responsavel }: {
   const fechar = () => {
     try { localStorage.setItem(chaveVista, '1'); }
     catch { /* A dispensa continua valendo na sessão atual. */ }
-    setAberta(false);
+    setAberta(false); onClose?.();
   };
   const primeiroNome = nome.trim().split(/\s+/)[0];
   if (!aberta) return null;

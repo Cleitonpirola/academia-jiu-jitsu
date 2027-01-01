@@ -1,3 +1,4 @@
+import {AvisoAniversariantes} from '../components/AvisoAniversariantes';
 import {TatameMark} from '../components/TatameMark';
 import {RefreshButton} from '../components/RefreshButton';
 import { ParticipantesTreino } from '../components/ParticipantesTreino';
@@ -45,6 +46,9 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
   },[bloqueado,apiBase,page]);
   const trocaFaixa = data?.trocaFaixa;
   const chaveHomenagem = trocaFaixa ? `tatame:faixa-vista:${apiBase}:${trocaFaixa.id}` : '';
+  const [faixaVista,setFaixaVista]=useState('');
+  let faixaPendente=Boolean(trocaFaixa&&faixaVista!==chaveHomenagem);
+  try{if(localStorage.getItem(chaveHomenagem)==='1')faixaPendente=false;}catch{/* Conserva a homenagem nesta sessão. */}
   const [error, setError] = useState('');
   const [notice, setNotice] = useState<{mensagem:string; aulaId?:string}|null>(null);
   const menuPortal = useRef<HTMLDetailsElement>(null);
@@ -173,7 +177,7 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
       <RefreshButton variant="ghost" className="portal-recarregar" disabled={loading} onRefresh={load} aria-label="Atualizar minha área"/></div></header>
     <main className="portal-main">
       {data && trocaFaixa && !adicional && <HomenagemFaixa key={chaveHomenagem} faixa={trocaFaixa.faixa}
-        chaveVista={chaveHomenagem} nome={data.aluno.nome} responsavel={responsavel}/>}
+        chaveVista={chaveHomenagem} nome={data.aluno.nome} responsavel={responsavel} onClose={()=>setFaixaVista(chaveHomenagem)}/>}
       {destaque && <section className="comunicados-destaque" aria-label="Comunicados aguardando confirmação">
         <Bell size={26} aria-hidden="true"/>
         <div>
@@ -227,6 +231,7 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
         </section>}
         {page === 'historico' && <section className="card portal-panel"><h2>Meus treinos</h2>{data.plano.limiteSemanal===null&&data.saldoMensal?.limiteMensal==null&&<p><strong>{contarAulasRealizadas(data.aulas,dia)}</strong> aulas realizadas</p>}{historico.length ? <div className="portal-history">{historico.map(aula => <div key={aula.id}><div><strong>{tituloDaAula(aula)}</strong><CidadeTreino cidade={aula.cidade}/><small>{dateLabel(aula.dataAula)} · {aula.horaInicio} – {aula.horaFim}</small></div><span className={`attendance-status ${aula.situacao === 'cancelada' ? 'is-absent' : aula.presenca ? aula.presenca.presente ? 'is-present' : 'is-absent' : 'unmarked'}`}>{aula.situacao === 'cancelada' ? 'Aula cancelada' : aula.presenca ? aula.presenca.presente ? 'Presente' : 'Ausente' : 'Aguardando confirmação'}</span></div>)}</div> : <Empty title="Seu histórico começa no próximo treino" description="Seus check-ins e confirmações aparecerão aqui."/>}{data.historicoAntigo.length > 0 && <><h3>Registros anteriores por modalidade</h3><p className="helper">Histórico preservado; esses registros não identificam uma aula da agenda.</p><div className="portal-history">{data.historicoAntigo.map(item => <div key={item.id}><div><strong>{item.tipoTreino}</strong><small>{dateLabel(item.dataTreino)}</small></div><Badge value={item.presente ? 'Presente' : 'Ausente'}/></div>)}</div></>}</section>}
       </>}
+      {response&&<AvisoAniversariantes pausado={avisoCobranca||Boolean(adicional)||faixaPendente}/>}
       {avisoCobranca&&bloqueio&&<Modal title="Check-ins temporariamente bloqueados" onClose={()=>setAvisoCobranca(false)} closeOnBackdrop>
         <div className="financial-overdue-banner"><strong>Mensalidade pendente</strong><p>{bloqueio.mensagem}</p></div>
         <p>Os check-ins ficam desativados até a academia registrar a regularização. Você pode fechar este aviso; isso não libera o check-in.</p>

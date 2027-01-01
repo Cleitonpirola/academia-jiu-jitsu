@@ -172,3 +172,5 @@ export interface LoteComunicadoView extends LoteComunicado { entregas:(EntregaCo
 
 export interface FotoPerfil {id:string;alunoId:string|null;usuarioId:string|null;imagem:string;atualizadoEm:string}
 export interface PosicaoRanking {alunoId:string;nome:string;aulas:number;posicao:number;fotoUrl:string|null}
+
+export * from './aniversariantes.js';

@@ -239,6 +239,7 @@ model Usuario {
   conviteHash String? @unique
   conviteExpiraEm String?
   criadoEm String
+  cienciasAniversariantes CienciaAniversariantes[]
   sessoes Sessao[]
   recuperacaoSenha RecuperacaoSenha?
   liberacoes LiberacaoAula[]
@@ -561,4 +562,13 @@ model DisparoAniversario {
   motivo String?
   atualizadoEm String
   @@unique([referenciaAluno,data],map:"DisparoAniversario_aluno_data")
+}
+
+model CienciaAniversariantes {
+ id String @id
+ usuarioId String @db.Uuid
+ usuario Usuario @relation(fields:[usuarioId],references:[id],onDelete:Cascade)
+ dia String
+ criadoEm String
+ @@unique([usuarioId,dia])
 }

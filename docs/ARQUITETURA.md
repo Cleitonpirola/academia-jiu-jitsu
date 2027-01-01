@@ -567,3 +567,14 @@ O proprietário decidiu manter parabéns privados preparados, mas desativados ne
 Acrescentado pré-vencimento com antecedência editável entre 0 e 365 dias; zero desliga e é o padrão. Texto próprio editável, mesmos horários da cobrança e aprovação UTILITY exata pela Meta. Seleção usa apenas o dia configurado, preserva prioridade das pendências antigas e uma ocorrência por aluno/dia/horário. Revalida contato, vencimento e pagamento antes do envio; não cria cobrança nem baixa pagamentos. Migração SQLite 33 e PostgreSQL 20261230100000 somente adicionam duas colunas, sem alterar dados existentes ou RLS.
 
 Validação: 434 testes passaram e build/typecheck aprovado, incluindo cenários SQLite/PostgreSQL de pré-vencimento desativado, antecedência personalizada, virada de ano, concorrência e baixa durante a resolução do contato. Não houve mensagem real nem teste de entrega na Meta. Publicação e migração reais serão registradas separadamente.
+
+
+## Aniversariantes da semana e aviso diário — 31/12/2026
+
+Pedido do proprietário: semana completa de domingo a sábado para professores, sem retirar quem já aniversariou antes do domingo seguinte; no portal, modal pequeno com nome/foto dos aniversariantes do dia e Estou ciente, sem repetição naquele dia. Áudio transcrito localmente sugeriu visibilidade fácil e aviso para a equipe; implementado o formato explícito do pedido, sem criar chat nem mensagem de WhatsApp.
+
+Implementados cálculo semanal compartilhado, painel em Visão geral administrativa e início de Treinos dos instrutores/professores, endpoint autenticado mínimo para dia/semana e modal com foto existente ou iniciais. Visão semanal restrita a administrador/professor; aluno/responsável recebe somente o dia. Não são retornados nascimento completo, idade, telefone ou e-mail. Ciência persistida por conta/dia do servidor (Brasília), idempotente, rejeita data antiga e não permite confirmar por outro usuário. A confirmação vale entre recargas/dispositivos; dia seguinte é independente. Modal espera avisos prioritários de bloqueio, faixa e reserva adicional.
+
+SQLite 34 e PostgreSQL 20270101020000 acrescentam CienciaAniversariantes privada, com FK para Usuario e chave única por conta/dia. API não envia WhatsApp, não altera mensalidades e não cria aniversários fictícios em produção.
+
+Validação: 440 testes completos e build/typecheck passaram. Cobertos domingo/sábado, virada de ano, 29/02, ativos, lista mínima, login/perfis, ciência por conta, concorrência, dia seguinte e migração SQLite/PostgreSQL/RLS. Prévia fictícia confirmou modal com foto/iniciais, Estou ciente, recarga e navegação sem repetir, além da semana na área técnica. Não houve aniversário real reconhecido ou mensagem enviada. Publicação e migração reais serão conferidas separadamente.

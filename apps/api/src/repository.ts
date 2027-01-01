@@ -46,7 +46,8 @@ export type ConfiguracaoCobranca = { diasPreVencimento:number; mensagemPreVencim
 export type DisparoMensalidade = LembreteMensalidade & { mensalidadeId: string };
 export type ConfiguracaoAniversario={id:string;dados:string;atualizadoEm:string;atualizadoPorId:string};
 export type DisparoAniversario=Omit<LembreteMensalidade,'provedor'>&{referenciaAluno:string;data:string;modelo:string;destinoHash:string};
-export type Tables = { ConfiguracaoAniversario:ConfiguracaoAniversario; DisparoAniversario:DisparoAniversario; ConfiguracaoCobranca: ConfiguracaoCobranca; DisparoMensalidade: DisparoMensalidade; LembreteMensalidade: LembreteMensalidade; CategoriaGraduacao:CategoriaGraduacao; EventoMatricula: EventoMatricula; ConfiguracaoTecnicas:ConfiguracaoTecnicas; VideoTecnica:VideoTecnica; AcessoTecnicas:AcessoTecnicas; FotoPerfil:FotoPerfil; LoteComunicado:LoteComunicado; EntregaComunicado:EntregaComunicado; PreferenciasAcademia:PreferenciasAcademia; RegraGraduacao:RegraGraduacao; EstadoGraduacao:EstadoGraduacao; EventoGraduacao:EventoGraduacao; AulaProfessor:AulaProfessor; FaixaGraduacao:FaixaGraduacao; GrauFaixa:GrauFaixa; ResponsavelAluno: ResponsavelAluno; EventoAcessoAluno: EventoAcessoAluno; ComunicadoAluno: ComunicadoAluno; ConfiguracaoAcademia: ConfiguracaoAcademia; DebitoAula: DebitoAula; Aluno: Aluno; Mensalidade: Mensalidade; Presenca: Presenca; Analise: Analise; Turma: Turma; HorarioTurma: HorarioTurma; AlunoTurma: AlunoTurma; Aula: Aula; AulaAlunoPrevisto: AulaAlunoPrevisto; PresencaAula: PresencaAula; Usuario: Usuario; Sessao: Sessao; CheckinAula: CheckinAula; PlanoAluno: PlanoAluno; LiberacaoAula: LiberacaoAula };
+export type CienciaAniversariantes = {id:string;usuarioId:string;dia:string;criadoEm:string};
+export type Tables = { CienciaAniversariantes:CienciaAniversariantes; ConfiguracaoAniversario:ConfiguracaoAniversario; DisparoAniversario:DisparoAniversario; ConfiguracaoCobranca: ConfiguracaoCobranca; DisparoMensalidade: DisparoMensalidade; LembreteMensalidade: LembreteMensalidade; CategoriaGraduacao:CategoriaGraduacao; EventoMatricula: EventoMatricula; ConfiguracaoTecnicas:ConfiguracaoTecnicas; VideoTecnica:VideoTecnica; AcessoTecnicas:AcessoTecnicas; FotoPerfil:FotoPerfil; LoteComunicado:LoteComunicado; EntregaComunicado:EntregaComunicado; PreferenciasAcademia:PreferenciasAcademia; RegraGraduacao:RegraGraduacao; EstadoGraduacao:EstadoGraduacao; EventoGraduacao:EventoGraduacao; AulaProfessor:AulaProfessor; FaixaGraduacao:FaixaGraduacao; GrauFaixa:GrauFaixa; ResponsavelAluno: ResponsavelAluno; EventoAcessoAluno: EventoAcessoAluno; ComunicadoAluno: ComunicadoAluno; ConfiguracaoAcademia: ConfiguracaoAcademia; DebitoAula: DebitoAula; Aluno: Aluno; Mensalidade: Mensalidade; Presenca: Presenca; Analise: Analise; Turma: Turma; HorarioTurma: HorarioTurma; AlunoTurma: AlunoTurma; Aula: Aula; AulaAlunoPrevisto: AulaAlunoPrevisto; PresencaAula: PresencaAula; Usuario: Usuario; Sessao: Sessao; CheckinAula: CheckinAula; PlanoAluno: PlanoAluno; LiberacaoAula: LiberacaoAula };
 export type Table = keyof Tables;
 export type NovaMatricula = {aluno: Aluno; mensalidade?: Mensalidade};
 type AlteracaoMensalidade = { tipo: 'criar'; registro: Mensalidade }
@@ -74,6 +75,7 @@ export interface Repository {
   saveCadastroAluno(aluno: Aluno, create: boolean): Promise<Aluno>;
   saveNovosAlunos(registros: NovaMatricula[]): Promise<Aluno[]>;
   salvarMensalidade(alteracao: AlteracaoMensalidade): Promise<Mensalidade>;
+  saveCienciaAniversariantes(row:CienciaAniversariantes):Promise<void>;
   saveAniversarios(row:ConfiguracaoAniversario):Promise<ConfiguracaoAniversario>;
   reservarAniversario(row:DisparoAniversario):Promise<boolean>;
   saveCobranca(row: ConfiguracaoCobranca): Promise<ConfiguracaoCobranca>;
@@ -112,6 +114,7 @@ export interface Repository {
   close(): Promise<void>;
 }
 const columns: Record<Table, string[]> = {
+  CienciaAniversariantes:['id','usuarioId','dia','criadoEm'],
   ConfiguracaoAniversario:['id','dados','atualizadoEm','atualizadoPorId'],
   DisparoAniversario:['id','referenciaAluno','data','modelo','destinoHash','situacao','motivo','atualizadoEm'],
   ConfiguracaoCobranca: ['diasPreVencimento','mensagemPreVencimento','id','diasBloqueio','horarios','mensagemBloqueio','mensagemVencimento','mensagemPendencia','atualizadoEm','atualizadoPorId'],
@@ -178,6 +181,7 @@ function credencialDoPedido(pedido: RecuperacaoSenha, usuario: Usuario | null | 
 }
 export class SqliteRepository implements Repository {
   kind = 'sqlite' as const;
+  async saveCienciaAniversariantes(row:CienciaAniversariantes){this.db.prepare('INSERT INTO CienciaAniversariantes(id,usuarioId,dia,criadoEm) VALUES(?,?,?,?) ON CONFLICT DO NOTHING').run(row.id,row.usuarioId,row.dia,row.criadoEm);}
   async saveAniversarios(row:ConfiguracaoAniversario){
     this.db.prepare('INSERT INTO ConfiguracaoAniversario(id,dados,atualizadoEm,atualizadoPorId) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET dados=excluded.dados,atualizadoEm=excluded.atualizadoEm,atualizadoPorId=excluded.atualizadoPorId').run(row.id,row.dados,row.atualizadoEm,row.atualizadoPorId);return row;
   }
@@ -882,6 +886,7 @@ async function sincronizarSaldoPrisma(client: Prisma.TransactionClient, alunoId:
 }
 export class PrismaRepository implements Repository {
   kind = 'supabase' as const;
+  async saveCienciaAniversariantes(row:CienciaAniversariantes){await this.client.cienciaAniversariantes.upsert({where:{id:row.id},create:row,update:{}});}
   async saveAniversarios(row:ConfiguracaoAniversario){return this.client.configuracaoAniversario.upsert({where:{id:row.id},create:row,update:row});}
   async reservarAniversario(row:DisparoAniversario){return (await this.client.disparoAniversario.createMany({data:row,skipDuplicates:true})).count===1;}
   async saveCobranca(row: ConfiguracaoCobranca) {
