@@ -351,3 +351,8 @@ Configurações permite personalizar a antecedência do pré-vencimento (zero de
 ### Aniversariantes na equipe
 
 Administradores e professores acompanham os aniversariantes da semana inteira, de domingo a sábado. Alunos recebem um aviso com nomes e fotos dos aniversariantes do dia; Estou ciente registra a confirmação na conta e evita repetir naquele dia. Sem foto, aparecem iniciais. Nenhuma mensagem de WhatsApp é enviada por esse recurso.
+
+
+### Imagens das faixas por graduação
+
+As telas que usam o componente de faixa exibem as artes fornecidas pela equipe conforme a faixa e o grau cadastrados. Inclui branca, azul, roxa e marrom de zero a quatro graus, variações infantis cinza/amarela/laranja/verde e preta de zero a seis graus. Alterar a graduação atualiza a seleção da imagem nas próximas leituras do cadastro; não existe promoção automática. Referências visuais do catálogo são respeitadas. Faixas especiais, personalizadas sem referência e graus sem arte mantêm a representação anterior.

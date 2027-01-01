@@ -1203,3 +1203,10 @@ Usuário preferiu a introdução Hoje a equipe celebra a vida de: no modal diár
 ## Mensagem pessoal de aniversário — 31/12/2026
 
 Usuário corrigiu o título do banner do próprio aniversariante para Hoje o tatame celebra a sua vida!. Alterado somente o texto em StudentPortal; mensagem do modal coletivo e regras de ciência preservadas. Build/typecheck aprovados; suíte completa não repetida para esta mudança textual.
+
+
+## Imagens de faixas sincronizadas com graduação
+
+Pedido: usar os nove atlas de faixas enviados pelo usuário conforme a graduação atual de cada aluno. Implementado mapeamento de 87 peças por referência visual e grau no componente compartilhado Belt, preservando os nomes/legendas e a representação anterior quando não existe arte. Arquivos originais copiados sem edição; recorte somente visual por CSS, imagens com lazy loading e decoding async. Nenhum cadastro ou grau real foi alterado; sem migração.
+
+Validação: três testes novos passaram, cobrindo todas as combinações, limites de recorte, equivalência entre categorias/referências, graus inválidos e arte ausente. Build/typecheck passaram. Navegador confirmou todas as famílias e graus em galeria fictícia e a faixa na área do aluno local. Suíte completa executada: 443 testes passaram, sem falhas. Publicação será conferida separadamente.

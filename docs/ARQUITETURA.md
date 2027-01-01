@@ -578,3 +578,8 @@ Implementados cálculo semanal compartilhado, painel em Visão geral administrat
 SQLite 34 e PostgreSQL 20270101020000 acrescentam CienciaAniversariantes privada, com FK para Usuario e chave única por conta/dia. API não envia WhatsApp, não altera mensalidades e não cria aniversários fictícios em produção.
 
 Validação: 440 testes completos e build/typecheck passaram. Cobertos domingo/sábado, virada de ano, 29/02, ativos, lista mínima, login/perfis, ciência por conta, concorrência, dia seguinte e migração SQLite/PostgreSQL/RLS. Prévia fictícia confirmou modal com foto/iniciais, Estou ciente, recarga e navegação sem repetir, além da semana na área técnica. Não houve aniversário real reconhecido ou mensagem enviada. Publicação e migração reais serão conferidas separadamente.
+
+
+### Artes das faixas vinculadas à graduação
+
+`Belt` resolve o número do grau pelo catálogo de `GraduacoesProvider` ou pelo `grauNumero` explícito, e consulta `imagens-faixas.ts` usando a referência visual da faixa. O módulo seleciona uma das 87 peças dos nove atlas JPEG originais em `public/graduacao/faixas`; a interface recorta a exibição por CSS sem modificar os arquivos enviados. Imagens têm carregamento tardio e decodificação assíncrona. Nome e grau continuam como texto acessível. Sem grau informado, apenas a arte sem marcas é exibida, sem presumir um grau no rótulo. Faixas/graus sem imagem usam o desenho CSS anterior. A mudança é visual, sem migração ou escrita nas graduações dos alunos; acompanha a atualização existente das consultas.

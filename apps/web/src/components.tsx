@@ -1,5 +1,6 @@
 import {AvatarFoto} from './components/FotoPerfil';
 import { nomeGrau, useGraduacoes } from './graduacoes';
+import { imagemDaFaixa } from './imagens-faixas';
 import { aparenciaFaixa, faixaPadrao } from '@tatame/shared';
 import { useEffect, useId, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { X, ChevronLeft, ChevronRight, Inbox, type LucideIcon } from 'lucide-react';
@@ -37,15 +38,22 @@ export function Belt({value,grauId,grauNumero,mostrarGrau=true}:{
 }) {
   const faixa = useGraduacoes()?.faixas.find(f => f.nome === value);
   const grau = grauNumero === undefined ? faixa?.graus.find(g => g.id === grauId)?.numero : grauNumero;
+  const imagem = imagemDaFaixa(value, grau, faixa?.referenciaVisual);
   const visualPadrao = faixaPadrao(faixa?.referenciaVisual ?? value);
   const faixaPreta = (visualPadrao && 'base' in visualPadrao ? visualPadrao.base : visualPadrao?.nome) === 'Preta';
   return <span className={`belt belt-${value.toLowerCase()}`}>
-    <i className="belt-amostra" style={{background:aparenciaFaixa(faixa??{nome:value}).fundo}} aria-hidden="true">
+    {imagem ? <span className="belt-arte" aria-hidden="true"><span style={{aspectRatio:`${imagem.larguraRecorte}/${imagem.alturaRecorte}`}}>
+      <img src={imagem.url} alt="" loading="lazy" decoding="async" draggable={false} style={{
+        width:`${100*imagem.largura/imagem.larguraRecorte}%`,
+        left:`${-100*imagem.x/imagem.larguraRecorte}%`,
+        top:`${-100*imagem.y/imagem.alturaRecorte}%`,
+      }}/>
+    </span></span> : <i className="belt-amostra" style={{background:aparenciaFaixa(faixa??{nome:value}).fundo}} aria-hidden="true">
       <span className={faixaPreta ? 'belt-tarja belt-tarja-vermelha' : 'belt-tarja'}>
         {grau != null && (grau > 6 ? <span className="belt-graus-total">{grau}</span>
           : Array.from({length:grau}, (_, i) => <span className="belt-grau" key={i}/>))}
       </span>
-    </i>
+    </i>}
     <span>{value}{mostrarGrau && grau != null ? ` · ${nomeGrau(grau)}` : null}</span>
   </span>;
 }
