@@ -1363,3 +1363,9 @@ Validação nova: 460 testes completos passaram. Três provas novas cobrem ordem
 O proprietário pediu ver os participantes e marcar presença na própria agenda. Removido Presenças do menu do instrutor vinculado ao portal. Ver alunos e marcar presença expande ChamadaAula no cartão do encontro, sem navegação; Fechar presenças recolhe a lista. Reutilizados confirmação individual/lote, inclusão de participante e bloqueios existentes. A variante inline carrega somente aulas e consulta mínima de chamada; telas opcionais permanecem sujeitas às permissões atuais. Aluno comum conserva Confirmados e não recebe os controles.
 
 Validação nova: build/typecheck aprovados, com aviso conhecido do bundle acima de 500 kB. Os 22 testes direcionados de chamada e permissões passaram; suíte completa não repetida nesta mudança de interface. Chrome com SQLite fictício confirmou expansão na mesma agenda, presença salva de Ana, contador atualizado e confirmação no portal do aluno. Menu do instrutor sem Presenças; tela 390x844 conferida e viewport restaurado. Sem presença real alterada. Commit e publicação pendentes deste registro.
+
+## Foto na ficha do aluno
+
+Pedido: foto cadastrada não aparecia no cabeçalho da ficha. Identificada ausência de alunoId na instância de Person do modal; informado details.id para reutilizar a rota e o avatar existentes, mantendo iniciais como alternativa. Sem alteração de upload, banco ou permissões.
+
+Validação nova: seis testes existentes de fotos/ranking passaram; build/typecheck aprovados com aviso conhecido de bundle acima de 500 kB. Chrome em SQLite fictício confirmou imagem no cabeçalho de Ficha do aluno, com naturalWidth positivo. Sem foto ou cadastro real modificado; suíte completa não repetida para esta correção de uma propriedade. Publicação será conferida após o commit.

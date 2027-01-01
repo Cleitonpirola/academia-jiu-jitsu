@@ -771,3 +771,7 @@ Pedido do proprietário: substituir a indicação simples de professor por Profe
 ## Chamada na agenda
 
 Pedido: ver quem está na aula e confirmar presença na mesma aba do check-in, retirando a navegação separada de Presenças. Implementada expansão da chamada no cartão da aula; validação com dados fictícios, build e testes direcionados.
+
+## Foto na ficha
+
+Pedido: corrigir foto cadastrada que não aparecia no cabeçalho da ficha. Vinculado Person ao identificador do aluno; validação com foto fictícia no navegador.

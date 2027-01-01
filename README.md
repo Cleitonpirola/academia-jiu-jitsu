@@ -383,3 +383,5 @@ Na agenda do aluno, o seletor de data mostra mês e ano abreviados, como Jan 202
 Na agenda do aluno, Professores mostra as fotos pequenas e os nomes dos responsáveis pela aula. Sem foto ou correspondência única com a equipe técnica, aparecem as iniciais.
 
 Instrutores vinculados ao portal marcam presenças diretamente no cartão da aula em Aulas e check-in, sem uma aba separada de Presenças.
+
+A ficha do aluno exibe a mesma foto de perfil usada na lista de alunos; na ausência de foto, mantém as iniciais.
