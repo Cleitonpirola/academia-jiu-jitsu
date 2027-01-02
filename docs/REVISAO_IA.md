@@ -798,3 +798,8 @@ Revisada diferença entre iniciar a contagem de um novo período e apagar o hist
 ## Revisão do enquadramento de fotos
 
 Conferida geometria única entre prévia e JPEG, preservação de proporção, afastamento com fundo branco e alcance do topo/laterais em zoom alto. Uma asserção inicial foi corrigida para tolerar arredondamento de ponto flutuante. Dez testes direcionados passaram: quatro da geometria e seis existentes de fotos/ranking, incluindo autorização por aluno/dependente. Chrome com imagem sintética confirmou ajuste, arraste, aplicação, salvamento e persistência após recarregar, sem fotos reais alteradas. Gesto de pinça implementado, sem ensaio físico em celular. Suíte completa não repetida nesta alteração de interface.
+
+
+## Revisão da apresentação dos históricos
+
+Preservada a projeção e todos os eventos de graduação; não foi deduzida duplicação física pela captura. Quatro testes existentes de histórico passaram, cobrindo ajustes, promoção, cadastro legado sem data e preservação dos eventos. Build/typecheck aprovados, com aviso conhecido de bundle acima de 500 kB. Chrome com SQLite fictício confirmou dois cartões inicialmente recolhidos, abertura e fechamento independentes pelo teclado, ajustes no mesmo dia com horários diferentes e contagens preservadas. Conferência visual em 390x844, viewport restaurado. Nenhum cadastro real alterado; suíte completa não repetida para esta mudança de interface.

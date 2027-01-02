@@ -784,3 +784,8 @@ O proprietário pediu que Excluir cadastro funcionasse mesmo para alunos com cha
 ## Perfil direto e foto com enquadramento livre
 
 O proprietário pediu remover os textos e o cabeçalho repetido marcados na captura de Meu perfil e permitir aproximar, afastar e mover a foto para evitar cortes na testa. Implementado editor sobre a imagem original com prévia circular, arraste, zoom, ajustes por eixo e foto inteira; aplicação do recorte separada do salvamento.
+
+
+## Históricos mais visíveis e recolhíveis
+
+O proprietário pediu destacar o Histórico de aulas por faixa mantendo abrir/recolher e informou que não entendeu duas linhas iguais no Histórico de graduação. Conferido que a tela usava o mesmo rótulo Graduação cadastrada para ajustes; não foi inferida duplicação de banco pela captura. Implementados cartões recolhíveis e distinção explícita de ajuste e concessão, com data e horário.

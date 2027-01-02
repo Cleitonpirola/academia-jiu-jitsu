@@ -2,7 +2,7 @@ import {historicoGraduacao} from '../historico-graduacao';
 import {RefreshButton} from './RefreshButton';
 import { useCallback, useContext, useEffect, useRef, useState, type FormEvent } from 'react';
 import { intervaloIdades, type Aluno, type MetaGraduacao, type ProgressoGraduacao } from '@tatame/shared';
-import { Award, Bell } from 'lucide-react';
+import { Award, Bell, ChevronDown, History } from 'lucide-react';
 import { Belt, Button, Field, FormError, Modal } from '../components';
 import { api, dateLabel, today } from '../lib';
 import { SeletorGraduacao } from './SeletorGraduacao';
@@ -101,17 +101,21 @@ export function GraduacaoAluno({alunoId,apiBase='/portal',onUpdated,modo='ficha'
     {data.estado&&<><div className="graduacao-contagem"><strong>{data.aulasTotal} aulas nesta faixa</strong><span>{data.aulasConfirmadas} confirmadas no sistema + {data.aulasAnteriores} anteriores reconhecidas pelo mestre.</span></div><div className="graduacao-metas">{data.metaGrau&&<Meta title={`Próximo objetivo: ${data.proximoGrau}º grau`} meta={data.metaGrau}/>}{data.metaFaixa&&<Meta title={`Próxima faixa: ${data.proximaFaixa}`} meta={data.metaFaixa}/>}</div></>}
     {data.solicitacaoPendente&&<p className="portal-notice" role="status">{admin?'O aluno sinalizou que atingiu os critérios e pediu revisão da graduação.':'Seu aviso ao professor está registrado. Aguarde a revisão da graduação.'}</p>}
     {!somenteConsulta&&(admin?<div className="graduacao-actions"><Button variant="secondary" disabled={busy} onClick={openAjuste}>{data.estado?'Ajustar graduação':'Definir ponto de partida'}</Button>{acoesPromocao}</div>:<Button variant="secondary" disabled={busy||!pronto||data.solicitacaoPendente} onClick={()=>void run({versao:data.estado!.versao},true)}><Bell size={15}/>{data.solicitacaoPendente?'Professor avisado':'Sinalizar ao professor'}</Button>)}
-    <h3 className="turma-detail-label">Histórico de graduação</h3><div className="graduacao-historico">{historico.map(registro=><article key={registro.id}>
-      <strong>{registro.faixa} · {registro.grau===null?'Grau não informado':nomeGrau(registro.grau)}</strong>
-      <span>{registro.tipo==='grau'?'Grau recebido':registro.tipo==='faixa'?'Faixa recebida':'Graduação cadastrada'}{registro.registradoEm?` · ${new Date(registro.registradoEm).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'})}`:''}</span>
-    </article>)}</div></>}
+    <details className="graduacao-historico-painel">
+      <summary><History size={20} aria-hidden="true"/><span className="graduacao-historico-titulo"><strong>Alterações de faixa e grau</strong><small>{historico.length} {historico.length===1?'registro':'registros'}</small></span><span className="graduacao-historico-toggle"><span className="historico-abrir">Ver histórico</span><span className="historico-fechar">Recolher</span><ChevronDown size={18} aria-hidden="true"/></span></summary>
+      <div className="graduacao-historico">{historico.map(registro=><article key={registro.id}>
+        <span className={'graduacao-evento-tipo evento-'+registro.tipo}>{registro.tipo==='grau'?'Grau recebido':registro.tipo==='faixa'?'Faixa recebida':registro.tipo==='cadastro'?'Graduação atual':'Cadastro ajustado'}</span>
+        <strong>{registro.faixa} · {registro.grau===null?'Grau não informado':nomeGrau(registro.grau)}</strong>
+        {registro.registradoEm?<time dateTime={registro.registradoEm}>{new Date(registro.registradoEm).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'})}</time>:<span>Sem data de registro</span>}
+      </article>)}</div>
+    </details></>}
 
-    {!!data?.historicoFaixas?.length && <details>
-      <summary>Histórico de aulas por faixa</summary>
+    {!!data?.historicoFaixas?.length && <details className="graduacao-historico-painel">
+      <summary><History size={20} aria-hidden="true"/><span className="graduacao-historico-titulo"><strong>Histórico de aulas por faixa</strong><small>{data.historicoFaixas.length} {data.historicoFaixas.length===1?'registro':'registros'}</small></span><span className="graduacao-historico-toggle"><span className="historico-abrir">Ver histórico</span><span className="historico-fechar">Recolher</span><ChevronDown size={18} aria-hidden="true"/></span></summary>
       <div className="graduacao-historico">
         {data.historicoFaixas.map(registro => <article key={registro.eventoId}>
           <strong>{registro.faixa} · {registro.aulasTotal} {registro.aulasTotal === 1 ? 'aula' : 'aulas'}</strong>
-          <span>{registro.tipo === 'faixa' ? 'Antes da promoção' : 'Antes do ajuste'} em {new Date(registro.registradoEm).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}{registro.grau === null ? '' : registro.grau === 0 ? ' · Sem graus' : ` · ${registro.grau}º grau`}</span>
+          <span>{registro.tipo === 'faixa' ? 'Até a troca de faixa' : 'Até o ajuste do cadastro'} em {new Date(registro.registradoEm).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}{registro.grau === null ? '' : registro.grau === 0 ? ' · Sem graus' : ` · ${registro.grau}º grau`}</span>
           {registro.dataInicio && <span>Início na faixa em {dateLabel(registro.dataInicio)} · {registro.aulasConfirmadas} confirmadas na chamada + {registro.aulasAnteriores} anteriores</span>}
         </article>)}
       </div>
