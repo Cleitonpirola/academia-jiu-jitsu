@@ -789,3 +789,8 @@ O proprietário pediu remover os textos e o cabeçalho repetido marcados na capt
 ## Históricos mais visíveis e recolhíveis
 
 O proprietário pediu destacar o Histórico de aulas por faixa mantendo abrir/recolher e informou que não entendeu duas linhas iguais no Histórico de graduação. Conferido que a tela usava o mesmo rótulo Graduação cadastrada para ajustes; não foi inferida duplicação de banco pela captura. Implementados cartões recolhíveis e distinção explícita de ajuste e concessão, com data e horário.
+
+
+## Histórico único e direto
+
+Após rejeitar a divisão em dois cartões, o proprietário mostrou a referência do aplicativo anterior e pediu um histórico simples para início, faixa e grau. Substituída a divisão por uma linha do tempo única e recolhível. Ajustes cadastrais não aparecem como conquistas, nem recebem datas de concessão presumidas.

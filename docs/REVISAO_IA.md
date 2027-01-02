@@ -803,3 +803,8 @@ Conferida geometria única entre prévia e JPEG, preservação de proporção, a
 ## Revisão da apresentação dos históricos
 
 Preservada a projeção e todos os eventos de graduação; não foi deduzida duplicação física pela captura. Quatro testes existentes de histórico passaram, cobrindo ajustes, promoção, cadastro legado sem data e preservação dos eventos. Build/typecheck aprovados, com aviso conhecido de bundle acima de 500 kB. Chrome com SQLite fictício confirmou dois cartões inicialmente recolhidos, abertura e fechamento independentes pelo teclado, ajustes no mesmo dia com horários diferentes e contagens preservadas. Conferência visual em 390x844, viewport restaurado. Nenhum cadastro real alterado; suíte completa não repetida para esta mudança de interface.
+
+
+## Revisão do histórico único
+
+Correção de escopo após o proprietário considerar a versão anterior dividida demais. Seis testes novos da projeção passaram, cobrindo início real, exclusão de ajustes/solicitações, ausência de datas legadas, período anterior, fuso e duas concessões no mesmo dia, sem mutar eventos. Build/typecheck aprovados, com aviso conhecido do bundle. Chrome em SQLite fictício mostrou somente Histórico, com dois graus e início na faixa, em ordem, e recolhimento por teclado. Conferido em 390x844 e viewport restaurado. Nenhum cadastro real alterado, sem migração; suíte completa não repetida.

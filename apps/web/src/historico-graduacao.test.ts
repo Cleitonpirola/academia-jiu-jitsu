@@ -1,40 +1,35 @@
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
-import type { EventoGraduacao } from '@tatame/shared';
+import type { EventoGraduacao, EstadoGraduacao, RegistroHistoricoFaixa } from '@tatame/shared';
 import { historicoGraduacao } from './historico-graduacao';
-
-const evento=(tipo:EventoGraduacao['tipo'],grauNovo:number|null,criadoEm='2026-12-22T12:00:00Z'):EventoGraduacao=>({
-  id:tipo+criadoEm,alunoId:'aluno',tipo,faixaAnterior:'Roxa',faixaNova:'Roxa',
-  grauAnterior:0,grauNovo,aulasConsideradas:0,motivo:'Registro de teste',autorId:'professor',
-  versaoEstado:1,regraSnapshot:null,criadoEm,
+const evento=(tipo:EventoGraduacao['tipo'],grauNovo:number|null,criadoEm='2026-12-22T12:00:00Z'):EventoGraduacao=>({id:tipo+criadoEm,alunoId:'aluno',tipo,faixaAnterior:'Branca',faixaNova:'Azul',grauAnterior:0,grauNovo,aulasConsideradas:0,motivo:'Teste',autorId:'professor',versaoEstado:1,regraSnapshot:null,criadoEm});
+const estado=(dataInicioFaixa:string):EstadoGraduacao=>({id:'estado',alunoId:'aluno',faixaId:'azul',dataInicioFaixa,aulasAnteriores:5,marcoAulas:'[]',versao:1,atualizadoEm:'2027-01-01'});
+const dados={faixa:'Azul',grauAtual:2,historico:[] as EventoGraduacao[]};
+it('mostra início pela data real informada e não transforma ajustes em graus recebidos',()=>{
+ const registros=historicoGraduacao({...dados,estado:estado('2025-03-05'),historico:[evento('ajuste',2),evento('ajuste',2,'2027-01-01T12:00:00Z')]});
+ assert.deepEqual(registros,[{id:'inicio-atual',tipo:'inicio',faixa:'Azul',grau:null,data:'2025-03-05'}]);
 });
-
-it('inclui o primeiro grau cadastrado por ajuste sem tratá-lo como promoção',()=>{
-  const registros=historicoGraduacao({faixa:'Roxa',grauAtual:1,historico:[evento('ajuste',1)]});
-  assert.equal(registros.length,1);
-  assert.deepEqual(registros[0],{id:evento('ajuste',1).id,faixa:'Roxa',grau:1,tipo:'ajuste',registradoEm:'2026-12-22T12:00:00Z'});
+it('ordena início, faixas e graus por data, sem alterar eventos nem incluir solicitações',()=>{
+ const eventos=[evento('faixa',0,'2025-01-01T12:00:00Z'),evento('grau',1,'2025-03-01T12:00:00Z'),evento('grau',2,'2025-06-01T12:00:00Z'),evento('solicitacao',2)];
+ const copia=structuredClone(eventos);
+ const r=historicoGraduacao({...dados,estado:estado('2025-01-01'),historico:eventos});
+ assert.deepEqual(r.map(x=>[x.tipo,x.grau,x.data]),[['grau',2,'2025-06-01'],['grau',1,'2025-03-01'],['faixa',0,'2025-01-01']]);
+ assert.deepEqual(eventos,copia);
 });
-
-it('mostra graduação legada sem fabricar graus recebidos ou data de concessão',()=>{
-  const registros=historicoGraduacao({faixa:'Roxa',grauAtual:1,historico:[]});
-  assert.equal(registros.length,1);
-  assert.equal(registros[0].grau,1);
-  assert.equal(registros[0].tipo,'cadastro');
-  assert.equal(registros[0].registradoEm,null);
-  assert.equal(historicoGraduacao({faixa:'Branca',grauAtual:null,historico:[]})[0].grau,null);
+it('não inventa data de concessão para grau ou faixa legados',()=>{
+ assert.deepEqual(historicoGraduacao(dados),[]);
+ assert.deepEqual(historicoGraduacao({...dados,historico:[evento('ajuste',2)]}),[]);
 });
-
-it('preserva promoções e ajustes em ordem, exclui solicitações e não altera os eventos',()=>{
-  const eventos=[evento('faixa',0,'2026-12-01T12:00:00Z'),evento('grau',1),evento('solicitacao',1,'2026-12-24T12:00:00Z')];
-  const copia=structuredClone(eventos);
-  const registros=historicoGraduacao({faixa:'Roxa',grauAtual:1,historico:eventos});
-  assert.deepEqual(registros.map(r=>r.tipo),['grau','faixa']);
-  assert.deepEqual(eventos,copia);
+it('recupera o começo da faixa anterior e não inclui aulas ou ajustes na linha do tempo',()=>{
+ const anterior:RegistroHistoricoFaixa={eventoId:'ajuste',tipo:'ajuste',faixa:'Branca',grau:1,registradoEm:'2025-01-01T12:00:00Z',aulasTotal:75,dataInicio:'2024-01-10',aulasConfirmadas:25,aulasAnteriores:50};
+ const r=historicoGraduacao({...dados,estado:estado('2025-01-01'),historico:[evento('faixa',0,'2025-01-01T12:00:00Z')],historicoFaixas:[anterior,{...anterior,eventoId:'outro',registradoEm:'2026-01-01T12:00:00Z'}]});
+ assert.deepEqual(r.map(x=>[x.tipo,x.faixa,x.data]),[['faixa','Azul','2025-01-01'],['inicio','Branca','2024-01-10']]);
 });
-
-it('mantém o histórico anterior quando a graduação atual não possui evento correspondente',()=>{
-  const registros=historicoGraduacao({faixa:'Marrom',grauAtual:0,historico:[evento('grau',1)]});
-  assert.equal(registros[0].tipo,'cadastro');
-  assert.equal(registros[0].faixa,'Marrom');
-  assert.equal(registros[1].tipo,'grau');
+it('converte a data da promoção para São Paulo sem deslocar datas civis de início',()=>{
+ const r=historicoGraduacao({...dados,estado:estado('2025-01-01'),historico:[evento('grau',1,'2025-06-02T01:00:00Z')]});
+ assert.equal(r[0].data,'2025-06-01');assert.equal(r[1].data,'2025-01-01');
+});
+it('preserva duas concessões registradas no mesmo dia',()=>{
+ const r=historicoGraduacao({...dados,historico:[{...evento('grau',1,'2025-06-01T12:00:00Z'),id:'z'},{...evento('grau',2,'2025-06-01T13:00:00Z'),id:'a'}]});
+ assert.equal(r.length,2);assert.deepEqual(r.map(x=>x.grau),[2,1]);
 });

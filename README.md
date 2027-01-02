@@ -392,4 +392,4 @@ A ficha do aluno exibe a mesma foto de perfil usada na lista de alunos; na ausê
 **Enquadramento da foto de perfil.** Ao escolher uma imagem, ajuste o zoom e arraste a foto ou use os controles horizontal e vertical. Mostrar foto inteira evita o corte inicial; Preencher ocupa o avatar. Clique em Usar foto e depois Salvar foto. O perfil não repete o cabeçalho de nome/e-mail nem orientações administrativas de graduação.
 
 
-**Históricos do aluno.** Minha trajetória apresenta dois cartões recolhíveis: Alterações de faixa e grau e Histórico de aulas por faixa. Cada cartão mostra a quantidade de registros e Ver histórico/Recolher. As alterações distinguem Cadastro ajustado, Grau recebido e Faixa recebida, com data e horário do registro.
+**Histórico do aluno.** Minha trajetória tem um único Histórico recolhível, em linha do tempo: início na faixa, faixas e graus recebidos, com as datas disponíveis. Ajustes de cadastro e contagem de aulas não aparecem nessa lista. Datas ausentes de concessões antigas não são inventadas.
