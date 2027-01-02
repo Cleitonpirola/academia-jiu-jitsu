@@ -387,3 +387,6 @@ Instrutores vinculados ao portal marcam presenças diretamente no cartão da aul
 A ficha do aluno exibe a mesma foto de perfil usada na lista de alunos; na ausência de foto, mantém as iniciais.
 
 **Excluir aluno preservando histórico.** Excluir cadastro arquiva a ficha, retira-a da lista principal e bloqueia o acesso sem apagar presenças, graduação, vínculos ou cobranças. O filtro Arquivados permite consultar a ficha e a administração pode restaurá-la; ela retorna com matrícula trancada, exigindo ativação explícita para liberar acesso.
+
+
+**Enquadramento da foto de perfil.** Ao escolher uma imagem, ajuste o zoom e arraste a foto ou use os controles horizontal e vertical. Mostrar foto inteira evita o corte inicial; Preencher ocupa o avatar. Clique em Usar foto e depois Salvar foto. O perfil não repete o cabeçalho de nome/e-mail nem orientações administrativas de graduação.

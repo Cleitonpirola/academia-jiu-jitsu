@@ -779,3 +779,8 @@ Pedido: corrigir foto cadastrada que não aparecia no cabeçalho da ficha. Vincu
 ## Exclusão lógica com preservação do histórico
 
 O proprietário pediu que Excluir cadastro funcionasse mesmo para alunos com chamadas, antes de cadastrar a equipe real, mantendo todo o histórico. Implementado arquivamento reversível, filtro Arquivados e restauração administrativa com matrícula trancada. Revogados acessos próprios e preservados vínculos e cobranças, sem executar exclusões em cadastros reais durante o desenvolvimento.
+
+
+## Perfil direto e foto com enquadramento livre
+
+O proprietário pediu remover os textos e o cabeçalho repetido marcados na captura de Meu perfil e permitir aproximar, afastar e mover a foto para evitar cortes na testa. Implementado editor sobre a imagem original com prévia circular, arraste, zoom, ajustes por eixo e foto inteira; aplicação do recorte separada do salvamento.

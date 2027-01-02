@@ -793,3 +793,8 @@ Erro identificado em teste visual: prévia de foto criada com blob URL foi bloqu
 ## Ranking renovável — 27/10/2026
 
 Revisada diferença entre iniciar a contagem de um novo período e apagar o histórico. Implementação filtra registros por mês/ano civil; não usa contador acumulado nem agenda de reset. Evita misturar anos e mantém consulta a período anterior. Em ano corrente exclui futuro. API rejeita mes+ano simultâneos; a página acompanha a virada, preservando consulta histórica. Testes atravessam dezembro/janeiro, mês vazio e ano encerrado. Nova suíte267pass/0fail e build/typecheck aprovados; UI dos dois perfis conferida. Nenhuma alteração no schema, PostgreSQL ou Supabase. Sem commit/push.
+
+
+## Revisão do enquadramento de fotos
+
+Conferida geometria única entre prévia e JPEG, preservação de proporção, afastamento com fundo branco e alcance do topo/laterais em zoom alto. Uma asserção inicial foi corrigida para tolerar arredondamento de ponto flutuante. Dez testes direcionados passaram: quatro da geometria e seis existentes de fotos/ranking, incluindo autorização por aluno/dependente. Chrome com imagem sintética confirmou ajuste, arraste, aplicação, salvamento e persistência após recarregar, sem fotos reais alteradas. Gesto de pinça implementado, sem ensaio físico em celular. Suíte completa não repetida nesta alteração de interface.
