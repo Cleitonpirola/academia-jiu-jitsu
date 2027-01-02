@@ -794,3 +794,8 @@ O proprietário pediu destacar o Histórico de aulas por faixa mantendo abrir/re
 ## Histórico único e direto
 
 Após rejeitar a divisão em dois cartões, o proprietário mostrou a referência do aplicativo anterior e pediu um histórico simples para início, faixa e grau. Substituída a divisão por uma linha do tempo única e recolhível. Ajustes cadastrais não aparecem como conquistas, nem recebem datas de concessão presumidas.
+
+
+## Saída sem duplicação no perfil
+
+O proprietário apontou dois botões de saída. Removido o botão do rodapé de Meu perfil e preservado Menu → Sair da conta, incluindo o fluxo compartilhado do responsável.

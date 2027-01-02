@@ -393,3 +393,6 @@ A ficha do aluno exibe a mesma foto de perfil usada na lista de alunos; na ausê
 
 
 **Histórico do aluno.** Minha trajetória tem um único Histórico recolhível, em linha do tempo: início na faixa, faixas e graus recebidos, com as datas disponíveis. Ajustes de cadastro e contagem de aulas não aparecem nessa lista. Datas ausentes de concessões antigas não são inventadas.
+
+
+A saída da área do aluno fica somente em Menu → Sair da conta; o perfil não repete esse botão no rodapé.

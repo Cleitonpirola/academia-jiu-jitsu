@@ -808,3 +808,8 @@ Preservada a projeção e todos os eventos de graduação; não foi deduzida dup
 ## Revisão do histórico único
 
 Correção de escopo após o proprietário considerar a versão anterior dividida demais. Seis testes novos da projeção passaram, cobrindo início real, exclusão de ajustes/solicitações, ausência de datas legadas, período anterior, fuso e duas concessões no mesmo dia, sem mutar eventos. Build/typecheck aprovados, com aviso conhecido do bundle. Chrome em SQLite fictício mostrou somente Histórico, com dois graus e início na faixa, em ordem, e recolhimento por teclado. Conferido em 390x844 e viewport restaurado. Nenhum cadastro real alterado, sem migração; suíte completa não repetida.
+
+
+## Revisão do botão duplicado de saída
+
+Removida somente a instância do rodapé de perfil. Build/typecheck aprovados com aviso conhecido do bundle acima de 500 kB. Chrome com SQLite fictício confirmou zero botões Sair da conta no conteúdo do perfil, uma opção no menu e retorno efetivo ao login ao acioná-la. Nenhum cadastro ou sessão real alterado. Não foram criados testes que espelham a remoção de uma linha; suíte automatizada não repetida para esta alteração de interface.
