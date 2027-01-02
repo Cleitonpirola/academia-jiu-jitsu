@@ -813,3 +813,8 @@ Correção de escopo após o proprietário considerar a versão anterior dividid
 ## Revisão do botão duplicado de saída
 
 Removida somente a instância do rodapé de perfil. Build/typecheck aprovados com aviso conhecido do bundle acima de 500 kB. Chrome com SQLite fictício confirmou zero botões Sair da conta no conteúdo do perfil, uma opção no menu e retorno efetivo ao login ao acioná-la. Nenhum cadastro ou sessão real alterado. Não foram criados testes que espelham a remoção de uma linha; suíte automatizada não repetida para esta alteração de interface.
+
+
+## Revisão visual da agenda do aluno
+
+Sete testes existentes de datas/calendário passaram; build/typecheck aprovados com aviso conhecido do bundle acima de 500 kB. Chrome com SQLite fictício conferiu calendário/título em uma linha, separação Aulas/Check-in, cartões em 390x844 e 1440x900, cancelamento e novo registro de check-in com contador atualizado e dia sem aulas. Viewport restaurado. Identificado aviso com ícone em linha separada e fonte pequena; aplicada regra flex/fonte de 12 px restrita à ação da agenda e novo build aprovado. Nenhuma presença, cobrança ou sessão real alterada. Suíte completa não repetida para esta alteração de apresentação.

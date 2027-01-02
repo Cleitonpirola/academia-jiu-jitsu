@@ -799,3 +799,8 @@ Após rejeitar a divisão em dois cartões, o proprietário mostrou a referênci
 ## Saída sem duplicação no perfil
 
 O proprietário apontou dois botões de saída. Removido o botão do rodapé de Meu perfil e preservado Menu → Sair da conta, incluindo o fluxo compartilhado do responsável.
+
+
+## Organização da agenda para celular
+
+O proprietário pediu Aulas junto do calendário/dias e Check-in abaixo junto das ações, com organização adequada a celular e computador. Registrada preferência de continuar a revisão visual pelas demais seções gradualmente. Esta entrega altera a agenda do aluno, sem afirmar reformulação das demais telas.

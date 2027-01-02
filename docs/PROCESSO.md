@@ -1401,3 +1401,10 @@ Validação nova: seis testes da projeção passaram, incluindo ordem, início r
 ## Saída única no menu do aluno
 
 O proprietário apontou duplicação de Sair da conta. Removido o botão do rodapé de Meu perfil em StudentPortal; a opção do menu permanece no fluxo de aluno/responsável, sem alterar a API de logout. Build/typecheck aprovados com aviso conhecido de bundle acima de 500 kB. Chrome com SQLite fictício confirmou ausência do botão no conteúdo, uma opção no menu e logout efetivo com retorno ao login. Uma tentativa de confirmar aviso de aniversário não encontrou mais o botão; a leitura seguinte mostrou a agenda e o teste continuou pelo estado visível. Nenhuma sessão real alterada; suíte automatizada não repetida nesta remoção de interface. Commit e publicação serão conferidos separadamente.
+
+
+## Organização responsiva de Aulas e Check-in
+
+Pedido: calendário/dias sob Aulas e Check-in abaixo junto às ações, iniciando revisão gradual de organização das seções para celular. Implementado cartão de calendário compacto com título Aulas junto ao mês, sete dias menores, cabeçalho Check-in com a data selecionada e cartões com horário, nome, professores e ações. Retirados rótulos de origem da apresentação. Uma coluna em celular e três em telas amplas; confirmados e chamada inline conservam largura total. Menu renomeado para Aulas. Sem alteração de API, permissões ou regra de reserva/cobrança.
+
+Validação nova: sete testes existentes de datas/calendário passaram; build/typecheck aprovados com aviso conhecido de bundle acima de 500 kB. Chrome com SQLite fictício em 390x844 e 1440x900 confirmou blocos, cancelamento e registro de check-in com contador atualizado, troca de data e estado vazio. Corrigido alinhamento do ícone do aviso com flex e fonte de 12 px; build repetido. Conferido também 320 px sem rolagem horizontal; em telas muito estreitas a faixa passa para baixo do nome. Viewport restaurado, dados reais preservados. Suíte completa não repetida nesta mudança de apresentação. As demais seções não foram redesenhadas nesta entrega. Commit e publicação serão conferidos separadamente.

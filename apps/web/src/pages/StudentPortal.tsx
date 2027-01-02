@@ -147,7 +147,7 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
     try{await api(`${apiBase}/aulas/${adicional.id}/adicional`,{method:'POST',body:JSON.stringify({confirmo:true,valorEsperadoCentavos:data.condicoesAdicionais.valorAulaAdicionalCentavos,prazoEsperadoDias:data.condicoesAdicionais.prazoPagamentoDias})});setAdicional(null);setPage('adicionais');await load();setNotice({mensagem:'Aula adicional reservada. Faça o check-in na agenda.'});}
     catch(error){await load();setError((error as Error).message);}finally{setBusy(false);}
   };
-  const nav = [{ id: 'agenda', label: 'Aulas e check-in', icon: CalendarDays }, { id: 'historico', label: 'Meus treinos', icon: CheckCircle2 }, {id:'tecnicas',label:'Técnicas da semana',icon:CheckCircle2}, {id:'ranking',label:'Ranking',icon:CheckCircle2}, { id: 'financeiro', label: 'Financeiro', icon: CreditCard }, { id: 'avisos', label: 'Comunicados', icon: User }, { id: 'perfil', label: 'Meu perfil', icon: User }];
+  const nav = [{ id: 'agenda', label: 'Aulas', icon: CalendarDays }, { id: 'historico', label: 'Meus treinos', icon: CheckCircle2 }, {id:'tecnicas',label:'Técnicas da semana',icon:CheckCircle2}, {id:'ranking',label:'Ranking',icon:CheckCircle2}, { id: 'financeiro', label: 'Financeiro', icon: CreditCard }, { id: 'avisos', label: 'Comunicados', icon: User }, { id: 'perfil', label: 'Meu perfil', icon: User }];
   if(usuarioInstrutor)for(const [id,label] of [['alunos','Alunos'],['graduandos','Graduandos'],['aulas','Gerenciar treinos']] as const)if(paginaPermitida(usuarioInstrutor,id))nav.push({id:'docente:'+id,label,icon:CheckCircle2});
   const paginaAtiva = page === 'adicionais' ? 'financeiro' : page==='docente:turmas'?'docente:aulas':page;
   const itensMenu = nav.filter(item => {
@@ -159,7 +159,7 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
   const acaoAula = (aula: AulaAlunoView) => {
     if (aula.situacao === 'cancelada') return <span className="attendance-status is-absent">Aula cancelada</span>;
     if (aula.presenca) return <span className={`attendance-status ${aula.presenca.presente ? 'is-present' : 'is-absent'}`}>{aula.presenca.presente ? 'Presença confirmada' : 'Ausência registrada'}</span>;
-    if (aula.checkin) return <div className="flex flex-col items-start gap-2">
+    if (aula.checkin) return <div className="portal-checkin-estado">
       <span className="attendance-status unmarked"><Clock3 size={14}/>{aula.dataAula > dia ? 'Check-in antecipado registrado' : 'Aguardando confirmação'}</span>
       {podeCheckin && aula.dataAula >= dia && <Button variant="secondary" disabled={busy || loading || Boolean(error)} onClick={() => void checkin(aula, 'cancelar')}>Cancelar check-in</Button>}
     </div>;
@@ -211,15 +211,14 @@ export function StudentPortal({ onLogout, onProfessorArea, funcaoDocente='profes
         <FinanceiroAluno resposta={response} apiBase={apiBase} secao={page === 'adicionais' ? 'adicionais' : 'mensalidades'} onSecao={secao => setPage(secao === 'adicionais' ? 'adicionais' : 'financeiro')} loading={loading} onRefresh={() => void load()}/> :
         bloqueio ? <BloqueioFinanceiro bloqueio={bloqueio} loading={loading} onRefresh={() => void load()}/> : !data ? <Empty title={loading ? 'Preparando sua área…' : 'Não foi possível carregar seus dados'} description="Confira sua conexão e tente novamente."/> : <>
         {page === 'agenda' && <section className="portal-checkin" aria-labelledby="portal-checkin-titulo">
-          <h2 id="portal-checkin-titulo">Aulas e check-in</h2>
-          <DiasAulas dia={diaSelecionado} dataEmDestaque onChange={setDiaSelecionado} diasComAula={data.aulas.filter(aula => aula.situacao !== 'cancelada').map(aula => aula.dataAula)}/>
+          <div className="portal-agenda-calendario"><DiasAulas titulo={<h2 id="portal-checkin-titulo">Aulas</h2>} dia={diaSelecionado} dataEmDestaque onChange={setDiaSelecionado} diasComAula={data.aulas.filter(aula => aula.situacao !== 'cancelada').map(aula => aula.dataAula)}/></div>
+          <div className="portal-checkin-cabecalho"><h2>Check-in</h2><span>{new Date(diaSelecionado+'T12:00:00Z').toLocaleDateString('pt-BR',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'})}</span></div>
           <div className="portal-aulas">
             {aulasDoDia.map(aula => <article className={`card portal-aula ${aula.situacao === 'cancelada' ? 'is-cancelled' : ''}`} key={aula.id}>
               <div className="portal-aula-time">
                 <div className="portal-aula-hora"><Clock3 size={18} aria-hidden="true"/><strong>{aula.horaInicio}</strong><span>– {aula.horaFim}</span></div>
               </div>
               <div className="portal-aula-info">
-                <span className="eyebrow">{aula.origem === 'extra' ? (aula.turmaNome ? 'HORÁRIO EXTRA' : 'REGISTRO ANTERIOR') : 'GRADE DA TURMA'}</span>
                 <h3>{tituloDaAula(aula)}</h3><CidadeTreino cidade={aula.cidade}/>
                 {aula.liberacaoSemanal && <span className="attendance-status is-present">Aula extra autorizada</span>}
                 <div className="portal-professores"><span>Professores:</span><ul aria-label="Professores da aula">{(aula.professores ?? [{nome:aula.professor}]).map((professor,index)=><li key={`${professor.nome}-${index}`} title={professor.nome}><AvatarFoto nome={professor.nome} src={professor.fotoUrl}/><span>{professor.nome}</span></li>)}</ul></div>

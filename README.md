@@ -396,3 +396,6 @@ A ficha do aluno exibe a mesma foto de perfil usada na lista de alunos; na ausê
 
 
 A saída da área do aluno fica somente em Menu → Sair da conta; o perfil não repete esse botão no rodapé.
+
+
+**Agenda do aluno no celular.** Menu → Aulas mostra o calendário compacto e os sete dias em um cartão. Abaixo, Check-in reúne as aulas da data escolhida, com horário, professores, ação de check-in e confirmados. No celular os cartões usam uma coluna e botões largos; no computador horário, informações e ação ficam lado a lado.

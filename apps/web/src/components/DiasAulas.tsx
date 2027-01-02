@@ -1,5 +1,5 @@
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { Button, Field, Modal } from '../components';
 import { today } from '../lib';
 import { DATA_MINIMA_AULAS, DATA_MAXIMA_AULAS, DIAS_VISIVEIS, dataAulasPermitida, calendarioDoMes, deslocarDia, inicioAposSelecao, inicioDiasAulas, moverDiasAulas } from '../dias-aulas';
@@ -16,7 +16,7 @@ function passoDoTrilho(faixa: HTMLDivElement) {
 
 type Arraste = { id: number; x: number; y: number; origem: number; passo: number; ativo: boolean };
 
-export function DiasAulas({ dia, onChange, diasComAula = [], dataEmDestaque = false }: { dia: string; onChange: (dia: string) => void; diasComAula?: string[]; dataEmDestaque?: boolean }) {
+export function DiasAulas({ dia, onChange, diasComAula = [], dataEmDestaque = false, titulo }: { dia: string; onChange: (dia: string) => void; diasComAula?: string[]; dataEmDestaque?: boolean; titulo?:ReactNode }) {
   const hoje = today();
   const [calendarioAberto,setCalendarioAberto]=useState(false);
   const [mesCalendario,setMesCalendario]=useState((dia||hoje).slice(0,7));
@@ -134,7 +134,7 @@ export function DiasAulas({ dia, onChange, diasComAula = [], dataEmDestaque = fa
           {calendarioDoMes(mesCalendario).map((valor,i)=>valor?<button key={valor} type="button" className={valor===diaCalendario?'selected':''} aria-pressed={valor===diaCalendario} aria-label={new Date(valor+'T12:00:00Z').toLocaleDateString('pt-BR',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'})} disabled={!dataAulasPermitida(valor)} onClick={()=>setDiaCalendario(valor)}>{Number(valor.slice(8))}</button>:<span key={'v'+i}/>)}</div>
         <div className="form-actions"><Button variant="ghost" onClick={()=>setCalendarioAberto(false)}>Cancelar</Button><Button onClick={()=>{selecionar(diaCalendario);setCalendarioAberto(false);}}>OK</Button></div>
       </Modal>}
-      {dataEmDestaque ? <div className="dias-cabecalho dias-cabecalho-compacto">
+      {dataEmDestaque ? <div className="dias-cabecalho dias-cabecalho-compacto">{titulo}
         <button type="button" className="dias-data-destaque" aria-label="Escolher data das aulas" aria-haspopup="dialog" onClick={abrirCalendario}>
           <CalendarDays size={19} aria-hidden="true"/>
           <strong>{mesAno}</strong>

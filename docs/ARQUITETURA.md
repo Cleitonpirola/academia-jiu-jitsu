@@ -617,3 +617,6 @@ FotoPerfilEditor decodifica a imagem original localmente e abre EnquadrarFoto an
 
 
 GraduacaoAluno apresenta um único Histórico recolhível em linha do tempo, sem separar aulas e graduação. historicoGraduacao projeta somente eventos explícitos grau/faixa como concessões e usa a data civil de início do estado atual e do primeiro período anterior conhecido para os marcos de início. Não usa a gravação de ajustes como data de entrega de grau. Início com mesma faixa/data de uma concessão não se repete; concessões distintas no mesmo dia permanecem. Datas dos eventos usam America/Sao_Paulo, enquanto datas civis de início não sofrem conversão. Ajustes e snapshots de aulas continuam preservados no banco/API, mas saem da linha do tempo. Sem contrato novo ou migração.
+
+
+A agenda de StudentPortal mantém a mesma seleção/consulta e ações de check-in, mas apresenta o calendário sob Aulas e os cartões sob Check-in, com a data escolhida. DiasAulas aceita titulo ReactNode opcional no cabeçalho compacto; as demais instâncias mantêm a interface anterior. CSS restrito a portal-checkin define uma coluna até 760 px e três colunas acima, preservando ParticipantesTreino e chamada inline em largura total. Rótulos de origem de aula não aparecem nos cartões do portal; o modelo permanece intacto. Sem mudança na API, permissões ou regras de frequência/cobrança.
