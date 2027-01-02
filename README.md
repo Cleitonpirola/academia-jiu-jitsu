@@ -385,3 +385,5 @@ Na agenda do aluno, Professores mostra as fotos pequenas e os nomes dos respons�
 Instrutores vinculados ao portal marcam presenças diretamente no cartão da aula em Aulas e check-in, sem uma aba separada de Presenças.
 
 A ficha do aluno exibe a mesma foto de perfil usada na lista de alunos; na ausência de foto, mantém as iniciais.
+
+**Excluir aluno preservando histórico.** Excluir cadastro arquiva a ficha, retira-a da lista principal e bloqueia o acesso sem apagar presenças, graduação, vínculos ou cobranças. O filtro Arquivados permite consultar a ficha e a administração pode restaurá-la; ela retorna com matrícula trancada, exigindo ativação explícita para liberar acesso.

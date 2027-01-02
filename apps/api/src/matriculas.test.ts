@@ -146,11 +146,11 @@ it('migração preserva os inativos antigos sem inventar eventos ou datas', () =
   } finally { db.close(); }
 });
 
-it('histórico de trancamentos preserva referência e contagem após exclusão permitida', async () => {
+it('histórico de trancamentos preserva vínculo e contagem após arquivamento', async () => {
   const aluno = await repo.saveCadastroAluno(cadastro({ situacao: 'inativo' }), true);
   await request(app).delete(`/api/alunos/${aluno.id}`).expect(204);
   const [registro] = await repo.list('EventoMatricula');
-  assert.equal(registro.alunoId, null);
+  assert.equal(registro.alunoId, aluno.id);
   assert.equal(registro.referenciaAluno, aluno.id);
   assert.equal((await repo.resumoMatriculas(Number(today().slice(0, 4)), today())).totais.trancamentos, 1);
   assert.deepEqual(repo.db.prepare('PRAGMA foreign_key_check').all(), []);

@@ -73,6 +73,7 @@ export interface Repository {
   saveEvolucaoGraduacao(alunoId:string,autorId:string,input:EntradaEvolucao,timestamp:string):Promise<void>;
   listarTrocasFaixa(alunoId: string): Promise<EventoGraduacao[]>;
   saveCadastroAluno(aluno: Aluno, create: boolean): Promise<Aluno>;
+  saveArquivoAluno(id:string,autorId:string,arquivar:boolean):Promise<void>;
   saveNovosAlunos(registros: NovaMatricula[]): Promise<Aluno[]>;
   salvarMensalidade(alteracao: AlteracaoMensalidade): Promise<Mensalidade>;
   saveCienciaAniversariantes(row:CienciaAniversariantes):Promise<void>;
@@ -812,11 +813,33 @@ export class SqliteRepository implements Repository {
       this.db.exec('COMMIT');
     }catch(error){this.db.exec('ROLLBACK');throw error;}
   }
+  async saveArquivoAluno(id:string,autorId:string,arquivar:boolean){
+    this.db.exec('BEGIN IMMEDIATE');
+    try{
+      const aluno=this.db.prepare('SELECT * FROM Aluno WHERE id=?').get(id) as unknown as Aluno|undefined;
+      if(!aluno)throw new HttpError(404,'Aluno não encontrado.');
+      const anterior=this.db.prepare("SELECT tipo,criadoEm FROM EventoAcessoAluno WHERE alunoId=? AND tipo IN ('cadastro_arquivado','cadastro_restaurado') ORDER BY criadoEm DESC LIMIT 1").get(id);
+      const arquivado=anterior?.tipo==='cadastro_arquivado';
+      if(arquivar===arquivado){this.db.exec('COMMIT');return;}
+      const timestamp=new Date(Math.max(Date.now(),Date.parse(String(anterior?.criadoEm??''))+1||0)).toISOString();
+      this.db.prepare("UPDATE Aluno SET situacao='inativo' WHERE id=?").run(id);
+      const evento=planejarEventoMatricula(aluno,{...aluno,situacao:'inativo'},timestamp);if(evento)this.insertRow('EventoMatricula',evento);
+      if(arquivar){
+        this.db.prepare('DELETE FROM Sessao WHERE usuarioId IN (SELECT id FROM Usuario WHERE alunoId=?)').run(id);
+        this.db.prepare('UPDATE Usuario SET conviteHash=NULL,conviteExpiraEm=NULL WHERE alunoId=?').run(id);
+        this.db.prepare("UPDATE Usuario SET desativadoEm=? WHERE alunoId=? AND perfil='professor'").run(timestamp,id);
+      }
+      this.insertRow('EventoAcessoAluno',{id:randomUUID(),alunoId:id,usuarioId:autorId,tipo:arquivar?'cadastro_arquivado':'cadastro_restaurado',detalhes:'Histórico preservado; cadastro inativo.',criadoEm:timestamp});
+      this.db.exec('COMMIT');
+    }catch(error){this.db.exec('ROLLBACK');throw error;}
+  }
   async saveCadastroAluno(aluno: Aluno, create: boolean) {
     this.db.exec('BEGIN IMMEDIATE');
     try {
       const old=this.db.prepare('SELECT * FROM Aluno WHERE id=?').get(aluno.id) as unknown as Aluno | undefined;
       if(!create&&!old)throw new HttpError(404,'Aluno não encontrado.');
+      const arquivo=this.db.prepare("SELECT tipo FROM EventoAcessoAluno WHERE alunoId=? AND tipo IN ('cadastro_arquivado','cadastro_restaurado') ORDER BY criadoEm DESC LIMIT 1").get(aluno.id);
+      if(arquivo?.tipo==='cadastro_arquivado')throw new HttpError(409,'Restaure o cadastro arquivado antes de editar.');
       const dados=create?aluno:{...aluno,bolsista:aluno.bolsista??Boolean(old!.bolsista),faixa:old!.faixa,faixaId:old!.faixaId,grauId:old!.grauId};
       const row={...dados,...graduacaoValida(dados,this.db.prepare('SELECT * FROM FaixaGraduacao').all() as unknown as FaixaGraduacao[],this.db.prepare('SELECT * FROM GrauFaixa').all() as unknown as GrauFaixa[],old,this.db.prepare('SELECT * FROM CategoriaGraduacao').all() as unknown as CategoriaGraduacao[])};
       if(create)this.insertRow('Aluno',row);
@@ -1391,10 +1414,30 @@ export class PrismaRepository implements Repository {
       }
     });
   }
+  async saveArquivoAluno(id:string,autorId:string,arquivar:boolean){
+    await this.client.$transaction(async client=>{
+      const [aluno]=await client.$queryRaw<Aluno[]>`SELECT * FROM "Aluno" WHERE id=${id}::uuid FOR UPDATE`;
+      if(!aluno)throw new HttpError(404,'Aluno não encontrado.');
+      const anterior=await client.eventoAcessoAluno.findFirst({where:{alunoId:id,tipo:{in:['cadastro_arquivado','cadastro_restaurado']}},orderBy:{criadoEm:'desc'}});
+      if(arquivar===(anterior?.tipo==='cadastro_arquivado'))return;
+      const timestamp=new Date(Math.max(Date.now(),Date.parse(anterior?.criadoEm??'')+1||0)).toISOString();
+      await client.aluno.update({where:{id},data:{situacao:'inativo'}});
+      const evento=planejarEventoMatricula(aluno,{...aluno,situacao:'inativo'},timestamp);if(evento)await client.eventoMatricula.create({data:evento});
+      if(arquivar){
+        const usuarios=await client.usuario.findMany({where:{alunoId:id},select:{id:true}});
+        await client.sessao.deleteMany({where:{usuarioId:{in:usuarios.map(u=>u.id)}}});
+        await client.usuario.updateMany({where:{alunoId:id},data:{conviteHash:null,conviteExpiraEm:null}});
+        await client.usuario.updateMany({where:{alunoId:id,perfil:'professor'},data:{desativadoEm:timestamp}});
+      }
+      await client.eventoAcessoAluno.create({data:{id:randomUUID(),alunoId:id,usuarioId:autorId,tipo:arquivar?'cadastro_arquivado':'cadastro_restaurado',detalhes:'Histórico preservado; cadastro inativo.',criadoEm:timestamp}});
+    });
+  }
   async saveCadastroAluno(aluno: Aluno, create: boolean) {
     return this.client.$transaction(async client=>{
       const [old]=await client.$queryRaw<Aluno[]>`SELECT * FROM "Aluno" WHERE id=${aluno.id}::uuid FOR UPDATE`;
       if(!create&&!old)throw new HttpError(404,'Aluno não encontrado.');
+      const arquivo=await client.eventoAcessoAluno.findFirst({where:{alunoId:aluno.id,tipo:{in:['cadastro_arquivado','cadastro_restaurado']}},orderBy:{criadoEm:'desc'}});
+      if(arquivo?.tipo==='cadastro_arquivado')throw new HttpError(409,'Restaure o cadastro arquivado antes de editar.');
       const [faixas,graus]=await Promise.all([client.faixaGraduacao.findMany(),client.grauFaixa.findMany()]);
       const dados=create?aluno:{...aluno,bolsista:aluno.bolsista??old!.bolsista,faixa:old!.faixa,faixaId:old!.faixaId,grauId:old!.grauId};const row={...dados,...graduacaoValida(dados,faixas as FaixaGraduacao[],graus as GrauFaixa[],old,await client.categoriaGraduacao.findMany() as CategoriaGraduacao[])};
       const salvo = limparSaldoNulo(await (create?client.aluno.create({data:row}):client.aluno.update({where:{id:row.id},data:row})) as Aluno);

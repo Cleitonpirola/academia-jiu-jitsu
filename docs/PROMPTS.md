@@ -775,3 +775,7 @@ Pedido: ver quem está na aula e confirmar presença na mesma aba do check-in, r
 ## Foto na ficha
 
 Pedido: corrigir foto cadastrada que não aparecia no cabeçalho da ficha. Vinculado Person ao identificador do aluno; validação com foto fictícia no navegador.
+
+## Exclusão lógica com preservação do histórico
+
+O proprietário pediu que Excluir cadastro funcionasse mesmo para alunos com chamadas, antes de cadastrar a equipe real, mantendo todo o histórico. Implementado arquivamento reversível, filtro Arquivados e restauração administrativa com matrícula trancada. Revogados acessos próprios e preservados vínculos e cobranças, sem executar exclusões em cadastros reais durante o desenvolvimento.

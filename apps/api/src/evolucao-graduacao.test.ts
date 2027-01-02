@@ -161,7 +161,7 @@ it('ajuste valida data real e preserva motivos antigos quando informados; cadast
     const p=(await request(f.app).get(`/api/alunos/${b.id}/graduacao`).expect(200)).body;assert.equal(p.estado,null);assert.equal(p.aulasTotal,0);
     await f.setup(1,{motivo:'x'}).expect(400);await f.setup(1,{dataInicioFaixa:'2999-01-01'}).expect(400);await f.setup(1,{aulasAnteriores:30,motivo:'Aulas de outra academia conferidas.'}).expect(200);
     assert.equal((await f.get()).aulasTotal,30);assert.equal((await f.get()).historico.length,2);
-    await request(f.app).delete('/api/alunos/'+f.aluno.id).expect(409);
+    await request(f.app).delete('/api/alunos/'+f.aluno.id).expect(204);
   }finally{await f.repo.close();}
 });
 it('preserva a data, o grau e as aulas anteriores ao corrigir a mesma faixa', async () => {

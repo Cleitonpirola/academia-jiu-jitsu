@@ -37,12 +37,13 @@ export interface Aluno {
   id: string; nome: string; telefone: string; email: string;
   dataNascimento: string; faixa: Faixa; dataMatricula: string; situacao: Situacao;
   criadoEm: string;
+  arquivadoEm?: string | null;
   limiteAulasMensal?: number | null; aulasRestantesMes?: number | null; mesSaldoAulas?: string | null;
   possuiCelular?: boolean; acessoPrincipal?: 'aluno' | 'responsavel'; responsabilidadeTransferidaEm?: string | null;
   bolsista?: boolean;
   faixaId?: string | null; grauId?: string | null;
 }
-export type AlunoInput = Omit<Aluno, 'id' | 'criadoEm' | 'limiteAulasMensal' | 'aulasRestantesMes' | 'mesSaldoAulas' | 'acessoPrincipal' | 'responsabilidadeTransferidaEm'>;
+export type AlunoInput = Omit<Aluno, 'arquivadoEm' | 'id' | 'criadoEm' | 'limiteAulasMensal' | 'aulasRestantesMes' | 'mesSaldoAulas' | 'acessoPrincipal' | 'responsabilidadeTransferidaEm'>;
 export type PerfilBasicoAluno = Pick<Aluno, 'nome' | 'telefone' | 'email'>;
 export interface ResponsavelInput { nome: string; email: string; telefone: string; parentesco: string }
 export interface ResponsavelAluno { id: string; alunoId: string; usuarioId: string; telefone: string; parentesco: string; tipoVinculo: 'responsavel' | 'contato' | 'arquivado'; criadoEm: string; atualizadoEm: string }

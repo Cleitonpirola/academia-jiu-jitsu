@@ -82,15 +82,15 @@ describe('Turmas, grade fixa e vínculos', () => {
     await request(app).put('/api/turmas/' + turma.body.id).send({ ...input, alunoIds: [aluno.id] }).expect(400);
     assert.equal((await repo.list('AlunoTurma')).length, 0);
   });
-  it('permite aluno em mais de uma turma e protege o vínculo contra exclusão do cadastro', async () => {
+  it('permite aluno em mais de uma turma e preserva vínculos ao arquivar o cadastro', async () => {
     const aluno = await student();
     const first = await request(app).post('/api/turmas').send({ ...input, alunoIds: [aluno.id] }).expect(201);
     const second = await request(app).post('/api/turmas').send({ ...input, nome: 'Outra turma', alunoIds: [aluno.id] }).expect(201);
     assert.equal((await repo.list('AlunoTurma')).length, 2);
-    const blocked = await request(app).delete('/api/alunos/' + aluno.id).expect(409);
-    assert.match(blocked.body.message, /vinculado/);
+    await request(app).delete('/api/alunos/' + aluno.id).expect(204);
+    assert.equal((await repo.list('AlunoTurma')).length,2);
     await repo.update('Aluno', aluno.id, { situacao: 'inativo' });
-    await request(app).delete('/api/alunos/' + aluno.id).expect(409);
+    await request(app).delete('/api/alunos/' + aluno.id).expect(204);
     for (const turma of [first, second]) await request(app).put('/api/turmas/' + turma.body.id).send(input).expect(200);
     await request(app).delete('/api/alunos/' + aluno.id).expect(204);
   });

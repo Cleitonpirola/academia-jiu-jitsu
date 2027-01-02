@@ -1,3 +1,4 @@
+import {alunosComArquivo} from './modules/matriculas/arquivo.js';
 import {restringirInstrutor} from './modules/equipe/instrutores.js';
 import {aniversariosRouter} from './modules/whatsapp/aniversarios-routes.js';
 import {credenciaisModelos,consultarModeloCobranca,submeterModeloCobranca} from './modules/whatsapp/modelos.js';
@@ -111,12 +112,12 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
     res.json({database:repo.kind,aiConfigured:Boolean(apiKey),analyticsAvailable});
   });
   app.get('/api/alunos',async(req,res)=>{
-    let rows=await repo.list('Aluno');
+    let rows=alunosComArquivo(await repo.list('Aluno'),await repo.list('EventoAcessoAluno'));
     if(typeof req.query.q==='string') rows=rows.filter(a=>fold(a.nome).includes(fold(req.query.q as string)));
     if(typeof req.query.situacao==='string' && req.query.situacao) rows=rows.filter(a=>a.situacao===req.query.situacao);
     res.json(rows.sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR')));
   });
-  app.get('/api/alunos/:id',async(req,res)=>res.json(await find('Aluno',req.params.id)));
+  app.get('/api/alunos/:id',async(req,res)=>res.json(alunosComArquivo([await find('Aluno',req.params.id) as import('@tatame/shared').Aluno],await repo.list('EventoAcessoAluno'))[0]));
   const faixaInicial = async () => (await repo.list('FaixaGraduacao')).filter(f=>f.situacao==='ativo')
     .sort((a,b)=>Number(b.nome==='Branca')-Number(a.nome==='Branca')||ordemFaixa(a.nome)-ordemFaixa(b.nome))[0]?.nome;
   function novaMatricula(input: z.infer<typeof alunoSchema>, opcao?: z.infer<typeof primeiraMensalidadeSchema>): NovaMatricula {
@@ -155,6 +156,7 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
   });
   app.put('/api/alunos/:id',async(req,res)=>{
     const aluno=await repo.get('Aluno',z.string().uuid().parse(req.params.id));if(!aluno)throw new HttpError(404,'Aluno não encontrado.');
+    if(alunosComArquivo([aluno],await repo.list('EventoAcessoAluno'))[0].arquivadoEm)throw new HttpError(409,'Restaure o cadastro arquivado antes de editar.');
     const parsed=alunoSchema.parse({faixa:aluno.faixa,faixaId:aluno.faixaId,grauId:aluno.grauId,...req.body,possuiCelular:req.body.possuiCelular??aluno.possuiCelular??true});
     if(parsed.faixa!==aluno.faixa||(parsed.faixaId??aluno.faixaId)!==aluno.faixaId||(parsed.grauId??null)!==(aluno.grauId??null))throw new HttpError(409,'Altere a graduação pela seção Evolução da graduação na ficha do aluno.');
     const input={...parsed,...(usuarioAtual(res).perfil==='professor'?{bolsista:aluno.bolsista}:{}),...graduacaoValida(parsed,await repo.list('FaixaGraduacao'),await repo.list('GrauFaixa'),aluno,await repo.list('CategoriaGraduacao'))};
@@ -164,17 +166,11 @@ export function createApp(repo: Repository, options: { apiKey?: string; analytic
     res.json(await repo.saveCadastroAluno({...aluno,...input,bolsista:input.bolsista,email:input.email||aluno.email},false));
   });
   app.delete('/api/alunos/:id',async(req,res)=>{
-    await find('Aluno',req.params.id);
-    if(await repo.get('AcessoTecnicas',req.params.id))throw new HttpError(409,'Este aluno possui acesso à biblioteca. Inative o cadastro para preservar seus vínculos.');
-    if((await repo.list('EstadoGraduacao')).some(e=>e.alunoId===req.params.id)||(await repo.list('EventoGraduacao')).some(e=>e.alunoId===req.params.id))throw new HttpError(409,'Este aluno possui histórico de graduação. Inative o cadastro para preservá-lo.');
-    if((await repo.list('ResponsavelAluno')).some(v=>v.alunoId===req.params.id))throw new HttpError(409,'Este aluno possui vínculo familiar. Inative o cadastro para preservar o histórico.');
-    if((await repo.list('Mensalidade')).some(m=>m.alunoId===req.params.id)) throw new HttpError(409,'Este aluno possui cobranças. Altere sua situação para inativo para preservar o histórico.');
-    if((await repo.list('AlunoTurma')).some(v=>v.alunoId===req.params.id)) throw new HttpError(409,'Este aluno está vinculado a uma turma. Remova os vínculos antes de excluir ou apenas inative o cadastro para preservá-lo.');
-    if((await repo.list('PresencaAula')).some(v=>v.alunoId===req.params.id)) throw new HttpError(409,'Este aluno possui chamada vinculada a aulas. Inative o cadastro para preservar o histórico.');
-    if((await repo.list('Usuario')).some(v=>v.alunoId===req.params.id) || (await repo.list('CheckinAula')).some(v=>v.alunoId===req.params.id)) throw new HttpError(409,'Este aluno possui acesso ou check-ins. Inative o cadastro para preservar seus vínculos.');
-    if((await repo.list('PlanoAluno')).some(v=>v.alunoId===req.params.id) || (await repo.list('LiberacaoAula')).some(v=>v.alunoId===req.params.id)) throw new HttpError(409,'Este aluno possui plano ou liberações extras. Inative o cadastro para preservar seus vínculos.');
-    if((await repo.list('DebitoAula')).some(v=>v.alunoId===req.params.id)) throw new HttpError(409,'Este aluno possui débitos ou reservas de aulas adicionais. Inative o cadastro para preservar o histórico.');
-    await repo.remove('Aluno',req.params.id); res.status(204).end();
+    await repo.saveArquivoAluno(z.string().uuid().parse(req.params.id),usuarioAtual(res).id,true);res.status(204).end();
+  });
+  app.patch('/api/alunos/:id/restaurar',async(req,res)=>{
+    z.object({}).strict().parse(req.body??{});
+    await repo.saveArquivoAluno(z.string().uuid().parse(req.params.id),usuarioAtual(res).id,false);res.status(204).end();
   });
   app.get('/api/mensalidades',async(req,res)=>{
     const [rows,alunos]=await Promise.all([repo.list('Mensalidade'),repo.list('Aluno')]); const byId=new Map(alunos.map(a=>[a.id,a]));

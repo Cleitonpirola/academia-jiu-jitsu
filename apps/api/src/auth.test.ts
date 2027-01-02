@@ -442,7 +442,7 @@ describe('Login, autorização e portal do aluno', () => {
     await authenticated(adminToken).post(`/api/auth/alunos/${outro.id}/convite`).expect(201);
     const user = (await repo.list('Usuario')).find(item => item.alunoId === outro.id)!;
     assert.equal(user.senhaHash, null);
-    await authenticated(adminToken).delete(`/api/alunos/${outro.id}`).expect(409);
+    await authenticated(adminToken).delete(`/api/alunos/${outro.id}`).expect(204);
   });
   it('rejeita falsificação de origem e falta do cabeçalho de proteção, inclusive login', async () => {
     await request(app).post('/api/auth/entrar').send({ email: aluno.email, senha: password }).expect(403);

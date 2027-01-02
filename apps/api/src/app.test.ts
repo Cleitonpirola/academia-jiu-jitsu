@@ -30,11 +30,11 @@ describe('API e banco SQL',()=>{
   it('normaliza e-mail e impede duplicidade',async()=>{
     await createStudent();await request(app).post('/api/alunos').send({...student,email:'JOAO@example.com'}).expect(409);
   });
-  it('exclui aluno sem cobrança e devolve 404 depois',async()=>{
-    const a=await createStudent();await request(app).delete('/api/alunos/'+a.id).expect(204);await request(app).get('/api/alunos/'+a.id).expect(404);
+  it('arquiva aluno sem cobrança e preserva sua ficha',async()=>{
+    const a=await createStudent();await request(app).delete('/api/alunos/'+a.id).expect(204);const ficha=await request(app).get('/api/alunos/'+a.id).expect(200);assert.ok(ficha.body.arquivadoEm);assert.equal(ficha.body.situacao,'inativo');
   });
   it('protege histórico financeiro ao excluir aluno',async()=>{
-    const a=await createStudent();await createBilling(a.id).expect(201);await request(app).delete('/api/alunos/'+a.id).expect(409);assert.equal((await repo.list('Aluno')).length,1);
+    const a=await createStudent();await createBilling(a.id).expect(201);await request(app).delete('/api/alunos/'+a.id).expect(204);assert.equal((await repo.list('Aluno')).length,1);
   });
   it('rejeita cobrança com vínculo inexistente e valor fracionado em centavos',async()=>{
     await createBilling(randomUUID()).expect(400);const a=await createStudent();await createBilling(a.id,{valorCentavos:15.5}).expect(400);await createBilling(a.id,{valorCentavos:0}).expect(400);

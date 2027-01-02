@@ -139,12 +139,12 @@ describe('Chamada por aula', () => {
     await request(app).delete('/api/aulas/' + one.id).expect(404);
     assert.ok(await repo.get('Aula', two.id));
   });
-  it('preserva chamada ao excluir turma e protege exclusão do aluno também por chave estrangeira', async () => {
+  it('preserva chamada ao excluir turma e arquiva aluno sem romper vínculos', async () => {
     const aluno = await student();
     const group = (await request(app).post('/api/turmas').send({ nome: 'Turma', professor: 'Mestre', situacao: 'ativo', alunoIds: [aluno.id], horarios: [{ diaSemana: 1, horaInicio: '12:00', horaFim: '13:00' }] }).expect(201)).body;
     const aula = await create({ turmaId: group.id }); const record = (await mark(aula.id, aluno.id).expect(201)).body;
     await request(app).delete('/api/turmas/' + group.id).expect(204);
-    await request(app).delete('/api/alunos/' + aluno.id).expect(409);
+    await request(app).delete('/api/alunos/' + aluno.id).expect(204);
     await assert.rejects(repo.remove('Aluno', aluno.id), /FOREIGN KEY/);
     const stored: AulaView = (await request(app).get('/api/aulas/' + aula.id).expect(200)).body;
     assert.deepEqual(stored.chamada, [record]); assert.equal(stored.turmaId, null); assert.equal(stored.turmaNome, 'Turma');

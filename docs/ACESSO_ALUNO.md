@@ -260,3 +260,9 @@ Cada aula mostra Professores: com fotos pequenas e nomes, na ordem cadastrada pa
 ## Marcar presenças na própria aula
 
 Para instrutores, Ver alunos e marcar presença abre a lista no cartão de Aulas e check-in. Marque Presente ou Ausente sem sair da agenda; Fechar presenças recolhe a lista. A confirmação em lote e inclusão de outro participante continuam disponíveis. Alunos comuns veem somente os confirmados, sem controles de chamada.
+
+## Excluir cadastro e restaurar
+
+Em Alunos, Excluir cadastro arquiva a ficha e a oculta da consulta principal. Os registros de presença, check-in, graduação, família e financeiro continuam vinculados. Sessões e convites próprios são revogados; eventual acesso de professor é desativado. O responsável perde acesso ao dependente inativo, preservando acesso aos demais filhos.
+
+Selecione Arquivados no filtro de situação para consultar os cadastros. A administração pode usar Restaurar cadastro: a ficha volta em Matrículas trancadas. Para liberar o aluno, edite a situação para Ativo; acessos docentes exigem liberação própria. Não é exclusão definitiva nem cancelamento de dívidas. E-mails e vínculos permanecem reservados ao cadastro original.

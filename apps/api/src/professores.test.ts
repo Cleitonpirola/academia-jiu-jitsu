@@ -98,7 +98,7 @@ it('professor é bloqueado nas rotas administrativas, inclusive chamadas diretas
     await request(app).get('/api/professores').expect(200);
   }finally{await repo.close();}
 });
-it('professor cadastra, edita e exclui aluno sem acesso a bolsas ou valores; vínculos continuam protegidos',async()=>{
+it('professor cadastra, edita e arquiva aluno sem acesso a bolsas ou valores; vínculos preservados',async()=>{
   const {repo,app,client}=await preparar();try{
     const aluno=(await client().post('/api/alunos').send(cadastro).expect(201)).body;
     assert.ok(!('bolsista'in aluno));
@@ -111,7 +111,7 @@ it('professor cadastra, edita e exclui aluno sem acesso a bolsas ou valores; ví
     await client().delete(`/api/alunos/${aluno.id}`).expect(204);
     const outro=(await client().post('/api/alunos').send({...cadastro,email:'outro@teste.invalid'}).expect(201)).body;
     await request(app).post('/api/mensalidades').send({alunoId:outro.id,competencia:today().slice(0,7),valorCentavos:15000,dataVencimento:today(),dataPagamento:null}).expect(201);
-    await client().delete(`/api/alunos/${outro.id}`).expect(409);
+    await client().delete(`/api/alunos/${outro.id}`).expect(204);
     assert.equal((await repo.list('Mensalidade')).length,1);
   }finally{await repo.close();}
 });
